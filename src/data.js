@@ -7,11 +7,15 @@ export const WORDS = {
 };
 
 export const soundHunts = {
-  m: [{ id: 'BAT-M1', choices: ['melons', 'lapin', 'soleil'], expected: 'melons' }, { id: 'BAT-M2', choices: ['avion', 'moulin', 'velo'], expected: 'moulin' }],
-  a: [{ id: 'BAT-A1', choices: ['abricot', 'moto', 'lapin'], expected: 'abricot' }, { id: 'BAT-A2', choices: ['soleil', 'abeille', 'mouton'], expected: 'abeille' }]
+  m: [
+    { id: 'BAT-M1', choices: ['melons', 'lapin', 'soleil'], expected: 'melons' }, { id: 'BAT-M2', choices: ['avion', 'moulin', 'velo'], expected: 'moulin' }, { id: 'BAT-M3', choices: ['marteau', 'chat', 'ananas'], expected: 'marteau' }, { id: 'BAT-M4', choices: ['mouche', 'arbre', 'soleil'], expected: 'mouche' }, { id: 'BAT-M5', choices: ['mallette', 'lapin', 'abeille'], expected: 'mallette' }
+  ],
+  a: [
+    { id: 'BAT-A1', choices: ['abricot', 'moto', 'lapin'], expected: 'abricot' }, { id: 'BAT-A2', choices: ['soleil', 'abeille', 'mouton'], expected: 'abeille' }, { id: 'BAT-A3', choices: ['maison', 'chat', 'avion'], expected: 'avion' }, { id: 'BAT-A4', choices: ['arbre', 'moulin', 'velo'], expected: 'arbre' }, { id: 'BAT-A5', choices: ['ananas', 'moto', 'lapin'], expected: 'ananas' }
+  ]
 };
 export const letterChoices = { m: { id: 'LET-M1', word: 'maison', choices: ['L', 'M', 'A'], expected: 'M' }, a: { id: 'LET-A2', word: 'ananas', choices: ['m', 'a', 'l'], expected: 'a' } };
-export const syllableItems = [{ id: 'CAB-1', word: 'chat' }, { id: 'CAB-2', word: 'lapin' }, { id: 'CAB-3', word: 'elephant' }, { id: 'CAB-4', word: 'ananas' }];
+export const syllableItems = [{ id: 'CAB-1', word: 'chat' }, { id: 'CAB-2', word: 'lapin' }, { id: 'CAB-3', word: 'elephant' }, { id: 'CAB-4', word: 'ananas' }, { id: 'CAB-5', word: 'mouton' }, { id: 'CAB-6', word: 'riz' }, { id: 'CAB-7', word: 'abricot' }];
 
 export const objectives = [
   ['GP_DEC', 'Sons des graphèmes', ['gp.a.a', 'gp.m.m']], ['GP_ENC', 'Sons → graphèmes', ['gp.a.a', 'gp.m.m']],
