@@ -14,7 +14,22 @@ export const soundHunts = {
     { id: 'BAT-A1', choices: ['abricot', 'moto', 'lapin'], expected: 'abricot' }, { id: 'BAT-A2', choices: ['soleil', 'abeille', 'mouton'], expected: 'abeille' }, { id: 'BAT-A3', choices: ['maison', 'chat', 'avion'], expected: 'avion' }, { id: 'BAT-A4', choices: ['arbre', 'moulin', 'velo'], expected: 'arbre' }, { id: 'BAT-A5', choices: ['ananas', 'moto', 'lapin'], expected: 'ananas' }
   ]
 };
-export const letterChoices = { m: { id: 'LET-M1', word: 'maison', choices: ['L', 'M', 'A'], expected: 'M' }, a: { id: 'LET-A2', word: 'ananas', choices: ['m', 'a', 'l'], expected: 'a' } };
+export const letterChoices = {
+  m: [
+    { id: 'LET-M1', word: 'maison', choices: ['L', 'M', 'A'], expected: 'M' },
+    { id: 'LET-M2', word: 'moto', choices: ['M', 'A', 'O'], expected: 'M' },
+    { id: 'LET-M3', word: 'mouton', choices: ['A', 'O', 'M'], expected: 'M' },
+    { id: 'LET-M4', word: 'moulin', choices: ['L', 'M', 'A'], expected: 'M' },
+    { id: 'LET-M5', word: 'marteau', choices: ['M', 'L', 'A'], expected: 'M' }
+  ],
+  a: [
+    { id: 'LET-A1', word: 'ananas', choices: ['m', 'a', 'l'], expected: 'a' },
+    { id: 'LET-A2', word: 'abricot', choices: ['a', 'm', 'o'], expected: 'a' },
+    { id: 'LET-A3', word: 'avion', choices: ['l', 'a', 'm'], expected: 'a' },
+    { id: 'LET-A4', word: 'abeille', choices: ['m', 'o', 'a'], expected: 'a' },
+    { id: 'LET-A5', word: 'arbre', choices: ['a', 'l', 'm'], expected: 'a' }
+  ]
+};
 export const syllableItems = [{ id: 'CAB-1', word: 'chat' }, { id: 'CAB-2', word: 'lapin' }, { id: 'CAB-3', word: 'elephant' }, { id: 'CAB-4', word: 'ananas' }, { id: 'CAB-5', word: 'mouton' }, { id: 'CAB-6', word: 'riz' }, { id: 'CAB-7', word: 'abricot' }];
 
 export const objectives = [
