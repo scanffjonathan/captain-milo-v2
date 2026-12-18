@@ -19,9 +19,10 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 - Évaluation : distinguer reconnaissance visuelle, son, assemblage guidé et lecture autonome ; une réussite après modèle ne prouve pas une maîtrise autonome.
 - Écarté : imposer une mission parfaite en une seule fois pour obtenir le gadget, car les réussites se cumulent entre tentatives.
 - Écarté : compter chaque sous-réponse comme une avancée de poursuite, car un seul défi pourrait faire progresser Milo plusieurs fois.
+- Casse : bouton A/a dans l'en-tête des exercices pour forcer majuscules ou minuscules (affichage seul, réponses inchangées, choix noté dans l'historique) ; masqué quand l'exercice mélange volontairement les deux casses ou n'affiche pas de lettres.
 - Écarté : dévoiler automatiquement les mots des images avant la réponse aux exercices de sons, car cela change la compétence évaluée.
 
 ## Dernière intervention
 
-- 2026-12-18 — Codex : centralisation des consignes dans `AGENTS.md` ; `CLAUDE.md` renvoie à ce fichier. Build réussi ; pas de test tablette pour cette modification documentaire.
+- 2026-12-18 — Claude : bouton A/a majuscules/minuscules dans les exercices des deux missions (sauf radars à casse mélangée, comptage de syllabes, chasse sans lettres). Build réussi ; testé en 1024 × 768 et 1280 × 800 sans défilement.
 - Points fragiles : vérifier les comportements réels avant de s'appuyer sur le README ; les missions ne partagent pas encore toutes leurs mécaniques et le renouvellement des images n'est pas forcément disponible partout.
