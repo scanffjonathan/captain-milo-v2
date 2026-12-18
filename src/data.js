@@ -51,3 +51,63 @@ export const objectives = [
   ['PH_INIT', 'Premier son', ['PH_INIT.a', 'PH_INIT.m']], ['OR_SYL', 'Syllabes orales', ['OR_SYL.1', 'OR_SYL.2', 'OR_SYL.3']],
   ['FUS', 'Fusion des sons', ['FUS.CV']], ['SYL_ENC', 'Construction de syllabes', ['SYL_ENC.CV']], ['SYL_READ', 'Lecture de syllabes', ['SYL_READ.CV']]
 ];
+
+// Mission 02 — les images viennent des deux planches fournies avec la mission.
+// Elles sont volontairement séparées de WORDS : les mots restent cachés avant
+// la validation dans les activités phonologiques.
+export const MISSION2_WORDS = {
+  igloo: { word: 'IGLOO', sound: 'i', syllable: 'i', art: 'igloo' },
+  iguane: { word: 'IGUANE', sound: 'i', syllable: 'i', art: 'iguane' },
+  image: { word: 'IMAGE', sound: 'i', syllable: 'i', art: 'image' },
+  micro: { word: 'MICRO', sound: 'm', syllable: 'mi', art: 'micro' },
+  pirate: { word: 'PIRATE', sound: 'p', syllable: 'pi', art: 'pirate' },
+  maman: { word: 'MAMAN', sound: 'm', syllable: 'ma', art: 'maman' },
+  magie: { word: 'MAGIE', sound: 'm', syllable: 'ma', art: 'magie' },
+  malade: { word: 'MALADE', sound: 'm', syllable: 'ma', art: 'malade' },
+  minute: { word: 'MINUTE', sound: 'm', syllable: 'mi', art: 'minute' },
+  mitaine: { word: 'MITAINE', sound: 'm', syllable: 'mi', art: 'mitaine' },
+  avion: { word: 'AVION', sound: 'a', art: 'avion', icon: '✈️' },
+  arbre: { word: 'ARBRE', sound: 'a', art: 'arbre', icon: '🌳' },
+  ananas: { word: 'ANANAS', sound: 'a', art: 'ananas', icon: '🍍' },
+  abeille: { word: 'ABEILLE', sound: 'a', art: 'abeille', icon: '🐝' },
+  maison: { word: 'MAISON', sound: 'm', art: 'maison', icon: '🏠' },
+  mouton: { word: 'MOUTON', sound: 'm', art: 'mouton', icon: '🐑' },
+  moto: { word: 'MOTO', sound: 'm', syllable: 'mo', art: 'moto', icon: '🏍️' },
+  marteau: { word: 'MARTEAU', sound: 'm', syllable: 'mar', art: 'marteau', icon: '🔨' }
+};
+
+export const M2_RADAR = [
+  { id: 'M02-RAD1', target: 'm', prompt: 'Retrouve toutes les lettres M, en majuscule ou en minuscule.', choices: ['M','n','A','m','l','N','M','s'], expected: [0,3,6] },
+  { id: 'M02-RAD2', target: 'a', prompt: 'Retrouve toutes les lettres A, grandes ou petites.', choices: ['a','M','A','o','i','a','O','m'], expected: [0,2,5] },
+  { id: 'M02-RAD3', target: 'i', prompt: 'Retrouve toutes les lettres I, grandes ou petites.', choices: ['I','i','A','m','i','O','M','a'], expected: [0,1,4] },
+  { id: 'M02-RAD4', target: 'm', prompt: 'Retrouve toutes les lettres M, en majuscule ou en minuscule.', choices: ['m','N','n','M','m','n','W','A','M'], expected: [0,3,4,8] }
+];
+
+export const M2_CAPS = [
+  { id: 'M02-CAP1', sound: 'i', choices: ['A','I','M','N','O'], answer: 'I' },
+  { id: 'M02-CAP2', sound: 'm', choices: ['i','a','m','n','o'], answer: 'm' },
+  { id: 'M02-CAP3', sound: 'a', choices: ['M','I','A','O','U'], answer: 'A' }
+];
+
+export const M2_SORTS = [
+  { id: 'M02-TRI1', words: ['avion','maison','igloo','moto','iguane'] },
+  { id: 'M02-TRI2', words: ['arbre','micro','iguane','mouton','ananas'] },
+  { id: 'M02-TRI3', words: ['ananas','moto','image','marteau','abeille','igloo'] }
+];
+
+export const M2_HUNTS = [
+  { id: 'M02-CHA1', sound: 'i', words: ['igloo','micro','avion','pirate','moto'], expected: ['igloo'] },
+  { id: 'M02-CHA2', sound: 'm', words: ['iguane','marteau','abeille','arbre','igloo'], expected: ['marteau'] },
+  { id: 'M02-CHA3', sound: 'a', words: ['maison','ananas','igloo','micro','mouton'], expected: ['ananas'] },
+  { id: 'M02-CHA4', sound: 'i', words: ['iguane','pirate','igloo','moto','micro','arbre'], expected: ['iguane','igloo'] },
+  { id: 'M02-CHA5', sound: 'm', words: ['maison','micro','arbre','image','avion','igloo'], expected: ['maison','micro'] }
+];
+
+export const M2_SYNC = [
+  { id: 'M02-SYNC1', target: 'ma', words: ['maman','micro','avion','moto','igloo'], expected: ['maman'] },
+  { id: 'M02-SYNC2', target: 'mi', words: ['magie','micro','moto','maman','igloo'], expected: ['micro'] },
+  { id: 'M02-SYNC3', target: 'ma', words: ['minute','malade','igloo','moto','micro'], expected: ['malade'] },
+  { id: 'M02-SYNC4', target: 'mi', words: ['mitaine','maman','arbre','moto','magie'], expected: ['mitaine'] },
+  { id: 'M02-SYNC5', target: 'ma', words: ['magie','maman','micro','minute','moto','avion'], expected: ['magie','maman'] },
+  { id: 'M02-SYNC6', target: 'mi', words: ['micro','minute','malade','moto','maman','igloo'], expected: ['micro','minute'] }
+];

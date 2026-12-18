@@ -1,6 +1,6 @@
 # Captain Milo — première version jouable
 
-Application web locale pour les premières missions de lecture de Captain Milo. La première mission, **La ville dans le noir**, est intégrée avec un parcours adapté à la déclaration initiale du parent : une seule correspondance A ou M est introduite dans une session lorsque nécessaire ; la fusion MA n'est proposée que si A et M sont déclarés connus.
+Application web locale pour les premières missions de lecture de Captain Milo. Les missions **La ville dans le noir** et **L’atelier des robots en panne** sont intégrées ; la seconde introduit I/i = /i/ et réactive A/M sans modifier la première mission.
 
 ## Lancer l'application
 
@@ -21,18 +21,20 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 
 ## Ce qui est livré
 
-- Mission 01 et ses étapes narratives : reconnaissance visuelle, diagnostic parent, chasse au son, lettre initiale, syllabes orales occasionnelles, générateur et code.
+- Mission 01 conservée telle quelle.
+- Mission 02 : recherche de lettres par casse, son → graphème, tri/chasse des sons initiaux, construction et transformation MA/MI, première syllabe orale, code et lecture orale validée par le parent.
+- Adaptation M02 : I n’est présenté que lorsque A/M sont disponibles ; sinon la session révise le prérequis manquant et reporte I. Une réponse effectuée après la présentation de I est marquée comme entraînement (`nearModel`).
 - Modes automatique, découverte non évaluée et validation parentale.
 - Correction visible après la première réponse ; l'historique conserve ce premier résultat.
 - États distincts de notion, déclarations parentales, historique détaillé, sessions et prochaine révision, avec règles de maîtrise paramétrables dans `src/store.js`. Une réponse faite juste après modèle (`nearModel`) reste un entraînement et ne crédite pas une maîtrise autonome.
-- Tableau de bord parent séparé, états des graphèmes A/M, suivi des compétences du périmètre de la mission et dernières réponses.
-- Récompenses graphiques non pédagogiques : lumières et éclairs de puzzle.
+- Tableau de bord parent séparé, historique et états de notion persistants.
+- Récompenses graphiques non pédagogiques : pièces par défi réussi, puzzle par mission et bouclier robot après le puzzle M02 complété avec une mission parfaite.
 
 ## Architecture
 
 | Fichier | Rôle |
 |---|---|
-| `src/data.js` | Contenu validé de la mission, banque B1 réduite aux items réellement utilisés, objectifs et statuts. |
+| `src/data.js` | Banques de contenu M01/M02, objectifs et statuts. |
 | `src/store.js` | Profil persistant, historique brut et calcul de maîtrise. |
 | `src/main.js` | Orchestration adaptative, écrans et mini-jeux réutilisables. |
 | `src/style.css` | Interface tactile, responsive et univers graphique. |
@@ -59,6 +61,6 @@ Les ressources source sont conservées dans `public/`. Les pictogrammes utilisé
 
 ## Limites à traiter avant une expérimentation longue
 
-- Les illustrations B1 à intégrer sont manquantes ; les emoji sont adaptés au prototype, pas à la version finale enfant.
-- La validation « A et M prêts pour fusion » doit, à terme, exiger la confirmation observée définie dans la fiche, et non seulement la déclaration au démarrage. Le modèle de données permet déjà cette évolution via l'historique.
+- Certains éléments B1 restent représentés par des emoji. La banque M02 utilise les planches d’illustrations fournies, découpées à l’affichage sans texte avant la réponse.
+- La disponibilité M02 de A/M/I exige désormais à la fois une déclaration parentale et une réponse observée sans modèle récent (ou un état acquis/consolidé). Cette disponibilité sert à choisir les exercices ; elle ne vaut pas maîtrise durable.
 - Le calcul de consolidation à J+7, l'équilibrage fin 50/30/20 et le planificateur multi-missions restent des paramètres de travail : les seuils dans `src/store.js` sont modifiables sans perdre l'historique et ne doivent pas être présentés comme validés scientifiquement.
