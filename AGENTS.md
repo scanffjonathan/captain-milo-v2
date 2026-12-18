@@ -13,6 +13,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 - Tablette en paysage : exercices, réponses et action principale visibles sans défilement, Milo dégagé ; tester 1280 × 800 et 1024 × 768 pour les changements concernés.
 - Progression : une avancée par défi entièrement réussi dans la session ; une erreur ne fait pas avancer Milo.
 - Récompenses : une pièce par défi réussi, sans doublon ; le gadget est débloqué quand tous les défis ont été réussis, même sur plusieurs tentatives.
+- Repaire : un seul gadget par mission terminée ; les gadgets gagnés restent sélectionnables et visibles sur Milo. Chaque mission présente son propre objectif sur la jauge.
 - Puzzle : nombre de pièces égal au nombre de défis, image découpée sans déformation ; les puzzles terminés restent consultables et rejouables.
 - Images : permettre de changer le groupe avant réponse sans enregistrer d'erreur ni changer la compétence visée ; vérifier que la mécanique concernée le prend réellement en charge.
 - Correction des exercices avec images : afficher sous chaque image le mot écrit après validation, pour les missions existantes et futures ; ne pas le dévoiler avant la réponse quand il donne un indice.
@@ -26,6 +27,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 
 ## Dernière intervention
 
+- 2026-12-18 — Codex : liste des images pour le parent, repaire et gadgets corrigés, objectif robot en mission 2, puzzles redécoupés et pièces disposées autour du plateau. Build réussi ; exercices et puzzles vérifiés en navigateur aux formats 1280 × 800 et 1024 × 768.
 - 2026-12-18 — Codex : glisser-déposer tactile pour construire MA puis remplacer A par I ; consigne clarifiée. Build réussi ; parcours, erreur et affichage vérifiés en simulation tactile à 1280 × 800 et 1024 × 768.
 - 2026-12-18 — Codex : mots affichés sous les images en correction et règle générale documentée. Build réussi ; tests tablette non effectués.
 - 2026-12-18 — Codex : consigne orale clarifiée et lettre indice retirée du capteur de sons de la mission 2. Build réussi ; test tablette non effectué.
