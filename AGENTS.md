@@ -25,4 +25,5 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 ## Dernière intervention
 
 - 2026-12-18 — Claude : bouton A/a majuscules/minuscules dans les exercices des deux missions (sauf radars à casse mélangée, comptage de syllabes, chasse sans lettres). Build réussi ; testé en 1024 × 768 et 1280 × 800 sans défilement.
+- 2026-12-18 — Claude : correctif, le mode A/a choisi ne s'applique plus aux exercices où le bouton est masqué (radar mission 2 affiché à tort en minuscules). Build réussi ; vérifié en 1024 × 768.
 - Points fragiles : vérifier les comportements réels avant de s'appuyer sur le README ; les missions ne partagent pas encore toutes leurs mécaniques et le renouvellement des images n'est pas forcément disponible partout.
