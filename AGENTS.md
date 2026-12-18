@@ -1,0 +1,27 @@
+# Captain Milo — règles partagées
+
+Application française de lecture pour enfant accompagné d'un adulte, prioritairement sur tablette. Consulter `README.md` pour le lancement, l'architecture et les règles détaillées ; vérifier le code, car certains objectifs documentés restent à réaliser.
+
+## Mode de travail
+
+Alternance stricte : un seul assistant à la fois. Toujours partir de `main` à jour, faire un petit lot, vérifier (build et test tablette si concerné), puis commit et push sur `main` avant de rendre la main. Pas de branches parallèles. Avant de modifier, vérifier `git status` et préserver tout travail existant ; ne jamais réinitialiser ou écraser les changements d'autrui. Si `main` a avancé, intégrer ses changements sans les écraser. Mettre à jour « Dernière intervention » à chaque lot et vérifier le déploiement GitHub Pages après publication.
+
+Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demande explicite ; signaler toute contradiction ou vérification non effectuée. Préserver les données de `localStorage` ; prévoir une migration si leur structure change. Attention aux règles CSS successives qui se surchargent et aux chemins distincts des deux missions dans `src/main.js`.
+
+## Décisions
+
+- Tablette en paysage : exercices, réponses et action principale visibles sans défilement, Milo dégagé ; tester 1280 × 800 et 1024 × 768 pour les changements concernés.
+- Progression : une avancée par défi entièrement réussi dans la session ; une erreur ne fait pas avancer Milo.
+- Récompenses : une pièce par défi réussi, sans doublon ; le gadget est débloqué quand tous les défis ont été réussis, même sur plusieurs tentatives.
+- Puzzle : nombre de pièces égal au nombre de défis, image découpée sans déformation ; les puzzles terminés restent consultables et rejouables.
+- Images : permettre de changer le groupe avant réponse sans enregistrer d'erreur ni changer la compétence visée ; vérifier que la mécanique concernée le prend réellement en charge.
+- Pédagogie cumulative : mission 1 de découverte A/M, mission 2 introduisant I et révisant MA/MI ; ne pas introduire prématurément de sons inconnus.
+- Évaluation : distinguer reconnaissance visuelle, son, assemblage guidé et lecture autonome ; une réussite après modèle ne prouve pas une maîtrise autonome.
+- Écarté : imposer une mission parfaite en une seule fois pour obtenir le gadget, car les réussites se cumulent entre tentatives.
+- Écarté : compter chaque sous-réponse comme une avancée de poursuite, car un seul défi pourrait faire progresser Milo plusieurs fois.
+- Écarté : dévoiler automatiquement les mots des images avant la réponse aux exercices de sons, car cela change la compétence évaluée.
+
+## Dernière intervention
+
+- 2026-12-18 — Codex : centralisation des consignes dans `AGENTS.md` ; `CLAUDE.md` renvoie à ce fichier. Build réussi ; pas de test tablette pour cette modification documentaire.
+- Points fragiles : vérifier les comportements réels avant de s'appuyer sur le README ; les missions ne partagent pas encore toutes leurs mécaniques et le renouvellement des images n'est pas forcément disponible partout.
