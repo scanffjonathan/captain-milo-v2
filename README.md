@@ -67,6 +67,7 @@ Ces règles s'appliquent à **toutes les missions existantes et futures**. Elles
 
 - Le nombre de pièces est calculé à partir du plan réel de la mission : `nombreDePieces = nombreDeDefis`.
 - Ainsi, 7 défis donnent 7 pièces, 10 défis donnent 10 pièces, et ainsi de suite. Il ne doit jamais exister de nombre de pièces fixé arbitrairement dans une nouvelle mission.
+- Le générateur de découpe reçoit ce nombre et fabrique autant de contours polygonaux et de fragments ; les missions ne réutilisent pas une liste de formes fixée à 7.
 - Chaque défi possède un identifiant de récompense stable et unique. Une réussite complète donne sa pièce ; un échec ne donne pas de pièce ; une pièce déjà obtenue n'est pas dupliquée.
 - Le plateau doit être découpé en exactement le même nombre de zones que de pièces. Les zones, les fragments disponibles et les pièces placées doivent toujours totaliser ce nombre.
 - Les fragments proviennent tous de la même illustration source, sans déformation, et chaque contour doit pouvoir recevoir une seule pièce correspondante.
@@ -81,6 +82,11 @@ Ces règles s'appliquent à **toutes les missions existantes et futures**. Elles
 - Après une réponse, la correction reste intégrée à l'exercice ; le bouton pour poursuivre demeure atteignable dans le viewport. Les contrôles tactiles gardent une zone cliquable effective et un état sélectionné visible.
 - Toute nouvelle mécanique doit déclarer une variante compacte avant d'être intégrée : nombre maximal de cartes par ligne, dimensions de cartes/images, emplacement de la validation et comportement si le contenu dépasse la hauteur disponible.
 - Avant livraison d'une mission ou d'un exercice, tester une partie complète au toucher aux deux dimensions de référence, y compris l'état de correction, les cas avec plusieurs réponses et les écrans de fin.
+
+### Variantes d'illustrations
+
+- Toute activité de recherche parmi des images doit proposer « Changer les images » avant la réponse. Ce choix ne compte ni comme essai ni comme erreur.
+- Le renouvellement conserve strictement la compétence recherchée et fournit un nouveau groupe d'images, sans reprendre les cartes du groupe immédiatement précédent quand la banque le permet.
 
 ## Limites à traiter avant une expérimentation longue
 
