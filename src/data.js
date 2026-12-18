@@ -82,7 +82,7 @@ export const M2_RADAR = [
   { id: 'M02-RAD3', target: 'i', prompt: 'Retrouve toutes les lettres I, grandes ou petites.', choices: ['I','i','A','m','i','O','M','a'], expected: [0,1,4] },
   { id: 'M02-RAD4', target: 'm', prompt: 'Touche les M et les m.', choices: ['m','N','n','M','m','n','W','A','M'], expected: [0,3,4,8] },
   { id: 'M02-RAD5', target: 'a', prompt: 'Touche les A et les a.', choices: ['M','a','o','A','m','O','a','I'], expected: [1,3,6] },
-  { id: 'M02-RAD6', target: 'i', prompt: 'Touche les I et les i.', choices: ['l','I','m','i','A','l','i','M'], expected: [1,3,6] }
+  { id: 'M02-RAD6', target: 'i', prompt: 'Touche les I et les i.', choices: ['L','I','m','i','A','t','i','M'], expected: [1,3,6] }
 ];
 
 export const M2_CAPS = [
