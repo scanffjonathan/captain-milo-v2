@@ -103,3 +103,7 @@
 .m2-word.deposited.revealed{opacity:1}.m2-word .shown-word{display:block;font-size:.95rem;line-height:1.15;overflow-wrap:anywhere}.picture-answer-word{font-weight:900;font-size:1.1rem;line-height:1.2;color:#fff}
 
 .m2-word.deposited.revealed{opacity:1}.m2-word .shown-word{display:block;font-size:.95rem;line-height:1.15;overflow-wrap:anywhere}.picture-answer-word{font-weight:900;font-size:1.1rem;line-height:1.2;color:#fff}
+
+/* Police des lettres et mots lus par l'enfant : Andika (SIL, conçue pour les lecteurs débutants,
+   I majuscule à barres, l à queue, a et g d'une seule forme). Hébergée localement via @fontsource. */
+.child-copy,.letter-btn,.code-btn,.hero-letter,.target-letter,.slot,.generator-result,.sort-bin,.answer-word,.answer-letter,.shown-word,.word-card b,.case-toggle button,.case-text{font-family:Andika,'Baloo 2',sans-serif!important;font-weight:700!important}

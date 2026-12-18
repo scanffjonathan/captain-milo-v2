@@ -21,7 +21,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 - Écarté : imposer une mission parfaite en une seule fois pour obtenir le gadget, car les réussites se cumulent entre tentatives.
 - Écarté : compter chaque sous-réponse comme une avancée de poursuite, car un seul défi pourrait faire progresser Milo plusieurs fois.
 - Casse : bouton A/a dans l'en-tête des exercices pour forcer majuscules ou minuscules (affichage seul, réponses inchangées, choix noté dans l'historique) ; masqué quand l'exercice mélange volontairement les deux casses ou n'affiche pas de lettres.
-- Lisibilité : dans la police Baloo 2, I majuscule et l minuscule sont identiques ; ne jamais proposer de l minuscule dans un exercice qui contient I ou i.
+- Lisibilité : lettres, mots et consignes lus par l'enfant en police Andika (hébergée localement via `@fontsource/andika`, I à barres, l à queue, a d'une seule forme) ; titres et interface en Baloo 2. Éviter quand même de proposer un l minuscule à côté de I ou i.
 - Écarté : dévoiler automatiquement les mots des images avant la réponse aux exercices de sons, car cela change la compétence évaluée.
 
 ## Dernière intervention
@@ -31,4 +31,5 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 - 2026-12-18 — Claude : bouton A/a majuscules/minuscules dans les exercices des deux missions (sauf radars à casse mélangée, comptage de syllabes, chasse sans lettres). Build réussi ; testé en 1024 × 768 et 1280 × 800 sans défilement.
 - 2026-12-18 — Claude : correctif, le mode A/a choisi ne s'applique plus aux exercices où le bouton est masqué (radar mission 2 affiché à tort en minuscules). Build réussi ; vérifié en 1024 × 768.
 - 2026-12-18 — Claude : radar M02-RAD6, distracteurs l minuscules (identiques à I) remplacés par L et t. Build réussi ; vérifié en 1024 × 768.
+- 2026-12-18 — Claude : police Andika pour les lettres, mots et consignes des exercices. Build réussi ; testé en 1024 × 768 et 1280 × 800 sans défilement, accents vérifiés.
 - Points fragiles : vérifier les comportements réels avant de s'appuyer sur le README ; les missions ne partagent pas encore toutes leurs mécaniques et le renouvellement des images n'est pas forcément disponible partout.
