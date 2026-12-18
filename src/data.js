@@ -80,7 +80,9 @@ export const M2_RADAR = [
   { id: 'M02-RAD1', target: 'm', prompt: 'Retrouve toutes les lettres M, en majuscule ou en minuscule.', choices: ['M','n','A','m','l','N','M','s'], expected: [0,3,6] },
   { id: 'M02-RAD2', target: 'a', prompt: 'Retrouve toutes les lettres A, grandes ou petites.', choices: ['a','M','A','o','i','a','O','m'], expected: [0,2,5] },
   { id: 'M02-RAD3', target: 'i', prompt: 'Retrouve toutes les lettres I, grandes ou petites.', choices: ['I','i','A','m','i','O','M','a'], expected: [0,1,4] },
-  { id: 'M02-RAD4', target: 'm', prompt: 'Retrouve toutes les lettres M, en majuscule ou en minuscule.', choices: ['m','N','n','M','m','n','W','A','M'], expected: [0,3,4,8] }
+  { id: 'M02-RAD4', target: 'm', prompt: 'Touche les M et les m.', choices: ['m','N','n','M','m','n','W','A','M'], expected: [0,3,4,8] },
+  { id: 'M02-RAD5', target: 'a', prompt: 'Touche les A et les a.', choices: ['M','a','o','A','m','O','a','I'], expected: [1,3,6] },
+  { id: 'M02-RAD6', target: 'i', prompt: 'Touche les I et les i.', choices: ['l','I','m','i','A','l','i','M'], expected: [1,3,6] }
 ];
 
 export const M2_CAPS = [
