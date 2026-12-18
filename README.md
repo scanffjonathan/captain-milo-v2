@@ -28,7 +28,7 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 - Correction visible après la première réponse ; l'historique conserve ce premier résultat.
 - États distincts de notion, déclarations parentales, historique détaillé, sessions et prochaine révision, avec règles de maîtrise paramétrables dans `src/store.js`. Une réponse faite juste après modèle (`nearModel`) reste un entraînement et ne crédite pas une maîtrise autonome.
 - Tableau de bord parent séparé, historique et états de notion persistants.
-- Récompenses graphiques non pédagogiques : pièces par défi réussi, puzzle par mission et bouclier robot après le puzzle M02 complété avec une mission parfaite.
+- Récompenses graphiques non pédagogiques : une pièce de puzzle par défi entièrement réussi. Le gadget de mission est débloqué dès que chacun de ses défis a été réussi au moins une fois, y compris sur plusieurs tentatives de la mission.
 
 ## Architecture
 
@@ -58,6 +58,29 @@ Les ressources source sont conservées dans `public/`. Les pictogrammes utilisé
 3. Ajouter le composant de mécanique réutilisable dans `src/main.js`, puis l'orchestration dans le plan de session. Une découverte appelle `setDiscovery`; un item évalué appelle `record` via `logItem`.
 4. Ajouter les illustrations isolées dans `public/` et référencer leur `asset_id`, plutôt que d'inventer des mots ou des réponses.
 5. Vérifier les prérequis, la correction post-réponse, la persistance et la variante sans prérequis.
+
+## Contrat obligatoire — puzzle et tablette
+
+Ces règles s'appliquent à **toutes les missions existantes et futures**. Elles ne sont pas des pistes de design : une mission ne doit pas être considérée comme terminée si elles ne sont pas respectées.
+
+### Puzzle : une pièce par défi
+
+- Le nombre de pièces est calculé à partir du plan réel de la mission : `nombreDePieces = nombreDeDefis`.
+- Ainsi, 7 défis donnent 7 pièces, 10 défis donnent 10 pièces, et ainsi de suite. Il ne doit jamais exister de nombre de pièces fixé arbitrairement dans une nouvelle mission.
+- Chaque défi possède un identifiant de récompense stable et unique. Une réussite complète donne sa pièce ; un échec ne donne pas de pièce ; une pièce déjà obtenue n'est pas dupliquée.
+- Le plateau doit être découpé en exactement le même nombre de zones que de pièces. Les zones, les fragments disponibles et les pièces placées doivent toujours totaliser ce nombre.
+- Les fragments proviennent tous de la même illustration source, sans déformation, et chaque contour doit pouvoir recevoir une seule pièce correspondante.
+- Avant livraison, vérifier au minimum : `zones du plateau = pièces disponibles + pièces placées = nombre de défis` ; refaire une mission partiellement réussie ; compléter puis rouvrir le puzzle.
+
+### Affichage tablette : aucune action hors écran
+
+- La référence de validation est une tablette en paysage, notamment 1280 × 800 et 1024 × 768. Le jeu ne doit pas nécessiter de défilement vertical pendant un défi.
+- L'en-tête (compteur d'exercices, pièces, jauge, maison et parent), l'exercice et son action principale doivent être visibles simultanément.
+- Milo conserve sa colonne dédiée : aucune carte, illustration, réponse ou correction ne doit le recouvrir.
+- Chaque état ne contient qu'une action principale à la fois : par exemple « J'ai fini », puis ce même emplacement devient « Vérifier » ou « Continuer ». Deux boutons d'avancement ne doivent jamais coexister.
+- Après une réponse, la correction reste intégrée à l'exercice ; le bouton pour poursuivre demeure atteignable dans le viewport. Les contrôles tactiles gardent une zone cliquable effective et un état sélectionné visible.
+- Toute nouvelle mécanique doit déclarer une variante compacte avant d'être intégrée : nombre maximal de cartes par ligne, dimensions de cartes/images, emplacement de la validation et comportement si le contenu dépasse la hauteur disponible.
+- Avant livraison d'une mission ou d'un exercice, tester une partie complète au toucher aux deux dimensions de référence, y compris l'état de correction, les cas avec plusieurs réponses et les écrans de fin.
 
 ## Limites à traiter avant une expérimentation longue
 
