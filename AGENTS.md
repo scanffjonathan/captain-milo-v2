@@ -26,6 +26,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 
 ## Dernière intervention
 
+- 2026-12-18 — Codex : glisser-déposer tactile pour construire MA puis remplacer A par I ; consigne clarifiée. Build réussi ; parcours, erreur et affichage vérifiés en simulation tactile à 1280 × 800 et 1024 × 768.
 - 2026-12-18 — Codex : mots affichés sous les images en correction et règle générale documentée. Build réussi ; tests tablette non effectués.
 - 2026-12-18 — Codex : consigne orale clarifiée et lettre indice retirée du capteur de sons de la mission 2. Build réussi ; test tablette non effectué.
 - 2026-12-18 — Claude : bouton A/a majuscules/minuscules dans les exercices des deux missions (sauf radars à casse mélangée, comptage de syllabes, chasse sans lettres). Build réussi ; testé en 1024 × 768 et 1280 × 800 sans défilement.

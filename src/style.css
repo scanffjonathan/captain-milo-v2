@@ -107,3 +107,4 @@
 /* Police des lettres et mots lus par l'enfant : Andika (SIL, conçue pour les lecteurs débutants,
    I majuscule à barres, l à queue, a et g d'une seule forme). Hébergée localement via @fontsource. */
 .child-copy,.letter-btn,.code-btn,.hero-letter,.target-letter,.slot,.generator-result,.sort-bin,.answer-word,.answer-letter,.shown-word,.word-card b,.case-toggle button,.case-text{font-family:Andika,'Baloo 2',sans-serif!important;font-weight:700!important}
+.m2-shell .m2-tile{touch-action:none;user-select:none;cursor:grab}.m2-drag-ghost{position:fixed!important;z-index:1000;pointer-events:none;transform:translate(-50%,-50%);opacity:.88;box-shadow:0 10px 24px #0008!important}.challenge-m2build .replace-slot{border-color:#ffdf55;box-shadow:0 0 0 3px #ffdf55}
