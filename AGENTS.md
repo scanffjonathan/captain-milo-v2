@@ -15,6 +15,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 - Récompenses : une pièce par défi réussi, sans doublon ; le gadget est débloqué quand tous les défis ont été réussis, même sur plusieurs tentatives.
 - Puzzle : nombre de pièces égal au nombre de défis, image découpée sans déformation ; les puzzles terminés restent consultables et rejouables.
 - Images : permettre de changer le groupe avant réponse sans enregistrer d'erreur ni changer la compétence visée ; vérifier que la mécanique concernée le prend réellement en charge.
+- Correction des exercices avec images : afficher sous chaque image le mot écrit après validation, pour les missions existantes et futures ; ne pas le dévoiler avant la réponse quand il donne un indice.
 - Pédagogie cumulative : mission 1 de découverte A/M, mission 2 introduisant I et révisant MA/MI ; ne pas introduire prématurément de sons inconnus.
 - Évaluation : distinguer reconnaissance visuelle, son, assemblage guidé et lecture autonome ; une réussite après modèle ne prouve pas une maîtrise autonome.
 - Écarté : imposer une mission parfaite en une seule fois pour obtenir le gadget, car les réussites se cumulent entre tentatives.
@@ -24,6 +25,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 
 ## Dernière intervention
 
+- 2026-12-18 — Codex : mots affichés sous les images en correction et règle générale documentée. Build réussi ; tests tablette non effectués.
 - 2026-12-18 — Codex : consigne orale clarifiée et lettre indice retirée du capteur de sons de la mission 2. Build réussi ; test tablette non effectué.
 - 2026-12-18 — Claude : bouton A/a majuscules/minuscules dans les exercices des deux missions (sauf radars à casse mélangée, comptage de syllabes, chasse sans lettres). Build réussi ; testé en 1024 × 768 et 1280 × 800 sans défilement.
 - 2026-12-18 — Claude : correctif, le mode A/a choisi ne s'applique plus aux exercices où le bouton est masqué (radar mission 2 affiché à tort en minuscules). Build réussi ; vérifié en 1024 × 768.
