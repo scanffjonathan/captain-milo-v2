@@ -53,6 +53,8 @@ Les ressources source sont conservées dans `public/`. Les pictogrammes utilisé
 
 ## Ajouter une mission
 
+Chaque mission peut utiliser l’écran narratif partagé : ajouter son titre, ses paragraphes, son invitation et le chemin de son illustration dans `MISSION_INTROS` de `src/main.js`. L’illustration d’introduction est distincte de celle du puzzle. Les fichiers attendus pour les missions existantes sont `public/mission-01-introduction.png` et `public/mission-02-introduction.png` ; en leur absence, Milo est affiché temporairement.
+
 1. Ajouter les graphèmes introduits, les items validés, leurs prérequis et leurs objectifs stables dans `src/data.js` (ou, pour la suite, dans un nouveau module `src/missions/mission-XX.js`). Ajouter uniquement les nouvelles syllabes permises au `syllableCatalog`.
 2. Décrire le défi par son `mechanic_id`, son mode de validation et ses objectifs principaux/secondaires. Ne créditer que l'objectif réellement mesuré.
 3. Ajouter le composant de mécanique réutilisable dans `src/main.js`, puis l'orchestration dans le plan de session. Une découverte appelle `setDiscovery`; un item évalué appelle `record` via `logItem`.
