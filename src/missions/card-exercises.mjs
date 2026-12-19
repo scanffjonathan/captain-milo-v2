@@ -2,12 +2,10 @@
 // légendée ou un mot. La cible sonore ne fait jamais partie de la carte.
 export const CARD_PRESENTATIONS = Object.freeze(['image', 'image_word', 'word']);
 
-// Dans une recherche d'images par son initial, une légende sous l'image
-// donnerait directement la réponse. Les cartes de mots seuls restent lisibles.
-export function hideInitialImageLabels(item) {
-  const cards=item.cards.map(card=>card.presentation==='image_word'?{...card,presentation:'image'}:card);
-  const allImages=cards.every(card=>card.presentation==='image');
-  return {...item,cards,objective:allImages?'READ_INIT.image.phoneme':item.objective};
+// Le défi de recherche d'images utilise toujours des images sans légende,
+// même si une ancienne variante utilisait des cartes de mots seuls.
+export function initialImagesOnly(item) {
+  return {...item,cards:item.cards.map(card=>({...card,presentation:'image'})),objective:'READ_INIT.image.phoneme'};
 }
 
 export function scoreCardSelection(cards, selectedIds) {

@@ -95,7 +95,7 @@ test('les déclarations parentales adaptent les exercices sans créer de preuve 
   assert.equal(syllableReadiness(profile,'ma'),true);
   assert.equal(syllableReadiness(profile,'mi'),true);
   assert.equal(syllableReadiness(profile,'la'),false);
-  assert.ok(['build','transform'].includes(getZooQuestions(profile,0,0)[0].type));
+  assert.equal(getZooQuestions(profile,0,0)[0].type,'fusion');
   assert.deepEqual(profile.notions,{});
   assert.deepEqual(profile.history,[]);
   profile.history.push(...[false,false].map(correct=>({primaryObjective:'gp.i.i',validation:'automatic',correct})));
@@ -125,7 +125,7 @@ test('le premier défi remplace les questions de sons acquis et révise les sons
     profile.notions[`GP_${direction}.gp.${graph}.${graph}`]={status:'acquise'};
   }
   for (const code of ['ma','mi','la','li']) profile.notions[`syl.${code}.read`]={status:'acquise'};
-  for (let visit=0;visit<6;visit++) assert.ok(['build','transform'].includes(getZooQuestions(profile,0,visit)[0].type));
+  for (let visit=0;visit<6;visit++) assert.equal(getZooQuestions(profile,0,visit)[0].type,'fusion');
   profile.notions['GP_ENC.gp.i.i'].status='acquisition';
   assert.notEqual(getZooQuestions(profile,0,0)[0].type,'graph');
   let questions=getZooQuestions(profile,1,0);
@@ -193,7 +193,7 @@ test('dans le défi des animaux, les images ne révèlent pas leur mot avant la 
     assert.equal((after.match(/class="shown-word"/g)||[]).length,item.cards.length);
     assert.equal(evaluateCardChoices(item,item.cards.filter(card=>card.expected).map(card=>card.id)).correct,true);
   }
-  const mixed=getZooQuestions(profile,1,1).find(question=>question.type==='cards');
+  const mixed=getZooQuestions(profile,3,2).find(question=>question.type==='cards');
   assert.ok(mixed.cards.some(card=>card.presentation==='image'));
   assert.ok(mixed.cards.some(card=>card.presentation==='word'));
   const later=Array.from({length:20},(_,visit)=>getZooQuestions(profile,3,visit)).flat().find(item=>item.cards?.some(card=>card.presentation==='image_word'));
@@ -322,12 +322,31 @@ test('les constructions simples ne sont pas répétées et les syllabes connues 
     assert.ok(!later.some(item=>item.type==='build'));
     assert.ok(later.some(item=>item.type==='transform'));
     const advancedFirst=getZooQuestions(advanced,0,visit)[0];
-    assert.equal(advancedFirst.type,'transform');
+    assert.equal(advancedFirst.type,'fusion');
     const advancedLater=getZooQuestions(advanced,2,visit,{previousActivities:[advancedFirst]});
     assert.ok(!advancedLater.some(item=>item.type==='build'));
-    assert.ok(advancedLater.some(item=>item.type==='transform'));
-    assert.ok(advancedLater.every(item=>item.type!=='transform' || `${item.from.toLowerCase()}-${item.target.toLowerCase()}`!==`${advancedFirst.from.toLowerCase()}-${advancedFirst.target.toLowerCase()}`));
+    assert.equal(advancedLater.filter(item=>item.type==='transform').length,1);
+    assert.ok(!advancedLater.some(item=>item.type==='fusion'));
     assert.ok(advancedLater.filter(item=>item.type==='transform').every(item=>!item.requiredGraphs.includes('l')));
+  }
+});
+
+test('sur plusieurs parties, les défis 1 à 3 restent distincts et les animaux sont toujours des images',()=>{
+  const profiles=[
+    {parentDeclarations:{a:'known',m:'known',i:'known'},notions:{},history:[]},
+    {parentDeclarations:{a:'known',m:'known',i:'known',l:'known'},parentSyllableFamilies:{m:true,l:true},notions:{},history:[]},
+  ];
+  for(const profile of profiles) for(let visit=0;visit<24;visit++) {
+    const first=getZooQuestions(profile,0,visit);
+    const second=getZooQuestions(profile,1,visit).filter(item=>item.type==='cards');
+    assert.equal(second.length,1);
+    assert.ok(second[0].cards.every(card=>card.presentation==='image'));
+    assert.ok(second[0].bank.every(item=>item.cards.every(card=>card.presentation==='image')));
+    assert.equal(second[0].objective,'READ_INIT.image.phoneme');
+    const third=getZooQuestions(profile,2,visit,{previousActivities:first});
+    assert.ok(third.length>0);
+    assert.ok(!third.some(item=>first.some(previous=>['build','transform','fusion'].includes(item.type)&&item.type===previous.type)));
+    assert.ok(third.filter(item=>item.type==='transform').length<=1);
   }
 });
 

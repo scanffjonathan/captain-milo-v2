@@ -1,7 +1,7 @@
 import { M03_PHONEME_ITEMS, M03_INITIAL_HUNTS, M03_INITIAL_WRITTEN_ITEMS, M03_ORAL_TRACE_ITEMS, M03_LABELLED_PREFIX_ITEMS, M03_MIXED_PREFIX_ITEMS, M03_WRITTEN_PREFIX_ITEMS, M03_FALLBACK_PREFIX_ITEMS, M03_TRANSFORMS, M03_SEQUENCE_ITEMS, M03_WORD_BUILD_ITEMS } from './mission-03.mjs';
 import { planMission03, syllableReadiness, syllableWasPracticed, syllableConstructionDifficulty, graphWasTaught, graphMastered } from './readiness.mjs';
 import { prepareInitialCards } from './initial-sound.mjs';
-import { hideInitialImageLabels } from './card-exercises.mjs';
+import { initialImagesOnly } from './card-exercises.mjs';
 
 const pick = (items, index = 0) => items[((index % items.length) + items.length) % items.length];
 const card = (word, index, expected, presentation = 'image') => ({ id:`${index}-${word}`, word, presentation, expected:expected.includes(word) });
@@ -65,8 +65,12 @@ export function getZooQuestions(profile, challenge, visit = 0, { previousActivit
   const target = cumulativeCode(profile,permitted,visit);
   if (challenge === 0) {
     if (prerequisites) {
+      if (familiarPair) {
+        const code=pick(familiar,visit).toUpperCase();
+        return [{id:`M03-OUVERTURE-FUS-${code}`,type:'fusion',mechanic:'oral_fusion',objective:'FUS.CV',target:code,mode:'parent_oral'}];
+      }
       const activities = getZooQuestions(profile, 2, visit).filter(item => ['build', 'transform'].includes(item.type));
-      const selected = familiarPair ? activities.find(item=>item.type==='transform') : activities.find(item=>item.type==='build');
+      const selected = activities.find(item=>item.type==='build');
       return [selected || activities[0]];
     }
     const sound = focus === 'i' ? 'i' : focus === 'a' ? 'a' : 'm';
@@ -77,7 +81,7 @@ export function getZooQuestions(profile, challenge, visit = 0, { previousActivit
   }
   if (challenge === 1) {
     if (lReady && prerequisites && visit % 3 !== 0) {
-      const pool=M03_INITIAL_WRITTEN_ITEMS.filter(item => item.target === (visit % 2 ? 'm' : 'l')).map(hideInitialImageLabels);
+      const pool=M03_INITIAL_WRITTEN_ITEMS.filter(item => item.target === (visit % 2 ? 'm' : 'l')).map(initialImagesOnly);
       const selected=pick(pool,Math.floor(visit/2));
       return [...graphReviewQuestions(profile,graph,visit),{...selected,type:'cards',bank:pool.filter(item=>support(item)===support(selected)),targetType:'phoneme',targetMode:'written'}];
     }
@@ -98,15 +102,16 @@ export function getZooQuestions(profile, challenge, visit = 0, { previousActivit
     const build={ id:`M03-CONS-${buildTarget}`, type:'build', mechanic:'syllable_builder', objective:'SYL_ENC.CV', target:buildTarget, expected:buildTarget.split(''), choices:canFour?['M','A','I','L','N']:['M','A','I','N','O'], guided:!practiced(buildTarget.toLowerCase()), secondary:[`syl.${buildTarget.toLowerCase()}.encode`] };
     const alternatives=[transform, M03_TRANSFORMS.find(item=>item.id===(canFour?(first==='MA'?'M03-TRF2':'M03-TRF5'):(first==='MA'?'M03-TRF8':'M03-TRF1')))];
     const unused=alternatives.filter(item=>!previousActivities.some(previous=>previous.type==='transform'&&String(previous.from).toLowerCase()===item.from.toLowerCase()&&String(previous.target).toLowerCase()===item.target.toLowerCase()));
-    const items = [ ...independent, ...(familiarPair?[]:includeBuild?[build]:[]), ...unused.map(transformQuestion), ...(familiarPair&&includeBuild?[build]:[]) ];
-    if (visit % 3 === 0) items.push({id:`M03-FUS-${buildTarget}`,type:'fusion',mechanic:'oral_fusion',objective:'FUS.CV',target:buildTarget,mode:'parent_oral'});
-    if (!items.length) items.push({id:`M03-FUS-${buildTarget}`,type:'fusion',mechanic:'oral_fusion',objective:'FUS.CV',target:buildTarget,mode:'parent_oral'});
+    const items = [ ...independent, ...(familiarPair?[]:includeBuild?[build]:[]), ...(unused.length?[transformQuestion(pick(unused,visit))]:[]), ...(familiarPair&&includeBuild?[build]:[]) ];
+    if (visit % 3 === 0 && !previousActivities.some(item=>item.type==='fusion')) items.push({id:`M03-FUS-${buildTarget}`,type:'fusion',mechanic:'oral_fusion',objective:'FUS.CV',target:buildTarget,mode:'parent_oral'});
+    if (!items.length) items.push(previousActivities.some(item=>item.type==='fusion')
+      ? {id:`M03-LIRE-${buildTarget}`,type:'read',mechanic:'oral_reading',objective:'SYL_READ.CV',target:buildTarget,secondary:[`syl.${buildTarget.toLowerCase()}.read`],mode:'parent_oral'}
+      : {id:`M03-FUS-${buildTarget}`,type:'fusion',mechanic:'oral_fusion',objective:'FUS.CV',target:buildTarget,mode:'parent_oral'});
     return items;
   }
   if (challenge === 3) {
     if (!prerequisites) {const pool=M03_INITIAL_HUNTS.filter(item => item.target === focus);return [{ ...prepareInitialCards(profile,pool,'phoneme',visit), practiceOnly:true }];}
-    const earlier=getZooQuestions(profile,1,visit).find(item=>item.type==='cards');
-    if(canFour && visit%5===1 && earlier.cards?.some(card=>card.presentation==='word')) {
+    if(canFour && visit%5===1) {
       const words={ma:['maman','magie'],mi:['micro','mitaine'],la:['lama','lapin'],li:['limace','lit']};
       const word=pick(words[target],Math.floor(visit/5));
       const ids={lama:'TRACE8',limace:'TRACE9',micro:'TRACE10',maman:'TRACE11',lapin:'TRACE12',lit:'TRACE13',magie:'TRACE14',mitaine:'TRACE15'};
