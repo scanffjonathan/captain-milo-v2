@@ -20,6 +20,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 - Pédagogie cumulative : mission 1 de découverte A/M, mission 2 introduisant I et révisant MA/MI ; ne pas introduire prématurément de sons inconnus.
 - Évaluation : distinguer reconnaissance visuelle, son, assemblage guidé et lecture autonome ; une réussite après modèle ne prouve pas une maîtrise autonome.
 - Validation : empêcher la validation d'une sélection vide et d'une réponse préremplie inchangée ; une sélection retirée entièrement ne peut pas être validée.
+- Construction MA → MI (mission 2) : si MA est raté, l'erreur est signalée et un second essai non compté est proposé avant la transformation en MI ; le défi reste raté même si MI est réussi.
 - Écarté : imposer une mission parfaite en une seule fois pour obtenir le gadget, car les réussites se cumulent entre tentatives.
 - Écarté : compter chaque sous-réponse comme une avancée de poursuite, car un seul défi pourrait faire progresser Milo plusieurs fois.
 - Casse : bouton A/a dans l'en-tête des exercices pour forcer majuscules ou minuscules (affichage seul, réponses inchangées, choix noté dans l'historique) ; masqué quand l'exercice mélange volontairement les deux casses ou n'affiche pas de lettres.
