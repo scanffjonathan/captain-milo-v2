@@ -12,8 +12,6 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 
 Avant toute conception ou modification d'une mission, consulter les trois documents de `docs/pedagogie/` : les règles permanentes (version interne 1.1), le référentiel pédagogique v2 et le cahier des charges pédagogique v2, ainsi que la fiche de la mission concernée. Appliquer les règles pédagogiques permanentes les plus récentes, en tenant compte des demandes explicites du créateur ; signaler les contradictions ou données manquantes. Toute nouvelle décision pédagogique permanente doit être intégrée aux règles permanentes, avec version et date. Ces documents ne demandent pas, à eux seuls, de modifier rétroactivement les missions 1 et 2 ni de refondre le code existant.
 
-Point à clarifier avec le créateur avant modification : la bibliothèque actuellement demandée et implémentée contient les mots lus sans aide, et exclut la construction ; les documents v2/v1.1 proposent une liste plus large incluant aussi les mots construits et certains nouveaux essais. Ne pas traiter ces deux règles comme équivalentes.
-
 ## Décisions
 
 - Tablette en paysage : exercices, réponses et action principale visibles sans défilement, Milo dégagé ; tester 1280 × 800 et 1024 × 768 pour les changements concernés.
@@ -26,7 +24,7 @@ Point à clarifier avec le créateur avant modification : la bibliothèque actue
 - Dans une recherche d'images par son initial, masquer les mots sous les images jusqu'à la correction. Le défi « Retrouver les animaux » de la mission 3 utilise toujours des images, jamais des cartes de mots seuls. Les images légendées et mots seuls restent possibles dans d'autres défis lorsque la consigne demande explicitement de lire le début écrit des mots ; distinguer ces compétences dans le suivi.
 - Pédagogie cumulative : mission 1 de découverte A/M, mission 2 introduisant I et révisant MA/MI ; ne pas introduire prématurément de sons inconnus.
 - Évaluation : distinguer reconnaissance visuelle, son, assemblage guidé et lecture autonome ; une réussite après modèle ne prouve pas une maîtrise autonome.
-- Bibliothèque des mots lus : alimenter uniquement par une lecture du mot entier réussie sans aide ni modèle, jamais à partir d'une image nommée, d'un préfixe ou d'une construction ; conserver les déclarations parentales séparées des observations.
+- Bibliothèque des mots : liste unique et cumulative des mots entiers réussis en lecture, reconnaissance, construction ou compréhension, sans statut de maîtrise. Un nouvel essai peut compter si la solution n'a pas été révélée ; ne pas ajouter un mot seulement nommé, vu en correction, utilisé comme distracteur ou traité par son préfixe. Distinguer les preuves dans l'historique et conserver les déclarations parentales séparées des observations.
 - Syllabes réussies : distinguer lecture, construction et autres activités, et signaler les essais avec modèle ; ne pas cocher une famille entière à partir d'une réussite isolée.
 - Dès la mission 3, éviter de répéter une même mécanique de construction ou de transformation sans progression dans une partie : deux transformations inverses restent le même type d'exercice. Privilégier transformations et mots lorsque les prérequis sont disponibles. Une syllabe déjà travaillée peut être évaluée sans modèle, sans présumer une maîtrise autonome ; adapter l'accompagnement aux difficultés récentes.
 - Dès la mission 3, les recherches d'images par son initial affichent la lettre ou syllabe à déchiffrer ; le parent ne prononce pas la cible et peut nommer les images. Même en cas de difficulté, les replis conservent une dimension écrite ; préserver les supports images légendées, mixtes et mots seuls, ainsi que la distinction des compétences dans le suivi.
@@ -52,6 +50,7 @@ Ces règles priment sur les anciennes fiches pédagogiques, y compris pour chaqu
 
 ## Dernière intervention
 
+- 2026-12-19 — Codex : bibliothèque étendue aux activités réussies sur le mot entier, anciennes constructions récupérées et fiche M03 v1.2 conservée. Build et 39 tests réussis ; espace parent vérifié en navigateur local, formats tablette non vérifiés.
 - 2026-12-19 — Codex : ajout des trois documents pédagogiques fournis et de leur index ; divergence sur la bibliothèque des mots signalée, sans modifier l'application. Documentation seule ; pas de test tablette nécessaire.
 - 2026-12-19 — Codex : guides relus et précisés à partir du fonctionnement réel ; suppression d'une contradiction sur les exercices exclusivement oraux, documentation de l'adaptation et de ses limites. Documentation seule ; pas de test tablette nécessaire.
 - 2026-12-19 — Codex : cadrage prioritaire de lecture dès la mission 3, suppression des replis exclusivement oraux et adaptation des activités. Build et 37 tests réussis ; test tablette non effectué, navigateur inaccessible au serveur local.
