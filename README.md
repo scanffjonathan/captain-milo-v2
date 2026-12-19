@@ -50,6 +50,7 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 - En mission 3, les deux directions son → lettre et lettre → son sont vérifiées séparément. Si A, M ou I n'est pas fonctionnel, L est reporté ; les lectures de mots et les codes doubles sont également subordonnés à leurs prérequis. Une réponse après modèle ou avec aide n'est pas comptée comme preuve autonome.
 - En mission 3, le premier défi propose une construction ou une transformation de syllabe lorsque A/M/I sont disponibles ; sinon il propose une chasse parmi des images. Une correspondance à introduire ou à revoir peut être travaillée au défi suivant. Les déclarations parentales rendent les correspondances et les familles de syllabes disponibles pour l'adaptation, sans créer de réussite observée ; deux erreurs autonomes récentes déclenchent une révision.
 - Dans l'espace parent, on peut cocher les lettres dont l'enfant connaît le son et les familles de syllabes simples qu'il sait lire et former. Les choix sont conservés dans le profil et peuvent être retirés. Les sons déclarés et les états observés dans les missions sont affichés séparément.
+- La bibliothèque parentale des mots lus est reconstruite depuis les réponses autonomes réussies qui évaluent le mot entier (lecture orale validée, choix du mot écrit ou association d'un mot écrit à son image). Elle ne compte ni un préfixe, ni une image nommée, ni un mot construit, ni une réponse après aide ou modèle. Les anciennes réponses suffisamment détaillées sont reprises ; une lecture réussie ne garantit pas une maîtrise durable.
 - `syllableCatalog` contient les combinaisons cumulatives possibles. Une combinaison n'est proposée que si tous ses graphèmes ont déjà été déclarés/enseignés. La Mission 01 n'utilise donc que **MA** : I, L et O sont prévus pour les prochaines fiches, jamais injectés dans la première mission.
 
 La répartition 50 % acquis / 30 % en acquisition / 20 % nouveaux est une cible du planificateur multi-missions. Elle ne peut pas être appliquée strictement à la Mission 01, qui ne contient volontairement que A et M ; le moteur privilégie alors la notion la moins sûre et alterne les deux dès que possible.
@@ -65,6 +66,8 @@ Chaque mission peut utiliser l’écran narratif partagé : ajouter son titre, s
 3. Ajouter le composant de mécanique réutilisable dans `src/main.js`, puis l'orchestration dans le plan de session. Une découverte appelle `setDiscovery`; un item évalué appelle `record` via `logItem`.
 4. Ajouter les illustrations isolées dans `public/` et référencer leur `asset_id`, plutôt que d'inventer des mots ou des réponses.
 5. Vérifier les prérequis, la correction post-réponse, la persistance et la variante sans prérequis.
+
+Pour alimenter la bibliothèque, enregistrer avec `record` une preuve explicite `readingEvidence: { kind, word }` uniquement lorsque la lecture du mot entier est évaluée : `kind` vaut `oral`, `word_choice` ou `word_to_image`. Fournir `nearModel: false` pour une réponse autonome, `target` et une validation parentale pour l'oral, ou les champs `expected` et `response` correspondant au mot pour un choix. Le cas `word_to_image` exige également le mot écrit dans `target`. Le filtre commun dans `src/reading-library.mjs` exclut les réponses erronées, aidées ou non interprétables.
 
 ## Contrat obligatoire — puzzle et tablette
 
