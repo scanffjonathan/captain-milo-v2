@@ -13,16 +13,24 @@ export function hasInitialSoundDifficulty(profile, target, type) {
 
 export function prepareInitialCards(profile, items, type, visit=0) {
   if (!items.length) throw new Error('Banque de cartes initiales vide');
-  const oral=hasInitialSoundDifficulty(profile,items[0].target,type) && items.every(item=>item.cards.every(card=>card.presentation==='image'));
+  const simplify=hasInitialSoundDifficulty(profile,items[0].target,type);
   const bank=items.map(item=>({
-    ...item, type:'cards', targetType:type, targetMode:oral?'oral':'written',
-    objective:oral ? item.objective : `READ_INIT.image.${type}`,
+    ...item, type:'cards', targetType:type, targetMode:'written',
+    cards:simplify?reduceCards(item.cards):item.cards,
+    objective:`READ_INIT.image.${type}`,
   }));
   const index=((visit%bank.length)+bank.length)%bank.length;
   return {...bank[index],bank};
 }
 
+function reduceCards(cards) {
+  const correct=cards.filter(card=>card.expected);
+  const distractors=cards.filter(card=>!card.expected);
+  if (!correct.length || !distractors.length || cards.length<=3) return cards;
+  const selected=[...correct.slice(0,1),...distractors.slice(0,2)];
+  return [...selected,...cards.filter(card=>!selected.includes(card))].slice(0,3);
+}
+
 export function initialImageObjective(item) {
-  if (item.targetMode==='oral') return item.targetType==='phoneme'?`PH_INIT.${item.target}`:'OR_SYL_INIT.match';
   return `READ_INIT.image.${item.targetType==='phoneme'?'phoneme':'syllable'}`;
 }

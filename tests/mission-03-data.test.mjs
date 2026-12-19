@@ -95,7 +95,7 @@ test('les déclarations parentales adaptent les exercices sans créer de preuve 
   assert.equal(syllableReadiness(profile,'ma'),true);
   assert.equal(syllableReadiness(profile,'mi'),true);
   assert.equal(syllableReadiness(profile,'la'),false);
-  assert.equal(getZooQuestions(profile,0,0)[0].type,'fusion');
+  assert.equal(getZooQuestions(profile,0,0)[0].type,'read');
   assert.deepEqual(profile.notions,{});
   assert.deepEqual(profile.history,[]);
   profile.history.push(...[false,false].map(correct=>({primaryObjective:'gp.i.i',validation:'automatic',correct})));
@@ -125,12 +125,12 @@ test('le premier défi remplace les questions de sons acquis et révise les sons
     profile.notions[`GP_${direction}.gp.${graph}.${graph}`]={status:'acquise'};
   }
   for (const code of ['ma','mi','la','li']) profile.notions[`syl.${code}.read`]={status:'acquise'};
-  for (let visit=0;visit<6;visit++) assert.equal(getZooQuestions(profile,0,visit)[0].type,'fusion');
+  for (let visit=0;visit<6;visit++) assert.equal(getZooQuestions(profile,0,visit)[0].type,'read');
   profile.notions['GP_ENC.gp.i.i'].status='acquisition';
   assert.notEqual(getZooQuestions(profile,0,0)[0].type,'graph');
   let questions=getZooQuestions(profile,1,0);
+  assert.equal(questions[0].type,'cards');
   assert.equal(questions[0].target,'i');
-  assert.equal(questions[0].direction,'encode');
   profile.notions['GP_ENC.gp.i.i'].status='acquise';
   profile.history.push(...[false,false].map(correct=>({primaryObjective:'GP_ENC.gp.m.m',validation:'automatic',correct})));
   questions=getZooQuestions(profile,1,0);
@@ -138,22 +138,21 @@ test('le premier défi remplace les questions de sons acquis et révise les sons
   assert.equal(questions[0].direction,'encode');
   profile.history=[];
   profile.notions['GP_DEC.gp.a.a'].status='acquisition';
-  for (const step of [2,4]) assert.equal(getZooQuestions(profile,step,0)[0].direction,'decode');
+  for (const step of [2,4]) assert.equal(getZooQuestions(profile,step,0)[0].targetMode,'written');
 });
 
-test('les révisions offrent des présentations distinctes et une réponse cohérente', () => {
-  const profile={parentDeclarations:{},m03TaughtGraphs:{a:true,m:true,i:true,l:true},notions:{},history:[],sessions:[]};
-  for (const graph of ['a','m','i','l']) for (const validation of ['automatic','parent']) profile.history.push({primaryObjective:`gp.${graph}.${graph}`,correct:true,validation});
+test('une difficulté de correspondance déclenche une révision écrite ciblée', () => {
+  const profile={parentDeclarations:{a:'known',m:'known',i:'known'},m03TaughtGraphs:{l:true},notions:{},history:[...[false,false].map(correct=>({primaryObjective:'GP_ENC.gp.l.l',validation:'automatic',correct}))]};
   const variants=Array.from({length:3},(_,visit)=>getZooQuestions(profile,1,visit));
   assert.equal(new Set(variants.map(items=>items[0].id)).size,3);
-  assert.equal(new Set(variants.map(items=>items[1].graph)).size,3);
-  for (const [question] of variants) {
-    assert.equal(new Set(question.choices).size,question.choices.length);
+  for (const [question,...rest] of variants) {
+    assert.equal(question.type,'graph'); assert.equal(question.direction,'encode');
     assert.ok(question.choices.includes(question.expected));
     assert.ok(!(question.choices.includes('l') && question.choices.some(value=>value.toLowerCase()==='i')));
+    assert.equal(rest[0].targetMode,'written');
   }
-  const beginner={parentDeclarations:{},notions:{},history:[],sessions:[]};
-  for (let visit=0;visit<3;visit++) assert.ok(!getZooQuestions(beginner,1,visit)[0].choices.some(value=>value.toLowerCase()==='l'));
+  profile.history=[];
+  assert.ok(!getZooQuestions(profile,1,0).some(item=>item.type==='graph'));
 });
 
 test('une ancienne observation sans enseignement confirmé ne devient pas un prérequis', () => {
@@ -226,12 +225,11 @@ test('les défis de repli ne demandent pas de lire LAMA ni les syllabes avec L',
   assert.equal(challenges[0][1].type,'cards');
   assert.equal(challenges[0][1].targetMode,'written');
   assert.equal(challenges[1][0].introduce,true);
-  assert.equal(challenges[5][0].type,'deferred');
-  assert.equal(challenges[6][0].type,'deferred');
+  for (const step of [5,6]) { assert.equal(challenges[step][0].type,'cards'); assert.equal(challenges[step][0].targetMode,'written'); }
   assert.ok(challenges.every(items => items.length > 0));
 });
 
-test('les cibles sont écrites sur les séries d’images et la révision orale exige une difficulté spécifique',()=>{
+test('les cibles sont écrites sur les séries d’images et une difficulté réduit le nombre de choix sans supprimer l’écrit',()=>{
   const profile={parentDeclarations:{a:'known',m:'known',i:'known',l:'known'},parentSyllableFamilies:{m:true,l:true},notions:{},history:[],sessions:[]};
   for(let visit=0;visit<10;visit++) for(const step of [1,3]) {
     for(const item of getZooQuestions(profile,step,visit).filter(item=>item.type==='cards')) {
@@ -247,9 +245,10 @@ test('les cibles sont écrites sur les séries d’images et la révision orale 
   profile.history.push(...[false,false].map(correct=>({primaryObjective:'PH_INIT.l',target:'l',correct})));
   assert.equal(hasInitialSoundDifficulty(profile,'l','phoneme'),true);
   const review=getZooQuestions(profile,1,0).at(-1);
-  assert.equal(review.targetMode,'oral');
-  assert.equal(review.objective,'PH_INIT.l');
-  assert.ok(review.bank.every(item=>item.targetMode==='oral' && item.objective==='PH_INIT.l'));
+  assert.equal(review.targetMode,'written');
+  assert.equal(review.objective,'READ_INIT.image.phoneme');
+  assert.equal(review.cards.length,3);
+  assert.ok(review.bank.every(item=>item.targetMode==='written' && item.objective==='READ_INIT.image.phoneme'));
   profile.history.push({primaryObjective:'PH_INIT.l',target:'l',correct:true});
   assert.equal(hasInitialSoundDifficulty(profile,'l','phoneme'),false);
   assert.equal(getZooQuestions(profile,1,0).at(-1).targetMode,'written');
@@ -279,7 +278,7 @@ test('la transformation de consonne est proposée quand toutes les lectures néc
   assert.equal(getZooQuestions(profile,6)[0].type,'comprehension');
   assert.ok(Array.from({length:8},(_,visit)=>getZooQuestions(profile,2,visit)).flat().every(item=>item.type!=='build'));
   assert.deepEqual([0,1,3].map(visit=>getZooQuestions(profile,5,visit)[0].id),['M03-MOT2','M03-MOT1','M03-MOT3']);
-  assert.deepEqual([1,3,5].map(visit=>getZooQuestions(profile,6,visit)[0].objective),['WORD_READ.2syl','WORD_READ.2syl','SYL_READ.CV']);
+  assert.deepEqual([1,3,5].map(visit=>getZooQuestions(profile,6,visit)[0].objective),['WORD_READ.2syl','WORD_READ.2syl','WORD_READ.2syl']);
   profile.notions['syl.mi.read']={status:'acquise',nextReview:'2000-01-01T00:00:00.000Z'};
   assert.equal(getZooQuestions(profile,3,0)[0].target,'mi');
   assert.equal(new Set(Array.from({length:6},(_,i)=>getZooQuestions(profile,4,2*i+1)[0].id)).size,6);
@@ -305,9 +304,11 @@ test('MI déjà exercé en mission 2 peut être proposé sans modèle sans deven
   assert.equal(syllableReadiness(profile,'mi','read'),false);
   assert.equal(syllableReadiness(profile,'mi','encode'),false);
   const first=getZooQuestions(profile,0,2)[0];
-  assert.equal(first.type,'build');assert.equal(first.target,'MI');assert.equal(first.guided,false);
+  assert.equal(first.type,'read');assert.equal(first.target,'MI');
+  const builder=getZooQuestions(profile,2,2).find(item=>item.type==='build');
+  assert.equal(builder.target,'MI');assert.equal(builder.guided,false);
   assert.deepEqual(profile.notions,{});
-  const later=getZooQuestions(profile,2,2,{previousActivities:[first]});
+  const later=getZooQuestions(profile,2,2,{previousActivities:[first,builder]});
   assert.ok(!later.some(item=>item.type==='build'));
   assert.ok(later.some(item=>item.type==='transform'));
 });
@@ -317,12 +318,12 @@ test('les constructions simples ne sont pas répétées et les syllabes connues 
   const advanced={...beginner,parentSyllableFamilies:{m:true}};
   for(let visit=0;visit<10;visit++) {
     const first=getZooQuestions(beginner,0,visit)[0];
-    assert.equal(first.type,'build');assert.equal(first.guided,true);
-    const later=getZooQuestions(beginner,2,visit,{previousActivities:[first]});
+    assert.equal(first.type,'read');
+    const later=getZooQuestions(beginner,2,visit,{previousActivities:[first,{type:'build',target:'MA'}]});
     assert.ok(!later.some(item=>item.type==='build'));
     assert.ok(later.some(item=>item.type==='transform'));
     const advancedFirst=getZooQuestions(advanced,0,visit)[0];
-    assert.equal(advancedFirst.type,'fusion');
+    assert.equal(advancedFirst.type,'read');
     const advancedLater=getZooQuestions(advanced,2,visit,{previousActivities:[advancedFirst]});
     assert.ok(!advancedLater.some(item=>item.type==='build'));
     assert.equal(advancedLater.filter(item=>item.type==='transform').length,1);
@@ -356,9 +357,9 @@ test('les difficultés récentes peuvent justifier un retour à la construction 
     ...[false,false].map(correct=>({primaryObjective:'SYL_ENC.CV',secondaryNotions:['syl.mi.encode'],correct,nearModel:false})),
   ]};
   assert.equal(syllableWasPracticed(profile,'mi'),false);
-  assert.equal(getZooQuestions(profile,0,2)[0].guided,true);
+  assert.equal(getZooQuestions(profile,2,2).find(item=>item.type==='build').guided,true);
   profile.parentSyllableFamilies={m:true};
-  assert.equal(getZooQuestions(profile,0,2)[0].guided,true);
+  assert.equal(getZooQuestions(profile,2,2).find(item=>item.type==='build').guided,true);
 });
 
 test('les notions secondaires du zoo ne deviennent acquises que par des preuves autonomes et variées', () => {

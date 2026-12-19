@@ -32,6 +32,18 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 - Lisibilité : lettres, mots et consignes lus par l'enfant en police « Lecture Milo » (Andika modifiée et renommée selon la licence OFL, sous-ensemble latin dans `src/fonts` ; I à barres, a d'une seule forme, l minuscule à queue intégré par défaut car l'Andika standard affiche un l en simple barre, confondu avec I) ; titres et interface en Baloo 2. Éviter quand même de proposer un l minuscule à côté de I ou i ; tout nouvel élément affichant des lettres à lire doit utiliser cette police.
 - Écarté : dévoiler automatiquement les mots des images avant la réponse aux exercices de sons, car cela change la compétence évaluée.
 
+## Cadrage prioritaire de lecture — mission 3 et suivantes
+
+Ces règles priment sur les anciennes fiches pédagogiques, y compris pour chaque repli adaptatif. Les missions 1 et 2 conservent leurs règles propres.
+
+- Chaque défi associe sons et écriture, construction ou transformation de syllabes, déchiffrage ou compréhension. L’enfant agit lui-même ; une validation parentale est autorisée pour la lecture à voix haute d’un élément écrit visible.
+- Exclure du parcours standard la reconnaissance visuelle de lettres isolées, les images associées à une seule consigne orale, la fusion exclusivement orale, les écrans de validation parentale sans lecture visible, le comptage simple déjà maîtrisé et la répétition d’un exercice identique sur un acquis. Une courte reconnaissance son → lettre est admise pour introduire une correspondance ou traiter une difficulté identifiée.
+- Privilégier les cibles écrites et images correspondantes, les assemblages et transformations de syllabes, le choix d’une syllabe ou d’un mot écrit entendu, le choix de mots selon leur début, l’association mot-image, la construction et la lecture de mots ou de phrases.
+- En cas de difficulté, simplifier sans supprimer l’écrit : moins de propositions, retour à une combinaison travaillée ou accompagnement. Ne jamais substituer automatiquement une activité exclusivement orale à une lecture.
+- Réutiliser les sons, syllabes et mots déclarés ou observés, sans confondre ces sources ni considérer un modèle comme une maîtrise ; augmenter ou diversifier la difficulté, notamment en intégrant les syllabes connues à des mots. Prévoir généralement cinq à huit choix et des distracteurs pertinents, moins en cas de difficulté.
+- Favoriser sélection, déplacement, assemblage, transformation et choix de chemin ; développer progressivement portes, clés, coffres et autres conséquences ludiques.
+- Avant toute mission ou modification, vérifier pour chaque exercice et chaque repli : objectif précis, écrit traité, action de l’enfant, progression ou complémentarité et conformité aux présentes règles.
+
 ## Dernière intervention
 
 - 2026-12-19 — Codex : mission 3, début et troisième défi différenciés par leur mécanique, une seule transformation par partie ; le défi des animaux utilise toujours des images sans légende avant correction. Build, tests et parties complètes simulées sur tablette aux deux formats réussis.

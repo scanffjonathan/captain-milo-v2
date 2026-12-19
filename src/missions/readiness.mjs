@@ -4,7 +4,7 @@ const ORAL_MODES = new Set(['parent_oral', 'oral_parent']);
 const AUTO_MODES = new Set(['automatic', 'auto', 'auto_oral_prompt']);
 
 export function graphWasTaught(profile, graph) {
-  return profile.parentDeclarations?.[graph] === 'known' || !!profile.m03TaughtGraphs?.[graph] || (profile.knownGraphemes || []).includes(graph) || ['découverte','acquise','consolidée'].includes(profile.notions?.[`gp.${graph}.${graph}`]?.status) || ['ENC','DEC'].some(direction=>['acquise','consolidée'].includes(profile.notions?.[`GP_${direction}.gp.${graph}.${graph}`]?.status));
+  return (profile.history || []).some(entry=>entry.primaryObjective==='READ_INIT.image.phoneme' && String(entry.target || '').toLowerCase()===graph) || profile.parentDeclarations?.[graph] === 'known' || !!profile.m03TaughtGraphs?.[graph] || (profile.knownGraphemes || []).includes(graph) || ['découverte','acquise','consolidée'].includes(profile.notions?.[`gp.${graph}.${graph}`]?.status) || ['ENC','DEC'].some(direction=>['acquise','consolidée'].includes(profile.notions?.[`GP_${direction}.gp.${graph}.${graph}`]?.status));
 }
 
 export function graphReadiness(profile, graph, direction) {
@@ -30,10 +30,29 @@ export function graphMastered(profile, graph, direction) {
   return graphReadiness(profile, graph, direction) && (profile.parentDeclarations?.[graph] === 'known' || acquired(profile.notions?.[key]?.status) || acquired(profile.notions?.[`gp.${graph}.${graph}`]?.status));
 }
 
+// Une association réussie entre une lettre écrite et une image rend la lettre
+// utilisable pour lire ; elle ne crée pas une preuve son → lettre ni une maîtrise.
+export function graphReadyForReading(profile, graph) {
+  const observations=(profile.history || []).filter(entry=>entry.primaryObjective==='READ_INIT.image.phoneme' && String(entry.target || '').toLowerCase()===graph && entry.interpretable!==false && !entry.help && !entry.nearModel);
+  const recent=observations.slice(-2);
+  if(recent.length===2 && recent.every(entry=>entry.correct===false))return false;
+  return observations.some(entry=>entry.correct===true) || (graphReadiness(profile,graph,'encode') && graphReadiness(profile,graph,'decode'));
+}
+
+export function graphEncodingDifficulty(profile, graph) {
+  const recent=(profile.history || []).filter(entry=>{
+    if(entry.interpretable===false || entry.help || entry.nearModel)return false;
+    if(![`gp.${graph}.${graph}`,`GP_ENC.gp.${graph}.${graph}`].includes(entry.primaryObjective))return false;
+    const oral=entry.validation==='parent' || ORAL_MODES.has(entry.mode);
+    return !oral && (entry.validation==='automatic' || AUTO_MODES.has(entry.mode));
+  }).slice(-2);
+  return recent.length===2 && recent.every(entry=>entry.correct===false);
+}
+
 export function planGraphReview(profile) {
-  const missing = ['a', 'm', 'i'].find(graph => !graphReadiness(profile, graph, 'encode') || !graphReadiness(profile, graph, 'decode'));
+  const missing = ['a', 'm', 'i'].find(graph => !graphReadyForReading(profile,graph));
   if (missing) return { focus: missing, introduceL: false, reason: 'prerequisite' };
-  const lReady = graphReadiness(profile, 'l', 'encode') && graphReadiness(profile, 'l', 'decode');
+  const lReady = graphReadyForReading(profile,'l');
   const lTaught = graphWasTaught(profile, 'l');
   if (!lReady) return { focus: 'l', introduceL: !lTaught, lReady, reason: 'l_not_ready' };
   const review = ['l', 'a', 'm', 'i'].find(graph => ['encode', 'decode'].some(direction => !graphMastered(profile, graph, direction)));
