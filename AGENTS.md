@@ -29,6 +29,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 
 ## Dernière intervention
 
+- 2026-12-19 — Codex : intégration des deux illustrations originales fournies pour les introductions des missions 1 et 2. Affichage et lancement vérifiés en simulation tactile à 1280 × 800 et 1024 × 768 ; build réussi.
 - 2026-12-19 — Codex : introductions narratives réutilisables avant les défis des missions 1 et 2, en attente des deux illustrations originales demandées à l'utilisateur ; Milo est affiché temporairement. Build et lancement des deux missions vérifiés en simulation tactile aux formats 1280 × 800 et 1024 × 768.
 - 2026-12-19 — Claude : expression de Milo dans la construction MA → MI, mauvaise tête sur MA raté, bonne tête si MI est juste, même quand le défi reste non compté (ni pièce ni avancée). Build réussi ; vérifié en simulation tactile à 1280 × 800 et 1024 × 768.
 - 2026-12-19 — Claude : construction MA ratée, la réponse fausse reste affichée barrée en rouge ; bouton « Réessayer » pour le second essai, puis « Continuer » vers MI si ce second essai est aussi faux. Build réussi ; vérifié en simulation tactile à 1280 × 800 et 1024 × 768 sans défilement.
