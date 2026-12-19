@@ -3,40 +3,47 @@
 const ORAL_MODES = new Set(['parent_oral', 'oral_parent']);
 const AUTO_MODES = new Set(['automatic', 'auto', 'auto_oral_prompt']);
 
+export function graphWasTaught(profile, graph) {
+  return profile.parentDeclarations?.[graph] === 'known' || !!profile.m03TaughtGraphs?.[graph] || (profile.knownGraphemes || []).includes(graph) || profile.notions?.[`gp.${graph}.${graph}`]?.status === 'découverte' || ['ENC','DEC'].some(direction=>['acquise','consolidée'].includes(profile.notions?.[`GP_${direction}.gp.${graph}.${graph}`]?.status));
+}
+
 export function graphReadiness(profile, graph, direction) {
   if (!['encode', 'decode'].includes(direction)) throw new Error('Direction inconnue');
-  const declared = profile.parentDeclarations?.[graph] === 'known';
-  const taught = declared || (profile.notions?.[`gp.${graph}.${graph}`]?.status && profile.notions[`gp.${graph}.${graph}`].status !== 'non abordée');
+  const taught = graphWasTaught(profile, graph);
   const observations = (profile.history || []).filter(entry => {
-    if (!entry.correct || entry.help || entry.nearModel || entry.interpretable === false) return false;
+    if (entry.help || entry.nearModel || entry.interpretable === false) return false;
     if (entry.primaryObjective !== `gp.${graph}.${graph}` && entry.primaryObjective !== `GP_${direction === 'encode' ? 'ENC' : 'DEC'}.gp.${graph}.${graph}`) return false;
     const oral = entry.validation === 'parent' || ORAL_MODES.has(entry.mode);
     const automatic = entry.validation === 'automatic' || AUTO_MODES.has(entry.mode);
     return direction === 'decode' ? oral : automatic && !oral;
   });
+  const recent = observations.slice(-2);
+  if(recent.length===2 && recent.every(entry=>!entry.correct))return false;
   const directional = profile.notions?.[`GP_${direction === 'encode' ? 'ENC' : 'DEC'}.gp.${graph}.${graph}`]?.status;
-  return !!taught && (observations.length > 0 || ['acquise', 'consolidée'].includes(directional));
+  return !!taught && (observations.some(entry=>entry.correct) || ['acquise', 'consolidée'].includes(directional));
 }
 
 export function planGraphReview(profile) {
   const missing = ['a', 'm', 'i'].find(graph => !graphReadiness(profile, graph, 'encode') || !graphReadiness(profile, graph, 'decode'));
   if (missing) return { focus: missing, introduceL: false, reason: 'prerequisite' };
   const lReady = graphReadiness(profile, 'l', 'encode') && graphReadiness(profile, 'l', 'decode');
-  const lTaught = profile.parentDeclarations?.l === 'known' || (profile.notions?.['gp.l.l']?.status && profile.notions['gp.l.l'].status !== 'non abordée');
+  const lTaught = graphWasTaught(profile, 'l');
   return { focus: 'l', introduceL: !lTaught, lReady, reason: lReady ? 'review' : 'l_not_ready' };
 }
 
 export function syllableReadiness(profile, code, direction = 'read') {
   if (!['read', 'encode'].includes(direction)) throw new Error('Direction inconnue');
   const notion = `syl.${code.toLowerCase()}.${direction}`;
-  if (['acquise', 'consolidée'].includes(profile.notions?.[notion]?.status)) return true;
-  return (profile.history || []).some(entry => {
-    if (!entry.correct || entry.help || entry.nearModel || entry.interpretable === false) return false;
+  const observations=(profile.history || []).filter(entry => {
+    if (entry.help || entry.nearModel || entry.interpretable === false) return false;
     const oral = entry.validation === 'parent' || ORAL_MODES.has(entry.mode);
     const matchesNotion = entry.primaryObjective === notion || (entry.secondaryNotions || []).includes(notion);
     const matchingObjective = direction === 'read' ? entry.primaryObjective?.startsWith('SYL_READ') : entry.primaryObjective?.startsWith('SYL_ENC');
     return matchesNotion && matchingObjective && (direction === 'read' ? oral : !oral);
   });
+  const recent=observations.slice(-2);
+  if(recent.length===2&&recent.every(entry=>!entry.correct))return false;
+  return ['acquise', 'consolidée'].includes(profile.notions?.[notion]?.status)||observations.some(entry=>entry.correct);
 }
 
 // Aucun mot entier ni syllabe en L n'est proposé quand les prérequis sont

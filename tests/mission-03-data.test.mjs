@@ -4,6 +4,8 @@ import { scoreCardSelection, scoreOrderedTiles } from '../src/missions/card-exer
 import { MISSION_03, M03_SEQUENCE_ITEMS, M03_TRANSFORMS, M03_WRITTEN_PREFIX_ITEMS, M03_MIXED_PREFIX_ITEMS, M03_ORAL_TRACE_ITEMS } from '../src/missions/mission-03.mjs';
 import { graphReadiness, planGraphReview, planMission03 } from '../src/missions/readiness.mjs';
 import { renderCardChoices, evaluateCardChoices } from '../src/missions/card-view.mjs';
+import { getZooQuestions } from '../src/missions/zoo-plan.mjs';
+import { updateZooSecondaryEvidence } from '../src/missions/zoo-evidence.mjs';
 
 test('les séries de préfixes gardent des pièges réguliers et un repli sans L', () => {
   for (const item of M03_WRITTEN_PREFIX_ITEMS) {
@@ -72,6 +74,26 @@ test('la reconnaissance de son et la production orale restent deux preuves disti
   assert.deepEqual(planGraphReview(profile), { focus:'l', introduceL:true, lReady:false, reason:'l_not_ready' });
 });
 
+test('une erreur isolée conserve la disponibilité, deux erreurs autonomes déclenchent une révision', () => {
+  const profile={parentDeclarations:{a:'known'},notions:{},history:[]};
+  const entry={primaryObjective:'gp.a.a',validation:'automatic'};
+  profile.history.push({...entry,correct:true},{...entry,correct:false});
+  assert.equal(graphReadiness(profile,'a','encode'),true);
+  profile.history.push({...entry,correct:false});
+  assert.equal(graphReadiness(profile,'a','encode'),false);
+  profile.history.push({...entry,correct:true,nearModel:true});
+  assert.equal(graphReadiness(profile,'a','encode'),false);
+  profile.history.push({...entry,correct:true});
+  assert.equal(graphReadiness(profile,'a','encode'),true);
+});
+
+test('une ancienne observation sans enseignement confirmé ne devient pas un prérequis', () => {
+  const profile={parentDeclarations:{a:'unknown'},notions:{'gp.a.a':{status:'acquisition'}},history:[{primaryObjective:'gp.a.a',validation:'automatic',correct:true}]};
+  assert.equal(graphReadiness(profile,'a','encode'),false);
+  profile.m03TaughtGraphs={a:true};
+  assert.equal(graphReadiness(profile,'a','encode'),true);
+});
+
 test('les cartes mixtes cachent le nom des images avant correction et gardent les supports en trace', () => {
   const item = M03_MIXED_PREFIX_ITEMS[0];
   const render = reveal => renderCardChoices({cards:item.cards, imageFor:() => '<span aria-hidden="true">image</span>', reveal});
@@ -82,6 +104,10 @@ test('les cartes mixtes cachent le nom des images avant correction et gardent le
   const result = evaluateCardChoices(item, item.cards.filter(card => card.expected).map(card => card.id));
   assert.equal(result.correct, true);
   assert.deepEqual(new Set(result.cardResults.map(card => card.presentation)), new Set(['image','word']));
+  const intruder=item.cards.find(card=>!card.expected);
+  const feedback=renderCardChoices({cards:item.cards,selectedIds:[intruder.id],imageFor:()=>'',reveal:true,feedbackLabels:true});
+  assert.ok(feedback.includes('À retrouver'));
+  assert.ok(feedback.includes('Intrus'));
 });
 
 test('la planification reporte LAMA et les nouvelles syllabes sans prérequis', () => {
@@ -100,4 +126,51 @@ test('la planification reporte LAMA et les nouvelles syllabes sans prérequis', 
   profile.history.push(read('la'),read('li'));
   assert.equal(planMission03(profile).allowLama, true);
   assert.equal(planMission03(profile).allowDoubleSequence, true);
+});
+
+test('les défis de repli ne demandent pas de lire LAMA ni les syllabes avec L', () => {
+  const profile = {parentDeclarations:{}, notions:{}, history:[], sessions:[]};
+  const challenges = Array.from({length:7}, (_, index) => getZooQuestions(profile,index));
+  assert.equal(challenges[0][0].target,'a');
+  assert.equal(challenges[0][0].introduce,true);
+  assert.equal(challenges[5][0].type,'deferred');
+  assert.equal(challenges[6][0].type,'deferred');
+  assert.ok(challenges.every(items => items.length > 0));
+});
+
+test('la transformation de consonne est proposée quand toutes les lectures nécessaires sont observées', () => {
+  const profile = {parentDeclarations:{a:'known',m:'known',i:'known',l:'known'}, notions:{}, history:[], sessions:[]};
+  for (const graph of ['a','m','i','l']) for (const validation of ['automatic','parent']) profile.history.push({primaryObjective:`gp.${graph}.${graph}`,correct:true,validation});
+  for (const code of ['ma','mi','la','li']) profile.history.push({primaryObjective:'SYL_READ.CV',secondaryNotions:[`syl.${code}.read`],correct:true,validation:'parent'});
+  const transforms = Array.from({length:8},(_,visit)=>getZooQuestions(profile,2,visit)).flat().filter(item=>item.type==='transform');
+  assert.ok(transforms.some(item => item.objective === 'SYL_MAN.replace_consonant'));
+  assert.ok(transforms.some(item => item.objective === 'SYL_MAN.replace_vowel'));
+  assert.equal(getZooQuestions(profile,6)[0].type,'comprehension');
+  assert.deepEqual(new Set(Array.from({length:8},(_,visit)=>getZooQuestions(profile,2,visit).find(item=>item.type==='build').target)),new Set(['MA','MI','LA','LI']));
+  assert.deepEqual([0,1,3].map(visit=>getZooQuestions(profile,5,visit)[0].id),['M03-MOT2','M03-MOT1','M03-MOT3']);
+  assert.deepEqual([1,3,5].map(visit=>getZooQuestions(profile,6,visit)[0].objective),['WORD_READ.2syl','WORD_READ.2syl','SYL_READ.CV']);
+  profile.notions['syl.mi.read']={status:'acquise',nextReview:'2000-01-01T00:00:00.000Z'};
+  assert.equal(getZooQuestions(profile,3,0)[0].target,'mi');
+  assert.equal(new Set(Array.from({length:6},(_,i)=>getZooQuestions(profile,4,2*i+1)[0].id)).size,6);
+  for(let visit=0;visit<10;visit++)for(const step of [1,3]){const item=getZooQuestions(profile,step,visit)[0];if(item.bank){const signature=cards=>[...new Set(cards.map(card=>card.presentation))].sort().join('+');for(const candidate of item.bank){assert.equal(candidate.target,item.target);assert.equal(signature(candidate.cards),signature(item.cards));}}}
+});
+
+test('une nouvelle syllabe en L peut être lue avant les modèles, sans être tenue pour déjà acquise', () => {
+  const profile = {parentDeclarations:{a:'known',m:'known',i:'known',l:'known'}, notions:{}, history:[], sessions:[]};
+  for (const graph of ['a','m','i','l']) for (const validation of ['automatic','parent']) profile.history.push({primaryObjective:`gp.${graph}.${graph}`,correct:true,validation});
+  for (const code of ['ma','mi']) profile.history.push({primaryObjective:'SYL_READ.CV',secondaryNotions:[`syl.${code}.read`],correct:true,validation:'parent'});
+  const items=getZooQuestions(profile,2,0);
+  assert.equal(items[0].type,'read');
+  assert.ok(['LA','LI'].includes(items[0].target));
+  assert.equal(planMission03(profile).allowWrittenNew,false);
+});
+
+test('les notions secondaires du zoo ne deviennent acquises que par des preuves autonomes et variées', () => {
+  const profile={notions:{},history:[]};
+  const entry={missionId:'mission.03.zoo',mode:'parent_oral',secondaryNotions:['syl.la.read'],timestamp:'2026-01-01',correct:true};
+  for(let i=0;i<5;i++)updateZooSecondaryEvidence(profile,{...entry,itemId:`item-${i%3}`,sessionId:`session-${i%2}`,nearModel:true});
+  assert.equal(profile.notions['syl.la.read'].status,'acquisition');
+  for(let i=0;i<10;i++)updateZooSecondaryEvidence(profile,{...entry,itemId:`item-${i%3}`,sessionId:`session-${i%2}`,nearModel:false});
+  assert.equal(profile.notions['syl.la.read'].status,'acquise');
+  assert.equal(profile.history.length,0);
 });

@@ -29,6 +29,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 
 ## Dernière intervention
 
+- 2026-12-19 — Codex : mission 3 du zoo intégrée avec l'imagier fourni, prérequis adaptatifs, sept défis, suivi distinct, puzzle et jumelles cumulatives. Build et tests unitaires réussis ; parcours débutant/avancé, correction, reprise, puzzle et simulations tactiles vérifiés à 1280 × 800 et 1024 × 768. Les anciennes données et les premiers défis des missions 1/2 ont été vérifiés.
 - 2026-12-19 — Codex : préparation non activée de la mission 3 : illustrations d'introduction et de puzzle fournies, banques partielles, modèles de cartes et de prérequis, tests unitaires. Les sept défis, la navigation et les récompenses ne sont pas encore intégrés ; illustrations isolées demandées à l'utilisateur. Build et tests de données réussis ; pas de test tablette pour cette préparation non visible.
 - 2026-12-19 — Codex : intégration des deux illustrations originales fournies pour les introductions des missions 1 et 2. Affichage et lancement vérifiés en simulation tactile à 1280 × 800 et 1024 × 768 ; build réussi.
 - 2026-12-19 — Codex : introductions narratives réutilisables avant les défis des missions 1 et 2, en attente des deux illustrations originales demandées à l'utilisateur ; Milo est affiché temporairement. Build et lancement des deux missions vérifiés en simulation tactile aux formats 1280 × 800 et 1024 × 768.

@@ -53,6 +53,10 @@ const mixedPrefixRows = [
   ['ECR6','mi',[['micro','image'],['MAGIE','word'],['lapin','image'],['MITAINE','word'],['lit','image'],['MINUTE','word']],['micro','MITAINE','MINUTE']],
   ['ECR7','la',[['lapin','image'],['LAVABO','word'],['limace','image'],['MAMAN','word'],['micro','image'],['LICORNE','word']],['lapin','LAVABO']],
   ['ECR8','li',[['licorne','image'],['LIMACE','word'],['maman','image'],['LAPIN','word'],['micro','image'],['LIT','word']],['licorne','LIMACE','LIT']],
+  ['ECR5B','ma',[['malade','image'],['MAMAN','word'],['micro','image'],['MAGIE','word'],['limace','image'],['MINUTE','word']],['malade','MAMAN','MAGIE']],
+  ['ECR6B','mi',[['mitaine','image'],['MICRO','word'],['malade','image'],['MINUTE','word'],['lapin','image'],['MAGIE','word']],['mitaine','MICRO','MINUTE']],
+  ['ECR7B','la',[['lama','image'],['LAPIN','word'],['micro','image'],['LAVABO','word'],['maman','image'],['LIMACE','word']],['lama','LAPIN','LAVABO']],
+  ['ECR8B','li',[['lit','image'],['LICORNE','word'],['lapin','image'],['LIMACE','word'],['micro','image'],['MAMAN','word']],['lit','LICORNE','LIMACE']],
 ];
 
 export const M03_MIXED_PREFIX_ITEMS = mixedPrefixRows.map(([id, target, rows, expected]) => ({
@@ -66,6 +70,10 @@ const imagePrefixRows = [
   ['ECR2','mi',['micro','magie','limace','minute','lapin','maman'],['micro','minute']],
   ['ECR3','la',['lapin','limace','maman','lavabo','micro','lit'],['lapin','lavabo']],
   ['ECR4','li',['lapin','lit','micro','magie','licorne','limace'],['lit','licorne','limace']],
+  ['ECR1B','ma',['maman','minute','malade','lit','magie','limace'],['maman','malade','magie']],
+  ['ECR2B','mi',['minute','malade','micro','lapin','limace','mitaine'],['minute','micro','mitaine']],
+  ['ECR3B','la',['lama','limace','maman','lavabo','micro','lit'],['lama','lavabo']],
+  ['ECR4B','li',['lapin','lit','minute','magie','licorne','limace'],['lit','licorne','limace']],
 ];
 
 export const M03_LABELLED_PREFIX_ITEMS = imagePrefixRows.map(([id, target, words, expected]) => ({
@@ -111,12 +119,29 @@ const initialHuntRows = [
   ['CHA4','l',['lama','lune','igloo','malade','ananas','micro'],['lama','lune']],
   ['CHA5','m',['maison','mouton','lion','iguane','avion','lapin'],['maison','mouton']],
   ['CHA6','a',['arbre','lune','igloo','avion','lapin','maison'],['arbre','avion']],
+  ['CHA7','i',['igloo','micro','avion','pirate','moto'],['igloo']],
+  ['CHA8','a',['maison','ananas','igloo','micro','mouton'],['ananas']],
+  ['CHA9','l',['lama','lune','malade','ananas','moto','iguane'],['lama','lune']],
+  ['CHA10','m',['maison','mouton','avion','arbre','igloo','lapin'],['maison','mouton']],
+  ['CHA11','i',['igloo','avion','maison','mouton','ananas'],['igloo']],
+  ['CHA12','a',['ananas','micro','moto','mouton','iguane'],['ananas']],
 ];
 
 export const M03_INITIAL_HUNTS = initialHuntRows.map(([id, target, words, expected]) => ({
   id:`M03-${id}`, mechanic:'card_multiselect', objective:`PH_INIT.${target}`, target,
   requiredGraphs:[target], mode:'automatic', cards:makeCards(words, expected, 'image'),
 }));
+
+export const M03_INITIAL_WRITTEN_ITEMS = [
+  {id:'M03-INIT-E1',target:'l',cards:makeCards(['lapin','micro','lune','igloo','moto','lit'],['lapin','lune','lit'],'image_word')},
+  {id:'M03-INIT-E2',target:'m',cards:[['maison','image'],['MICRO','word'],['lune','image'],['LAPIN','word'],['iguane','image'],['MOTO','word']].map(([word,presentation],i)=>({id:`${i}-${word}`,word,presentation,expected:['maison','MICRO','MOTO'].includes(word)}))},
+  {id:'M03-INIT-E3',target:'l',cards:makeCards(['LAPIN','MICRO','LIT','MAMAN','IGLOO','LUNE'],['LAPIN','LIT','LUNE'])},
+  {id:'M03-INIT-E4',target:'m',cards:makeCards(['micro','lit','maman','iguane','moto','lapin'],['micro','maman','moto'])},
+  {id:'M03-INIT-E1B',target:'l',cards:makeCards(['lama','maman','lion','avion','micro','lune'],['lama','lion','lune'],'image_word')},
+  {id:'M03-INIT-E2B',target:'m',cards:[['mouton','image'],['MAMAN','word'],['lapin','image'],['LUNE','word'],['arbre','image'],['MICRO','word']].map(([word,presentation],i)=>({id:`${i}-${word}`,word,presentation,expected:['mouton','MAMAN','MICRO'].includes(word)}))},
+  {id:'M03-INIT-E3B',target:'l',cards:makeCards(['LAMA','MAMAN','LION','IGUANE','LUNE','MICRO'],['LAMA','LION','LUNE'])},
+  {id:'M03-INIT-E4B',target:'m',cards:makeCards(['mouton','lune','maman','igloo','micro','lama'],['mouton','maman','micro'])},
+].map(item=>({...item,mechanic:'card_multiselect',objective:'WORD_PREFIX.phoneme',requiredGraphs:['a','m','i','l'],mode:'automatic'}));
 
 const wordRows = [
   ['MOT1','lama',['LA','MA','LI','MI','A','I'],['LA','MA']],
@@ -156,3 +181,20 @@ export const M03_TRANSFORMS = [
 }));
 
 export const M03_NEW_IMAGE_ASSETS = Object.freeze(['lama','lapin','limace','lit','lune','lion','loup','licorne','lampe']);
+
+// Alternative préconstruite pour renouveler les images sans introduire L.
+export const M03_FALLBACK_PREFIX_ITEMS = [
+  { id:'M03-ECR17B', target:'ma', words:['MAMAN','MICRO','MINUTE','MALADE','MITAINE','AMI'], expected:['MAMAN','MALADE'] },
+  { id:'M03-ECR18B', target:'mi', words:['mitaine','maman','minute','malade','micro','ami'], expected:['mitaine','minute','micro'] },
+].map(({id,target,words,expected}) => ({
+  id, mechanic:'card_multiselect', objective:'WORD_PREFIX.code', target,
+  requiredGraphs:['a','m','i'], mode:'automatic', cards:makeCards(words,expected),
+}));
+
+// Les premières syllabes orales sont indiquées explicitement : le début écrit
+// de maison, lampe ou lion n'est pas assimilé à /ma/, /la/ ou /li/.
+export const M03_ORAL_INITIALS = Object.freeze({
+  lama:'la', lapin:'la', limace:'li', lit:'li', licorne:'li',
+  lune:'lun', lion:'lion', loup:'lou', lampe:'lam', maison:'mai',
+  maman:'ma', magie:'ma', malade:'ma', micro:'mi', minute:'mi', mitaine:'mi',
+});

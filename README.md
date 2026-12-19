@@ -1,6 +1,6 @@
 # Captain Milo — première version jouable
 
-Application web locale pour les premières missions de lecture de Captain Milo. Les missions **La ville dans le noir** et **L’atelier des robots en panne** sont intégrées ; la seconde introduit I/i = /i/ et réactive A/M sans modifier la première mission.
+Application web locale pour les premières missions de lecture de Captain Milo. Les missions **La ville dans le noir**, **L’atelier des robots en panne** et **Les animaux se sont échappés** sont intégrées. La seconde introduit I/i = /i/ ; la troisième travaille L/l = /l/ lorsque les prérequis sont disponibles.
 
 ## Lancer l'application
 
@@ -23,6 +23,7 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 
 - Mission 01 conservée telle quelle.
 - Mission 02 : recherche de lettres par casse, son → graphème, tri/chasse des sons initiaux, construction et transformation MA/MI, première syllabe orale, code et lecture orale validée par le parent.
+- Mission 03 : sept défis adaptatifs autour des sons, de MA/MI/LA/LI, du repérage de débuts écrits et des mots LAMA/AMI ; introduction et puzzle du zoo distincts, avec jumelles à gagner.
 - Adaptation M02 : I n’est présenté que lorsque A/M sont disponibles ; sinon la session révise le prérequis manquant et reporte I. Une réponse effectuée après la présentation de I est marquée comme entraînement (`nearModel`).
 - Modes automatique, découverte non évaluée et validation parentale.
 - Correction visible après la première réponse ; l'historique conserve ce premier résultat.
@@ -38,6 +39,7 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 | `src/store.js` | Profil persistant, historique brut et calcul de maîtrise. |
 | `src/main.js` | Orchestration adaptative, écrans et mini-jeux réutilisables. |
 | `src/style.css` | Interface tactile, responsive et univers graphique. |
+| `src/missions/` | Contenu et planification de la mission 3, variantes de cartes réutilisables et suivi associé. |
 
 ## Moteur pédagogique
 
@@ -45,6 +47,7 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 - Les sons des lettres restent validés par le parent et sont stockés séparément de la reconnaissance visuelle et du nom des lettres.
 - Les chasses au son alternent A et M dès qu'ils sont connus. Elles deviennent multi-réponses après des observations suffisantes, avec plusieurs exemples dans une même question.
 - Le comptage syllabique est présenté au début puis devient une révision espacée : après maîtrise, une session sur cinq au maximum le propose ; les autres sessions utilisent une révision plus utile de son initial.
+- En mission 3, les deux directions son → lettre et lettre → son sont vérifiées séparément. Si A, M ou I n'est pas fonctionnel, L est reporté ; les lectures de mots et les codes doubles sont également subordonnés à leurs prérequis. Une réponse après modèle ou avec aide n'est pas comptée comme preuve autonome.
 - `syllableCatalog` contient les combinaisons cumulatives possibles. Une combinaison n'est proposée que si tous ses graphèmes ont déjà été déclarés/enseignés. La Mission 01 n'utilise donc que **MA** : I, L et O sont prévus pour les prochaines fiches, jamais injectés dans la première mission.
 
 La répartition 50 % acquis / 30 % en acquisition / 20 % nouveaux est une cible du planificateur multi-missions. Elle ne peut pas être appliquée strictement à la Mission 01, qui ne contient volontairement que A et M ; le moteur privilégie alors la notion la moins sûre et alterne les deux dès que possible.
