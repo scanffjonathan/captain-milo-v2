@@ -144,3 +144,7 @@
 .syllable-observed-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
 .syllable-observed-list li{display:flex;align-items:center;gap:12px;background:#eef5fd;border-radius:12px;padding:10px 12px;color:#294c74}
 .syllable-observed-list b{font:700 1.15rem Andika,sans-serif;color:#12366d}.syllable-observed-list span{font-size:.85rem;line-height:1.4}
+
+.zoo-target-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px auto 5px}
+.zoo-target-row .child-copy{margin:0}
+.zoo-shell .zoo-initial-target{font-size:2rem!important;line-height:1!important;min-width:60px;justify-content:center;padding:4px 12px;margin:0;border-radius:12px;box-shadow:0 3px 0 #bd7917}

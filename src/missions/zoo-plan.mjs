@@ -1,5 +1,6 @@
 import { M03_PHONEME_ITEMS, M03_INITIAL_HUNTS, M03_INITIAL_WRITTEN_ITEMS, M03_ORAL_TRACE_ITEMS, M03_LABELLED_PREFIX_ITEMS, M03_MIXED_PREFIX_ITEMS, M03_WRITTEN_PREFIX_ITEMS, M03_FALLBACK_PREFIX_ITEMS, M03_TRANSFORMS, M03_SEQUENCE_ITEMS, M03_WORD_BUILD_ITEMS } from './mission-03.mjs';
 import { planMission03, syllableReadiness, graphWasTaught, graphMastered } from './readiness.mjs';
+import { prepareInitialCards } from './initial-sound.mjs';
 
 const pick = (items, index = 0) => items[((index % items.length) + items.length) % items.length];
 const card = (word, index, expected, presentation = 'image') => ({ id:`${index}-${word}`, word, presentation, expected:expected.includes(word) });
@@ -66,17 +67,19 @@ export function getZooQuestions(profile, challenge, visit = 0) {
     }
     const sound = focus === 'i' ? 'i' : focus === 'a' ? 'a' : 'm';
     const pool = M03_INITIAL_HUNTS.filter(item => item.target === sound);
-    return [{...pick(pool,visit),type:'cards',bank:pool,targetType:'phoneme'}];
+    const activity=prepareInitialCards(profile,pool,'phoneme',visit);
+    const intro=!graphWasTaught(profile,sound) ? [{...autoGraph(sound,'encode'),type:'graphIntro',introduce:true}] : [];
+    return [...intro,activity];
   }
   if (challenge === 1) {
     if (lReady && prerequisites && visit % 3 !== 0) {
       const pool=M03_INITIAL_WRITTEN_ITEMS.filter(item => item.target === (visit % 2 ? 'm' : 'l'));
       const selected=pick(pool,Math.floor(visit/2));
-      return [...graphReviewQuestions(profile,graph,visit),{...selected,type:'cards',bank:pool.filter(item=>support(item)===support(selected)),targetType:'phoneme'}];
+      return [...graphReviewQuestions(profile,graph,visit),{...selected,type:'cards',bank:pool.filter(item=>support(item)===support(selected)),targetType:'phoneme',targetMode:'written'}];
     }
     const sound = lReady ? 'l' : focus === 'i' ? 'i' : focus === 'a' ? 'a' : 'm';
     const items = M03_INITIAL_HUNTS.filter(item => item.target === sound);
-    return [...graphReviewQuestions(profile,graph,visit),{ ...pick(items,visit), type:'cards', bank:items, targetType:'phoneme' }];
+    return [...graphReviewQuestions(profile,graph,visit),prepareInitialCards(profile,items,'phoneme',visit)];
   }
   if (challenge === 2) {
     if (!prerequisites) return [{...graphReviewQuestions(profile,graph,visit)[0],practiceOnly:true}];
@@ -95,7 +98,7 @@ export function getZooQuestions(profile, challenge, visit = 0) {
     return items;
   }
   if (challenge === 3) {
-    if (!prerequisites) {const pool=M03_INITIAL_HUNTS.filter(item => item.target === focus);return [{ ...pick(pool,visit), type:'cards', bank:pool, targetType:'phoneme', practiceOnly:true }];}
+    if (!prerequisites) {const pool=M03_INITIAL_HUNTS.filter(item => item.target === focus);return [{ ...prepareInitialCards(profile,pool,'phoneme',visit), practiceOnly:true }];}
     const earlier=getZooQuestions(profile,1,visit).find(item=>item.type==='cards');
     if(canFour && visit%5===1 && earlier.cards?.some(card=>card.presentation==='word')) {
       const words={ma:['maman','magie'],mi:['micro','mitaine'],la:['lama','lapin'],li:['limace','lit']};
@@ -107,11 +110,11 @@ export function getZooQuestions(profile, challenge, visit = 0) {
       const pool = lReady && plan.allowWrittenNew
         ? [...M03_WRITTEN_PREFIX_ITEMS, ...M03_MIXED_PREFIX_ITEMS, ...M03_LABELLED_PREFIX_ITEMS].filter(item => item.target === target)
         : [...M03_WRITTEN_PREFIX_ITEMS, ...M03_FALLBACK_PREFIX_ITEMS].filter(item => item.target === pick(familiar,visit) && !item.requiredGraphs.includes('l'));
-      if (pool.length) {const selected=pick(pool,visit);return [{ ...selected, type:'cards', bank:pool.filter(item=>support(item)===support(selected)), targetType:'prefix' }];}
+      if (pool.length) {const selected=pick(pool,visit);return [{ ...selected, type:'cards', bank:pool.filter(item=>support(item)===support(selected)), targetType:'prefix',targetMode:'written' }];}
     }
     if (lReady) {
       const pool = M03_ORAL_TRACE_ITEMS.filter(item => item.target === target);
-      if (pool.length) return [{ ...pick(pool,visit), type:'cards', bank:pool, targetType:'syllable' }];
+      if (pool.length) return [prepareInitialCards(profile,pool,'syllable',visit)];
     }
     const oral = [
       {id:'M03-TRACE-MA1',target:'ma',words:['maman','micro','avion','moto','igloo'],expected:['maman']},
@@ -119,7 +122,7 @@ export function getZooQuestions(profile, challenge, visit = 0) {
       {id:'M03-TRACE-MI1',target:'mi',words:['micro','magie','moto','maman','igloo'],expected:['micro']},
       {id:'M03-TRACE-MI2',target:'mi',words:['micro','mitaine','malade','maman','avion'],expected:['micro','mitaine']},
     ].filter(item=>item.target===pick(familiar,visit)).map(item=>({id:item.id,type:'cards',mechanic:'card_multiselect',objective:'OR_SYL_INIT.match',target:item.target,targetType:'syllable',mode:'automatic',cards:item.words.map((word,i)=>card(word,i,item.expected))}));
-    return [{...pick(oral,Math.floor(visit/2)),bank:oral}];
+    return [prepareInitialCards(profile,oral,'syllable',Math.floor(visit/2))];
   }
   if (challenge === 4) {
     if (!prerequisites) return [{...graphReviewQuestions(profile,graph,visit)[0],practiceOnly:true}];

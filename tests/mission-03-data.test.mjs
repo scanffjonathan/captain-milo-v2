@@ -6,6 +6,7 @@ import { graphReadiness, planGraphReview, planMission03, syllableReadiness } fro
 import { renderCardChoices, evaluateCardChoices } from '../src/missions/card-view.mjs';
 import { getZooQuestions } from '../src/missions/zoo-plan.mjs';
 import { updateZooSecondaryEvidence } from '../src/missions/zoo-evidence.mjs';
+import { hasInitialSoundDifficulty, initialImageObjective } from '../src/missions/initial-sound.mjs';
 
 test('les séries de préfixes gardent des pièges réguliers et un repli sans L', () => {
   for (const item of M03_WRITTEN_PREFIX_ITEMS) {
@@ -200,11 +201,51 @@ test('les défis de repli ne demandent pas de lire LAMA ni les syllabes avec L',
   const profile = {parentDeclarations:{}, notions:{}, history:[], sessions:[]};
   const challenges = Array.from({length:7}, (_, index) => getZooQuestions(profile,index));
   assert.equal(challenges[0][0].target,'a');
-  assert.equal(challenges[0][0].type,'cards');
+  assert.equal(challenges[0][0].type,'graphIntro');
+  assert.equal(challenges[0][1].type,'cards');
+  assert.equal(challenges[0][1].targetMode,'written');
   assert.equal(challenges[1][0].introduce,true);
   assert.equal(challenges[5][0].type,'deferred');
   assert.equal(challenges[6][0].type,'deferred');
   assert.ok(challenges.every(items => items.length > 0));
+});
+
+test('les cibles sont écrites sur les séries d’images et la révision orale exige une difficulté spécifique',()=>{
+  const profile={parentDeclarations:{a:'known',m:'known',i:'known',l:'known'},parentSyllableFamilies:{m:true,l:true},notions:{},history:[],sessions:[]};
+  for(let visit=0;visit<10;visit++) for(const step of [1,3]) {
+    for(const item of getZooQuestions(profile,step,visit).filter(item=>item.type==='cards')) {
+      assert.equal(item.targetMode,'written');
+      assert.ok(item.target);
+      assert.equal(initialImageObjective(item),`READ_INIT.image.${item.targetType==='phoneme'?'phoneme':'syllable'}`);
+      if(item.bank) for(const candidate of item.bank) assert.equal(candidate.target,item.target);
+    }
+  }
+  profile.history.push(...[false,false].map(correct=>({primaryObjective:'READ_INIT.image.phoneme',target:'l',correct})));
+  assert.equal(hasInitialSoundDifficulty(profile,'l','phoneme'),false);
+  assert.equal(getZooQuestions(profile,1,0).at(-1).targetMode,'written');
+  profile.history.push(...[false,false].map(correct=>({primaryObjective:'PH_INIT.l',target:'l',correct})));
+  assert.equal(hasInitialSoundDifficulty(profile,'l','phoneme'),true);
+  const review=getZooQuestions(profile,1,0).at(-1);
+  assert.equal(review.targetMode,'oral');
+  assert.equal(review.objective,'PH_INIT.l');
+  assert.ok(review.bank.every(item=>item.targetMode==='oral' && item.objective==='PH_INIT.l'));
+  profile.history.push({primaryObjective:'PH_INIT.l',target:'l',correct:true});
+  assert.equal(hasInitialSoundDifficulty(profile,'l','phoneme'),false);
+  assert.equal(getZooQuestions(profile,1,0).at(-1).targetMode,'written');
+});
+
+test('la difficulté phonologique reste propre à la cible et ignore les réponses aidées',()=>{
+  const profile={history:[
+    {primaryObjective:'OR_SYL_INIT.mi',correct:false},
+    {primaryObjective:'OR_SYL_INIT.match',target:'mi',correct:false,help:true},
+    {primaryObjective:'OR_SYL_INIT.match',target:'ma',correct:false},
+    {primaryObjective:'OR_SYL_INIT.match',target:'mi',correct:false,nearModel:true},
+    {primaryObjective:'OR_SYL_INIT.match',target:'mi',correct:false,interpretable:false},
+  ]};
+  assert.equal(hasInitialSoundDifficulty(profile,'mi','syllable'),false);
+  profile.history.push({primaryObjective:'OR_SYL_INIT.match',target:'mi',correct:false});
+  assert.equal(hasInitialSoundDifficulty(profile,'mi','syllable'),true);
+  assert.equal(hasInitialSoundDifficulty(profile,'ma','syllable'),false);
 });
 
 test('la transformation de consonne est proposée quand toutes les lectures nécessaires sont observées', () => {
