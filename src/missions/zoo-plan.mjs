@@ -1,5 +1,5 @@
 import { M03_PHONEME_ITEMS, M03_INITIAL_HUNTS, M03_INITIAL_WRITTEN_ITEMS, M03_ORAL_TRACE_ITEMS, M03_LABELLED_PREFIX_ITEMS, M03_MIXED_PREFIX_ITEMS, M03_WRITTEN_PREFIX_ITEMS, M03_FALLBACK_PREFIX_ITEMS, M03_TRANSFORMS, M03_SEQUENCE_ITEMS, M03_WORD_BUILD_ITEMS } from './mission-03.mjs';
-import { planMission03, syllableReadiness, graphWasTaught, graphMastered } from './readiness.mjs';
+import { planMission03, syllableReadiness, syllableWasPracticed, syllableConstructionDifficulty, graphWasTaught, graphMastered } from './readiness.mjs';
 import { prepareInitialCards } from './initial-sound.mjs';
 
 const pick = (items, index = 0) => items[((index % items.length) + items.length) % items.length];
@@ -51,19 +51,22 @@ function cumulativeCode(profile, codes, visit) {
   const eligible=codes.filter(code=>rank(code)===desired);return pick(eligible.length?eligible:codes,visit);
 }
 
-export function getZooQuestions(profile, challenge, visit = 0) {
+export function getZooQuestions(profile, challenge, visit = 0, { previousActivities = [] } = {}) {
   const plan = planMission03(profile), graph = plan.graph;
   const prerequisites = graph.reason !== 'prerequisite';
   const focus = graph.focus;
   const lReady = graph.lReady === true;
   const familiar = ['ma','mi'];
+  const practiced = code => !syllableConstructionDifficulty(profile,code) && (syllableReadiness(profile,code,'read') || syllableReadiness(profile,code,'encode') || syllableWasPracticed(profile,code));
+  const familiarPair = familiar.every(practiced);
   const canFour = lReady && familiar.every(code => plan.readyCodes.includes(code));
   const permitted = canFour ? ['ma','mi','la','li'] : familiar;
   const target = cumulativeCode(profile,permitted,visit);
   if (challenge === 0) {
     if (prerequisites) {
       const activities = getZooQuestions(profile, 2, visit).filter(item => ['build', 'transform'].includes(item.type));
-      return [pick(activities, visit)];
+      const selected = familiarPair ? activities.find(item=>item.type==='transform') : activities.find(item=>item.type==='build');
+      return [selected || activities[0]];
     }
     const sound = focus === 'i' ? 'i' : focus === 'a' ? 'a' : 'm';
     const pool = M03_INITIAL_HUNTS.filter(item => item.target === sound);
@@ -85,16 +88,18 @@ export function getZooQuestions(profile, challenge, visit = 0) {
     if (!prerequisites) return [{...graphReviewQuestions(profile,graph,visit)[0],practiceOnly:true}];
     const first = pick(familiar,Math.floor(visit/2)).toUpperCase();
     const buildTarget = canFour && visit % 2 ? pick(['LA','LI'],Math.floor(visit/2)) : first;
-    const transform = canFour ? M03_TRANSFORMS.find(item=>item.id===(first==='MA'?'M03-TRF1':'M03-TRF8')) : {id:'M03-TRF1',from:'MA',target:'MI',objective:'SYL_MAN.replace_vowel'};
-    const transformQuestion = item => ({ ...item, type:'transform', choices:(canFour?['M','A','I','L','N']:['M','A','I','N','O']).map(value => item.from === item.from.toLowerCase() ? value.toLowerCase() : value), expected:item.target.split('') });
+    const transform = M03_TRANSFORMS.find(item=>item.id===(first==='MA'?'M03-TRF1':'M03-TRF8'));
+    const transformQuestion = item => ({ ...item, type:'transform', requiredGraphs:canFour?item.requiredGraphs:['a','m','i'], choices:(canFour?['M','A','I','L','N']:['M','A','I','N','O']).map(value => item.from === item.from.toLowerCase() ? value.toLowerCase() : value), expected:item.target.split('') });
     const unread = canFour ? ['la','li'].filter(code=>!plan.readyCodes.includes(code)) : [];
     const independent = unread.length ? [{id:`M03-TRANSFERT-${pick(unread,visit).toUpperCase()}`,type:'read',mechanic:'oral_reading',objective:'SYL_READ.CV',target:pick(unread,visit).toUpperCase(),secondary:[`syl.${pick(unread,visit)}.read`],mode:'parent_oral'}] : [];
-    const items = [ ...independent,
-      { id:`M03-CONS-${buildTarget}`, type:'build', mechanic:'syllable_builder', objective:'SYL_ENC.CV', target:buildTarget, expected:buildTarget.split(''), choices:canFour?['M','A','I','L','N']:['M','A','I','N','O'], guided:!plan.readyCodes.includes(buildTarget.toLowerCase()), secondary:[`syl.${buildTarget.toLowerCase()}.encode`] },
-      transformQuestion(transform),
-    ];
-    if(canFour)items.push(transformQuestion(M03_TRANSFORMS.find(item=>item.id===(first==='MA'?'M03-TRF2':'M03-TRF5'))));
+    const previousBuild=previousActivities.some(item=>item.type==='build'&&String(item.target||'').length===2);
+    const includeBuild=!previousBuild && (!familiarPair || !practiced(buildTarget.toLowerCase()));
+    const build={ id:`M03-CONS-${buildTarget}`, type:'build', mechanic:'syllable_builder', objective:'SYL_ENC.CV', target:buildTarget, expected:buildTarget.split(''), choices:canFour?['M','A','I','L','N']:['M','A','I','N','O'], guided:!practiced(buildTarget.toLowerCase()), secondary:[`syl.${buildTarget.toLowerCase()}.encode`] };
+    const alternatives=[transform, M03_TRANSFORMS.find(item=>item.id===(canFour?(first==='MA'?'M03-TRF2':'M03-TRF5'):(first==='MA'?'M03-TRF8':'M03-TRF1')))];
+    const unused=alternatives.filter(item=>!previousActivities.some(previous=>previous.type==='transform'&&String(previous.from).toLowerCase()===item.from.toLowerCase()&&String(previous.target).toLowerCase()===item.target.toLowerCase()));
+    const items = [ ...independent, ...(familiarPair?[]:includeBuild?[build]:[]), ...unused.map(transformQuestion), ...(familiarPair&&includeBuild?[build]:[]) ];
     if (visit % 3 === 0) items.push({id:`M03-FUS-${buildTarget}`,type:'fusion',mechanic:'oral_fusion',objective:'FUS.CV',target:buildTarget,mode:'parent_oral'});
+    if (!items.length) items.push({id:`M03-FUS-${buildTarget}`,type:'fusion',mechanic:'oral_fusion',objective:'FUS.CV',target:buildTarget,mode:'parent_oral'});
     return items;
   }
   if (challenge === 3) {

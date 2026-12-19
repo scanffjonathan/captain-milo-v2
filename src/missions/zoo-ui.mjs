@@ -38,7 +38,7 @@ export function createZooController(hooks) {
     return prepared;
   }
   function prepareChallenge() {
-    const planned=getZooQuestions(getProfile(),game.step,game.visit);
+    const planned=getZooQuestions(getProfile(),game.step,game.visit,{previousActivities:game.previousActivities});
     if(game.step===2&&planned[0]?.id.startsWith('M03-TRANSFERT-')){const ready=planMission03(getProfile()).readyCodes;const unseen=['la','li'].find(code=>!ready.includes(code)&&!game.seenCodes.has(code.toUpperCase()));if(unseen)Object.assign(planned[0],{id:`M03-TRANSFERT-${unseen.toUpperCase()}`,target:unseen.toUpperCase(),secondary:[`syl.${unseen}.read`]});}
     game.questions=planned.map(prepareQuestion);
     game.questionIndex=0;game.challengeCorrect=true;game.hadAnswer=false;game.feedback=null;game.selected=[];game.tiles=[];game.replacement=null;game.changed=null;game.announced=false;game.help=false;game.retryCount=0;game.justAwarded=false;
@@ -47,7 +47,7 @@ export function createZooController(hooks) {
     const p=getProfile(),visit=(p.sessions||[]).filter(s=>s.mission==='m03').length;
     const session={id:crypto.randomUUID(),missionId:MISSION_03.id,mission:'m03',startedAt:new Date().toISOString(),plan:MISSION_03.challenges.map(c=>c.id),chaseWins:{}};
     p.sessions ||= [];p.sessions.push(session); rewards();save(p);
-    game={session,visit,step:0,recentGraphs:new Set(),seenCodes:new Set(),buildShownWords:new Set()};prepareChallenge();show('m3game');
+    game={session,visit,step:0,recentGraphs:new Set(),seenCodes:new Set(),buildShownWords:new Set(),previousActivities:[]};prepareChallenge();show('m3game');
   }
   function log(item, correct, extra={}) {
     const target=String(item.target||'').toUpperCase();
@@ -57,7 +57,7 @@ export function createZooController(hooks) {
     updateZooSecondaryEvidence(getProfile(),entry);save(getProfile());
   }
   function awardChallenge() {if(!game.challengeCorrect||!game.hadAnswer||game.questionIndex!==game.questions.length-1)return;const r=rewards(),id=MISSION_03.challenges[game.step].id;game.justAwarded=!r.missions.m03.pieces.includes(id);if(game.justAwarded)r.missions.m03.pieces.push(id);game.session.chaseWins[id]=true;if(r.missions.m03.pieces.length>=counts())r.equipment.binoculars=true;save(getProfile());}
-  function answer(correct, message, extra={}) {const item=q();log(item,correct,extra);game.hadAnswer=true;if(!correct||item.practiceOnly)game.challengeCorrect=false;game.feedback={correct,message};if(item.type==='build'&&item.target?.length>2)game.buildShownWords.add(item.target.toUpperCase());if(item.type==='imageCode'){game.buildShownWords.add(item.word.toUpperCase());game.seenCodes.add(item.target.toUpperCase());}if(item.type==='cards')for(const card of item.cards){game.buildShownWords.add(card.word.toUpperCase());const syllable=M03_ORAL_INITIALS[card.word.toLowerCase()];if(['ma','mi','la','li'].includes(syllable))game.seenCodes.add(syllable.toUpperCase());}if(['build','transform','choice'].includes(item.type))String(item.target).toUpperCase().split('–').forEach(code=>game.seenCodes.add(code));awardChallenge();rerender();}
+  function answer(correct, message, extra={}) {const item=q();log(item,correct,extra);if(['build','transform'].includes(item.type))game.previousActivities.push({type:item.type,from:item.from,target:item.target});if(item.type==='transform'&&item.from)game.seenCodes.add(String(item.from).toUpperCase());game.hadAnswer=true;if(!correct||item.practiceOnly)game.challengeCorrect=false;game.feedback={correct,message};if(item.type==='build'&&item.target?.length>2)game.buildShownWords.add(item.target.toUpperCase());if(item.type==='imageCode'){game.buildShownWords.add(item.word.toUpperCase());game.seenCodes.add(item.target.toUpperCase());}if(item.type==='cards')for(const card of item.cards){game.buildShownWords.add(card.word.toUpperCase());const syllable=M03_ORAL_INITIALS[card.word.toLowerCase()];if(['ma','mi','la','li'].includes(syllable))game.seenCodes.add(syllable.toUpperCase());}if(['build','transform','choice'].includes(item.type))String(item.target).toUpperCase().split('–').forEach(code=>game.seenCodes.add(code));awardChallenge();rerender();}
   function advance() {
     if(game.questionIndex+1<game.questions.length){game.questionIndex++;game.feedback=null;game.selected=[];game.tiles=[];game.changed=null;game.replacement=null;game.announced=false;game.help=false;game.retryCount=0;rerender();return;}
     game.step++;if(game.step>=counts()){game.session.finishedAt=new Date().toISOString();save(getProfile());show('m3complete');return;}prepareChallenge();rerender();

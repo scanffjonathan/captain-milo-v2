@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { scoreCardSelection, scoreOrderedTiles } from '../src/missions/card-exercises.mjs';
 import { MISSION_03, M03_SEQUENCE_ITEMS, M03_TRANSFORMS, M03_WRITTEN_PREFIX_ITEMS, M03_MIXED_PREFIX_ITEMS, M03_ORAL_TRACE_ITEMS } from '../src/missions/mission-03.mjs';
-import { graphReadiness, planGraphReview, planMission03, syllableReadiness } from '../src/missions/readiness.mjs';
+import { graphReadiness, planGraphReview, planMission03, syllableReadiness, syllableWasPracticed } from '../src/missions/readiness.mjs';
 import { renderCardChoices, evaluateCardChoices } from '../src/missions/card-view.mjs';
 import { getZooQuestions } from '../src/missions/zoo-plan.mjs';
 import { updateZooSecondaryEvidence } from '../src/missions/zoo-evidence.mjs';
@@ -256,7 +256,7 @@ test('la transformation de consonne est proposée quand toutes les lectures néc
   assert.ok(transforms.some(item => item.objective === 'SYL_MAN.replace_consonant'));
   assert.ok(transforms.some(item => item.objective === 'SYL_MAN.replace_vowel'));
   assert.equal(getZooQuestions(profile,6)[0].type,'comprehension');
-  assert.deepEqual(new Set(Array.from({length:8},(_,visit)=>getZooQuestions(profile,2,visit).find(item=>item.type==='build').target)),new Set(['MA','MI','LA','LI']));
+  assert.ok(Array.from({length:8},(_,visit)=>getZooQuestions(profile,2,visit)).flat().every(item=>item.type!=='build'));
   assert.deepEqual([0,1,3].map(visit=>getZooQuestions(profile,5,visit)[0].id),['M03-MOT2','M03-MOT1','M03-MOT3']);
   assert.deepEqual([1,3,5].map(visit=>getZooQuestions(profile,6,visit)[0].objective),['WORD_READ.2syl','WORD_READ.2syl','SYL_READ.CV']);
   profile.notions['syl.mi.read']={status:'acquise',nextReview:'2000-01-01T00:00:00.000Z'};
@@ -273,6 +273,52 @@ test('une nouvelle syllabe en L peut être lue avant les modèles, sans être te
   assert.equal(items[0].type,'read');
   assert.ok(['LA','LI'].includes(items[0].target));
   assert.equal(planMission03(profile).allowWrittenNew,false);
+});
+
+test('MI déjà exercé en mission 2 peut être proposé sans modèle sans devenir une lecture acquise',()=>{
+  const profile={parentDeclarations:{a:'known',m:'known',i:'known'},notions:{},history:[
+    {missionId:'mission.02.robots',miniGame:'m2read',primaryObjective:'SYL_READ.CV',secondaryNotions:['syl.mi.read'],correct:true,nearModel:false,validation:'parent'},
+    {missionId:'mission.02.robots',miniGame:'m2code',primaryObjective:'SYL_ENC.CV',secondaryNotions:['syl.mi.encode'],correct:true,nearModel:true,validation:'automatic'},
+  ]};
+  assert.equal(syllableWasPracticed(profile,'mi'),true);
+  assert.equal(syllableReadiness(profile,'mi','read'),false);
+  assert.equal(syllableReadiness(profile,'mi','encode'),false);
+  const first=getZooQuestions(profile,0,2)[0];
+  assert.equal(first.type,'build');assert.equal(first.target,'MI');assert.equal(first.guided,false);
+  assert.deepEqual(profile.notions,{});
+  const later=getZooQuestions(profile,2,2,{previousActivities:[first]});
+  assert.ok(!later.some(item=>item.type==='build'));
+  assert.ok(later.some(item=>item.type==='transform'));
+});
+
+test('les constructions simples ne sont pas répétées et les syllabes connues privilégient les transformations',()=>{
+  const beginner={parentDeclarations:{a:'known',m:'known',i:'known'},notions:{},history:[]};
+  const advanced={...beginner,parentSyllableFamilies:{m:true}};
+  for(let visit=0;visit<10;visit++) {
+    const first=getZooQuestions(beginner,0,visit)[0];
+    assert.equal(first.type,'build');assert.equal(first.guided,true);
+    const later=getZooQuestions(beginner,2,visit,{previousActivities:[first]});
+    assert.ok(!later.some(item=>item.type==='build'));
+    assert.ok(later.some(item=>item.type==='transform'));
+    const advancedFirst=getZooQuestions(advanced,0,visit)[0];
+    assert.equal(advancedFirst.type,'transform');
+    const advancedLater=getZooQuestions(advanced,2,visit,{previousActivities:[advancedFirst]});
+    assert.ok(!advancedLater.some(item=>item.type==='build'));
+    assert.ok(advancedLater.some(item=>item.type==='transform'));
+    assert.ok(advancedLater.every(item=>item.type!=='transform' || `${item.from.toLowerCase()}-${item.target.toLowerCase()}`!==`${advancedFirst.from.toLowerCase()}-${advancedFirst.target.toLowerCase()}`));
+    assert.ok(advancedLater.filter(item=>item.type==='transform').every(item=>!item.requiredGraphs.includes('l')));
+  }
+});
+
+test('les difficultés récentes peuvent justifier un retour à la construction accompagnée',()=>{
+  const profile={parentDeclarations:{a:'known',m:'known',i:'known'},notions:{},history:[
+    {primaryObjective:'SYL_ENC.CV',secondaryNotions:['syl.mi.encode'],correct:true,nearModel:true},
+    ...[false,false].map(correct=>({primaryObjective:'SYL_ENC.CV',secondaryNotions:['syl.mi.encode'],correct,nearModel:false})),
+  ]};
+  assert.equal(syllableWasPracticed(profile,'mi'),false);
+  assert.equal(getZooQuestions(profile,0,2)[0].guided,true);
+  profile.parentSyllableFamilies={m:true};
+  assert.equal(getZooQuestions(profile,0,2)[0].guided,true);
 });
 
 test('les notions secondaires du zoo ne deviennent acquises que par des preuves autonomes et variées', () => {

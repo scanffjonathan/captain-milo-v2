@@ -58,6 +58,28 @@ export function syllableReadiness(profile, code, direction = 'read') {
   return !!profile.parentSyllableFamilies?.[code.toLowerCase()[0]] || ['acquise', 'consolidée'].includes(profile.notions?.[notion]?.status)||observations.some(entry=>entry.correct);
 }
 
+// Une syllabe déjà exercée peut être reproposée sans montrer systématiquement
+// le modèle, sans pour autant la déclarer acquise ou lue de façon autonome.
+export function syllableWasPracticed(profile, code) {
+  const syllable=code.toLowerCase();
+  const observations=(profile.history || []).filter(entry=>{
+    if (entry.interpretable === false || !/^(SYL_READ|SYL_ENC|SYL_MAN)\./.test(entry.primaryObjective || '')) return false;
+    return (entry.secondaryNotions || []).some(id=>id===`syl.${syllable}.read` || id===`syl.${syllable}.encode`) || String(entry.target || '').toLowerCase()===syllable;
+  });
+  const recent=observations.filter(entry=>!entry.help&&!entry.nearModel).slice(-2);
+  if(recent.length===2 && recent.every(entry=>entry.correct===false))return false;
+  return observations.some(entry=>entry.correct===true);
+}
+
+export function syllableConstructionDifficulty(profile, code) {
+  const syllable=code.toLowerCase();
+  const recent=(profile.history || []).filter(entry=>{
+    if (entry.interpretable === false || entry.help || entry.nearModel || !/^(SYL_ENC|SYL_MAN)\./.test(entry.primaryObjective || '')) return false;
+    return (entry.secondaryNotions || []).includes(`syl.${syllable}.encode`) || String(entry.target || '').toLowerCase()===syllable;
+  }).slice(-2);
+  return recent.length===2 && recent.every(entry=>entry.correct===false);
+}
+
 // Aucun mot entier ni syllabe en L n'est proposé quand les prérequis sont
 // absents. Les sept identifiants restent des modèles de défis, pas des preuves.
 export function planMission03(profile) {
