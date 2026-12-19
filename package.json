@@ -9,8 +9,5 @@
   },
   "devDependencies": {
     "vite": "^6.1.0"
-  },
-  "dependencies": {
-    "@fontsource/andika": "^5.3.1"
   }
 }

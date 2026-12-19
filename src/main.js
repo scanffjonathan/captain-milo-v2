@@ -1,6 +1,4 @@
 import './style.css';
-import '@fontsource/andika/latin-400.css';
-import '@fontsource/andika/latin-700.css';
 import { WORDS, soundHunts, letterChoices, syllableItems, visualChallenges, syllableCatalog, objectives, STATUS, MISSION2_WORDS, M2_RADAR, M2_CAPS, M2_SORTS, M2_HUNTS, M2_SYNC } from './data.js';
 import { load, save, setDiscovery, record, statusOf, reset } from './store.js';
 import { MISSION_03 } from './missions/mission-03.mjs';
