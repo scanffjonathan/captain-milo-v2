@@ -19,6 +19,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 - Correction des exercices avec images : afficher sous chaque image le mot écrit après validation, pour les missions existantes et futures ; ne pas le dévoiler avant la réponse quand il donne un indice.
 - Pédagogie cumulative : mission 1 de découverte A/M, mission 2 introduisant I et révisant MA/MI ; ne pas introduire prématurément de sons inconnus.
 - Évaluation : distinguer reconnaissance visuelle, son, assemblage guidé et lecture autonome ; une réussite après modèle ne prouve pas une maîtrise autonome.
+- Validation : empêcher la validation d'une sélection vide et d'une réponse préremplie inchangée ; une sélection retirée entièrement ne peut pas être validée.
 - Écarté : imposer une mission parfaite en une seule fois pour obtenir le gadget, car les réussites se cumulent entre tentatives.
 - Écarté : compter chaque sous-réponse comme une avancée de poursuite, car un seul défi pourrait faire progresser Milo plusieurs fois.
 - Casse : bouton A/a dans l'en-tête des exercices pour forcer majuscules ou minuscules (affichage seul, réponses inchangées, choix noté dans l'historique) ; masqué quand l'exercice mélange volontairement les deux casses ou n'affiche pas de lettres.
@@ -27,6 +28,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 
 ## Dernière intervention
 
+- 2026-12-18 — Codex : bouclier repositionné, puzzle terminé de la mission 2 ajouté au repaire, validations vides et transformation inchangée bloquées. Build réussi ; vérifications en simulation tactile aux deux formats tablette.
 - 2026-12-18 — Codex : liste des images pour le parent, repaire et gadgets corrigés, objectif robot en mission 2, puzzles redécoupés et pièces disposées autour du plateau. Build réussi ; exercices et puzzles vérifiés en navigateur aux formats 1280 × 800 et 1024 × 768.
 - 2026-12-18 — Codex : glisser-déposer tactile pour construire MA puis remplacer A par I ; consigne clarifiée. Build réussi ; parcours, erreur et affichage vérifiés en simulation tactile à 1280 × 800 et 1024 × 768.
 - 2026-12-18 — Codex : mots affichés sous les images en correction et règle générale documentée. Build réussi ; tests tablette non effectués.
