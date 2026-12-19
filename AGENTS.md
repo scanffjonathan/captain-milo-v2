@@ -29,6 +29,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 
 ## Dernière intervention
 
+- 2026-12-19 — Claude : construction MA ratée, la réponse fausse reste affichée barrée en rouge ; bouton « Réessayer » pour le second essai, puis « Continuer » vers MI si ce second essai est aussi faux. Build réussi ; vérifié en simulation tactile à 1280 × 800 et 1024 × 768 sans défilement.
 - 2026-12-19 — Claude : construction MA (mission 2), une erreur est signalée et un second essai non compté est proposé, puis passage à la transformation en MI ; le défi n'est réussi que si MA était juste du premier coup. Consigne adulte : « Transforme mmmaaa en mmmiii. » Build réussi ; parcours erreur et réussite vérifiés en simulation tactile à 1280 × 800 et 1024 × 768.
 - 2026-12-18 — Codex : bouclier repositionné, puzzle terminé de la mission 2 ajouté au repaire, validations vides et transformation inchangée bloquées. Build réussi ; vérifications en simulation tactile aux deux formats tablette.
 - 2026-12-18 — Codex : liste des images pour le parent, repaire et gadgets corrigés, objectif robot en mission 2, puzzles redécoupés et pièces disposées autour du plateau. Build réussi ; exercices et puzzles vérifiés en navigateur aux formats 1280 × 800 et 1024 × 768.
