@@ -179,6 +179,27 @@ test('les cartes mixtes cachent le nom des images avant correction et gardent le
   assert.ok(feedback.includes('Intrus'));
 });
 
+test('dans le défi des animaux, les images ne révèlent pas leur mot avant la réponse',()=>{
+  const profile={parentDeclarations:{a:'known',m:'known',i:'known',l:'known'},parentSyllableFamilies:{m:true,l:true},notions:{},history:[],sessions:[]};
+  for (const visit of [4,8]) {
+    const item=getZooQuestions(profile,1,visit).find(question=>question.type==='cards');
+    assert.ok(['M03-INIT-E1','M03-INIT-E1B'].includes(item.id));
+    assert.ok(item.cards.every(card=>card.presentation==='image'));
+    assert.equal(item.objective,'READ_INIT.image.phoneme');
+    assert.ok(item.bank.every(candidate=>candidate.target===item.target&&candidate.cards.every(card=>card.presentation==='image')));
+    const before=renderCardChoices({cards:item.cards,imageFor:()=>'<span>image</span>'});
+    assert.ok(!before.includes('class="shown-word"'));
+    const after=renderCardChoices({cards:item.cards,imageFor:()=>'<span>image</span>',reveal:true});
+    assert.equal((after.match(/class="shown-word"/g)||[]).length,item.cards.length);
+    assert.equal(evaluateCardChoices(item,item.cards.filter(card=>card.expected).map(card=>card.id)).correct,true);
+  }
+  const mixed=getZooQuestions(profile,1,1).find(question=>question.type==='cards');
+  assert.ok(mixed.cards.some(card=>card.presentation==='image'));
+  assert.ok(mixed.cards.some(card=>card.presentation==='word'));
+  const later=Array.from({length:20},(_,visit)=>getZooQuestions(profile,3,visit)).flat().find(item=>item.cards?.some(card=>card.presentation==='image_word'));
+  assert.ok(later,'les exercices ciblant les débuts de mots écrits restent disponibles');
+});
+
 test('la planification reporte LAMA et les nouvelles syllabes sans prérequis', () => {
   const profile = {parentDeclarations:{},m03TaughtGraphs:{a:true,m:true,i:true}, notions:{}, history:[]};
   const read = code => ({primaryObjective:'SYL_READ.CV',secondaryNotions:[`syl.${code}.read`],correct:true,validation:'parent'});

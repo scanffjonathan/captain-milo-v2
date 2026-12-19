@@ -1,6 +1,7 @@
 import { M03_PHONEME_ITEMS, M03_INITIAL_HUNTS, M03_INITIAL_WRITTEN_ITEMS, M03_ORAL_TRACE_ITEMS, M03_LABELLED_PREFIX_ITEMS, M03_MIXED_PREFIX_ITEMS, M03_WRITTEN_PREFIX_ITEMS, M03_FALLBACK_PREFIX_ITEMS, M03_TRANSFORMS, M03_SEQUENCE_ITEMS, M03_WORD_BUILD_ITEMS } from './mission-03.mjs';
 import { planMission03, syllableReadiness, syllableWasPracticed, syllableConstructionDifficulty, graphWasTaught, graphMastered } from './readiness.mjs';
 import { prepareInitialCards } from './initial-sound.mjs';
+import { hideInitialImageLabels } from './card-exercises.mjs';
 
 const pick = (items, index = 0) => items[((index % items.length) + items.length) % items.length];
 const card = (word, index, expected, presentation = 'image') => ({ id:`${index}-${word}`, word, presentation, expected:expected.includes(word) });
@@ -76,7 +77,7 @@ export function getZooQuestions(profile, challenge, visit = 0, { previousActivit
   }
   if (challenge === 1) {
     if (lReady && prerequisites && visit % 3 !== 0) {
-      const pool=M03_INITIAL_WRITTEN_ITEMS.filter(item => item.target === (visit % 2 ? 'm' : 'l'));
+      const pool=M03_INITIAL_WRITTEN_ITEMS.filter(item => item.target === (visit % 2 ? 'm' : 'l')).map(hideInitialImageLabels);
       const selected=pick(pool,Math.floor(visit/2));
       return [...graphReviewQuestions(profile,graph,visit),{...selected,type:'cards',bank:pool.filter(item=>support(item)===support(selected)),targetType:'phoneme',targetMode:'written'}];
     }

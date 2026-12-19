@@ -17,6 +17,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 - Puzzle : nombre de pièces égal au nombre de défis, image découpée sans déformation ; les puzzles terminés restent consultables et rejouables.
 - Images : permettre de changer le groupe avant réponse sans enregistrer d'erreur ni changer la compétence visée ; vérifier que la mécanique concernée le prend réellement en charge.
 - Correction des exercices avec images : afficher sous chaque image le mot écrit après validation, pour les missions existantes et futures ; ne pas le dévoiler avant la réponse quand il donne un indice.
+- Dans une recherche d'images par son initial, masquer les mots sous les images jusqu'à la correction. Les images légendées restent possibles lorsque la consigne demande explicitement de lire le début écrit des mots ; distinguer ces deux compétences dans le suivi.
 - Pédagogie cumulative : mission 1 de découverte A/M, mission 2 introduisant I et révisant MA/MI ; ne pas introduire prématurément de sons inconnus.
 - Évaluation : distinguer reconnaissance visuelle, son, assemblage guidé et lecture autonome ; une réussite après modèle ne prouve pas une maîtrise autonome.
 - Bibliothèque des mots lus : alimenter uniquement par une lecture du mot entier réussie sans aide ni modèle, jamais à partir d'une image nommée, d'un préfixe ou d'une construction ; conserver les déclarations parentales séparées des observations.
@@ -33,6 +34,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 
 ## Dernière intervention
 
+- 2026-12-19 — Codex : défi des animaux, légendes masquées avant réponse et révélées en correction ; lecture des débuts de mots distinguée explicitement des recherches d'images. Build, tests et simulations tactiles aux deux formats tablette réussis.
 - 2026-12-19 — Codex : bouton A/a généralisé aux exercices des trois missions, lettres de correction incluses ; consignes inchangées, choix en cours préservés et comparaison volontaire des casses protégée. Build, tests et simulations tactiles aux deux formats tablette réussis.
 - 2026-12-19 — Claude : mission 3, zone de dépôt des constructions agrandie, lettre ou syllabe cible agrandie et centrée au-dessus de la consigne ; police des lettres remplacée par « Lecture Milo » (Andika avec l minuscule à queue, renommée selon la licence OFL) pour toute l'appli, paquet @fontsource retiré. Build et tests réussis ; vérifié en simulation tactile à 1280 × 800 et 1024 × 768 sans défilement.
 - 2026-12-19 — Codex : planification du zoo sans construction simple répétée, transformations distinctes priorisées pour MA/MI déjà travaillées, et accompagnement tenant compte des exercices précédents sans créer de maîtrise. Build, tests et simulations tactiles aux deux formats tablette réussis.
