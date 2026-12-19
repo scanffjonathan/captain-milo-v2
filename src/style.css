@@ -128,3 +128,8 @@
 /* Des cartes de mission espacées régulièrement, quelle que soit leur origine. */
 .mission-list{display:grid;gap:16px}
 .mission-list .mission-zoo{margin-top:0}
+
+.parent-declarations button{aspect-ratio:auto;min-height:48px;background:#dfeafa;color:#244673;border:2px solid #b8cce8}
+.parent-declarations button[aria-pressed="true"]{background:#45c6a9;color:#073d42;border-color:#087d70}
+.parent-declarations button:focus-visible{outline:3px solid #e4a300;outline-offset:2px}
+.parent-declarations.families{margin-bottom:12px}

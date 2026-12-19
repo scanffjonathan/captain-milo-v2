@@ -4,7 +4,7 @@ const ORAL_MODES = new Set(['parent_oral', 'oral_parent']);
 const AUTO_MODES = new Set(['automatic', 'auto', 'auto_oral_prompt']);
 
 export function graphWasTaught(profile, graph) {
-  return profile.parentDeclarations?.[graph] === 'known' || !!profile.m03TaughtGraphs?.[graph] || (profile.knownGraphemes || []).includes(graph) || profile.notions?.[`gp.${graph}.${graph}`]?.status === 'découverte' || ['ENC','DEC'].some(direction=>['acquise','consolidée'].includes(profile.notions?.[`GP_${direction}.gp.${graph}.${graph}`]?.status));
+  return profile.parentDeclarations?.[graph] === 'known' || !!profile.m03TaughtGraphs?.[graph] || (profile.knownGraphemes || []).includes(graph) || ['découverte','acquise','consolidée'].includes(profile.notions?.[`gp.${graph}.${graph}`]?.status) || ['ENC','DEC'].some(direction=>['acquise','consolidée'].includes(profile.notions?.[`GP_${direction}.gp.${graph}.${graph}`]?.status));
 }
 
 export function graphReadiness(profile, graph, direction) {
@@ -20,13 +20,14 @@ export function graphReadiness(profile, graph, direction) {
   const recent = observations.slice(-2);
   if(recent.length===2 && recent.every(entry=>!entry.correct))return false;
   const directional = profile.notions?.[`GP_${direction === 'encode' ? 'ENC' : 'DEC'}.gp.${graph}.${graph}`]?.status;
-  return !!taught && (observations.some(entry=>entry.correct) || ['acquise', 'consolidée'].includes(directional));
+  return !!taught && (profile.parentDeclarations?.[graph] === 'known' || observations.some(entry=>entry.correct) || ['acquise', 'consolidée'].includes(directional));
 }
 
 // La disponibilité après une réussite ne signifie pas une maîtrise durable.
 export function graphMastered(profile, graph, direction) {
   const key = `GP_${direction === 'encode' ? 'ENC' : 'DEC'}.gp.${graph}.${graph}`;
-  return graphReadiness(profile, graph, direction) && ['acquise', 'consolidée'].includes(profile.notions?.[key]?.status);
+  const acquired = status => ['acquise', 'consolidée'].includes(status);
+  return graphReadiness(profile, graph, direction) && (profile.parentDeclarations?.[graph] === 'known' || acquired(profile.notions?.[key]?.status) || acquired(profile.notions?.[`gp.${graph}.${graph}`]?.status));
 }
 
 export function planGraphReview(profile) {
@@ -51,7 +52,7 @@ export function syllableReadiness(profile, code, direction = 'read') {
   });
   const recent=observations.slice(-2);
   if(recent.length===2&&recent.every(entry=>!entry.correct))return false;
-  return ['acquise', 'consolidée'].includes(profile.notions?.[notion]?.status)||observations.some(entry=>entry.correct);
+  return !!profile.parentSyllableFamilies?.[code.toLowerCase()[0]] || ['acquise', 'consolidée'].includes(profile.notions?.[notion]?.status)||observations.some(entry=>entry.correct);
 }
 
 // Aucun mot entier ni syllabe en L n'est proposé quand les prérequis sont

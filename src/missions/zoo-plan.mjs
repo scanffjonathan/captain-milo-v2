@@ -29,6 +29,12 @@ function graphVariant(item, visit, lTaught) {
   const graph = lower ? item.target.toLowerCase() : item.target.toUpperCase();
   return { ...item, id:`${item.id}-v${variant + 1}`, graph, expected:graph, choices };
 }
+function graphReviewQuestions(profile, graph, visit) {
+  const focus=graph.focus, questions=[];
+  if (!graphMastered(profile, focus, 'encode')) questions.push(graphVariant({ ...(focus === 'l' ? autoGraph(focus, 'encode') : reviewGraph(focus)), type:'graph', introduce:graph.reason === 'l_not_ready' ? graph.introduceL : graph.reason === 'prerequisite' && !graphWasTaught(profile,focus) }, visit, graphWasTaught(profile,'l')));
+  if (!graphMastered(profile, focus, 'decode')) questions.push(graphVariant({ ...autoGraph(focus, 'decode'), type:'graph' }, visit, graphWasTaught(profile,'l')));
+  return questions;
+}
 // Viser 50/30/20 lorsque les catégories existent, sans faire passer une seule
 // observation pour une acquisition. Repli souple si une catégorie est vide.
 function cumulativeCode(profile, codes, visit) {
@@ -54,27 +60,26 @@ export function getZooQuestions(profile, challenge, visit = 0) {
   const permitted = canFour ? ['ma','mi','la','li'] : familiar;
   const target = cumulativeCode(profile,permitted,visit);
   if (challenge === 0) {
-    if (graph.reason === 'mastered') {
+    if (prerequisites) {
       const activities = getZooQuestions(profile, 2, visit).filter(item => ['build', 'transform'].includes(item.type));
       return [pick(activities, visit)];
     }
-    const questions = [];
-    if (!graphMastered(profile, focus, 'encode')) questions.push(graphVariant({ ...(focus === 'l' ? autoGraph(focus, 'encode') : reviewGraph(focus)), type:'graph', introduce:graph.reason === 'l_not_ready' ? graph.introduceL : graph.reason === 'prerequisite' && !graphWasTaught(profile,focus) }, visit, graphWasTaught(profile,'l')));
-    if (!graphMastered(profile, focus, 'decode')) questions.push(graphVariant({ ...autoGraph(focus, 'decode'), type:'graph' }, visit, graphWasTaught(profile,'l')));
-    return questions;
+    const sound = focus === 'i' ? 'i' : focus === 'a' ? 'a' : 'm';
+    const pool = M03_INITIAL_HUNTS.filter(item => item.target === sound);
+    return [{...pick(pool,visit),type:'cards',bank:pool,targetType:'phoneme'}];
   }
   if (challenge === 1) {
     if (lReady && prerequisites && visit % 3 !== 0) {
       const pool=M03_INITIAL_WRITTEN_ITEMS.filter(item => item.target === (visit % 2 ? 'm' : 'l'));
       const selected=pick(pool,Math.floor(visit/2));
-      return [{...selected,type:'cards',bank:pool.filter(item=>support(item)===support(selected)),targetType:'phoneme'}];
+      return [...graphReviewQuestions(profile,graph,visit),{...selected,type:'cards',bank:pool.filter(item=>support(item)===support(selected)),targetType:'phoneme'}];
     }
     const sound = lReady ? 'l' : focus === 'i' ? 'i' : focus === 'a' ? 'a' : 'm';
     const items = M03_INITIAL_HUNTS.filter(item => item.target === sound);
-    return [{ ...pick(items,visit), type:'cards', bank:items, targetType:'phoneme' }];
+    return [...graphReviewQuestions(profile,graph,visit),{ ...pick(items,visit), type:'cards', bank:items, targetType:'phoneme' }];
   }
   if (challenge === 2) {
-    if (!prerequisites) return [{...getZooQuestions(profile,0,visit)[0],practiceOnly:true}];
+    if (!prerequisites) return [{...graphReviewQuestions(profile,graph,visit)[0],practiceOnly:true}];
     const first = pick(familiar,Math.floor(visit/2)).toUpperCase();
     const buildTarget = canFour && visit % 2 ? pick(['LA','LI'],Math.floor(visit/2)) : first;
     const transform = canFour ? M03_TRANSFORMS.find(item=>item.id===(first==='MA'?'M03-TRF1':'M03-TRF8')) : {id:'M03-TRF1',from:'MA',target:'MI',objective:'SYL_MAN.replace_vowel'};
@@ -91,7 +96,7 @@ export function getZooQuestions(profile, challenge, visit = 0) {
   }
   if (challenge === 3) {
     if (!prerequisites) {const pool=M03_INITIAL_HUNTS.filter(item => item.target === focus);return [{ ...pick(pool,visit), type:'cards', bank:pool, targetType:'phoneme', practiceOnly:true }];}
-    const earlier=getZooQuestions(profile,1,visit)[0];
+    const earlier=getZooQuestions(profile,1,visit).find(item=>item.type==='cards');
     if(canFour && visit%5===1 && earlier.cards?.some(card=>card.presentation==='word')) {
       const words={ma:['maman','magie'],mi:['micro','mitaine'],la:['lama','lapin'],li:['limace','lit']};
       const word=pick(words[target],Math.floor(visit/5));
@@ -117,7 +122,7 @@ export function getZooQuestions(profile, challenge, visit = 0) {
     return [{...pick(oral,Math.floor(visit/2)),bank:oral}];
   }
   if (challenge === 4) {
-    if (!prerequisites) return [{...getZooQuestions(profile,0,visit)[0],practiceOnly:true}];
+    if (!prerequisites) return [{...graphReviewQuestions(profile,graph,visit)[0],practiceOnly:true}];
     if (plan.allowDoubleSequence && visit % 2) return [{ ...pick(M03_SEQUENCE_ITEMS,Math.floor(visit/2)), type:'choice', spoken:true }];
     const code = (canFour ? (pick(familiar,Math.floor(visit/2))==='ma'?'la':'li') : pick(permitted,visit)).toUpperCase();
     return [{id:`M03-CODE-${code}`,type:'choice',mechanic:'spoken_syllable_choice',objective:'SYL_ENC.CV',target:code,expected:code,choices:canFour?['MA','MI','LA','LI','A','I']:['MA','MI','A','I','M'],secondary:[`syl.${code.toLowerCase()}.encode`],spoken:true}];
