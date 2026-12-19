@@ -70,6 +70,8 @@ Chaque mission peut utiliser l’écran narratif partagé : ajouter son titre, s
 4. Ajouter les illustrations isolées dans `public/` et référencer leur `asset_id`, plutôt que d'inventer des mots ou des réponses.
 5. Vérifier les prérequis, la correction post-réponse, la persistance et la variante sans prérequis.
 
+Chaque écran d'exercice doit proposer A/a, y compris lorsque les mots n'apparaissent qu'en correction. Le bouton change uniquement les lettres, syllabes et mots de l'activité et de sa correction ; il ne change ni les consignes ni les données de réponse, et ne doit pas effacer une sélection. Une activité qui compare volontairement les majuscules et les minuscules doit masquer ce bouton et neutraliser tout choix précédent ; les variantes futures du zoo peuvent déclarer `caseSensitive: true`.
+
 Pour alimenter la bibliothèque, enregistrer avec `record` une preuve explicite `readingEvidence: { kind, word }` uniquement lorsque la lecture du mot entier est évaluée : `kind` vaut `oral`, `word_choice` ou `word_to_image`. Fournir `nearModel: false` pour une réponse autonome, `target` et une validation parentale pour l'oral, ou les champs `expected` et `response` correspondant au mot pour un choix. Le cas `word_to_image` exige également le mot écrit dans `target`. Le filtre commun dans `src/reading-library.mjs` exclut les réponses erronées, aidées ou non interprétables.
 
 ## Contrat obligatoire — puzzle et tablette

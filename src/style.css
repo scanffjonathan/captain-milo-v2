@@ -155,3 +155,7 @@
 .zoo-shell .zoo-build{grid-template-columns:auto minmax(0,1fr);gap:18px}.zoo-shell .zoo-build .generator{padding:14px 18px!important;border-radius:28px}.zoo-shell .zoo-build .zoo-slots{gap:12px}.zoo-shell .zoo-build .zoo-slots .slot{width:92px!important;height:104px!important;font-size:2.6rem!important;border-width:4px}
 .zoo-target-row{flex-direction:column;gap:6px}.zoo-shell .zoo-initial-target{font-size:3.4rem!important;min-width:96px;padding:6px 22px 10px;border-radius:18px;box-shadow:0 5px 0 #bd7917}
 @media(max-width:1100px){.zoo-shell .zoo-build{gap:12px}.zoo-shell .zoo-build .zoo-slots .slot{width:80px!important;height:92px!important;font-size:2.3rem!important}.zoo-shell .zoo-initial-target{font-size:3rem!important}}
+
+/* Les mots de correction suivent la casse, sans modifier les consignes. */
+.case-upper :is(.picture-answer-word,.feedback-message b){text-transform:uppercase}
+.case-lower :is(.picture-answer-word,.feedback-message b){text-transform:lowercase}
