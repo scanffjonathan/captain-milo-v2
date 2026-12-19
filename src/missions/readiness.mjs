@@ -23,12 +23,20 @@ export function graphReadiness(profile, graph, direction) {
   return !!taught && (observations.some(entry=>entry.correct) || ['acquise', 'consolidée'].includes(directional));
 }
 
+// La disponibilité après une réussite ne signifie pas une maîtrise durable.
+export function graphMastered(profile, graph, direction) {
+  const key = `GP_${direction === 'encode' ? 'ENC' : 'DEC'}.gp.${graph}.${graph}`;
+  return graphReadiness(profile, graph, direction) && ['acquise', 'consolidée'].includes(profile.notions?.[key]?.status);
+}
+
 export function planGraphReview(profile) {
   const missing = ['a', 'm', 'i'].find(graph => !graphReadiness(profile, graph, 'encode') || !graphReadiness(profile, graph, 'decode'));
   if (missing) return { focus: missing, introduceL: false, reason: 'prerequisite' };
   const lReady = graphReadiness(profile, 'l', 'encode') && graphReadiness(profile, 'l', 'decode');
   const lTaught = graphWasTaught(profile, 'l');
-  return { focus: 'l', introduceL: !lTaught, lReady, reason: lReady ? 'review' : 'l_not_ready' };
+  if (!lReady) return { focus: 'l', introduceL: !lTaught, lReady, reason: 'l_not_ready' };
+  const review = ['l', 'a', 'm', 'i'].find(graph => ['encode', 'decode'].some(direction => !graphMastered(profile, graph, direction)));
+  return { focus: review || 'l', introduceL: false, lReady, reason: review ? 'review' : 'mastered' };
 }
 
 export function syllableReadiness(profile, code, direction = 'read') {

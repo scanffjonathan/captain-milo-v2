@@ -124,3 +124,7 @@
 .zoo-shell .zoo-card .shown-word{font-size:.88rem}.zoo-shell .card-word-only .shown-word{display:grid;place-items:center;min-height:75px;font-size:1.04rem;line-height:1.2}.zoo-goal{border-radius:16px;box-shadow:0 3px 4px #00154280}@media(max-width:1100px){.zoo-shell .zoo-card{min-height:108px!important}.zoo-shell .zoo-art{width:80px;height:72px}.zoo-shell .zoo-emoji{height:72px}}
 .zoo-card .card-correction{display:block;font:800 .68rem/1.1 Nunito,sans-serif;color:#7a2c39;margin-top:2px}
 .zoo-single-picture{display:inline-block;background:#fff;color:#17356e;border-radius:16px;padding:5px 12px;box-shadow:0 5px 0 #adc5e4}.zoo-single-picture .shown-word{font-size:.9rem;line-height:1.15}
+
+/* Des cartes de mission espacées régulièrement, quelle que soit leur origine. */
+.mission-list{display:grid;gap:16px}
+.mission-list .mission-zoo{margin-top:0}

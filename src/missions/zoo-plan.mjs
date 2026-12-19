@@ -1,16 +1,33 @@
 import { M03_PHONEME_ITEMS, M03_INITIAL_HUNTS, M03_INITIAL_WRITTEN_ITEMS, M03_ORAL_TRACE_ITEMS, M03_LABELLED_PREFIX_ITEMS, M03_MIXED_PREFIX_ITEMS, M03_WRITTEN_PREFIX_ITEMS, M03_FALLBACK_PREFIX_ITEMS, M03_TRANSFORMS, M03_SEQUENCE_ITEMS, M03_WORD_BUILD_ITEMS } from './mission-03.mjs';
-import { planMission03, syllableReadiness, graphWasTaught } from './readiness.mjs';
+import { planMission03, syllableReadiness, graphWasTaught, graphMastered } from './readiness.mjs';
 
 const pick = (items, index = 0) => items[((index % items.length) + items.length) % items.length];
 const card = (word, index, expected, presentation = 'image') => ({ id:`${index}-${word}`, word, presentation, expected:expected.includes(word) });
 const autoGraph = (graph, direction) => M03_PHONEME_ITEMS.find(item => item.target === graph && item.direction === direction);
 const support = item => [...new Set(item.cards.map(card => card.presentation))].sort().join('+');
 const reviewGraph = graph => ({ ...autoGraph(graph, 'encode'), id:`M03-REV-${graph.toUpperCase()}`, choices:graph === 'm' ? ['i','a','m','n','o'] : graph === 'i' ? ['M','A','I','N','O'] : ['m','i','a','n','o'], type:'graph' });
-function reviewGraphFocus(profile, visit) {
-  const due=['a','m','i'].flatMap(graph=>['ENC','DEC'].map(direction=>({graph,date:profile.notions?.[`GP_${direction}.gp.${graph}.${graph}`]?.nextReview}))).filter(item=>item.date&&Date.parse(item.date)<=Date.now()).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
-  if(due.length)return due[0].graph;
-  const counts = ['a','m','i'].map(graph=>({graph,count:(profile.history||[]).filter(entry=>entry.primaryObjective?.includes(`gp.${graph}.${graph}`)).length}));
-  const least=Math.min(...counts.map(item=>item.count));return pick(counts.filter(item=>item.count===least),visit).graph;
+// Trois présentations distinctes permettent au suivi de reconnaître une
+// acquisition répétée, y compris lorsque la mission est rejouée.
+function graphVariant(item, visit, lTaught) {
+  const variant = ((visit % 3) + 3) % 3;
+  if (item.direction === 'decode') {
+    const upper = item.target.toUpperCase(), lower = item.target.toLowerCase();
+    return { ...item, id:`${item.id}-v${variant + 1}`, graph:[upper, lower, `${upper} ${lower}`][variant] };
+  }
+  const familiarSets = [
+    ['A','M','I','N','O'], ['A','M','I','L','O'], ['A','M','I','L','N'],
+  ];
+  const prerequisiteSets = [
+    ['A','M','I','N','O'], ['A','M','I','N','T'], ['A','M','I','O','T'],
+  ];
+  const options = (lTaught || item.target === 'l' ? familiarSets : prerequisiteSets)[variant].filter(value => value !== item.target.toUpperCase());
+  const values = [item.target.toUpperCase(), ...options].slice(0, 5);
+  const lower = variant === 1;
+  // Ne jamais juxtaposer un l minuscule à i ou I.
+  const safe = lower && values.includes('L') && values.includes('I') ? values.map(value => value === 'L' && item.target !== 'l' ? 'N' : value === 'I' && item.target === 'l' ? 'N' : value) : values;
+  const choices = safe.map(value => lower ? value.toLowerCase() : value);
+  const graph = lower ? item.target.toLowerCase() : item.target.toUpperCase();
+  return { ...item, id:`${item.id}-v${variant + 1}`, graph, expected:graph, choices };
 }
 // Viser 50/30/20 lorsque les catégories existent, sans faire passer une seule
 // observation pour une acquisition. Repli souple si une catégorie est vide.
@@ -36,11 +53,16 @@ export function getZooQuestions(profile, challenge, visit = 0) {
   const canFour = lReady && familiar.every(code => plan.readyCodes.includes(code));
   const permitted = canFour ? ['ma','mi','la','li'] : familiar;
   const target = cumulativeCode(profile,permitted,visit);
-  const oralFocus=graph.reason==='review'?reviewGraphFocus(profile,visit):focus;
-  if (challenge === 0) return [
-    { ...(focus === 'l' ? autoGraph(focus, 'encode') : reviewGraph(focus)), type:'graph', introduce:graph.reason === 'l_not_ready' ? graph.introduceL : graph.reason === 'prerequisite' && !graphWasTaught(profile,focus) },
-    { ...autoGraph(oralFocus, 'decode'), type:'graph' },
-  ];
+  if (challenge === 0) {
+    if (graph.reason === 'mastered') {
+      const activities = getZooQuestions(profile, 2, visit).filter(item => ['build', 'transform'].includes(item.type));
+      return [pick(activities, visit)];
+    }
+    const questions = [];
+    if (!graphMastered(profile, focus, 'encode')) questions.push(graphVariant({ ...(focus === 'l' ? autoGraph(focus, 'encode') : reviewGraph(focus)), type:'graph', introduce:graph.reason === 'l_not_ready' ? graph.introduceL : graph.reason === 'prerequisite' && !graphWasTaught(profile,focus) }, visit, graphWasTaught(profile,'l')));
+    if (!graphMastered(profile, focus, 'decode')) questions.push(graphVariant({ ...autoGraph(focus, 'decode'), type:'graph' }, visit, graphWasTaught(profile,'l')));
+    return questions;
+  }
   if (challenge === 1) {
     if (lReady && prerequisites && visit % 3 !== 0) {
       const pool=M03_INITIAL_WRITTEN_ITEMS.filter(item => item.target === (visit % 2 ? 'm' : 'l'));
@@ -52,7 +74,7 @@ export function getZooQuestions(profile, challenge, visit = 0) {
     return [{ ...pick(items,visit), type:'cards', bank:items, targetType:'phoneme' }];
   }
   if (challenge === 2) {
-    if (!prerequisites) return [{...reviewGraph(focus),practiceOnly:true}];
+    if (!prerequisites) return [{...getZooQuestions(profile,0,visit)[0],practiceOnly:true}];
     const first = pick(familiar,Math.floor(visit/2)).toUpperCase();
     const buildTarget = canFour && visit % 2 ? pick(['LA','LI'],Math.floor(visit/2)) : first;
     const transform = canFour ? M03_TRANSFORMS.find(item=>item.id===(first==='MA'?'M03-TRF1':'M03-TRF8')) : {id:'M03-TRF1',from:'MA',target:'MI',objective:'SYL_MAN.replace_vowel'};
@@ -95,7 +117,7 @@ export function getZooQuestions(profile, challenge, visit = 0) {
     return [{...pick(oral,Math.floor(visit/2)),bank:oral}];
   }
   if (challenge === 4) {
-    if (!prerequisites) return [{...reviewGraph(focus),practiceOnly:true}];
+    if (!prerequisites) return [{...getZooQuestions(profile,0,visit)[0],practiceOnly:true}];
     if (plan.allowDoubleSequence && visit % 2) return [{ ...pick(M03_SEQUENCE_ITEMS,Math.floor(visit/2)), type:'choice', spoken:true }];
     const code = (canFour ? (pick(familiar,Math.floor(visit/2))==='ma'?'la':'li') : pick(permitted,visit)).toUpperCase();
     return [{id:`M03-CODE-${code}`,type:'choice',mechanic:'spoken_syllable_choice',objective:'SYL_ENC.CV',target:code,expected:code,choices:canFour?['MA','MI','LA','LI','A','I']:['MA','MI','A','I','M'],secondary:[`syl.${code.toLowerCase()}.encode`],spoken:true}];

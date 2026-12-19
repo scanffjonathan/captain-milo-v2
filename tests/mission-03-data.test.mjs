@@ -87,6 +87,43 @@ test('une erreur isolée conserve la disponibilité, deux erreurs autonomes déc
   assert.equal(graphReadiness(profile,'a','encode'),true);
 });
 
+test('le premier défi remplace les questions de sons acquis et révise les sons fragiles', () => {
+  const profile={parentDeclarations:{},notions:{},history:[],sessions:[]};
+  for (const graph of ['a','m','i','l']) for (const direction of ['ENC','DEC']) {
+    profile.notions[`GP_${direction}.gp.${graph}.${graph}`]={status:'acquise'};
+  }
+  for (const code of ['ma','mi','la','li']) profile.notions[`syl.${code}.read`]={status:'acquise'};
+  for (let visit=0;visit<6;visit++) assert.ok(['build','transform'].includes(getZooQuestions(profile,0,visit)[0].type));
+  profile.notions['GP_ENC.gp.i.i'].status='acquisition';
+  let questions=getZooQuestions(profile,0,0);
+  assert.equal(questions.length,1);
+  assert.equal(questions[0].target,'i');
+  assert.equal(questions[0].direction,'encode');
+  profile.notions['GP_ENC.gp.i.i'].status='acquise';
+  profile.history.push(...[false,false].map(correct=>({primaryObjective:'GP_ENC.gp.m.m',validation:'automatic',correct})));
+  questions=getZooQuestions(profile,0,0);
+  assert.equal(questions[0].target,'m');
+  assert.equal(questions[0].direction,'encode');
+  profile.history=[];
+  profile.notions['GP_DEC.gp.a.a'].status='acquisition';
+  for (const step of [2,4]) assert.equal(getZooQuestions(profile,step,0)[0].direction,'decode');
+});
+
+test('les révisions offrent des présentations distinctes et une réponse cohérente', () => {
+  const profile={parentDeclarations:{a:'known',m:'known',i:'known',l:'known'},notions:{},history:[],sessions:[]};
+  for (const graph of ['a','m','i','l']) for (const validation of ['automatic','parent']) profile.history.push({primaryObjective:`gp.${graph}.${graph}`,correct:true,validation});
+  const variants=Array.from({length:3},(_,visit)=>getZooQuestions(profile,0,visit));
+  assert.equal(new Set(variants.map(items=>items[0].id)).size,3);
+  assert.equal(new Set(variants.map(items=>items[1].graph)).size,3);
+  for (const [question] of variants) {
+    assert.equal(new Set(question.choices).size,question.choices.length);
+    assert.ok(question.choices.includes(question.expected));
+    assert.ok(!(question.choices.includes('l') && question.choices.some(value=>value.toLowerCase()==='i')));
+  }
+  const beginner={parentDeclarations:{},notions:{},history:[],sessions:[]};
+  for (let visit=0;visit<3;visit++) assert.ok(!getZooQuestions(beginner,0,visit)[0].choices.some(value=>value.toLowerCase()==='l'));
+});
+
 test('une ancienne observation sans enseignement confirmé ne devient pas un prérequis', () => {
   const profile={parentDeclarations:{a:'unknown'},notions:{'gp.a.a':{status:'acquisition'}},history:[{primaryObjective:'gp.a.a',validation:'automatic',correct:true}]};
   assert.equal(graphReadiness(profile,'a','encode'),false);
