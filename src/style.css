@@ -138,3 +138,9 @@
 .reading-library p{color:#526a8e;line-height:1.45}
 .reading-word-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0 0}
 .reading-word-list li{font-family:Andika,sans-serif;background:#e8f7f3;color:#144d56;border-radius:12px;padding:8px 14px;font-weight:700}
+
+.syllable-observed{margin-top:20px;background:#fff;border-radius:20px;padding:22px;box-shadow:0 4px 16px #0d316112}
+.syllable-observed p{color:#526a8e;line-height:1.45}
+.syllable-observed-list{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.syllable-observed-list li{display:flex;align-items:center;gap:12px;background:#eef5fd;border-radius:12px;padding:10px 12px;color:#294c74}
+.syllable-observed-list b{font:700 1.15rem Andika,sans-serif;color:#12366d}.syllable-observed-list span{font-size:.85rem;line-height:1.4}

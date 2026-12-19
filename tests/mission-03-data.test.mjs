@@ -103,6 +103,13 @@ test('les déclarations parentales adaptent les exercices sans créer de preuve 
   assert.equal(getZooQuestions(profile,1,0)[0].target,'i');
 });
 
+test('la lecture M02 suivant le modèle apparaît comme entraînement et pas comme lecture autonome', () => {
+  const profile={parentDeclarations:{},notions:{},history:[{missionId:'mission.02.robots',miniGame:'m2read',primaryObjective:'SYL_READ.CV',secondaryNotions:['syl.mi.read'],correct:true,validation:'parent',nearModel:false}]};
+  assert.equal(syllableReadiness(profile,'mi','read'),false);
+  profile.history.push({missionId:'mission.03.zoo',miniGame:'oral_reading',primaryObjective:'SYL_READ.CV',secondaryNotions:['syl.mi.read'],correct:true,validation:'parent',nearModel:false});
+  assert.equal(syllableReadiness(profile,'mi','read'),true);
+});
+
 test('un acquis des missions précédentes reste utilisable sans inventer une direction non observée', () => {
   const profile={parentDeclarations:{},notions:{'gp.i.i':{status:'acquise'}},history:[{primaryObjective:'gp.i.i',validation:'automatic',correct:true}]};
   assert.equal(graphReadiness(profile,'i','encode'),true);

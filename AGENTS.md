@@ -20,6 +20,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 - Pédagogie cumulative : mission 1 de découverte A/M, mission 2 introduisant I et révisant MA/MI ; ne pas introduire prématurément de sons inconnus.
 - Évaluation : distinguer reconnaissance visuelle, son, assemblage guidé et lecture autonome ; une réussite après modèle ne prouve pas une maîtrise autonome.
 - Bibliothèque des mots lus : alimenter uniquement par une lecture du mot entier réussie sans aide ni modèle, jamais à partir d'une image nommée, d'un préfixe ou d'une construction ; conserver les déclarations parentales séparées des observations.
+- Syllabes réussies : distinguer lecture, construction et autres activités, et signaler les essais avec modèle ; ne pas cocher une famille entière à partir d'une réussite isolée.
 - Validation : empêcher la validation d'une sélection vide et d'une réponse préremplie inchangée ; une sélection retirée entièrement ne peut pas être validée.
 - Construction MA → MI (mission 2) : si MA est raté, l'erreur est signalée et un second essai non compté est proposé avant la transformation en MI ; le défi reste raté même si MI est réussi.
 - Écarté : imposer une mission parfaite en une seule fois pour obtenir le gadget, car les réussites se cumulent entre tentatives.
@@ -30,6 +31,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 
 ## Dernière intervention
 
+- 2026-12-19 — Codex : suivi automatique des syllabes réussies dans l'espace parent, distinct des familles déclarées et précisant les activités et l'aide ; lecture M02 après modèle exclue des preuves autonomes M03. Build, tests et simulations tactiles aux deux formats tablette réussis.
 - 2026-12-19 — Codex : bibliothèque parentale des mots lus, reconstruite à partir des réponses autonomes exploitables et extensible aux futurs exercices de lecture. Build et tests réussis ; lecture, ancien historique et persistance vérifiés en simulation tactile aux deux formats tablette.
 - 2026-12-19 — Codex : premier défi du zoo plus élaboré, déclarations parentales de sons de lettres et de familles de syllabes persistantes et prises en compte sans créer de preuves observées ; I de la mission 2 visible dans le suivi. Build, tests unitaires et simulations tactiles aux deux formats tablette réussis.
 - 2026-12-19 — Codex : cartes des missions espacées, petit personnage retiré de l'accueil et premier défi du zoo adapté à la maîtrise séparée des correspondances lettre-son. Build, tests unitaires et simulations tactiles à 1280 × 800 et 1024 × 768 réussis.

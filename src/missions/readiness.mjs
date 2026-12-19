@@ -45,6 +45,9 @@ export function syllableReadiness(profile, code, direction = 'read') {
   const notion = `syl.${code.toLowerCase()}.${direction}`;
   const observations=(profile.history || []).filter(entry => {
     if (entry.help || entry.nearModel || entry.interpretable === false) return false;
+    // En M02, la lecture de MI suit toujours sa construction et son modèle
+    // dans la même session, même si les anciennes traces ne l'indiquent pas.
+    if (entry.missionId === 'mission.02.robots' && entry.miniGame === 'm2read') return false;
     const oral = entry.validation === 'parent' || ORAL_MODES.has(entry.mode);
     const matchesNotion = entry.primaryObjective === notion || (entry.secondaryNotions || []).includes(notion);
     const matchingObjective = direction === 'read' ? entry.primaryObjective?.startsWith('SYL_READ') : entry.primaryObjective?.startsWith('SYL_ENC');
