@@ -19,6 +19,14 @@ npm run build
 
 Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fermer ou actualiser la page ne les efface pas. Le bouton de réinitialisation de l'espace parent permet de repartir d'un profil de test vierge.
 
+## Documents pédagogiques
+
+Les documents de référence fournis par le créateur sont conservés dans `docs/pedagogie/` : les règles permanentes (version interne 1.1), le cahier des charges pédagogique v2 et le référentiel pédagogique v2. Les consulter avec la fiche de mission avant chaque conception ou modification ; toute nouvelle décision pédagogique durable est à reporter dans les règles permanentes. Les fiches et documents pédagogiques décrivent aussi des objectifs futurs : leur présence ne signifie pas que tout est déjà implémenté.
+
+Les documents citent une fiche de mission 3 v1.2, qui n'a pas encore été fournie au dépôt ; la demander pour les travaux qui en dépendent.
+
+La bibliothèque existante suit actuellement les mots lus sans aide et exclut la construction. Les nouveaux documents proposent une liste plus large incluant les mots construits et certaines réussites après nouvel essai ; cette différence avec la demande initiale doit être clarifiée avant toute modification du comportement.
+
 ## Ce qui est livré
 
 - Mission 01 conservée telle quelle.

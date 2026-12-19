@@ -8,6 +8,12 @@ Alternance stricte : un seul assistant à la fois. Toujours partir de `main` à 
 
 Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demande explicite ; signaler toute contradiction ou vérification non effectuée. Préserver les données de `localStorage` ; prévoir une migration si leur structure change. Attention aux règles CSS successives qui se surchargent et aux chemins distincts des deux missions dans `src/main.js`.
 
+## Documents pédagogiques de référence
+
+Avant toute conception ou modification d'une mission, consulter les trois documents de `docs/pedagogie/` : les règles permanentes (version interne 1.1), le référentiel pédagogique v2 et le cahier des charges pédagogique v2, ainsi que la fiche de la mission concernée. Appliquer les règles pédagogiques permanentes les plus récentes, en tenant compte des demandes explicites du créateur ; signaler les contradictions ou données manquantes. Toute nouvelle décision pédagogique permanente doit être intégrée aux règles permanentes, avec version et date. Ces documents ne demandent pas, à eux seuls, de modifier rétroactivement les missions 1 et 2 ni de refondre le code existant.
+
+Point à clarifier avec le créateur avant modification : la bibliothèque actuellement demandée et implémentée contient les mots lus sans aide, et exclut la construction ; les documents v2/v1.1 proposent une liste plus large incluant aussi les mots construits et certains nouveaux essais. Ne pas traiter ces deux règles comme équivalentes.
+
 ## Décisions
 
 - Tablette en paysage : exercices, réponses et action principale visibles sans défilement, Milo dégagé ; tester 1280 × 800 et 1024 × 768 pour les changements concernés.
@@ -46,6 +52,7 @@ Ces règles priment sur les anciennes fiches pédagogiques, y compris pour chaqu
 
 ## Dernière intervention
 
+- 2026-12-19 — Codex : ajout des trois documents pédagogiques fournis et de leur index ; divergence sur la bibliothèque des mots signalée, sans modifier l'application. Documentation seule ; pas de test tablette nécessaire.
 - 2026-12-19 — Codex : guides relus et précisés à partir du fonctionnement réel ; suppression d'une contradiction sur les exercices exclusivement oraux, documentation de l'adaptation et de ses limites. Documentation seule ; pas de test tablette nécessaire.
 - 2026-12-19 — Codex : cadrage prioritaire de lecture dès la mission 3, suppression des replis exclusivement oraux et adaptation des activités. Build et 37 tests réussis ; test tablette non effectué, navigateur inaccessible au serveur local.
 - 2026-12-19 — Codex : mission 3, début et troisième défi différenciés par leur mécanique, une seule transformation par partie ; le défi des animaux utilise toujours des images sans légende avant correction. Build, tests et parties complètes simulées sur tablette aux deux formats réussis.

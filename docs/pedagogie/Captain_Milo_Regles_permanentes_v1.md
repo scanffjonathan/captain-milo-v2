@@ -1,0 +1,177 @@
+# Captain Milo — Règles permanentes de conception pédagogique
+
+Version 1.1 — 19 décembre 2026  
+Document de référence commun à ChatGPT (conception pédagogique) et Codex (implémentation). À conserver dans les sources du projet « appli lecture » et dans la documentation du dépôt de l'application.
+
+## 0. Statut et priorité des documents
+
+Ce document consolide les décisions prises après le cahier des charges et les missions 1 à 3, notamment les retours du parent après essai. La v1.1 précise la bibliothèque simple de mots réussis et la priorité du bouton A/a. Le nom du fichier reste stable pour les sources du projet.
+
+Ces documents forment un ensemble : le cahier des charges V2 décrit le moteur et ses exigences fonctionnelles ; le référentiel V2 fixe le code, les prérequis et le suivi ; les règles permanentes (fichier de nom stable `Captain_Milo_Regles_permanentes_v1.md`, version interne 1.1 ou ultérieure) fixent les règles de conception les plus récentes ; les fiches de mission donnent les activités et banques concrètes. En cas de contradiction pédagogique, les règles permanentes les plus récentes puis les consignes explicites de la nouvelle mission priment, sans recalculer arbitrairement les seuils validés ni réécrire les anciennes missions. M01 v1.0 et M02 v1.1 sont des références historiques : ne pas appliquer rétroactivement leurs variantes devenues interdites à M03 ou aux suivantes. M03 v1.2 remplace les versions précédentes de sa fiche. Les décisions déjà implémentées restent en place, sauf correction ciblée demandée par le créateur.
+
+Les règles s'appliquent aux futures missions et aux corrections demandées de M03. **Ne pas réécrire les missions 1 et 2 sans demande explicite.** Une nouvelle règle ne constitue pas un ordre automatique de modifier le code des missions déjà livrées. Demander au créateur avant toute modification rétrospective non sollicitée.
+
+À chaque future décision de conception durable, mettre à jour ce document (version et date), plutôt que de laisser la décision uniquement dans une conversation. Les fiches de mission ne doivent pas contredire ses règles. Distinguer une règle permanente d'une suggestion propre à une mission.
+
+## 1. Objectif et profil
+
+L'objectif est **d'apprendre à lire en français**, jusqu'à la lecture autonome et la compréhension de phrases et de petits textes, à un enfant initialement âgé de cinq ans. Il connaît les lettres majuscules et minuscules script. Le profil de ses sons, syllabes et mots connus évolue avec son usage réel de l'application. Ne jamais supposer que la réussite d'une mission prouve la maîtrise de toutes ses notions.
+
+L'enfant joue avec un parent, qui lit les consignes lorsque nécessaire et introduit les nouvelles correspondances en direct. Aucun dispositif sonore, synthèse vocale ou reconnaissance vocale n'est requis. Durée indicative d'une session : dix minutes environ, sans obligation de finir une mission ou de jouer vite. Une mission peut s'étaler sur plusieurs sessions.
+
+L'écrit est au centre du parcours. Les exercices de préparation à la lecture qui étaient utiles au démarrage ne sont plus des objectifs de routine. L'enfant doit progressivement lire pour agir dans le jeu, et non simplement effectuer des exercices en échange d'une récompense.
+
+## 2. Contrat de conception et répartition des rôles
+
+- ChatGPT fournit les notions, l'ordre pédagogique, les scénarios, les mécaniques des défis, leur déroulement, les consignes exactes, les banques de contenus, les réponses, les distracteurs, les critères de validation, les prérequis, les règles de sélection et les variantes autorisées.
+- Codex implémente et réutilise les composants, les données, le moteur adaptatif, les sauvegardes et le suivi. Il doit signaler toute contradiction ou donnée manquante plutôt que d'inventer une variante pédagogique.
+- Le créateur et Codex choisissent ensemble les modalités de gratification, de puzzle, d'animation, de transition, de progression ludique et d'identité visuelle. ChatGPT peut proposer des idées narratives et des conséquences possibles, mais ne fixe pas arbitrairement les règles de récompense.
+- Un mini-jeu est une mécanique réutilisable ; une mission est une aventure ; un défi est une instance de mini-jeu dans une mission ; un item est une question ou manipulation ; une notion est le contenu pédagogique ; le niveau de maîtrise dépend de l'historique individuel. Ne pas confondre ces éléments.
+- Les défis d'une mission sont des ensembles d'items, pas nécessairement des écrans uniques. Réutiliser les mécanismes techniques tout en renouvelant les contenus et la difficulté.
+
+## 3. Exercices autorisés, prioritaires et à exclure
+
+**Règle de contrôle :** quel élément écrit l'enfant doit-il traiter pour réussir ? Quelle action réalise-t-il ? La présence décorative d'un mot dans l'écran ou la correction ne suffit pas. La lecture doit être nécessaire ou l'enfant doit réaliser une manipulation explicite du code écrit (encodage).
+
+### 3.1 Priorités
+
+1. Déchiffrer des syllabes et des mots écrits ; combiner des sons connus dans des assemblages nouveaux.
+2. Transformer des syllabes en changeant une consonne ou une voyelle ; comparer des combinaisons proches (MA/MI/LA/LI, puis MO/LO, etc. si enseignées).
+3. Rechercher un mot entendu parmi plusieurs mots écrits, sans image permettant d'éviter l'écrit.
+4. Associer un mot écrit à une image ou à une action, sans que le parent prononce le mot à lire.
+5. Sélectionner des mots écrits selon leur début sonore, lorsque celui-ci est régulièrement déchiffrable.
+6. Assembler des lettres ou syllabes pour construire un mot réel.
+7. Lire des groupes de mots, des phrases puis des consignes et petits textes, avec vérification de la compréhension.
+8. Associer une lettre/syllabe affichée à des images ou à des mots ; le parent ne prononce pas la cible écrite lorsqu'on veut évaluer son décodage.
+9. Associer brièvement phonème et graphème isolés pour introduire une correspondance nouvelle ou traiter une difficulté avérée.
+
+### 3.2 Interdictions du parcours standard (y compris les replis adaptatifs)
+
+- Chasse purement visuelle aux lettres, « Touche les M et les m », ou appariement de casse isolé.
+- Recherche de sons ou syllabes uniquement à partir d'une consigne orale et de cartes imagées, sans support écrit à interpréter ou à manipuler.
+- Fusion ou segmentation uniquement orale transformée en écran d'exercice, notamment écran neutre avec seulement « Correct / À revoir / Pas interprétable ».
+- Comptage simple des syllabes déjà maîtrisé.
+- QCM son→lettre isolée systématique pour les sons acquis.
+- Réapparition répétée d'une question élémentaire à l'identique malgré des réussites.
+- Copie d'un modèle écrit créditée comme lecture autonome ; solution visible ou prononcée avant l'évaluation.
+
+Le parent peut toujours expliquer un son ou faire une brève démonstration orale en direct ; il ne s'agit pas d'un défi obligatoire ni d'une preuve de lecture. En cas de difficulté, choisir un exercice écrit plus accessible (moins de choix, combinaisons familières, construction guidée) plutôt que revenir automatiquement à un exercice exclusivement oral. Prévoir explicitement dans chaque fiche les replis permis et leurs conditions. Si aucun item admissible ne subsiste, reporter l'objectif et choisir une révision écrite validée ; ne pas improviser.
+
+### 3.3 Place des images et de l'écriture
+
+L'écrit doit être impliqué dans tous les exercices standards d'apprentissage du code ; objectif indicatif antérieur d'au moins 80 % des exercices mobilisant réellement l'écrit, à dépasser dès que possible plutôt que d'utiliser le reste comme quota oral obligatoire. Les images restent utiles à la compréhension et au soutien initial.
+
+Progression des supports à adapter à la notion et à l'enfant :
+- Cible écrite à déchiffrer, puis sélection d'images (pas de prononciation de la cible par le parent).
+- Images avec leur mot imprimé : entraînement de liaison image–écrit. Ne pas supposer que l'enfant a lu le mot parce qu'il reconnaît l'image.
+- Cartes indépendantes mélangées, certaines avec une image seule, d'autres avec un mot seul ; le parent peut nommer les images seules, pas les mots écrits.
+- Mots écrits seuls : le parent donne la syllabe/le son ou le mot oral à rechercher, sans afficher la cible écrite si ce serait une simple comparaison visuelle.
+- Appariement d'un mot écrit à une image ou compréhension d'une consigne écrite : ne pas prononcer ce qui doit être lu.
+
+Ne pas imposer toutes les étapes à chaque notion. Dès que la syllabe est disponible, privilégier les mots écrits seuls. Réserver les aides visuelles aux difficultés et à la compréhension. Dans un item de lecture indépendante, l'enfant ne peut pas obtenir la réponse par les couleurs, positions, décors, icônes ou indices parentaux.
+
+## 4. Progression du code et choix des contenus
+
+Suivre l'ordre prioritaire du référentiel ; l'adapter à l'historique. A/M (M01), I (M02), L (M03) constituent le premier répertoire ; le prochain graphème prévu est O fermé /o/, si les prérequis sont disponibles. Ce n'est pas une déclaration que ces sons sont maîtrisés.
+
+- Introduire au plus une correspondance graphème–phonème nouvelle par session au stade initial ; zéro si révision nécessaire. Les combinaisons nouvelles de sons déjà étudiés sont encouragées.
+- Alterner consonnes et voyelles dans la même série : ne pas consacrer une séance à une seule combinaison.
+- Introduire progressivement CV, VC, CVC, structures complexes, graphèmes de plusieurs lettres et règles orthographiques, uniquement avec les prérequis de la fiche.
+- Prononcer les sons, pas les noms des lettres : /m/ et /l/ sans voyelle ajoutée. MA = deux phonèmes /m/ + /a/ et une syllabe, pas un phonème unique.
+- **Bouton A/a : priorité au choix manuel.** Le bouton est une aide de confort permettant de présenter les lettres, graphèmes, syllabes et mots de l'exercice en majuscules ou minuscules script. Il ne modifie ni les menus, ni les consignes, ni l'histoire, ni la police hors exercice ; il ne change ni l'objectif, ni la réponse attendue, ni la difficulté enregistrée, ni le score, ni l'état de maîtrise.
+- Les fiches peuvent néanmoins proposer des présentations en majuscules, en minuscules ou une alternance intentionnelle entre items, voire dans un item lorsqu'elle a un intérêt pédagogique explicite (p. ex. lire ma puis LA ; combiner M et a). Ce sont des suggestions de présentation et non une obligation de neutraliser le choix manuel. Quand l'utilisateur impose une casse avec A/a, ce choix prime sur la présentation proposée, même en cas d'alternance ; respecter le fonctionnement existant du bouton. Ne pas imposer un nouveau mode ni une interface supplémentaire.
+- Ne pas réserver une casse aux bonnes réponses, ne pas utiliser la casse comme indice, ne pas opposer deux écritures d'une même réponse comme si elles étaient deux réponses distinctes et ne pas pénaliser une réponse à cause de sa casse, sauf objectif orthographique explicitement enseigné dans une future fiche. Préserver les accents, et éviter les caractères indiscernables dans la police. Une variation de casse n'est pas une nouvelle connaissance ni, à elle seule, une preuve de généralisation suffisante.
+- Tous les mots que l'enfant doit lire entièrement (et tous les mots d'une phrase à lire seul) doivent être déchiffrables avec le code et les règles déjà enseignés, sauf exception explicitement apprise et enregistrée par une fiche. Ne pas fabriquer de faux mots en les présentant comme réels.
+- Pour rechercher uniquement le début d'un mot écrit, autoriser une fin encore inconnue ; ne tester que le début régulier et accessible. Pour /ma/, MAMAN et MALADE conviennent ; MAISON (/mɛ/) non. MARTEAU commence par /m/+/a/, mais sa première syllabe orale entière est /maʁ/. Ne pas confondre initiale graphique, premier phonème, premiers phonèmes et première syllabe entière. Écarter les ambiguïtés linguistiques des banques initiales : lampe, lion, miel, etc. selon la consigne.
+- Les mots illustrés ou révélés en correction peuvent contenir des graphèmes inconnus : ils ne deviennent pas des cibles de lecture complète par ce seul affichage.
+- Utiliser des exemples réellement nouveaux et des mots connus en contextes variés. Vérifier la généralisation sur des combinaisons jamais mémorisées, pas seulement la reconnaissance de mots familiers.
+
+## 5. Composition des séances, itérations et niveau de difficulté
+
+Répartition indicative sur les items planifiés selon les connaissances réelles : 50 % acquis/consolidés, 30 % en acquisition, 20 % nouveaux. Objectif souple, pas une contrainte à satisfaire artificiellement lorsque les données sont insuffisantes. Privilégier les révisions échues et les prérequis fragiles. Réviser une notion acquise dans un contexte plus riche, plutôt que réévaluer constamment la même tâche isolée.
+
+**Distinction importante :** répéter une *mécanique* est souhaitable, répéter exactement le même exercice facile n'est pas le but. Dans une même série, conserver la consigne et le geste pour que l'enfant se concentre sur le contenu. Varier les cibles, les distracteurs, les positions et les manipulations et augmenter la difficulté si pertinent.
+
+Repères de conception, à ajuster aux résultats et à la durée réelle :
+- Première découverte d'une mécanique : 2 à 3 itérations.
+- Missions 4 et suivantes : 3 à 5 itérations par défi familier si possible.
+- Mécanique bien connue : 5 à 8.
+- Séries de consolidation rapides : 8 à 12 seulement si fluides et compatibles avec la durée de séance.
+- Exemple : transformer MI→MA, MA→LA, LA→LI, LI→MI, puis modifier deux graphèmes si la variante est enseignée. Ne pas enchaîner des transformations à deux changements dans une mécanique limitée à un remplacement.
+- Ne pas rendre ces quantités ou tous les défis obligatoires en une seule séance ; les actions d'un tri ou d'une construction prennent du temps. Viser davantage d'items au fil des missions, grâce aux mécaniques déjà connues, sans contrainte de vitesse.
+
+Au moins 5 propositions ou éléments manipulables par défaut (souvent 5 à 8). Dans un tri, compter les cartes, pas les bacs ; dans un assemblage, les cartes offertes, pas les emplacements. Privilégier des pièges qui changent une consonne, une voyelle, l'ordre ou distinguent des mots proches. Ne pas inventer de syllabes invalides, de choix redondants ou d'éléments illégitimes pour atteindre cinq. Une réponse orale ouverte sur cible écrite n'a pas d'options ; si le répertoire est insuffisant, utiliser une banque valide différente ou une exception explicite. Une réduction temporaire à 2–4 choix peut être utile en entraînement, puis retour au niveau normal.
+
+Chaque défi doit préciser le nombre indicatif d'itérations, une banque assez large, les cibles, la progression interne et les variantes autorisées. Éviter les suites de réponses prévisibles. Les positions des bonnes réponses ne sont pas fixes. Ne pas multiplier les modèles de jeux dans une même séance simplement pour augmenter le nombre d'items.
+
+## 6. Mémoire des apprentissages et bibliothèque de mots
+
+Le moteur doit conserver le profil réel, les correspondances, syllabes et mots rencontrés, ainsi que l'historique des résultats et les états de maîtrise. Ne pas effacer l'historique des missions précédentes. Les connaissances déclarées par le parent (alphabet reconnu) ne sont pas des réponses observées.
+
+Distinguer :
+- Non abordé ; présenté/découverte ; en acquisition ; acquis ; consolidé, conformément au référentiel.
+- Son→graphème et graphème→son.
+- Construction/encodage, lecture/décodage, transformation, repérage du début écrit et compréhension.
+- Syllabe déjà rencontrée, réussie, autonome, consolidée ; une combinaison peut être inédite si elle n'a pas été précédemment montrée, y compris en correction.
+**Bibliothèque personnelle de mots : une liste unique, cumulative, sans niveaux de maîtrise.** Un mot y entre dès lors qu'il a fait l'objet d'au moins une activité pédagogique validée comme réussie portant sur le mot entier (lecture à voix haute, reconnaissance du mot entendu parmi des mots écrits, construction du mot complet, compréhension mot écrit → image/action, ou sélection du mot écrit correspondant à une image). L'activité doit effectivement demander de traiter le mot entier ; une réponse validée après un nouvel essai peut compter si l'enfant réalise bien l'activité, pas une simple copie de la solution révélée. Ne pas exiger une série de réussites autonomes ou un seuil de maîtrise pour l'ajouter.
+
+- Un mot seulement rencontré, montré en correction, prononcé, utilisé comme distracteur, traité par son initiale ou son début n'entre pas dans la bibliothèque pour cette seule raison. Un code de syllabes sans statut de mot réel n'y entre pas non plus.
+- Conserver une seule entrée pour le mot, indépendamment de la casse et des réutilisations ; conserver son orthographe et ses accents. Aucun statut « découvert », « en acquisition », « acquis », « consolidé », aucune catégorie « lu/construit/reconnu/compris », aucun score ni exigence de reclassement dans cette bibliothèque. Une erreur ultérieure ne retire pas un mot déjà ajouté.
+- L'historique normal des activités conserve les réponses et leurs objectifs pédagogiques pour le suivi des compétences. Ne pas effacer ces informations ni confondre la présence d'un mot dans la bibliothèque avec une preuve de maîtrise de toutes les compétences de lecture. Les états de maîtrise et les pourcentages des graphèmes, syllabes et compétences restent inchangés ; aucun état de maîtrise propre au mot dans la bibliothèque.
+- Réutiliser les mots de cette liste dans des activités variées, avec les prérequis linguistiques adaptés. L'appartenance à la bibliothèque n'autorise pas de proposer un mot en lecture autonome avant que le code et les règles nécessaires soient enseignés (sauf exception explicitement apprise). Les banques de contenus validés et les mots rencontrés dans l'historique restent distincts de cette bibliothèque personnelle.
+
+Exemples : retrouver MOTO parmi des mots écrits après l'avoir entendu, construire LAMA ou relier LAMA à la bonne image après lecture ajoute le mot à la même liste, sans distinction de modalité. Retrouver MAMAN dans une chasse aux mots commençant par MA ou voir MAMAN en correction ne l'ajoute pas. La lecture autonome complète de MOTO demeure une preuve pédagogique différente de sa reconnaissance à partir de l'oral, dans l'historique des activités, et non dans la bibliothèque.
+
+Former des phrases et textes à partir de banques pédagogiques validées, de mots connus et de mots nouveaux complètement déchiffrables. Éviter la concaténation automatique de mots donnant une phrase agrammaticale, sans sens, ou contenant une règle non enseignée. Le but final reste la lecture de mots inédits, non la seule mémorisation d'un dictionnaire.
+
+Conserver les scores et états déjà actés avec Codex : couverture d'évaluation, réussite au premier essai, maîtrise par sous-objectif et pourcentage de compétence distincts. Les méthodes et seuils indicatifs du référentiel sont paramétrables, non des normes scolaires ; ne pas ajouter de nouvelles mesures fictives. Ne pas assimiler une absence de donnée à une erreur ; une erreur isolée ne retire pas un acquis. Préférer une réussite autonome répétée dans différents exemples et à distance avant le statut consolidé. Une même série multi-cartes n'est pas autant de preuves indépendantes du décodage complet que de clics.
+
+## 7. Validation, consignes et correction
+
+- Parent lit l'histoire et les consignes, nomme les images si nécessaire, prononce les cibles orales des exercices d'encodage/recherche. Il ne prononce pas le mot ou la syllabe que l'enfant est censé déchiffrer. Dans un item mixte, il ne lit pas les cartes texte seules.
+- Validation automatique des actions de l'enfant : clic, glisser-déposer, assemblage, transformation, choix de porte, mot→image, etc.
+- Validation parentale seulement si une production effectivement orale doit être jugée, en particulier la lecture d'un élément écrit affiché. La présence de commandes parentales ne remplace jamais le support écrit à lire. Pas de reconnaissance vocale nécessaire.
+- Dans les exercices imagés, afficher le mot entier après réponse, en vert si correct et en rouge si incorrect, avec mise en évidence de la lettre/syllabe correcte lorsque linguistiquement pertinente. Pour les cartes texte, conserver le texte et montrer la bonne réponse. Les couleurs complètent l'explication.
+- Dans une sélection multiple, permettre de corriger les choix avant soumission et attendre la fin pour révéler les bonnes réponses ; distinguer intrus et omissions. Ne pas dévoiler les réponses non traitées.
+- Noter la première réponse, les aides éventuelles, la modalité, le support, le résultat final, les erreurs, les reprises et la date. Une correction suivie d'une copie ou d'une répétition n'est pas une réussite autonome. Une répétition normale de la consigne n'est pas nécessairement une aide révélatrice.
+- Ne pas rendre l'erreur punitive, ne pas imposer de vitesse. Demander au créateur les choix d'animations et de gratification lors de la mise en œuvre.
+
+## 8. Dimension jeu vidéo : lire pour avancer
+
+Construire des aventures cohérentes. Le Docteur Panne est un inventeur maladroit, malicieux, jaloux de Captain Milo, dont les idées se retournent souvent contre lui. L'univers reste drôle et rassurant.
+
+Intégrer progressivement la lecture aux actions : ouvrir un coffre portant le mot demandé, choisir une porte, trouver une clé, suivre un panneau, choisir une potion, assembler un code ou une inscription, livrer un colis à la bonne destination. Une bonne lecture peut mener vers une nouvelle salle, un passage ou une animation ; une erreur vers un cul-de-sac amusant puis une correction et un nouvel essai. Ces conséquences sont des propositions ludiques, pas des règles de récompense imposées. Codex et le créateur décident des effets exacts.
+
+Les étiquettes écrites doivent être le véritable indice de choix ; éviter que la couleur, le décor ou un indice graphique ne révèle la bonne porte. Préserver la validation et la correction pédagogiques même lorsque l'exercice est intégré à une aventure.
+
+Au début, le parent peut demander oralement « Ouvre le coffre où il est écrit LAMA ». Plus tard, lorsque les mots et règles nécessaires sont disponibles, l'enfant peut lire seul une consigne écrite et choisir son action. Ne pas accélérer artificiellement vers des mots ou des phrases non déchiffrables.
+
+## 9. Format obligatoire des quatre livrables par nouvelle mission
+
+1. **Fiche de mission Markdown (.md)** directement transmissible à Codex, numérotée, versionnée, avec :
+   - titre, scénario et texte exact de l'histoire initiale (4–5 phrases courtes racontant la motivation du Docteur Panne et sa bêtise, puis « Aide Captain Milo à… ») ;
+   - page d'introduction avant le premier défi, lue par le parent, illustration distincte du puzzle, bouton de démarrage ; aucune note ni nouvel exercice de découverte imposé ;
+   - nouveautés, révisions, objectifs, conditions adaptatives, déroulement des défis et répartition indicative ;
+   - pour chaque défi : mécanique, interaction, écran fonctionnel, consigne exacte, nombre d'itérations, exemples complets, banques, distracteurs, réponses, critères de validation et correction, prérequis, variantes et replis permis/interdits, objectifs de suivi ;
+   - ressources nécessaires, checklist d'acceptation, et limites de modification des anciennes missions.
+2. **Prompt d'image pour l'histoire initiale** : héros et méchant, bêtise/problème avant sa résolution, format paysage 4:3 cohérent avec les introductions existantes, même apparence et même style, aucun texte ; distinct du puzzle.
+3. **Prompt d'image du puzzle** : scène de déroulement ou résolution de l'aventure, composition distincte de l'introduction, format des puzzles précédents, détails répartis sur toute la surface, aucun texte, bordure ni quadrillage ; fidélité aux modèles des personnages fournis.
+4. **Prompt de planche des nouvelles illustrations nécessaires aux exercices** : une seule planche d'images isolées, simples, sans mot ni texte, facilement identifiables, même style que l'imagier existant ; énumérer précisément les assets, éviter les doublons en vérifiant les banques précédentes. Distinguer les nouvelles images indispensables et facultatives. Si l'inventaire réel est inconnu, demander sa vérification à Codex plutôt que déclarer à tort un asset manquant.
+
+Les prompts d'illustration sont livrés séparément, même lorsque la fiche contient une description fonctionnelle des assets. L'image initiale ne doit jamais être le puzzle recyclé. Conserver l'apparence de Captain Milo (costume turquoise, éclair jaune, masque/gants/bottes bleu foncé, cheveux bruns, sans cape) et du Docteur Panne selon les images de référence.
+
+## 10. Checklist impérative pour ChatGPT et Codex
+
+Avant de produire ou livrer une mission, vérifier :
+- [ ] Toutes les activités standards demandent un traitement ou une manipulation de l'écrit ; aucune variante de repli exclusivement orale ou chasse visuelle aux lettres.
+- [ ] Les sons acquis ne sont pas constamment réévalués isolément ; les notions nouvelles sont introduites sans surcharge.
+- [ ] Les exercices sont réellement interactifs, variés entre les défis, et répétés avec des contenus différents au sein d'un défi.
+- [ ] Les mots complets à lire sont déchiffrables ; les exercices sur les débuts de mots sont clairement séparés et linguistiquement corrects.
+- [ ] Le parent ne fournit pas la réponse lors d'une lecture ; les choix et les images ne permettent pas de contourner le décodage évalué.
+- [ ] Les banques ont au moins cinq propositions lorsque possible, avec pièges pertinents et une solution bien définie.
+- [ ] Les choix de replis sont explicitement fournis. Le moteur ne sélectionne aucun item interdit du seul fait d'une donnée de maîtrise manquante.
+- [ ] Les résultats sont enregistrés pour la compétence réellement mesurée ; avancement ludique et maîtrise sont distincts.
+- [ ] La bibliothèque contient uniquement les mots ayant fait l’objet d’une activité réussie sur le mot entier, sans statut ni distinction ; les mots seulement vus ou repérés par leur début en sont exclus.
+- [ ] Le choix manuel A/a est prioritaire et ne modifie que les lettres de l’exercice ; les variations de casse proposées n’indiquent jamais les réponses.
+- [ ] Corrections et validation respectent les principes du document.
+- [ ] Les quatre livrables sont fournis, et les anciens niveaux, leur graphisme et leurs règles ludiques sont préservés sauf demande.
