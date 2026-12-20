@@ -52,6 +52,8 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 
 ## Dernière intervention
 
+- 2026-12-20 — Codex : préparation non activée des banques fermées de la mission 5 et premières règles de sélection P/T/F et des ballons ; 75 tests et build réussis. Aucun défi intégré ni test tablette ; les décors et objets restent à raccorder.
+
 - 2026-12-20 — Codex : préparation non activée de la mission 5 : fiche et illustrations fournies copiées ; les défis, la progression et les récompenses ne sont pas encore intégrés. Build et 70 tests existants réussis avant cette préparation ; aucun test tablette ni publication de la mission.
 - 2026-12-20 — Codex : remplacement du document de règles permanentes par la V1.4 fournie et mise à jour des références projet. Documentation uniquement ; aucun changement aux missions ni test tablette nécessaire.
 - 2026-12-20 — Codex : migration pédagogique expressément demandée des quatre missions vers le réservoir R17, banques statiques à prérequis, nouvelle correspondance au maximum par mission et suivi séparé des déclarations/observations. Documents V1.3/V2.1 remplacés. Les parcours complets, récompenses, erreur, reprise d'une sauvegarde et puzzle M04 ont été vérifiés en navigateur ; affichage contrôlé aux deux tailles tablette, sans test sur matériel tactile. Les graphèmes complexes et l'équilibrage exact 50/30/20 restent à définir.
