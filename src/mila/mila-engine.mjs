@@ -1,0 +1,206 @@
+// Moteur minimal Wonder Mila : contrat des items, validation des banques,
+// mécanique select_one, voie de validation parentale orale, enregistrement
+// des tentatives et suivi des notions (référentiel Mila §4, cahier §4–5).
+// Mécaniques implémentées : select_one, place (M01) et la voie parent_oral.
+// Aucun item de production n'est défini ici : les banques viennent des fiches.
+import { MILA_TRACK, isMilaNotion, canonicalNotion } from './mila-notions.mjs';
+import { normalizeMilaProfile } from './mila-profile.mjs';
+
+export const ITEM_MODES = ['discovery', 'independent_action', 'parent_oral'];
+export const MODALITIES = ['recognition', 'manipulation', 'oral', 'reproduction'];
+/* Les huit moteurs du cahier §3. Seuls ceux de IMPLEMENTED_MECHANICS sont
+   acceptés ; les autres attendent la fiche de mission qui les requiert. */
+export const PLANNED_MECHANICS = ['select_one', 'select_many', 'sort', 'match', 'place', 'distribute', 'order', 'complete'];
+export const IMPLEMENTED_MECHANICS = ['select_one', 'place', 'parent_oral'];
+export const PARENT_VERDICTS = ['correct', 'to_review', 'not_evaluable'];
+export const OUTCOMES = ['completed', 'abandoned', 'not_evaluable'];
+const DEFAULT_MODALITY = { select_one: 'recognition', place: 'manipulation', parent_oral: 'oral' };
+
+/* Repères du référentiel §4, paramétrables et indépendants de Captain Milo. */
+export const MILA_MASTERY_DEFAULTS = Object.freeze({ minDistinctItems: 5, minSessions: 2, window: 10, minWindow: 5, successRate: 0.8, consolidationDelayDays: 7, consolidationSuccesses: 2, reviewWindow: 3, reviewErrors: 2 });
+
+const nonEmpty = v => typeof v === 'string' && v.trim().length > 0;
+export const itemModality = item => item.modality || DEFAULT_MODALITY[item.mechanic_id] || 'recognition';
+
+export function validateItem(item) {
+  const errors = [];
+  const err = message => errors.push(`${item?.item_id || '(sans identifiant)'} : ${message}`);
+  if (!item || typeof item !== 'object') return ['item absent ou invalide'];
+  if (!nonEmpty(item.item_id)) err('item_id manquant');
+  if (!Number.isInteger(item.content_version) || item.content_version < 1) err('content_version doit être un entier ≥ 1');
+  if (!IMPLEMENTED_MECHANICS.includes(item.mechanic_id)) err(PLANNED_MECHANICS.includes(item.mechanic_id) ? `mécanique ${item.mechanic_id} pas encore implémentée` : `mécanique inconnue ${item.mechanic_id}`);
+  if (!isMilaNotion(item.primary_objective)) err(`notion primaire inconnue ${item.primary_objective}`);
+  if (item.target !== undefined && typeof item.target !== 'string') err('target doit être une chaîne (ex. n=3)');
+  if (!Number.isInteger(item.level) || item.level < 1) err('level doit être un entier ≥ 1');
+  if (!ITEM_MODES.includes(item.mode)) err(`mode inconnu ${item.mode}`);
+  if (item.modality !== undefined && !MODALITIES.includes(item.modality)) err(`modalité inconnue ${item.modality}`);
+  if (!nonEmpty(item.parent_instruction)) err('consigne parent manquante');
+  const secondary = item.secondary_notions ?? [];
+  if (!Array.isArray(secondary) || secondary.some(n => !isMilaNotion(n))) err('notions secondaires inconnues');
+  else if (secondary.some(n => canonicalNotion(n) === canonicalNotion(item.primary_objective))) err('la notion primaire ne peut pas être aussi secondaire');
+  if (item.mechanic_id === 'parent_oral' && item.mode !== 'parent_oral') err('parent_oral exige le mode parent_oral');
+  if (item.mechanic_id === 'select_one') {
+    if (item.mode === 'parent_oral') err('select_one est validé automatiquement, pas par le parent');
+    const options = Array.isArray(item.options) ? item.options : [];
+    const ids = options.map(o => o?.id);
+    if (options.length < 2) err('au moins deux options');
+    if (ids.some(id => !nonEmpty(id)) || new Set(ids).size !== ids.length) err('identifiants d’options manquants ou en double');
+    if (options.some(o => !nonEmpty(o?.asset) && !nonEmpty(o?.label))) err('chaque option doit avoir une image (asset) ou un libellé');
+    const accepted = Array.isArray(item.accepted_answers) ? item.accepted_answers : [];
+    if (!accepted.length) err('aucune réponse acceptée');
+    if (accepted.some(a => !ids.includes(a))) err('réponse acceptée absente des options');
+    if (accepted.length >= options.length && options.length) err('toutes les options sont acceptées : rien à distinguer');
+  }
+  if (item.mechanic_id === 'place') {
+    /* Un seul objet mobile, déposé dans une zone parmi plusieurs (fiche M01 §3). */
+    if (item.mode === 'parent_oral') err('place est validé automatiquement, pas par le parent');
+    if (!item.object || typeof item.object !== 'object' || !nonEmpty(item.object.id)) err('objet à placer manquant');
+    const zones = Array.isArray(item.zones) ? item.zones : [];
+    const ids = zones.map(z => z?.id);
+    if (zones.length < 2) err('au moins deux zones');
+    if (ids.some(id => !nonEmpty(id)) || new Set(ids).size !== ids.length) err('identifiants de zones manquants ou en double');
+    const accepted = Array.isArray(item.accepted_answers) ? item.accepted_answers : [];
+    if (!accepted.length) err('aucune zone acceptée');
+    if (accepted.some(a => !ids.includes(a))) err('zone acceptée absente des zones');
+    if (accepted.length >= zones.length && zones.length) err('toutes les zones sont acceptées : rien à distinguer');
+  }
+  return errors;
+}
+
+/* Les fixtures de test (fixture: true) sont refusées hors des tests. */
+export function validateBank(items, { allowFixtures = false } = {}) {
+  const errors = [];
+  if (!Array.isArray(items) || !items.length) return ['banque vide'];
+  const seen = new Set();
+  for (const item of items) {
+    errors.push(...validateItem(item));
+    if (item?.fixture && !allowFixtures) errors.push(`${item.item_id} : fixture de test interdite en production`);
+    if (seen.has(item?.item_id)) errors.push(`${item.item_id} : identifiant en double`);
+    seen.add(item?.item_id);
+  }
+  return errors;
+}
+
+/* Ordre d'affichage des options : mélange (sauf fixed_order) en évitant de
+   reprendre la position correcte de l'item précédent quand c'est possible. */
+export function arrangeOptions(item, { rng = Math.random, previousCorrectIndex = null } = {}) {
+  const order = item.options.map(o => o.id);
+  if (item.fixed_order) return order;
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const correct = order.findIndex(id => item.accepted_answers.includes(id));
+  if (previousCorrectIndex !== null && correct === previousCorrectIndex && order.length > 1) {
+    const swap = order.findIndex((id, i) => i !== correct && !item.accepted_answers.includes(id));
+    if (swap >= 0) [order[correct], order[swap]] = [order[swap], order[correct]];
+  }
+  return order;
+}
+
+export const correctIndex = (item, order) => order.findIndex(id => item.accepted_answers.includes(id));
+
+/* Une réponse hors options (geste raté) n'est pas évaluable, jamais une erreur. */
+export function evaluateSelectOne(item, answerId) {
+  if (!item.options.some(o => o.id === answerId)) return { evaluable: false, correct: null };
+  return { evaluable: true, correct: item.accepted_answers.includes(answerId) };
+}
+
+/* Un dépôt hors de toute zone n'est pas une réponse : l'objet revient dans la
+   réserve, sans erreur (fiche M01 §3). */
+export function evaluatePlace(item, zoneId) {
+  if (!item.zones.some(z => z.id === zoneId)) return { evaluable: false, correct: null };
+  return { evaluable: true, correct: item.accepted_answers.includes(zoneId) };
+}
+
+export function evaluateParentVerdict(verdict) {
+  if (!PARENT_VERDICTS.includes(verdict) || verdict === 'not_evaluable') return { evaluable: false, correct: null };
+  return { evaluable: true, correct: verdict === 'correct' };
+}
+
+/* Déroulé d'un item : premier essai, aide, essais suivants, puis clôture. */
+export function startItemRun(item, context = {}) {
+  return { item, context, optionOrder: item.mechanic_id === 'select_one' ? (context.optionOrder || arrangeOptions(item, context)) : null, answers: [], revealingHelpBeforeFirst: false, revealingHelp: false };
+}
+
+export function markRevealingHelp(run) {
+  run.revealingHelp = true;
+  if (!run.answers.some(a => a.evaluable)) run.revealingHelpBeforeFirst = true;
+}
+
+export function answerItemRun(run, answer) {
+  const m = run.item.mechanic_id;
+  const result = m === 'parent_oral' ? evaluateParentVerdict(answer) : m === 'place' ? evaluatePlace(run.item, answer) : evaluateSelectOne(run.item, answer);
+  run.answers.push({ answer, ...result });
+  return result;
+}
+
+/* Produit l'enregistrement de tentative du cahier §4. Autonome seulement si :
+   mode autre que découverte, aucune aide révélatrice avant le premier essai
+   évaluable, et item terminé. Une correction recopiée reste guidée. */
+export function finishItemRun(run, { outcome = 'completed', now = new Date() } = {}) {
+  const { item, context } = run;
+  const evaluable = run.answers.filter(a => a.evaluable);
+  const first = evaluable[0] || null;
+  const finalOutcome = OUTCOMES.includes(outcome) ? (outcome === 'completed' && !first ? 'not_evaluable' : outcome) : 'not_evaluable';
+  return {
+    track: MILA_TRACK, profile_id: context.profileId || null, session_id: context.sessionId || null,
+    mission_id: context.missionId || null, challenge_id: context.challengeId || null,
+    item_id: item.item_id, content_version: item.content_version, mechanic_id: item.mechanic_id, mode: item.mode,
+    notion: canonicalNotion(item.primary_objective), target: item.target || '', level: item.level, modality: itemModality(item),
+    at: now.toISOString(),
+    first_answer: first ? first.answer : null, first_correct: first ? first.correct : null,
+    revealing_help: run.revealingHelp, revealing_help_before_first: run.revealingHelpBeforeFirst,
+    status: item.mode !== 'discovery' && !run.revealingHelpBeforeFirst && finalOutcome === 'completed' ? 'autonomous' : 'guided',
+    final_correct: evaluable.length ? evaluable[evaluable.length - 1].correct : null,
+    later_answers: evaluable.slice(1).map(a => a.answer),
+    outcome: finalOutcome,
+    option_order: run.optionOrder,
+    ...(item.fallback ? { fallback: true } : {}),
+    ...(context.levelCode ? { level_code: context.levelCode } : {}),
+  };
+}
+
+export function recordAttempt(profile, attempt) {
+  normalizeMilaProfile(profile).history.attempts.push(attempt);
+  return attempt;
+}
+
+export const notionKey = ({ notion, target = '', modality }) => `${canonicalNotion(notion)}|${target}|${modality}`;
+
+/* États observés : non_evalue, decouverte, en_acquisition, acquise, consolidee.
+   Recalculés depuis l'historique, donc sans stockage à migrer. Les essais
+   abandonnés ou non évaluables ne comptent pas comme erreurs. */
+export function computeNotionStates(attempts, thresholds = {}) {
+  const t = { ...MILA_MASTERY_DEFAULTS, ...thresholds };
+  const states = {};
+  const sorted = [...(attempts || [])].filter(a => a?.track === MILA_TRACK).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  for (const a of sorted) {
+    const key = notionKey(a);
+    const s = states[key] ||= { notion: canonicalNotion(a.notion), target: a.target || '', modality: a.modality, state: 'non_evalue', attempts: 0, ignored: 0, guided: 0, autonomous: 0, autonomousSuccess: 0, items: new Set(), sessions: new Set(), recent: [], acquiredAt: null, consolidationSuccesses: 0, needsReview: false, lastAt: null };
+    s.lastAt = a.at;
+    if (a.outcome !== 'completed') { s.ignored++; continue; }
+    s.attempts++;
+    /* Une réussite en repli (fallback) encourage mais ne crédite pas le niveau
+       initial (référentiel §4) : elle compte comme une preuve guidée. */
+    if (a.status !== 'autonomous' || a.fallback) { s.guided++; if (s.state === 'non_evalue') s.state = 'decouverte'; continue; }
+    const ok = a.first_correct === true;
+    s.autonomous++; if (ok) s.autonomousSuccess++;
+    s.items.add(a.item_id); if (a.session_id) s.sessions.add(a.session_id);
+    s.recent.push(ok);
+    if (ok && ['non_evalue', 'decouverte'].includes(s.state)) s.state = 'en_acquisition';
+    else if (s.state === 'non_evalue') s.state = 'decouverte';
+    const windowed = s.recent.slice(-t.window);
+    const rate = windowed.filter(Boolean).length / windowed.length;
+    if (['decouverte', 'en_acquisition'].includes(s.state) && s.items.size >= t.minDistinctItems && s.sessions.size >= t.minSessions && windowed.length >= t.minWindow && rate >= t.successRate) {
+      s.state = 'acquise'; s.acquiredAt = a.at;
+    } else if (s.state === 'acquise' && ok && Date.parse(a.at) - Date.parse(s.acquiredAt) >= t.consolidationDelayDays * 864e5) {
+      if (++s.consolidationSuccesses >= t.consolidationSuccesses) s.state = 'consolidee';
+    }
+    s.needsReview = s.recent.slice(-t.reviewWindow).filter(x => !x).length >= t.reviewErrors;
+  }
+  for (const s of Object.values(states)) {
+    const windowed = s.recent.slice(-t.window);
+    s.recentSuccessRate = windowed.length ? windowed.filter(Boolean).length / windowed.length : null;
+    s.distinctItems = s.items.size; s.sessionCount = s.sessions.size;
+    delete s.items; delete s.sessions; delete s.recent;
+  }
+  return states;
+}

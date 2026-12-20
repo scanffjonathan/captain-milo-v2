@@ -1,0 +1,131 @@
+/* Styles propres à l'espace Wonder Mila (écran parent). */
+.setup.mila-parent{background:linear-gradient(135deg,#3a0d4f,#7b2471);min-height:0;height:100vh;overflow:hidden}
+.mila-parent .setup-card{max-width:760px;margin:2vh auto;max-height:calc(100vh - 110px);overflow:auto}
+.mila-name-form{display:grid;gap:8px;margin:12px 0 18px;text-align:left}
+.mila-name-form label{font-weight:800}
+.mila-name-form div{display:flex;gap:10px;flex-wrap:wrap}
+.mila-name-form input{flex:1;min-width:180px;font:inherit;font-size:1.2rem;padding:10px 14px;border-radius:14px;border:3px solid #7b2471}
+.choice.mila-declaration{grid-template-columns:1fr auto auto auto;margin:8px 0;padding:10px 13px}
+.mila-parent-link{margin-left:auto}
+@media(max-width:650px){.choice.mila-declaration{grid-template-columns:1fr 1fr 1fr}.choice.mila-declaration b{grid-column:span 3}}
+
+/* ---------- Observations parent ---------- */
+.mila-obs{overflow:auto;margin-top:6px}
+.mila-obs table{font-size:.82rem}
+.mila-obs-domain th{background:#f6e9f6;color:#6a1f62}
+.mila-state{display:inline-block;padding:3px 8px;border-radius:99px;font-weight:800;font-size:.75rem;background:#eee;color:#444}
+.mila-state.decouverte{background:#e3ecff;color:#2b4a9a}.mila-state.en_acquisition{background:#fff0c9;color:#7a5300}
+.mila-state.acquise{background:#d8f5e6;color:#11643c}.mila-state.consolidee{background:#11643c;color:#fff}
+
+/* ---------- Missions Mila : cadre commun (tablette paysage sans défilement) ---------- */
+.mila-play{height:100vh;overflow:hidden;color:#fff;background:linear-gradient(135deg,#3a0d4f,#7b2471);padding:14px clamp(14px,3vw,36px);display:flex;flex-direction:column}
+.mila-adult-text{background:#fff6fb;color:#4a1a4a;border-radius:16px;padding:12px 16px;line-height:1.45;font-size:1.02rem}
+.mila-play>.quiet-btn{align-self:flex-start}
+.mila-intro-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.mila-intro-grid{flex:1;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(14px,3vw,34px);align-items:center;min-height:0}
+.mila-intro-grid figure{margin:0}
+.m01-intro-art{position:relative;display:block;width:100%;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px #0006;background:#fde7f1}
+.m01-intro-art svg{display:block;width:100%;height:auto}
+.m01-intro-mila{position:absolute;left:44%;bottom:2%;height:72%;filter:drop-shadow(0 8px 8px #0005)}
+.mila-intro-grid figcaption{margin-top:6px;text-align:center}
+.mila-intro h1{font-size:clamp(2rem,4vw,3.2rem)}
+
+/* ---------- Écran de jeu : gabarit de Captain Milo (game-top, course, héroïne à gauche) ---------- */
+.game-shell.mila-shell{height:100vh;overflow:hidden;background:linear-gradient(135deg,#3a0d4f,#7b2471);display:flex;flex-direction:column}
+.mila-shell .chase .road{background:repeating-linear-gradient(90deg,#4a1a5b 0 19px,#ffd23f 19px 28px,#4a1a5b 28px 47px)!important;box-shadow:0 3px 0 #2a0838!important}
+.mila-shell .chase .chase-mila{position:absolute;display:block;transition:left .5s ease}
+.chase-mila .mila-figure{height:100%}
+.mila-shell .start-point{color:#ffd1ec!important}
+.mila-shell .mila-goal{font-size:2.6rem}
+.exercise-mila .mila-figure{height:100%;margin:0 auto}
+.exercise-mila img{animation:none!important;filter:drop-shadow(0 10px 10px #2a083888)}
+.exercise-mila.try .mila-figure{animation:mila-try .6s ease-out;transform-origin:50% 100%}
+@keyframes mila-try{0%{transform:translateY(0)}40%{transform:translateY(10px) scaleY(.97)}100%{transform:translateY(0)}}
+.exercise-mila.success .mila-figure{animation:mila-jump .7s cubic-bezier(.3,.7,.4,1) 2}
+@keyframes mila-jump{0%,100%{transform:translateY(0)}45%{transform:translateY(-34px)}}
+.mila-challenge{flex:1;min-height:0;display:flex;flex-direction:column;margin:0 2vw 0 27vw!important;max-width:none!important;padding:4px 10px 10px!important}
+.mila-challenge .parent-note{margin:4px auto 6px!important;max-width:620px;width:100%}
+.mila-challenge .parent-note p{margin:3px 0}
+.m01-stage-wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.m01-feedback{min-height:64px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.m01-feedback .feedback-message{margin:0!important;max-width:460px}
+.m01-parent-say{font-size:.92rem;background:#fff6fb;color:#4a1a4a;border-radius:12px;padding:6px 10px}
+
+/* Options (select_one) : grandes cartes blanches, aucune couleur d'interface
+   reprenant celle d'un coffre (halo rose et blanc). */
+.m01-options{display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,3vw,40px);width:100%}
+.m01-option{position:relative;background:#fff;border-radius:24px;padding:10px;box-shadow:0 6px 0 #d9b4d4,0 12px 20px #0003;cursor:pointer;transition:transform .15s}
+.m01-option:not([aria-disabled]):hover{transform:translateY(-3px)}
+.m01-option svg{display:block;width:100%;height:100%}
+.m01-d1 .m01-option{width:min(22vw,240px);height:min(38vh,270px)}
+.m01-d1.count-3 .m01-option{width:min(20vw,210px)}
+.m01-d1-slot{display:block;width:100%;height:100%}
+.m01-d2 .m01-option{width:min(33vw,420px);aspect-ratio:420/220;padding:6px}
+.m01-d2.count-3 .m01-option{width:min(22vw,300px)}
+.m01-card-scene{display:block;width:100%;height:100%;background:#fff8ee;border-radius:16px}
+.m01-d3 .m01-option{width:min(32vw,380px);aspect-ratio:200/120;padding:8px}
+.m01-d3.count-3 .m01-option{width:min(22vw,300px)}
+.m01-box{display:block;width:100%;height:100%}
+.m01-d6{gap:clamp(18px,4vw,60px)}
+.m01-d6 .m01-option{width:min(15vw,160px);height:min(30vh,220px)}
+.m01-sock{display:block;width:100%;height:100%}
+.m01-clothesline{position:relative;width:min(50vw,520px);height:min(24vh,180px);display:flex;justify-content:center}
+.m01-line{position:absolute;left:0;right:0;top:12px;height:4px;background:#f3dff0;border-radius:2px}
+.m01-peg{position:absolute;top:2px;left:calc(50% - 7px);width:14px;height:26px;background:#c58b52;border-radius:4px;z-index:2}
+.m01-model{width:min(14vw,135px);height:100%;margin-top:12px;filter:drop-shadow(0 6px 6px #0004)}
+
+/* États : réussite (rebond + étoile), correction (halo + saut), essai non retenu (léger retrait). */
+.is-success{animation:m01-hop .6s ease-in-out 2;box-shadow:0 0 0 6px #fff,0 0 28px 8px #ff9bd2!important}
+.is-correct-shown{animation:m01-jump 1s ease-in-out 2;box-shadow:0 0 0 6px #fff,0 0 0 11px #ff6ec7,0 0 30px 10px #ffffffaa!important;z-index:2}
+.is-tried{opacity:.55;transform:scale(.94)}
+.m01-star{position:absolute;top:-26px;right:-12px;font-size:3rem;color:#ff9bd2;text-shadow:0 0 12px #fff;animation:m01-star 1.2s ease-out forwards;pointer-events:none}
+@keyframes m01-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes m01-jump{0%,100%{transform:scale(1)}30%{transform:scale(1.08) translateY(-10px)}60%{transform:scale(1)}}
+@keyframes m01-star{0%{opacity:0;transform:scale(.3) translateY(20px)}40%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1) translateY(-8px) rotate(20deg)}}
+
+/* Placement (place) : réserve à gauche, scène ou coffres à droite. */
+.m01-place{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,40px);width:100%;height:100%}
+.m01-reserve{width:min(12vw,150px);aspect-ratio:1;border-radius:24px;border:4px dashed #ffffff88;background:#ffffff1a;display:grid;place-items:center;flex:none}
+.m01-draggable{width:80%;aspect-ratio:1;background:#fff;border-radius:20px;padding:8px;touch-action:none;box-shadow:0 0 0 5px #fff,0 0 20px #ff9bd2;animation:m01-wiggle 2.4s ease-in-out infinite}
+.m01-draggable svg{width:100%;height:100%;pointer-events:none}
+.m01-draggable.dragging{opacity:.3;animation:none}
+.m01-ghost{position:fixed;z-index:50;width:110px;height:110px;transform:translate(-50%,-50%);pointer-events:none;animation:none;opacity:.95}
+@keyframes m01-wiggle{0%,100%{transform:rotate(0)}10%{transform:rotate(-4deg)}20%{transform:rotate(4deg)}30%{transform:rotate(0)}}
+.m01-stage{position:relative;width:min(52vw,620px);aspect-ratio:420/220;background:#fff8ee;border-radius:24px;box-shadow:0 12px 26px #0004}
+.m01-stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.m01-stage.shown .placed-object{animation:m01-drop .7s ease-out}
+.m01-stage.is-correct-shown,.m01-stage.is-success{animation:none}
+.m01-zone{position:absolute;background:transparent;border:3px dashed #7b247133;border-radius:18px;cursor:pointer}
+.m01-zone.is-tried{background:#7b247114;opacity:1;transform:none}
+@keyframes m01-drop{from{transform:translateY(-40px);opacity:.2}to{transform:none;opacity:1}}
+.m01-chests{display:flex;gap:clamp(10px,2vw,30px);align-items:flex-end}
+.m01-chest{position:relative;width:min(13vw,180px);aspect-ratio:160/140;background:#fff8ee;border-radius:22px;padding:8px;box-shadow:0 6px 0 #d9b4d4,0 12px 20px #0003}
+.m01-chest>svg{display:block;width:100%;height:100%}
+.m01-chest.count-2{width:min(22vw,230px)}
+.m01-in-chest{position:absolute;left:25%;top:-30%;width:50%;z-index:2;animation:m01-drop .7s ease-out}
+.m01-in-chest svg{width:100%}
+
+/* Fin de mission */
+.m01-complete-grid{flex:1;display:grid;grid-template-columns:minmax(160px,.6fr) 1.4fr;gap:clamp(14px,3vw,40px);align-items:center;min-height:0}
+.m01-complete-mila{height:min(70vh,520px)}
+.m01-complete-mila .mila-figure{height:100%}
+.mila-complete h1{font-size:clamp(2.2rem,5vw,3.6rem)}
+.m01-pieces{font-size:1.3rem;font-weight:900}
+.m01-gadget-won{display:flex;align-items:center;gap:14px;background:#ffffff22;border-radius:16px;padding:8px 14px}
+.m01-gadget-won svg{width:90px;flex:none}
+.m01-real{margin-top:14px;background:#ffffff1a;border-radius:14px;padding:8px 14px}
+.m01-real summary{font-weight:800;cursor:pointer}
+.m01-real li{margin:4px 0}
+@media(max-height:800px){.mila-play{padding:10px 18px}}
+
+/* Accueil Mila : pas de route jaune et noire sous l'animation (choix du créateur). */
+.home.mila-theme .milo-choreo.mila-choreo .choreo-road{display:none!important}
+
+/* Gadgets visibles partout : la course et l'animation d'accueil utilisent la
+   figure équipée de Mila (les règles .milo-choreo img de Milo masquent les img). */
+.milo-choreo.mila-choreo span.mila-move{position:absolute;display:block}
+.milo-choreo.mila-choreo .mila-move .mila-figure{height:100%}
+.milo-choreo.mila-choreo .mila-move img{opacity:1!important;position:absolute;inset:0;width:100%!important;height:100%!important;animation:none!important;filter:none}
+/* Baguette tenue dans la main levée (réussite) ou tombante (essai). */
+.mila-figure.pose-success .worn-mila-wand{left:75%;top:6%}
+.mila-figure.pose-try .worn-mila-wand{left:62%;top:48%}

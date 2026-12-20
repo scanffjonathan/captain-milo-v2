@@ -1,8 +1,12 @@
 // Espace Wonder Mila : données séparées du profil de Captain Milo.
-// Les missions de Mila seront ajoutées dans MILA_MISSIONS ; la mécanique
-// (pièces sans doublon, gadget débloqué par cumul, puzzle) est déjà prête.
+// Missions déclarées dans MILA_MISSIONS (M01 depuis le 2026-12-20). Une pièce
+// par défi terminé (choix créateur fiche M01 §9.2), sans doublon ; gadget par cumul.
 
-export const MILA_STORAGE_KEY = 'wonder-mila-profile-v1';
+import { MILA_M01 } from './missions/m01.mjs';
+import { MILA_STORAGE_KEY, freshMilaProfile, normalizeMilaProfile, loadMilaProfile as loadStoredProfile, saveMilaProfile } from './mila-profile.mjs';
+
+// Ré-export pour les modules existants : le profil vit dans mila-profile.mjs.
+export { MILA_STORAGE_KEY, freshMilaProfile, normalizeMilaProfile, saveMilaProfile };
 
 /* Gadgets disponibles pour Mila. Chaque future mission en désigne un
    (champ `gadget`) ; un gadget sans mission reste invisible pour l'enfant. */
@@ -16,19 +20,7 @@ export const MILA_GADGETS = {
    { id, number, title, summary, challenges: [{ id, title }], puzzleImage,
      puzzleAlt, gadget: 'tiara' | 'wand' | 'starCape' | … }
    Le nombre de pièces du puzzle est toujours égal au nombre de défis. */
-export const MILA_MISSIONS = [];
-
-export const freshMilaProfile = () => ({ version: 1, rewards: { missions: {}, equipment: {}, equipped: {} } });
-
-export function normalizeMilaProfile(profile) {
-  const p = profile && typeof profile === 'object' ? profile : freshMilaProfile();
-  p.version ||= 1;
-  p.rewards ||= {};
-  p.rewards.missions ||= {};
-  p.rewards.equipment ||= {};
-  p.rewards.equipped ||= {};
-  return p;
-}
+export const MILA_MISSIONS = [MILA_M01];
 
 export function missionRewards(profile, missionId) {
   const missions = normalizeMilaProfile(profile).rewards.missions;
@@ -39,8 +31,9 @@ export function missionRewards(profile, missionId) {
 
 export const pieceCount = mission => mission.challenges.length;
 
+/* Lecture seule : ne crée pas d'entrée vide dans la sauvegarde. */
 export const isMissionComplete = (profile, mission) => {
-  const pieces = missionRewards(profile, mission.id).pieces;
+  const pieces = normalizeMilaProfile(profile).rewards.missions[mission.id]?.pieces || [];
   return mission.challenges.every(challenge => pieces.includes(challenge.id));
 };
 
@@ -56,7 +49,8 @@ export function unlockMilaGadgets(profile, missions = MILA_MISSIONS) {
   return unlocked;
 }
 
-/* Une pièce par défi entièrement réussi, sans doublon. Retourne true si la
+/* Une pièce par défi terminé (même avec erreurs corrigées, choix du créateur
+   pour Mila), sans doublon. Retourne true si la
    pièce est nouvelle. Le gadget se débloque quand tous les défis sont réussis,
    même sur plusieurs tentatives. */
 export function awardMilaPiece(profile, mission, challengeId) {
@@ -82,13 +76,5 @@ export function completeMilaPuzzle(profile, mission) {
 }
 
 export function loadMilaProfile(storage = globalThis.localStorage) {
-  let profile;
-  try { profile = JSON.parse(storage.getItem(MILA_STORAGE_KEY)); } catch { profile = null; }
-  profile = normalizeMilaProfile(profile);
-  if (unlockMilaGadgets(profile).length) { try { saveMilaProfile(profile, storage); } catch { /* Garder le profil chargé. */ } }
-  return profile;
-}
-
-export function saveMilaProfile(profile, storage = globalThis.localStorage) {
-  storage.setItem(MILA_STORAGE_KEY, JSON.stringify(profile));
+  return loadStoredProfile(storage, profile => unlockMilaGadgets(profile).length > 0);
 }

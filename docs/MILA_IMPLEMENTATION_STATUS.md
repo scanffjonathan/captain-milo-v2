@@ -1,0 +1,57 @@
+# Wonder Mila — état de mise en œuvre
+
+Référence : `docs/pedagogie/Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` §7.
+
+## Étape 1 — socle (2026-12-20, Claude)
+- Profil v2 dans `src/mila/mila-profile.mjs`, toujours sous la clé `wonder-mila-profile-v1` (migration v1 → v2 sans perte : récompenses conservées, champs ajoutés). Identifiant stable, parcours `wonder-mila`, prénom facultatif (`child.firstName`), déclarations parentales, historique (`history.sessions`, `history.attempts`).
+- Déclarations initiales recopiées du référentiel §1 (`src/mila/mila-notions.mjs`), éditables dans l'écran « Espace parent » de Mila (`mila-parent`), sans aucune observation créée.
+- Prénom saisi dans l'espace parent et affiché sur l'accueil de Mila. Il servira aux futurs items `ecr.name.*`.
+- Aucune mission fictive : l'accueil affiche toujours « Les missions de Mila arrivent ».
+
+## Étape 2 — moteur minimal (2026-12-20, Claude)
+- `src/mila/mila-engine.mjs` : contrat d'item (cahier §4), `validateItem` / `validateBank` (refus des fixtures hors tests), mécanique `select_one` (mélange évitant la position correcte précédente, `fixed_order` possible), voie parentale `parent_oral` (correct / à revoir / non évaluable), déroulé d'item (premier essai, aide révélatrice, essais suivants, abandon) et enregistrement des tentatives.
+- Suivi par notion + cible + modalité, recalculé depuis l'historique : non évalué, découverte, en acquisition, acquise, consolidée, et signal de révision ciblée. Seuils du référentiel §4 dans `MILA_MASTERY_DEFAULTS`, paramétrables.
+- Fixtures non productives : `tests/fixtures/mila-items.fixture.mjs` (`fixture: true`).
+
+## Étape 3 — Mission 01 « La chambre sens dessus dessous » (2026-12-20, Claude)
+Référence : `docs/pedagogie/Wonder_Mila_Mission_01_La_chambre_sens_dessus_dessous_v0_2.md` (choix §9 validés par le créateur ; relecture GPT pédagogie encore attendue).
+- Données : `src/mila/missions/m01-data.mjs` recopie exactement les banques D1–D6 (68 items + 3 démonstrations), validées par `validateBank`. Mission déclarée dans `src/mila/missions/m01.mjs` et `MILA_MISSIONS`.
+- Mécanique `place` (`mila-engine.mjs`) : un objet, zones larges ; toucher la zone (objet présélectionné) ou glisser-déposer au doigt (pointer events). Dépôt hors zone : l'objet revient, rien n'est enregistré. Modalité `manipulation`.
+- Déroulé (`mila-mission-session.mjs`) : ordre D1 → D6, 3 items évalués par défi, démonstration non créditée la première fois que le profil rencontre `select_one` (D1) et `place` (D4) ; niveau de départ selon l'état observé puis la déclaration ; montée après 2 réussites autonomes consécutives ; erreur → correction, second essai aidé ; 2 erreurs consécutives → repli R ; « non évaluable » remplace l'item sans erreur ; équilibre des cibles ; tirage sans remise ; partie courante dans `profile.progress['mila-m01']`, effacée quand la mission est quittée ou terminée (la fonction de reprise reste testée mais n'est plus utilisée par l'écran).
+- Les réussites en repli sont marquées `fallback` et comptées comme guidées dans le suivi (référentiel §4).
+- Récompenses : une pièce par défi terminé (règles Mila v1.2), puzzle à 6 pièces, diadème étoilé équipé automatiquement au déblocage.
+- Écrans : introduction (texte adulte), jeu (voir ajustements ci-dessous), fin avec suggestions de manipulations réelles. Espace parent : tableau des observations par domaine (déclaré, état, autonome / guidé, non évaluable), « Non évalué » explicite.
+- Vérifié : 129 tests, build, parcours complets avec erreurs dans Chromium à 1024 × 768 et 1280 × 800 sans défilement, reprise après rechargement. Pas d'essai sur tablette réelle.
+
+### Ajustements du créateur (2026-12-20, règles Mila v1.3)
+- Écran de jeu au gabarit de Captain Milo : compteur de défi (1/6), compteur de pièces, course de Mila vers l'objectif, Wonder Mila à gauche qui saute de joie (réussite) ou se penche avec un « ? » (essai), retour ⌂ et espace parent en haut à droite. La pièce s'envole vers le compteur dès que le dernier item du défi est résolu.
+- Plus de pause ni de reprise : quitter une mission l'abandonne, la suivante repart du début ; les pièces gagnées restent. Plus de boutons « Répéter la consigne », « Non évaluable » ni « Passer la démonstration » (le moteur sait encore enregistrer un item non évaluable, sans bouton).
+- Espace parent : bouton « Réinitialiser le profil de Wonder Mila » (confirmation), qui efface tout le profil Mila sans toucher à Milo.
+
+### Retours du créateur (2026-12-20, règles Mila v1.4)
+- Poses de Mila comme Milo : `public/wonder-mila-success.png` (saute, bras levé, bouche ouverte) et `public/wonder-mila-try.png` (regard baissé, bouche gênée, bras tombants). Obtenues en retouchant `wonder-mila-standing.png` (bras redessinés) et validées par le créateur le 2026-12-20 : pas d'autre illustration prévue.
+- Gadgets équipés visibles partout : portail, accueil, animation d'accueil, course en haut de l'écran de jeu, Mila à gauche (toutes poses, baguette suivant la main), fin de mission, repaire.
+- Encadré « Pour l'adulte » : uniquement la phrase à dire ; les indications de repli (`parent_hint`) et les phrases de transition ne sont plus affichées.
+- D3 : plus de marquage des balles au toucher (remplace le choix §9.6 de la fiche).
+- Accueil Mila : route jaune et noire retirée sous l'animation.
+
+### Illustrations M01 (provisoires)
+Tous les visuels de M01 sont des SVG provisoires (`src/mila/missions/m01-art.mjs`), marqués « Image provisoire » sur l'introduction et le puzzle. Pour les remplacer : placer `public/mila/m01/introduction.png` (16:9) et `public/mila/m01/puzzle.png` (environ 720 × 400, sans quadrillage), puis renseigner leurs chemins (`./mila/m01/introduction.png`, `./mila/m01/puzzle.png`) dans `M01_ASSET_FILES`. Les objets, meubles, coffres, boîtes et chaussettes restent dessinés en SVG recolorable, ancrages fixés par meuble ; une planche illustrée pourra les remplacer plus tard, en revérifiant chaque scène D2/D4.
+
+### Choix techniques M01 (validés par le créateur le 2026-12-20)
+- Sortie du repli : après une réussite autonome au premier essai en R, retour au N1 du défi.
+- Second essai encore faux : la bonne réponse est montrée, puis « Continuer » ; l'item compte comme terminé (pas de troisième essai).
+- Démonstration « première fois » : déduite de l'historique (aucune tentative avec la mécanique) ; le parent peut la passer.
+- Défis à deux notions (D2, D4) : niveau de départ le plus accessible des deux.
+- Équilibre D5 « 3 jouets différents » : interprété comme 3 types d'objets différents quand la banque le permet.
+- Pas de filtre par domaine ni de dates de révision dans le tableau parent (le tableau est groupé par domaine) ; sélection 50/30/20 sans objet pour une mission à ordre fixe.
+
+## Choix techniques à faire valider
+- Correspondance libellés déclarés → identifiants (ex. « Formes simples » → `for.recognize` seulement ; « Lettres » → `ecr.letter.recognize` et `ecr.letter.name`).
+- Alias : `col.sort` → `tri.color`, `for.sort` → `tri.shape`.
+- « En acquisition » démarre au premier succès autonome au premier essai ; un échec autonome seul laisse l'état en « découverte ».
+- Modalité par défaut : `recognition` pour `select_one`, `oral` pour `parent_oral`.
+
+## Reste à faire
+- Illustrations définitives de M01 (voir ci-dessus) et relecture de la fiche par le GPT pédagogie.
+- Dates de révision, filtres du tableau parent, sélection adaptative 50/30/20 entre missions : à prévoir avec M02–M04.
