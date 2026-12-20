@@ -53,6 +53,8 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 
 ## Dernière intervention
 
+- 2026-12-20 — Codex : transitions de session M05 préparées et testées pour la reprise et les défis différés, sans activation ; 96 tests et build réussis. Les six écrans, le suivi et les récompenses restent à raccorder ; aucun test tablette.
+
 - 2026-12-20 — Codex : reprise du lot 01 M05, aperçu local non publié, puzzle à six pièces conditionné aux récompenses et tests de préservation ; 94 tests et build réussis. Reprise de défi encore indisponible ; navigateur local inaccessible, contrôles tablette et parcours M01–M04 non effectués.
 
 - 2026-12-20 — Codex : lot 01 M05 partiel, registre et introduction préparés hors navigation, six défis et illustrations existants conservés ; reprise et puzzle M05 non raccordés. 92 tests et build réussis ; pas de test tablette ni parcours navigateur. Détails dans docs/M05_IMPLEMENTATION_STATUS.md.

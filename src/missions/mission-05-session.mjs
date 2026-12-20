@@ -27,3 +27,31 @@ export function recordM05Result(session, correct, {interpretable=true}={}) {
   session.feedback={correct:!!correct,interpretable};
   return true;
 }
+
+// Préserver le plan déjà présenté lors d'une reprise ; un défi sans contenu
+// admissible est explicitement différé et ne peut pas obtenir de récompense.
+export function prepareM05Challenge(session, items) {
+  if (!Array.isArray(items)) throw new TypeError('Liste de questions attendue');
+  session.questions=items;
+  session.itemIndex=0;
+  session.answeredItems=[];
+  session.challengeCorrect=true;
+  session.hadAnswer=false;
+  session.feedback=null;
+  session.deferred=items.length===0;
+}
+
+export function advanceM05Session(session) {
+  if (!session.deferred && !session.feedback) return false;
+  if (!session.deferred && session.itemIndex+1<session.questions.length) {
+    session.itemIndex++;
+    session.feedback=null;
+    return true;
+  }
+  session.challengeIndex++;
+  session.questions=[];
+  session.feedback=null;
+  session.deferred=false;
+  session.completed=session.challengeIndex>=M05_CHALLENGES.length;
+  return true;
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createM05Session,creditM05Challenge,recordM05Result} from '../src/missions/mission-05-session.mjs';
+import {createM05Session,creditM05Challenge,recordM05Result,prepareM05Challenge,advanceM05Session} from '../src/missions/mission-05-session.mjs';
 
 test('la progression est unique par défi et les pièces se cumulent entre sessions',()=>{
  const rewards={missions:{m04:{pieces:['old']}}};
@@ -34,4 +34,29 @@ test('la dernière question ne donne pas une pièce avant sa réponse',()=>{
  const s=createM05Session('test');s.questions=[{id:'one'},{id:'two'}];
  recordM05Result(s,true);s.itemIndex=1;s.feedback=null;
  assert.equal(creditM05Challenge(s,{}),false);
+});
+
+test('la reprise conserve le défi et interdit de passer une question sans réponse',()=>{
+ const session=createM05Session('test');
+ prepareM05Challenge(session,[{id:'one'},{id:'two'}]);
+ assert.equal(advanceM05Session(session),false);
+ recordM05Result(session,true);
+ let resumed=JSON.parse(JSON.stringify(session));
+ assert.equal(advanceM05Session(resumed),true);
+ assert.equal(resumed.itemIndex,1);
+ assert.deepEqual(resumed.answeredItems,['one']);
+ assert.equal(advanceM05Session(resumed),false);
+ recordM05Result(resumed,true);
+ assert.equal(creditM05Challenge(resumed,{}),true);
+ assert.equal(advanceM05Session(resumed),true);
+ assert.equal(resumed.challengeIndex,1);
+});
+
+test('un défi différé peut être passé sans pièce et sans réponse fictive',()=>{
+ const session=createM05Session('test');
+ prepareM05Challenge(session,[]);
+ assert.equal(creditM05Challenge(session,{}),false);
+ assert.equal(advanceM05Session(session),true);
+ assert.equal(session.challengeIndex,1);
+ assert.deepEqual(session.answeredItems,[]);
 });
