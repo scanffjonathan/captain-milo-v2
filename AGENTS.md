@@ -56,6 +56,8 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 
 ## Dernière intervention
 
+- 2026-12-21 — Codex : gadgets gagnés et équipés visibles sur les poses de jeu, de poursuite et de l’animation d’accueil de Milo, ainsi que sur les écrans de fin. 134 tests et build réussis ; six poses vérifiées avec les cinq gadgets, exercices M01–M05 ouverts, réussite M05 et erreur M04 vérifiées en navigateur à 1280 × 720. Le réglage du navigateur aux deux dimensions tablette demandées n’a pas pris effet pour ce lot ; pas de test sur tablette physique.
+
 - 2026-12-21 — Codex : règles permanentes Wonder Mila remplacées par la V1.5 fournie ; référence mise à jour, sans modification de l'application Mila. Le mélange des positions du moteur Mila reste contraire à cette version et les autres précisions doivent être auditées avant un prochain lot Mila. Documentation seule ; pas de test tablette.
 
 - 2026-12-20 — Codex : mission 5 raccordée à la navigation, six défis et reports adaptatifs, reprise, suivi, pièces cumulées, crampons éclair et puzzle. Parcours complet et puzzle en aperçu 1024 × 768, erreurs et autres écrans en 1280 × 800 ; carte et premier défi en production locale, introductions M01–M04 et accueil Mila vérifiés. 133 tests et build réussis. Extension VC/CVC/CCV et séries de livraison sans illustrations complètes différées ; pas de test sur tablette physique. Voir docs/M05_IMPLEMENTATION_STATUS.md.

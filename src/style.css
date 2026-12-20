@@ -248,3 +248,24 @@
 .stadium-scene[data-stadium-step="4"] .hero-letter{font-size:clamp(3rem,7vw,5.5rem);line-height:1.05}
 .stadium-scene .refresh-images{background:#123d68;color:#fff;border:2px solid #fff;opacity:1}
 @media(max-width:1299px){.stadium-scene[data-stadium-step="0"] .code-btn,.stadium-scene[data-stadium-step="1"] .code-btn,.stadium-scene[data-stadium-step="3"] .code-btn{width:80px!important;height:90px!important}.stadium-scene .zoo-choice-row{max-width:100%;gap:5px!important}}
+
+/* Les accessoires suivent le même canevas que l'illustration de chaque pose. */
+.milo-pose{display:block;position:relative;width:100%;height:100%;pointer-events:none}
+.milo-pose-canvas{position:relative;display:block;height:100%;width:auto;max-width:100%;aspect-ratio:1100/1430;margin:auto}
+.pose-run .milo-pose-canvas{aspect-ratio:1199/1312}
+.pose-tuck .milo-pose-canvas,.pose-fly .milo-pose-canvas{height:auto;width:100%;top:50%;transform:translateY(-50%)}
+.pose-tuck .milo-pose-canvas{aspect-ratio:1312/1199}.pose-fly .milo-pose-canvas{aspect-ratio:1774/887}
+.milo-pose .milo-pose-image,.milo-choreo .milo-pose-image,.complete .milo-pose-image{position:absolute;inset:0;width:100%!important;height:100%!important;margin:0!important;object-fit:contain;opacity:1;animation:none!important;z-index:1;filter:none}
+.milo-accessory{position:absolute;z-index:3;display:block;filter:drop-shadow(0 2px 2px #00133888)}
+.milo-accessory svg{display:block;width:100%;height:auto}
+.accessory-cape{z-index:0;left:25%;top:34%;width:50%}.accessory-shield{left:58%;top:53%;width:22%}.accessory-helmet{left:33%;top:9%;width:34%}.accessory-binoculars{left:22%;top:58%;width:22%}
+.accessory-boot-left{left:34%;top:80%;width:15%}.accessory-boot-right{left:50%;top:80%;width:15%}
+.pose-success .accessory-shield{left:68%;top:24%;width:20%}.pose-success .accessory-binoculars{left:18%;top:29%;width:22%}.pose-success .accessory-helmet{top:8%}
+.pose-try .accessory-helmet{left:30%;top:8%;transform:rotate(-12deg)}.pose-try .accessory-shield{left:59%;top:57%}.pose-try .accessory-binoculars{left:25%;top:60%}
+.pose-run .accessory-cape{left:18%;top:36%;width:37%;transform:rotate(28deg)}.pose-run .accessory-helmet{left:44%;top:13%;width:29%;transform:rotate(8deg)}.pose-run .accessory-shield{left:71%;top:39%;width:19%}.pose-run .accessory-binoculars{left:23%;top:47%;width:20%}.pose-run .accessory-boot-left{left:16%;top:75%;width:14%;transform:rotate(-25deg)}.pose-run .accessory-boot-right{left:53%;top:69%;width:15%;transform:rotate(15deg)}
+.pose-tuck .accessory-cape{left:21%;top:35%;width:34%;transform:rotate(-35deg)}.pose-tuck .accessory-helmet{left:39%;top:12%;width:31%;transform:rotate(23deg)}.pose-tuck .accessory-shield{left:60%;top:49%;width:18%}.pose-tuck .accessory-binoculars{left:35%;top:47%;width:19%}.pose-tuck .accessory-boot-left{left:43%;top:67%;width:15%;transform:rotate(-28deg)}.pose-tuck .accessory-boot-right{left:55%;top:66%;width:15%;transform:rotate(-20deg)}
+.pose-fly .accessory-cape{left:27%;top:29%;width:31%;transform:rotate(72deg)}.pose-fly .accessory-helmet{left:52%;top:2%;width:23%;transform:rotate(8deg)}.pose-fly .accessory-shield{left:77%;top:37%;width:15%}.pose-fly .accessory-binoculars{left:50%;top:52%;width:16%}.pose-fly .accessory-boot-left{left:9%;top:60%;width:12%;transform:rotate(-70deg)}.pose-fly .accessory-boot-right{left:13%;top:70%;width:12%;transform:rotate(-70deg)}
+.exercise-milo .milo-pose{height:100%;width:100%}.exercise-milo.success .milo-pose-image,.exercise-milo.try .milo-pose-image{animation:none!important}.exercise-milo.success .milo-pose{animation:hero-proud .55s ease-out}.exercise-milo.try .milo-pose{animation:hero-try .45s ease-out}
+.chase>.milo-pose.chase-milo{position:absolute;transition:left .5s ease;filter:drop-shadow(0 3px 2px #001542)}
+.milo-choreo .milo-pose{position:absolute;opacity:0;filter:drop-shadow(0 5px 4px #001542)}
+.complete>.milo-pose{width:190px;height:245px;margin:12px auto}
