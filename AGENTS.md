@@ -10,7 +10,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 
 ## Documents pédagogiques de référence
 
-Avant toute conception ou modification d'une mission, consulter les trois documents de `docs/pedagogie/` : les règles permanentes V1.3, le référentiel pédagogique V2.1 et le cahier des charges pédagogique V2.1, ainsi que la fiche de la mission concernée. Appliquer les règles pédagogiques permanentes les plus récentes ; le créateur a explicitement demandé la migration pédagogique des quatre missions. Toute nouvelle décision pédagogique permanente doit être intégrée aux règles permanentes, avec version et date.
+Avant toute conception ou modification d'une mission, consulter les trois documents de `docs/pedagogie/` : les règles permanentes V1.4, le référentiel pédagogique V2.1 et le cahier des charges pédagogique V2.1, ainsi que la fiche de la mission concernée. Appliquer les règles pédagogiques permanentes les plus récentes ; le créateur a explicitement demandé la migration pédagogique des quatre missions. Toute nouvelle décision pédagogique permanente doit être intégrée aux règles permanentes, avec version et date.
 
 ## Décisions
 
@@ -48,9 +48,11 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 - Favoriser sélection, déplacement, assemblage, transformation et choix de chemin ; développer progressivement portes, clés, coffres et autres conséquences ludiques.
 - Aucun défi migré n'est consacré à la découverte d'une lettre isolée ; le parent présente le son, puis l'enfant le travaille dans une activité écrite.
 - Avant toute mission ou modification, vérifier pour chaque exercice et chaque repli : objectif précis, écrit traité, action de l’enfant, progression ou complémentarité et conformité aux présentes règles.
+- À partir de M05, privilégier les mots réels et déchiffrables reliés aux syllabes ainsi que les objets interactifs intégrés au décor ; respecter les prérequis, la lisibilité et les replis accessibles définis dans les règles permanentes V1.4. Ne pas modifier automatiquement les missions 1 à 4.
 
 ## Dernière intervention
 
+- 2026-12-20 — Codex : remplacement du document de règles permanentes par la V1.4 fournie et mise à jour des références projet. Documentation uniquement ; aucun changement aux missions ni test tablette nécessaire.
 - 2026-12-20 — Codex : migration pédagogique expressément demandée des quatre missions vers le réservoir R17, banques statiques à prérequis, nouvelle correspondance au maximum par mission et suivi séparé des déclarations/observations. Documents V1.3/V2.1 remplacés. Les parcours complets, récompenses, erreur, reprise d'une sauvegarde et puzzle M04 ont été vérifiés en navigateur ; affichage contrôlé aux deux tailles tablette, sans test sur matériel tactile. Les graphèmes complexes et l'équilibrage exact 50/30/20 restent à définir.
 - 2026-12-20 — Codex : sons simples déclarés connus par défaut et utilisables en M04 sans preuve fictive, migration des profils et reprise, règle permanente v1.3 imposant une nouveauté par mission. La fiche M04 doit définir une nouvelle correspondance car O est désormais connu ; contenu et mécanisme d'introduction correspondants en attente. Build et 56 tests réussis ; espace parent et persistance vérifiés en navigateur local.
 - 2026-12-20 — Codex : mission 4, le pont évite de reconstruire une syllabe déjà construite dans la partie et ne répète pas une transformation en sens inverse ; les parties en cours sont corrigées à la reprise sans effacer leurs résultats. Build et 53 tests réussis ; reprise et exercices vérifiés aux deux formats tablette.

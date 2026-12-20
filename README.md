@@ -21,7 +21,7 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 
 ## Documents pédagogiques
 
-Les documents de référence fournis par le créateur sont conservés dans `docs/pedagogie/` : les règles permanentes (version interne 1.3), le cahier des charges pédagogique V2.1 et le référentiel pédagogique V2.1. Les consulter avec la fiche de mission avant chaque conception ou modification ; toute nouvelle décision pédagogique durable est à reporter dans les règles permanentes. Les fiches et documents pédagogiques décrivent aussi des objectifs futurs : leur présence ne signifie pas que tout est déjà implémenté.
+Les documents de référence fournis par le créateur sont conservés dans `docs/pedagogie/` : les règles permanentes V1.4, le cahier des charges pédagogique V2.1 et le référentiel pédagogique V2.1. Les consulter avec la fiche de mission avant chaque conception ou modification ; toute nouvelle décision pédagogique durable est à reporter dans les règles permanentes. Les fiches et documents pédagogiques décrivent aussi des objectifs futurs : leur présence ne signifie pas que tout est déjà implémenté.
 
 Les fiches des missions 3 et 4 sont conservées comme références historiques. Leur contenu pédagogique a été migré à la demande du créateur ; les scénarios, illustrations, récompenses et puzzles sont conservés.
 
