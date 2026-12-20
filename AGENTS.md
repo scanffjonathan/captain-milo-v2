@@ -10,7 +10,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 
 ## Documents pédagogiques de référence
 
-Avant toute conception ou modification d'une mission, consulter les trois documents de `docs/pedagogie/` : les règles permanentes (version interne 1.1), le référentiel pédagogique v2 et le cahier des charges pédagogique v2, ainsi que la fiche de la mission concernée. Appliquer les règles pédagogiques permanentes les plus récentes, en tenant compte des demandes explicites du créateur ; signaler les contradictions ou données manquantes. Toute nouvelle décision pédagogique permanente doit être intégrée aux règles permanentes, avec version et date. Ces documents ne demandent pas, à eux seuls, de modifier rétroactivement les missions 1 et 2 ni de refondre le code existant.
+Avant toute conception ou modification d'une mission, consulter les trois documents de `docs/pedagogie/` : les règles permanentes (version interne 1.2), le référentiel pédagogique v2 et le cahier des charges pédagogique v2, ainsi que la fiche de la mission concernée. Appliquer les règles pédagogiques permanentes les plus récentes, en tenant compte des demandes explicites du créateur ; signaler les contradictions ou données manquantes. Toute nouvelle décision pédagogique permanente doit être intégrée aux règles permanentes, avec version et date. Ces documents ne demandent pas, à eux seuls, de modifier rétroactivement les missions 1 et 2 ni de refondre le code existant.
 
 ## Décisions
 
@@ -46,10 +46,12 @@ Ces règles priment sur les anciennes fiches pédagogiques, y compris pour chaqu
 - En cas de difficulté, simplifier sans supprimer l’écrit : moins de propositions, retour à une combinaison travaillée ou accompagnement. Ne jamais substituer automatiquement une activité exclusivement orale à une lecture.
 - Réutiliser les sons, syllabes et mots déclarés ou observés, sans confondre ces sources ni considérer un modèle comme une maîtrise ; augmenter ou diversifier la difficulté, notamment en intégrant les syllabes connues à des mots. Prévoir généralement cinq à huit choix et des distracteurs pertinents, moins en cas de difficulté.
 - Favoriser sélection, déplacement, assemblage, transformation et choix de chemin ; développer progressivement portes, clés, coffres et autres conséquences ludiques.
+- À partir de la mission 4, aucun défi n'est consacré à la découverte d'une lettre isolée ; le parent présente le son, puis l'enfant le travaille dans une activité écrite.
 - Avant toute mission ou modification, vérifier pour chaque exercice et chaque repli : objectif précis, écrit traité, action de l’enfant, progression ou complémentarité et conformité aux présentes règles.
 
 ## Dernière intervention
 
+- 2026-12-20 — Codex : mission 4 intégrée avec règles v1.2, illustrations, sept défis, reprise de partie et casque d’explorateur débloqué par les sept défis cumulés. Build et 51 tests réussis ; contrôles navigateur aux deux formats, dont un parcours complet, un tri avec glisser-déposer et le casque équipé. La réserve facultative AL/IL/MAL reste à réaliser.
 - 2026-12-19 — Codex : bibliothèque étendue aux activités réussies sur le mot entier, anciennes constructions récupérées et fiche M03 v1.2 conservée. Build et 39 tests réussis ; espace parent vérifié en navigateur local, formats tablette non vérifiés.
 - 2026-12-19 — Codex : ajout des trois documents pédagogiques fournis et de leur index ; divergence sur la bibliothèque des mots signalée, sans modifier l'application. Documentation seule ; pas de test tablette nécessaire.
 - 2026-12-19 — Codex : guides relus et précisés à partir du fonctionnement réel ; suppression d'une contradiction sur les exercices exclusivement oraux, documentation de l'adaptation et de ses limites. Documentation seule ; pas de test tablette nécessaire.

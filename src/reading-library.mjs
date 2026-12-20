@@ -40,5 +40,5 @@ export function getReadWords(history = []) {
     const word = successfulWord(entry);
     if (word) words.add(word);
   }
-  return [...words].sort((a,b)=>a.localeCompare(b,'fr')).map(word=>({word}));
+  return [...words].sort((a,b)=>a.localeCompare(b,'fr')).map(word=>({word:word==='milo'?'Milo':word}));
 }

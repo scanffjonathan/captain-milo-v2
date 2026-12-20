@@ -27,6 +27,11 @@ test('une construction de mot explicitement enregistrée se distingue des codes 
   assert.deepEqual(words([{...build,response:['MA','LA']},{...build,target:'AMI'},{...build,readingEvidence:null}, {...base,primaryObjective:'SYL_ENC.CV',target:'MA',expected:['M','A'],response:['M','A']}]),[]);
 });
 
+test('le prénom du héros conserve sa majuscule sans doublon',()=>{
+  const build={...base,missionId:'mission.04.treasure_island',readingEvidence:{kind:'word_build',word:'Milo'},target:'Milo',expected:['MI','LO'],response:['MI','LO'],solutionRevealedBeforeResponse:false};
+  assert.deepEqual(getReadWords([build,{...build,target:'MILO',readingEvidence:{kind:'word_build',word:'MILO'}}]),[{word:'Milo'}]);
+});
+
 test('un nouvel essai peut compter seulement quand la solution n’a pas été révélée',()=>{
   const retry={...legacyBuild,firstCorrect:false,attempts:2,help:true,nearModel:true};
   assert.deepEqual(words([retry]),[]);

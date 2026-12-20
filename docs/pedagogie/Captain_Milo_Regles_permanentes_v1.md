@@ -1,13 +1,13 @@
 # Captain Milo — Règles permanentes de conception pédagogique
 
-Version 1.1 — 19 décembre 2026  
+Version 1.2 — 20 décembre 2026
 Document de référence commun à ChatGPT (conception pédagogique) et Codex (implémentation). À conserver dans les sources du projet « appli lecture » et dans la documentation du dépôt de l'application.
 
 ## 0. Statut et priorité des documents
 
-Ce document consolide les décisions prises après le cahier des charges et les missions 1 à 3, notamment les retours du parent après essai. La v1.1 précise la bibliothèque simple de mots réussis et la priorité du bouton A/a. Le nom du fichier reste stable pour les sources du projet.
+Ce document consolide les décisions prises après le cahier des charges et les missions 1 à 3, notamment les retours du parent après essai. La v1.1 précise la bibliothèque simple de mots réussis et la priorité du bouton A/a. La v1.2 supprime les défis dédiés à la découverte d’une lettre isolée à compter de M04. Le nom du fichier reste stable pour les sources du projet.
 
-Ces documents forment un ensemble : le cahier des charges V2 décrit le moteur et ses exigences fonctionnelles ; le référentiel V2 fixe le code, les prérequis et le suivi ; les règles permanentes (fichier de nom stable `Captain_Milo_Regles_permanentes_v1.md`, version interne 1.1 ou ultérieure) fixent les règles de conception les plus récentes ; les fiches de mission donnent les activités et banques concrètes. En cas de contradiction pédagogique, les règles permanentes les plus récentes puis les consignes explicites de la nouvelle mission priment, sans recalculer arbitrairement les seuils validés ni réécrire les anciennes missions. M01 v1.0 et M02 v1.1 sont des références historiques : ne pas appliquer rétroactivement leurs variantes devenues interdites à M03 ou aux suivantes. M03 v1.2 remplace les versions précédentes de sa fiche. Les décisions déjà implémentées restent en place, sauf correction ciblée demandée par le créateur.
+Ces documents forment un ensemble : le cahier des charges V2 décrit le moteur et ses exigences fonctionnelles ; le référentiel V2 fixe le code, les prérequis et le suivi ; les règles permanentes (fichier de nom stable `Captain_Milo_Regles_permanentes_v1.md`, version interne 1.2 ou ultérieure) fixent les règles de conception les plus récentes ; les fiches de mission donnent les activités et banques concrètes. En cas de contradiction pédagogique, les règles permanentes les plus récentes puis les consignes explicites de la nouvelle mission priment, sans recalculer arbitrairement les seuils validés ni réécrire les anciennes missions. M01 v1.0 et M02 v1.1 sont des références historiques : ne pas appliquer rétroactivement leurs variantes devenues interdites à M03 ou aux suivantes. M03 v1.2 remplace les versions précédentes de sa fiche. Les décisions déjà implémentées restent en place, sauf correction ciblée demandée par le créateur.
 
 Les règles s'appliquent aux futures missions et aux corrections demandées de M03. **Ne pas réécrire les missions 1 et 2 sans demande explicite.** Une nouvelle règle ne constitue pas un ordre automatique de modifier le code des missions déjà livrées. Demander au créateur avant toute modification rétrospective non sollicitée.
 
@@ -43,7 +43,7 @@ L'écrit est au centre du parcours. Les exercices de préparation à la lecture 
 6. Assembler des lettres ou syllabes pour construire un mot réel.
 7. Lire des groupes de mots, des phrases puis des consignes et petits textes, avec vérification de la compréhension.
 8. Associer une lettre/syllabe affichée à des images ou à des mots ; le parent ne prononce pas la cible écrite lorsqu'on veut évaluer son décodage.
-9. Associer brièvement phonème et graphème isolés pour introduire une correspondance nouvelle ou traiter une difficulté avérée.
+9. Introduire oralement la nouvelle correspondance avec le parent, puis la mobiliser directement dans une activité écrite (syllabes, construction, transformation ou lecture). En cas de difficulté réellement observée, une vérification ponctuelle du son isolé peut être proposée sans créer un défi systématique.
 
 ### 3.2 Interdictions du parcours standard (y compris les replis adaptatifs)
 
@@ -51,7 +51,7 @@ L'écrit est au centre du parcours. Les exercices de préparation à la lecture 
 - Recherche de sons ou syllabes uniquement à partir d'une consigne orale et de cartes imagées, sans support écrit à interpréter ou à manipuler.
 - Fusion ou segmentation uniquement orale transformée en écran d'exercice, notamment écran neutre avec seulement « Correct / À revoir / Pas interprétable ».
 - Comptage simple des syllabes déjà maîtrisé.
-- QCM son→lettre isolée systématique pour les sons acquis.
+- Défi dédié à la découverte d’une lettre isolée (QCM son→lettre ou production du son de la lettre, y compris pour une nouvelle correspondance). À compter de M04, le parent présente brièvement le nouveau son en direct, sans épreuve dédiée. L’enfant l’utilise ensuite dans les activités portant sur les syllabes ou d’autres unités écrites. Ne pas transformer une vérification ponctuelle nécessaire en série répétitive. Cette décision ne supprime pas les exercices de sélection ou lecture de syllabes, ni les vérifications ciblées motivées par une difficulté observée. Ne pas modifier rétroactivement M01–M03.
 - Réapparition répétée d'une question élémentaire à l'identique malgré des réussites.
 - Copie d'un modèle écrit créditée comme lecture autonome ; solution visible ou prononcée avant l'évaluation.
 
@@ -164,7 +164,7 @@ Les prompts d'illustration sont livrés séparément, même lorsque la fiche con
 
 Avant de produire ou livrer une mission, vérifier :
 - [ ] Toutes les activités standards demandent un traitement ou une manipulation de l'écrit ; aucune variante de repli exclusivement orale ou chasse visuelle aux lettres.
-- [ ] Les sons acquis ne sont pas constamment réévalués isolément ; les notions nouvelles sont introduites sans surcharge.
+- [ ] Aucun défi dédié à l’introduction d’une lettre isolée à compter de M04 ; la nouvelle correspondance est présentée par le parent puis utilisée dans les activités écrites. Les sons acquis ne sont pas constamment réévalués isolément ; les notions nouvelles sont introduites sans surcharge.
 - [ ] Les exercices sont réellement interactifs, variés entre les défis, et répétés avec des contenus différents au sein d'un défi.
 - [ ] Les mots complets à lire sont déchiffrables ; les exercices sur les débuts de mots sont clairement séparés et linguistiquement corrects.
 - [ ] Le parent ne fournit pas la réponse lors d'une lecture ; les choix et les images ne permettent pas de contourner le décodage évalué.
