@@ -71,3 +71,25 @@ test('la livraison reporte une série si une de ses images manque', async()=>{
  assert.deepEqual(m05DeliveryItems(p,images.filter(image=>image!=='lapin')),[]);
  assert.deepEqual(m05DeliveryItems(p,[...images,'puma']).map(item=>item.target),['LAMA','PUMA']);
 });
+
+test('la planification reporte les défis sans inventer des prérequis', async()=>{
+ const {planM05Challenge}=await import('../src/missions/mission-05-plan.mjs');
+ const minimal=profile('am');
+ const ballons=planM05Challenge(minimal,0);
+ assert.equal(ballons.deferred,false);
+ assert.equal(ballons.items[0].target,'MA');
+ assert.equal(ballons.items[0].guided,true);
+ assert.equal(planM05Challenge(minimal,3).deferred,true);
+ assert.equal(planM05Challenge(minimal,5).deferred,true);
+ const empty=profile('');
+ for(let i=0;i<6;i++)assert.equal(planM05Challenge(empty,i).deferred,true);
+});
+test('les activités ont des identifiants distincts et évitent les mots indisponibles', async()=>{
+ const {planM05Challenge}=await import('../src/missions/mission-05-plan.mjs');
+ const p=profile('amilp');p.parentSyllableFamilies={a:true,m:true,l:true,p:true};
+ for(let i=0;i<6;i++){
+   const plan=planM05Challenge(p,i,{availableImages:['lama','lapin','lion','loup','limace']});
+   assert.equal(new Set(plan.items.map(item=>item.id)).size,plan.items.length);
+   for(const item of plan.items)assert.notEqual(item.target,'PUMA');
+ }
+});

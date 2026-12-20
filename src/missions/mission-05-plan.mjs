@@ -50,8 +50,8 @@ export function m05WordAvailable(profile, word, {novelty=null,presented=false}={
   return blocks.every(block=>block.length===1 || syllableReadiness(profile,block.toLowerCase(),'read'));
 }
 
-export function m05PrefixOptions(profile, target) {
-  const permitted=code=>[...code.toLowerCase()].every(graph=>ready(profile,graph));
+export function m05PrefixOptions(profile, target, {novelty=null,presented=false}={}) {
+  const permitted=code=>[...code.toLowerCase()].every(graph=>ready(profile,graph) || (graph===novelty && presented && graphWasTaught(profile,graph)));
   if (!permitted(target)) return null;
   const targetGroup=M05_PREFIX_GROUPS.find(group=>group.code===target);
   if (!targetGroup) return null;
@@ -109,4 +109,48 @@ export function m05DeliveryItems(profile, availableImages, options={}) {
     id:`M05.D06.${item.id}`,type:'comprehension',mechanic:'word_image_match',objective:item.objective,
     target:item.word,expected:item.word,images:[...item.images],answer:item.images[0],mode:'auto_silent_target',isWord:true
   }));
+}
+
+const M05_CHALLENGES = Object.freeze([
+ {id:'M05.D01',title:"Les ballons d'entraînement"},
+ {id:'M05.D02',title:'Les portiques du stade'},
+ {id:'M05.D03',title:'Les maillots mélangés'},
+ {id:'M05.D04',title:'Les casiers fermés'},
+ {id:'M05.D05',title:"Le tableau d'affichage"},
+ {id:'M05.D06',title:'La livraison au bord du terrain'}
+]);
+export { M05_CHALLENGES };
+
+// Le moteur appelant conserve l'ordre tiré et ne crédite pas de défi reporté.
+// La banque et les prérequis sont recalculés à chaque nouveau défi, après les
+// réponses précédentes ; une reprise recharge les items déjà préparés.
+export function planM05Challenge(profile, index, {novelty=null,presented=false,previousTargets=[],availableImages=[]}={}) {
+  const options={novelty,presented};
+  const codes=M05_CV.map(item=>item.code);
+  const prioritize=(values)=>[...values.filter(value=>!previousTargets.includes(value)),...values.filter(value=>previousTargets.includes(value))];
+  const eligibleCodes=codes.filter(code=>[...code.toLowerCase()].every(graph=>ready(profile,graph) || (graph===novelty && presented && graphWasTaught(profile,graph))));
+  const words=prioritize(m05WordsForProfile(profile,options));
+  let items=[];
+  if(index===0){
+    const ordered=prioritize(eligibleCodes);
+    if(novelty && presented)ordered.sort((a,b)=>Number(b.toLowerCase().includes(novelty))-Number(a.toLowerCase().includes(novelty)));
+    items=ordered.map(code=>m05BalloonChoices(profile,code,options)).filter(Boolean).slice(0,3);
+    if(!items.length && ordered.length){
+      const target=ordered[0];
+      items=[{id:`M05.D01.${target}.build`,type:'build',mechanic:'syllable_builder',objective:'SYL_ENC.CV',target,expected:[...target],tiles:[...target].map((value,i)=>({id:`tile-${i}`,value})),mode:'auto_oral_prompt',guided:true}];
+    }
+  } else if(index===1){
+    items=prioritize(eligibleCodes).map(code=>m05PrefixOptions(profile,code,options)).filter(Boolean).slice(0,3);
+  } else if(index===2){
+    items=words.map(word=>m05BuildWord(profile,word,options)).filter(Boolean).slice(0,3);
+    if(!items.length && eligibleCodes.includes('MA'))items=[{id:'M05.D03.MA.build',type:'build',mechanic:'syllable_builder',objective:'SYL_ENC.CV',target:'MA',expected:['M','A'],tiles:[{id:'tile-0',value:'M'},{id:'tile-1',value:'A'}],mode:'auto_oral_prompt',guided:true}];
+  } else if(index===3){
+    items=words.map(word=>m05LockerOptions(profile,word,options)).filter(Boolean).slice(0,3);
+  } else if(index===4){
+    items=words.slice(0,3).map(word=>({id:`M05.D05.${word}.read`,type:'read',mechanic:'parent_read',objective:['LAVABO','SALAMI'].includes(word)?'WORD_READ.3plus':'WORD_READ.2syl',target:word,mode:'parent_oral',isWord:true}));
+    if(!items.length)items=prioritize(eligibleCodes).slice(0,3).map(code=>({id:`M05.D05.${code}.sylread`,type:'read',mechanic:'parent_read',objective:'SYL_READ.CV',target:code,mode:'parent_oral',isWord:false}));
+  } else if(index===5){
+    items=m05DeliveryItems(profile,availableImages,options).slice(0,3);
+  } else throw new RangeError('Défi M05 inconnu');
+  return {challenge:M05_CHALLENGES[index],items, deferred:items.length===0};
 }
