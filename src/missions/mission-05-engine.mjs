@@ -1,5 +1,6 @@
 import { selectM05Novelty, planM05Challenge, M05_CHALLENGES } from './mission-05-plan.mjs';
 import { createM05Session, prepareM05Challenge, advanceM05Session, recordM05Result, creditM05Challenge } from './mission-05-session.mjs';
+import { unlockStadiumBootsIfComplete } from './stadium-reward.mjs';
 
 // Le choix reste associé à la mission, même après une partie terminée.
 export function startM05(profile, makeId, images=[]) {
@@ -49,6 +50,7 @@ export function answerM05(profile,session,correct,details={}) {
   session.previousTargets.push(item.target);
   profile.rewards ||= {};
   creditM05Challenge(session,profile.rewards);
+  unlockStadiumBootsIfComplete(profile.rewards);
   const saved=(profile.sessions||[]).find(entry=>entry.id===session.id);
   if (saved) saved.chaseWins={...session.chaseWins};
   return item;

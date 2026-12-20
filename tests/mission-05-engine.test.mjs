@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startM05, presentM05, answerM05, continueM05 } from '../src/missions/mission-05-engine.mjs';
+import { unlockStadiumBootsIfComplete } from '../src/missions/stadium-reward.mjs';
 
 const profile=known=>({parentDeclarations:Object.fromEntries([...known].map(g=>[g,'known'])),notions:{},history:[],sessions:[],rewards:{missions:{m04:{pieces:['old']}}}});
 
@@ -56,4 +57,14 @@ test('un défi n’attribue sa pièce qu’après toutes ses réponses et garde 
  assert.deepEqual(p.rewards.missions.m05.pieces,['M05.D01']);
  assert.equal(session.challengeIndex,1);
  assert.deepEqual(p.rewards.missions.m04.pieces,['old']);
+});
+
+test('les crampons exigent les six défis distincts cumulés sans modifier les autres gadgets',()=>{
+ const rewards={missions:{m05:{pieces:['M05.D01','M05.D02','M05.D03','M05.D04','M05.D05','M05.D05']}},equipment:{cape:true},equipped:{cape:true}};
+ assert.equal(unlockStadiumBootsIfComplete(rewards),false);
+ rewards.missions.m05.pieces.push('M05.D06');
+ assert.equal(unlockStadiumBootsIfComplete(rewards),true);
+ assert.equal(unlockStadiumBootsIfComplete(rewards),false);
+ assert.deepEqual(rewards.equipment,{cape:true,stadiumBoots:true});
+ assert.deepEqual(rewards.equipped,{cape:true});
 });

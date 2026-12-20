@@ -20,7 +20,7 @@ const backgrounds=['Stade coloré, pelouse dégagée.png','Portes de stade ouver
 // Interface de développement raccordée à la session réelle ; l'activation
 // publique reste séparée jusqu'aux validations pédagogiques et tablette.
 export function createStadiumGame(hooks){
- const {getProfile,save,record,setDiscovery,setScreen,rerender,caseToggle,caseClass,toggleCase,getCase}=hooks;
+ const {getProfile,save,record,setDiscovery,setScreen,rerender,caseToggle,caseClass,toggleCase,getCase,openPuzzle}=hooks;
  let session=null;
  const persist=()=>{getProfile().m05Progress=session;save(getProfile());};
  const show=screen=>{setScreen(screen);rerender();};
@@ -38,7 +38,7 @@ export function createStadiumGame(hooks){
  const next=()=>{if(!continueM05(getProfile(),session))return;session.selected=[];session.tileIds=[];persist();show(session.completed?'m5complete':'m5game');};
  function view(){
   if(!session)return '';
-  if(session.completed)return `<main class="complete"><h1>Le stade retrouve son calme !</h1><p>Tu as aidé Captain Milo à préparer le match.</p><p>🧩 ${getProfile().rewards?.missions?.m05?.pieces?.length||0}/6 pièces</p><button class="primary" data-stadium-home>Retour aux missions</button></main>`;
+  if(session.completed){const rewards=getProfile().rewards,ready=MISSION_05.challenges.every(challenge=>rewards?.missions?.m05?.pieces?.includes(challenge.id));return `<main class="complete"><h1>Le stade retrouve son calme !</h1><p>Tu as aidé Captain Milo à préparer le match.</p><p>🧩 ${rewards?.missions?.m05?.pieces?.length||0}/${MISSION_05.challenges.length} pièces</p>${ready?'<p>Tu as gagné les crampons éclair ! Retrouve-les dans le repaire.</p><button class="primary" data-stadium-puzzle>Ouvrir le puzzle</button>':'<p>Tu pourras revenir pour les défis restants.</p>'}<button class="primary" data-stadium-home>Retour aux missions</button></main>`;}
   const item=current(),done=!!session.feedback,locked=session.needsIntro,total=MISSION_05.challenges.length;
   const r=getProfile().rewards?.missions?.m05?.pieces||[];
   const intro=locked?`<details class="parent-note" open><summary>Pour l’adulte</summary><p>Présentez ${esc(session.novelty.toUpperCase())} : ${esc(R17_SOUNDS[session.novelty].sound)}, comme dans ${esc(R17_SOUNDS[session.novelty].example)}. Accompagnez la première combinaison écrite.</p><button class="primary" data-stadium-present>Son présenté ✓</button></details>`:'';
@@ -58,6 +58,7 @@ export function createStadiumGame(hooks){
  function bind(){
   const on=(selector,fn)=>document.querySelector(selector)?.addEventListener('click',fn);
   on('[data-stadium-home]',()=>show('home'));
+  on('[data-stadium-puzzle]',()=>openPuzzle());
   on('[data-stadium-next]',next);
   on('[data-stadium-present]',()=>{if(presentM05(getProfile(),session)){setDiscovery(getProfile(),`gp.${session.novelty}.${session.novelty}`);persist();rerender();}});
   document.querySelectorAll('[data-case]').forEach(el=>el.addEventListener('click',()=>toggleCase(el.dataset.case)));

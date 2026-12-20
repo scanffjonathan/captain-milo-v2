@@ -43,5 +43,5 @@ export function createStadiumShell({getProfile, save, setScreen, rerender, puzzl
       el.addEventListener('drop', e => { e.preventDefault(); place(e.dataTransfer.getData('stadium-piece'), el); });
     });
   }
-  return { view, bind };
+  return { view, bind, openPuzzle };
 }

@@ -53,6 +53,8 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 
 ## Dernière intervention
 
+- 2026-12-20 — Codex : crampons éclair M05 déblocables par six défis distincts cumulés, repaire et lien du puzzle raccordés à l'aperçu ; 101 tests et build réussis. Équipement, galerie et formats tablette non vérifiés en navigateur ; mission publique toujours désactivée.
+
 - 2026-12-20 — Codex : prototype M05 relié aux écrans en aperçu de développement seulement, avec session et historique locaux ; reprise et première pièce vérifiées sur un profil de test. 100 tests et build réussis ; autres défis, gadget, puzzle et formats tablette non validés. Voir docs/M05_IMPLEMENTATION_STATUS.md.
 
 - 2026-12-20 — Codex : moteur de session M05 non activé préparé (reprise, nouveauté verrouillée, reports et progression) ; 99 tests et build réussis. Écrans, suivi, gadget et navigation restent à raccorder ; pas de test tablette.
