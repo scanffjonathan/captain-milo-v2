@@ -10,7 +10,7 @@ Conserver les choix graphiques, ludiques et pédagogiques existants, sauf demand
 
 ## Documents pédagogiques de référence
 
-Avant toute conception ou modification d'une mission, consulter les trois documents de `docs/pedagogie/` : les règles permanentes (version interne 1.2), le référentiel pédagogique v2 et le cahier des charges pédagogique v2, ainsi que la fiche de la mission concernée. Appliquer les règles pédagogiques permanentes les plus récentes, en tenant compte des demandes explicites du créateur ; signaler les contradictions ou données manquantes. Toute nouvelle décision pédagogique permanente doit être intégrée aux règles permanentes, avec version et date. Ces documents ne demandent pas, à eux seuls, de modifier rétroactivement les missions 1 et 2 ni de refondre le code existant.
+Avant toute conception ou modification d'une mission, consulter les trois documents de `docs/pedagogie/` : les règles permanentes (version interne 1.3), le référentiel pédagogique v2 et le cahier des charges pédagogique v2, ainsi que la fiche de la mission concernée. Appliquer les règles pédagogiques permanentes les plus récentes, en tenant compte des demandes explicites du créateur ; signaler les contradictions ou données manquantes. Toute nouvelle décision pédagogique permanente doit être intégrée aux règles permanentes, avec version et date. Ces documents ne demandent pas, à eux seuls, de modifier rétroactivement les missions 1 et 2 ni de refondre le code existant.
 
 ## Décisions
 
@@ -51,6 +51,7 @@ Ces règles priment sur les anciennes fiches pédagogiques, y compris pour chaqu
 
 ## Dernière intervention
 
+- 2026-12-20 — Codex : sons simples déclarés connus par défaut et utilisables en M04 sans preuve fictive, migration des profils et reprise, règle permanente v1.3 imposant une nouveauté par mission. La fiche M04 doit définir une nouvelle correspondance car O est désormais connu ; contenu et mécanisme d'introduction correspondants en attente. Build et 56 tests réussis ; espace parent et persistance vérifiés en navigateur local.
 - 2026-12-20 — Codex : mission 4, le pont évite de reconstruire une syllabe déjà construite dans la partie et ne répète pas une transformation en sens inverse ; les parties en cours sont corrigées à la reprise sans effacer leurs résultats. Build et 53 tests réussis ; reprise et exercices vérifiés aux deux formats tablette.
 - 2026-12-20 — Claude : accueil refait, Milo équipé (cape, bouclier, jumelles, casque selon le repaire) dans une colonne gauche pleine hauteur qui ouvre le repaire ; titre « Captain Milo » sur une ligne. Build et 51 tests réussis ; vérifié en navigateur à 1280 × 800 et 1024 × 768, sans défilement horizontal, gadget retiré du repaire bien retiré de l'accueil.
 - 2026-12-20 — Codex : mission 4 intégrée avec règles v1.2, illustrations, sept défis, reprise de partie et casque d’explorateur débloqué par les sept défis cumulés. Build et 51 tests réussis ; contrôles navigateur aux deux formats, dont un parcours complet, un tri avec glisser-déposer et le casque équipé. La réserve facultative AL/IL/MAL reste à réaliser.

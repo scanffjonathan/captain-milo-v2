@@ -1,11 +1,11 @@
 # Captain Milo — Règles permanentes de conception pédagogique
 
-Version 1.2 — 20 décembre 2026
+Version 1.3 — 20 décembre 2026
 Document de référence commun à ChatGPT (conception pédagogique) et Codex (implémentation). À conserver dans les sources du projet « appli lecture » et dans la documentation du dépôt de l'application.
 
 ## 0. Statut et priorité des documents
 
-Ce document consolide les décisions prises après le cahier des charges et les missions 1 à 3, notamment les retours du parent après essai. La v1.1 précise la bibliothèque simple de mots réussis et la priorité du bouton A/a. La v1.2 supprime les défis dédiés à la découverte d’une lettre isolée à compter de M04. Le nom du fichier reste stable pour les sources du projet.
+Ce document consolide les décisions prises après le cahier des charges et les missions 1 à 3, notamment les retours du parent après essai. La v1.1 précise la bibliothèque simple de mots réussis et la priorité du bouton A/a. La v1.2 supprime les défis dédiés à la découverte d’une lettre isolée à compter de M04. La v1.3 fixe les sons simples disponibles par défaut et la présence d'une nouvelle correspondance par mission. Le nom du fichier reste stable pour les sources du projet.
 
 Ces documents forment un ensemble : le cahier des charges V2 décrit le moteur et ses exigences fonctionnelles ; le référentiel V2 fixe le code, les prérequis et le suivi ; les règles permanentes (fichier de nom stable `Captain_Milo_Regles_permanentes_v1.md`, version interne 1.2 ou ultérieure) fixent les règles de conception les plus récentes ; les fiches de mission donnent les activités et banques concrètes. En cas de contradiction pédagogique, les règles permanentes les plus récentes puis les consignes explicites de la nouvelle mission priment, sans recalculer arbitrairement les seuils validés ni réécrire les anciennes missions. M01 v1.0 et M02 v1.1 sont des références historiques : ne pas appliquer rétroactivement leurs variantes devenues interdites à M03 ou aux suivantes. M03 v1.2 remplace les versions précédentes de sa fiche. Les décisions déjà implémentées restent en place, sauf correction ciblée demandée par le créateur.
 
@@ -74,7 +74,9 @@ Ne pas imposer toutes les étapes à chaque notion. Dès que la syllabe est disp
 
 Suivre l'ordre prioritaire du référentiel ; l'adapter à l'historique. A/M (M01), I (M02), L (M03) constituent le premier répertoire ; le prochain graphème prévu est O fermé /o/, si les prérequis sont disponibles. Ce n'est pas une déclaration que ces sons sont maîtrisés.
 
-- Introduire au plus une correspondance graphème–phonème nouvelle par session au stade initial ; zéro si révision nécessaire. Les combinaisons nouvelles de sons déjà étudiés sont encouragées.
+- Chaque mission doit réutiliser des sons connus et prévoir l'introduction d'une correspondance graphème–phonème inconnue, définie avec ses activités et prérequis dans sa fiche pédagogique. Introduire au plus une correspondance nouvelle par session ; si une difficulté impose de reporter sa présentation, la reprendre ensuite dans la mission. Les sons complexes sont introduits progressivement. Les combinaisons nouvelles de sons déjà étudiés sont encouragées.
+- Profil par défaut : considérer les correspondances simples L, M, P, T, S, Z, R, D, F, J, V, B, N, A, U, I et O comme connues par déclaration initiale. Ces déclarations, modifiables par le parent, rendent ces sons disponibles sans créer d'observation ni de maîtrise mesurée ; les difficultés réelles restent prises en compte. Ne pas considérer les graphies complexes comme connues par défaut. Pour les profils existants, conserver les déclarations explicites « à découvrir », les résultats et les récompenses ; appliquer la valeur par défaut aux valeurs absentes ou nulles. L'ancien format ne distinguait pas un retrait de déclaration d'une valeur jamais renseignée : le parent peut donc corriger ces coches après migration, et ses changements suivants sont conservés.
+- La fiche initiale de M04 utilise O comme nouveauté ; avec le profil par défaut de la v1.3, O est déjà déclaré connu. Le choix du nouveau son et de ses activités exige une fiche adaptée : ne pas inventer de banque ni prétendre qu'une simple révision de O introduit une nouveauté. La même vérification est nécessaire pour toute autre mission existante dont la nouveauté est désormais connue.
 - Alterner consonnes et voyelles dans la même série : ne pas consacrer une séance à une seule combinaison.
 - Introduire progressivement CV, VC, CVC, structures complexes, graphèmes de plusieurs lettres et règles orthographiques, uniquement avec les prérequis de la fiche.
 - Prononcer les sons, pas les noms des lettres : /m/ et /l/ sans voyelle ajoutée. MA = deux phonèmes /m/ + /a/ et une syllabe, pas un phonème unique.

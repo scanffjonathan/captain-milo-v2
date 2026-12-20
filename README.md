@@ -1,6 +1,6 @@
 # Captain Milo — première version jouable
 
-Application web locale pour les premières missions de lecture de Captain Milo. Les missions **La ville dans le noir**, **L’atelier des robots en panne**, **Les animaux se sont échappés** et **L’île aux trésors** sont prévues. La seconde introduit I/i = /i/ ; la troisième travaille L/l = /l/ et la quatrième O/o = /o/ lorsque les prérequis sont disponibles.
+Application web locale pour les premières missions de lecture de Captain Milo. Les missions **La ville dans le noir**, **L’atelier des robots en panne**, **Les animaux se sont échappés** et **L’île aux trésors** sont disponibles. Leurs fiches historiques ciblent notamment I/i, L/l et O/o, désormais déclarés connus par défaut avec les autres sons simples choisis par le parent.
 
 ## Lancer l'application
 
@@ -21,17 +21,17 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 
 ## Documents pédagogiques
 
-Les documents de référence fournis par le créateur sont conservés dans `docs/pedagogie/` : les règles permanentes (version interne 1.2), le cahier des charges pédagogique v2 et le référentiel pédagogique v2. Les consulter avec la fiche de mission avant chaque conception ou modification ; toute nouvelle décision pédagogique durable est à reporter dans les règles permanentes. Les fiches et documents pédagogiques décrivent aussi des objectifs futurs : leur présence ne signifie pas que tout est déjà implémenté.
+Les documents de référence fournis par le créateur sont conservés dans `docs/pedagogie/` : les règles permanentes (version interne 1.3), le cahier des charges pédagogique v2 et le référentiel pédagogique v2. Les consulter avec la fiche de mission avant chaque conception ou modification ; toute nouvelle décision pédagogique durable est à reporter dans les règles permanentes. Les fiches et documents pédagogiques décrivent aussi des objectifs futurs : leur présence ne signifie pas que tout est déjà implémenté.
 
 La fiche de mission 3 v1.2 est également conservée dans ce dossier. Son ajout ne modifie pas à lui seul les exercices existants.
-La fiche de mission 4 et les règles permanentes v1.2 sont conservées dans le même dossier.
+La fiche de mission 4 et les règles permanentes sont conservées dans le même dossier. Avec les sons simples connus par défaut, O ne constitue plus une nouveauté en M04 : une fiche adaptée est nécessaire pour introduire un autre son.
 
 ## Ce qui est livré
 
 - Mission 01 conservée telle quelle.
 - Mission 02 : recherche de lettres par casse, son → graphème, tri/chasse des sons initiaux, construction et transformation MA/MI, première syllabe orale, code et lecture orale validée par le parent.
 - Mission 03 : sept défis adaptatifs autour des sons, de MA/MI/LA/LI, du repérage de débuts écrits et des mots LAMA/AMI ; introduction et puzzle du zoo distincts, avec jumelles à gagner.
-- Mission 04 : introduction et puzzle de l’île, sept défis adaptatifs, reprise après interruption et casque d’explorateur gagné après les sept défis. La réserve avancée facultative AL/IL/MAL n’est pas encore activée.
+- Mission 04 : introduction et puzzle de l’île, sept défis adaptatifs, reprise après interruption et casque d’explorateur gagné après les sept défis. La réserve avancée facultative AL/IL/MAL n’est pas encore activée ; la nouvelle correspondance à enseigner reste à définir dans sa fiche.
 - Adaptation M02 : I n’est présenté que lorsque A/M sont disponibles ; sinon la session révise le prérequis manquant et reporte I. Une réponse effectuée après la présentation de I est marquée comme entraînement (`nearModel`).
 - Modes automatique, découverte non évaluée et validation parentale.
 - Correction visible après la première réponse ; l'historique conserve ce premier résultat.

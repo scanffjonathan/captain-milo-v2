@@ -63,7 +63,7 @@ export const M04_WORDS=Object.freeze([
  ['MOT6','Milo',['M','I','L','O','A'],['M','I','L','O']],
 ].map(([id,target,choices,expected])=>({id:`M04-${id}`,target,choices,expected})));
 
-// Une déclaration parentale seule ne constitue pas une confirmation observée.
+// La déclaration rend le son disponible, sans constituer une preuve observée.
 export function islandGraphReady(profile, graph) {
  const acquired=['acquise','consolidée'];
  const observations=(profile.history||[]).filter(entry=>{
@@ -73,6 +73,7 @@ export function islandGraphReady(profile, graph) {
  });
  const recent=observations.slice(-2);
  if(recent.length===2&&recent.every(entry=>entry.correct===false))return false;
+ if(profile.parentDeclarations?.[graph]==='known')return true;
  if([`gp.${graph}.${graph}`,`GP_DEC.gp.${graph}.${graph}`].some(key=>acquired.includes(profile.notions?.[key]?.status)))return true;
  if(!graphWasTaught(profile,graph))return false;
  return observations.some(entry=>entry.correct===true);

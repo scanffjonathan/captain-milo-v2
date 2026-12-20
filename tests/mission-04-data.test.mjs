@@ -17,8 +17,9 @@ test('O ne peut être introduit si un prérequis manque',()=>{
 });
 test('une déclaration parentale seule ne remplace pas une observation',()=>{
  const p={parentDeclarations:{a:'known',m:'known',i:'known',l:'known'},notions:{},history:[]};
- assert.equal(planIslandProfile(p).canIntroduceO,false);
- assert.equal(planIslandChallenge(p,0)[0].type,'deferred');
+ assert.equal(planIslandProfile(p).canIntroduceO,true);
+ assert.notEqual(planIslandChallenge(p,0)[0].type,'deferred');
+ assert.deepEqual(p.history,[]);assert.deepEqual(p.notions,{});
 });
 test('les sept défis ont un repli écrit et ne créent pas de preuve de son isolé',()=>{
  const profiles=[profile(),profile({a:'known',m:'known'}),profile({a:'known',m:'known',i:'known'}),profile({a:'known',m:'known',i:'known',l:'known'}),profile({a:'known',m:'known',i:'known',l:'known',o:'known'},{m:true,l:true})];

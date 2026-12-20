@@ -21,6 +21,12 @@ const readyAll=(p,values)=>values.every(x=>p.ready[x]);
 const normalized=value=>String(value||'').trim().toUpperCase();
 const transformPair=(from,target)=>[normalized(from),normalized(target)].sort().join('→');
 const previousPair=a=>{const original=M04_TRANSFORMS.find(item=>item.id===a.id);const from=a.from||original?.from;return from?transformPair(from,a.target||original.target):null;};
+// Ne pas présenter O comme une nouveauté si la partie a été interrompue avant
+// cette présentation et que le parent le déclare désormais connu.
+export function skipKnownIslandSoundIntro(game,profile){
+ if(!game.needsIntro||profile.parentDeclarations?.o!=='known')return false;
+ game.needsIntro=false;game.introducedO=false;return true;
+}
 export function hasRepeatedIslandManipulation(previous,upcoming){
  const built=new Set(),pairs=new Set();
  for(const a of previous){if(a.type==='build'&&!a.isWord)built.add(normalized(a.target));if(a.type==='transform'){const pair=previousPair(a);if(pair)pairs.add(pair);}}

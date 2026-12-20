@@ -1,7 +1,8 @@
 import { STATUS } from './data.js';
+import { applyDefaultSounds } from './default-sounds.mjs';
 const KEY = 'captain-milo-profile-v1';
-export const freshProfile = () => ({ version: 1, parentDeclarations: { visualAlphabet: true, a: null, m: null }, notions: {}, history: [], sessions: [], rewards: { lights: 0, puzzle: 0 } });
-export function load() { try { return JSON.parse(localStorage.getItem(KEY)) || freshProfile(); } catch { return freshProfile(); } }
+export const freshProfile = () => { const profile={ version: 1, parentDeclarations: { visualAlphabet: true }, notions: {}, history: [], sessions: [], rewards: { lights: 0, puzzle: 0 } }; applyDefaultSounds(profile); return profile; };
+export function load() { let profile; try { profile=JSON.parse(localStorage.getItem(KEY)) || freshProfile(); } catch { return freshProfile(); } if(applyDefaultSounds(profile)){try{save(profile);}catch{/* Conserver le profil chargé même si la sauvegarde échoue. */}} return profile; }
 export function save(profile) { localStorage.setItem(KEY, JSON.stringify(profile)); }
 export function notion(profile, id) { return profile.notions[id] || { status: STATUS.UNSEEN, evidence: [], nextReview: null }; }
 export function setDiscovery(profile, id) { const n = notion(profile, id); if (n.status === STATUS.UNSEEN) n.status = STATUS.DISCOVERY; profile.notions[id] = n; save(profile); }
