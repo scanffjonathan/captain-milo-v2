@@ -2,6 +2,10 @@
 
 Référence : `docs/pedagogie/Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` §7.
 
+## Règles permanentes V1.5 (2026-12-21)
+
+Le document fourni a remplacé la V1.4. Il ajoute notamment la direction narrative dès M03 et précise la sélection, la reconnaissance de quantités et l'adaptation par cible et modalité. L'application Mila n'a pas été modifiée lors de cette mise à jour documentaire : `arrangeOptions` évite actuellement de répéter la position correcte précédente, ce qui contredit explicitement la V1.5 et devra être corrigé lors d'un prochain lot Mila. La conformité des autres précisions de V1.5 reste à auditer avant de modifier une mission Mila.
+
 ## Étape 1 — socle (2026-12-20, Claude)
 - Profil v2 dans `src/mila/mila-profile.mjs`, toujours sous la clé `wonder-mila-profile-v1` (migration v1 → v2 sans perte : récompenses conservées, champs ajoutés). Identifiant stable, parcours `wonder-mila`, prénom facultatif (`child.firstName`), déclarations parentales, historique (`history.sessions`, `history.attempts`).
 - Déclarations initiales recopiées du référentiel §1 (`src/mila/mila-notions.mjs`), éditables dans l'écran « Espace parent » de Mila (`mila-parent`), sans aucune observation créée.

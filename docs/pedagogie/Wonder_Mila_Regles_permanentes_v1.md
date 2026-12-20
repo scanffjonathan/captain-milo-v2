@@ -1,5 +1,5 @@
 # Wonder Mila — Règles permanentes de conception
-Version 1.4 — 20 décembre 2026
+Version 1.5 — 21 décembre 2026
 
 ## 1. Périmètre et priorité
 Ce document s'applique exclusivement à Wonder Mila, parcours indépendant dans le même site que Captain Milo. Enfant initialement âgée de 3 ans et demi, en petite section. Objectif : développer les premières notions mathématiques, le repérage spatial et temporel, le raisonnement, le langage et l'éveil à l'écrit, en jouant avec un parent.
@@ -12,6 +12,7 @@ Le langage oral reste transversal : nommer des objets et actions, comprendre pui
 ## 3. Conception des missions
 - Une mission = une aventure ; un défi = un ensemble d'items utilisant une mécanique ; un item = une consigne et une réponse évaluables ; une notion = une compétence suivie indépendamment.
 - Missions 1 à 4 : esthétique sobre, scènes introductives et images d'objets explicites, priorité aux mécaniques et à l'adaptation. Missions 5 et suivantes : décors plus travaillés, véritables objets interactifs intégrés à l'histoire (ouvrir, livrer, ranger, compléter, nourrir, placer). Ne pas refondre rétroactivement les quatre premières missions.
+- Direction narrative (v1.5) : M01 et M02 conservent des histoires simples, proches du quotidien ou d’une petite aventure. Dès M03, Wonder Mila devient progressivement une véritable héroïne : elle aide, protège, résout des problèmes et sauve la situation dans un univers féerique, joyeux et girly (princesses, licornes, châteaux, magie, créatures fantastiques, etc.). Les enjeux restent compréhensibles, non effrayants et adaptés à 3–4 ans ; Mila agit par son courage, son intelligence et son entraide. Cette évolution narrative ne modifie pas le calendrier graphique : M03–M04 restent sobres dans les écrans de jeu, les décors et actions intégrés plus élaborés commencent à M05. Ne pas réécrire M01 ou M02 rétroactivement.
 - Chaque mission comporte quelques objectifs principaux, des rappels et une difficulté progressive. Aucune notion n'est bloquée par le calendrier des missions si l'enfant est prête et qu'une banque autorisée existe. Pas de passage forcé à un niveau supérieur.
 - Commencer à 2–3 choix pertinents par item (parfois 4 si faciles à discriminer) ; augmenter seulement au besoin. Pour un tri ou une distribution, compter les manipulations et non les bacs. Ne pas imposer de quota de choix.
 - Durée indicative : 5–10 minutes, sans obligation de finir. Possibilité d'arrêter à tout moment ; sans pause ni reprise : une mission quittée se recommence depuis le début, les pièces déjà gagnées restant acquises (décision du créateur, v1.3). Première découverte d'une mécanique : démonstration puis 2–3 items ; série familière : 3–5 items si attention et intérêt préservés.
@@ -30,12 +31,15 @@ Le langage oral reste transversal : nommer des objets et actions, comprendre pui
 - Suites : définir un motif de base, le répéter au moins deux fois avant un item de complétion, puis demander la continuation sans indice de réponse.
 - Associations/intrus : établir une seule règle claire ou accepter plusieurs réponses légitimes avec validation parentale si la justification est l'objectif. Éviter les stéréotypes.
 - Distinguer reproduction d'un modèle visible, reconnaissance autonome, rappel, et application dans un contexte nouveau.
+- Mélanger les positions des options sans imposer que la bonne réponse soit différente de sa position précédente. Autoriser les répétitions de position ; éviter une alternance prévisible, notamment à deux choix.
+- Pour une sélection de collection selon un nombre entendu, la preuve est la reconnaissance de quantité (modalité reconnaissance), même si l’item utilise l’identifiant historique num.count. Ne pas déduire un comptage un par un ni une stratégie précise, non observés ; distinguer ces preuves des futures tâches de constitution ou de comptage effectivement observé. Varier les cibles numériques selon le niveau réel, sans forcer une quantité trop difficile.
 
 ## 5. Adaptation et suivi
 Profil initial déclaré dans le référentiel. Ne créer aucune réussite historique fictive. Les notions déclarées connues peuvent être mobilisées immédiatement à difficulté accessible ; les notions partielles sont prioritaires en entraînement ; les notions inconnues sont indéterminées, non échouées.
 Conserver progression et historique par profil, notion, niveau et modalité. Enregistrer premier essai, aide, correction, résultat final, type de validation, date, abandon/non interprétable. Les réussites guidées encouragent mais ne sont pas des preuves autonomes.
 Cible souple de sélection : environ 50 % de révisions accessibles/acquis, 30 % de notions en acquisition, 20 % de nouveautés, sans quota si le profil ou la fatigue ne le permettent pas. Séparer réussite ludique et maîtrise. Une erreur isolée ne retire pas un acquis. Préférer des exemples inédits et des révisions espacées.
 Les seuils proposés dans le référentiel sont des heuristiques de jeu ajustables, non des normes ni des tests de développement.
+Adaptation (v1.5) : lorsqu’une fiche prévoit une montée après deux réussites autonomes consécutives, limiter la montée à la notion/cible/modalité pertinente ; ne jamais déduire la maîtrise d’une autre cible (par exemple « sous » à partir de « sur »). Après une erreur isolée, corriger et permettre un nouvel essai sans baisse automatique. Appliquer le repli documenté après deux erreurs consécutives pertinentes lorsque cette règle est prévue par la fiche, et ne pas assimiler le changement de difficulté au seuil de maîtrise du référentiel.
 
 ## 6. Contrat de conception et livrables
 ChatGPT prépare la pédagogie, les banques exactes, consignes, bonnes réponses, distracteurs, variantes, replis, objectifs de suivi et prompts visuels. Codex implémente avec les composants génériques existants ou de nouveaux composants réutilisables ; il signale les incohérences, ne crée pas de nouveaux items évalués ou décisions pédagogiques au hasard. Le créateur et Codex définissent les animations et récompenses ; pas de système punitif.
