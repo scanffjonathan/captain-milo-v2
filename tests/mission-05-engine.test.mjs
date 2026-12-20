@@ -39,3 +39,21 @@ test('une nouveauté déjà choisie ne change pas lors des parties suivantes',()
  p.parentDeclarations.p='known';
  assert.equal(startM05(p,()=> 'two').novelty,'p');
 });
+
+test('un défi n’attribue sa pièce qu’après toutes ses réponses et garde les erreurs',()=>{
+ const p=profile('amilp');
+ let session=startM05(p,()=> 'one');
+ if(session.needsIntro)presentM05(p,session);
+ assert.ok(session.questions.length>1);
+ const count=session.questions.length;
+ for(let i=0;i<count;i++){
+  assert.ok(answerM05(p,session,true));
+  assert.equal(p.rewards.missions.m05?.pieces?.length||0,i===count-1?1:0);
+  session=JSON.parse(JSON.stringify(session));
+  p.m05Progress=session;
+  assert.equal(continueM05(p,session),true);
+ }
+ assert.deepEqual(p.rewards.missions.m05.pieces,['M05.D01']);
+ assert.equal(session.challengeIndex,1);
+ assert.deepEqual(p.rewards.missions.m04.pieces,['old']);
+});

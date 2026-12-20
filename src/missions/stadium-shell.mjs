@@ -1,7 +1,7 @@
 import { MISSION_05 } from './mission-05.mjs';
 
 // Prévisualisation de développement uniquement : aucune création de session ni de pièce.
-export function createStadiumShell({getProfile, save, setScreen, rerender, puzzleShapes, introView}) {
+export function createStadiumShell({getProfile, save, setScreen, rerender, puzzleShapes, introView, startGame}) {
   let puzzle = null;
   const show = screen => { setScreen(screen); rerender(); };
   const rewards = () => getProfile().rewards?.missions?.m05;
@@ -23,7 +23,7 @@ export function createStadiumShell({getProfile, save, setScreen, rerender, puzzl
   function bind(screen) {
     const on = (selector, action) => document.querySelector(selector)?.addEventListener('click', action);
     on('[data-stadium-home]', () => show('home'));
-    if (screen === 'm5intro') { on('#intro-back', () => show('home')); on('#intro-start', () => show('m5pending')); }
+    if (screen === 'm5intro') { on('#intro-back', () => show('home')); on('#intro-start', () => startGame ? startGame() : show('m5pending')); }
     if (screen === 'm5pending') on('[data-stadium-puzzle]', () => openPuzzle());
     if (screen !== 'm5puzzle' || !puzzle || !unlocked()) return;
     on('[data-stadium-replay]', () => openPuzzle(true));

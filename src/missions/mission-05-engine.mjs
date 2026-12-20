@@ -20,7 +20,16 @@ export function startM05(profile, makeId, images=[]) {
 export function prepareNextM05(profile,session) {
   if (session.completed || session.challengeIndex>=M05_CHALLENGES.length) return;
   const plan=planM05Challenge(profile,session.challengeIndex,{novelty:session.novelty,presented:session.presented,previousTargets:session.previousTargets,availableImages:session.images});
-  prepareM05Challenge(session,plan.items);
+  const shuffled=values=>{
+    const result=[...values];
+    for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
+    return result;
+  };
+  prepareM05Challenge(session,plan.items.map(item=>({...item,
+    ...(item.choices?{choices:shuffled(item.choices)}:{}),
+    ...(item.tiles?{tiles:shuffled(item.tiles)}:{}),
+    ...(item.images?{images:shuffled(item.images)}:{})
+  })));
 }
 
 export function presentM05(profile,session) {

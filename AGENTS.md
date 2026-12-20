@@ -53,6 +53,8 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 
 ## Dernière intervention
 
+- 2026-12-20 — Codex : prototype M05 relié aux écrans en aperçu de développement seulement, avec session et historique locaux ; reprise et première pièce vérifiées sur un profil de test. 100 tests et build réussis ; autres défis, gadget, puzzle et formats tablette non validés. Voir docs/M05_IMPLEMENTATION_STATUS.md.
+
 - 2026-12-20 — Codex : moteur de session M05 non activé préparé (reprise, nouveauté verrouillée, reports et progression) ; 99 tests et build réussis. Écrans, suivi, gadget et navigation restent à raccorder ; pas de test tablette.
 
 - 2026-12-20 — Codex : transitions de session M05 préparées et testées pour la reprise et les défis différés, sans activation ; 96 tests et build réussis. Les six écrans, le suivi et les récompenses restent à raccorder ; aucun test tablette.

@@ -213,3 +213,11 @@
 .equipment.mila-theme .milo-display .mila-figure{height:100%}
 .mila-puzzle-board .m2-puzzle-slot.filled{background:var(--mila-puzzle) center/cover no-repeat!important}
 @media(max-width:760px){.hero-portal{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.portal-hero .milo-figure,.portal-hero .mila-figure{height:36vh}.portal-name{bottom:10px;font-size:1.8rem}}
+.stadium-art{display:inline-block;width:100%;height:100%;min-height:90px;background-image:url('/mission-05/Imagier coloré des objets et animaux.png');background-size:300% 300%;background-repeat:no-repeat}
+.stadium-character{display:block;width:80px;height:72px;margin:auto;object-fit:contain}
+.stadium-scene{background-image:linear-gradient(#ffffffe0,#ffffffe0),var(--stadium-bg);background-size:cover;background-position:center}
+.stadium-scene .zoo-title,.stadium-scene .child-copy,.stadium-scene .feedback-message{color:#102d53;text-shadow:none}
+.stadium-scene[data-stadium-step="0"] .code-btn{background:transparent url('/mission-05/Ballon et but de football-4.png') left center/240% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:100px!important;height:100px!important;color:#102d53!important}
+.stadium-scene[data-stadium-step="1"] .code-btn{background:transparent url('/mission-05/Portes de stade ouvertes et fermées-1.png') left center/200% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:120px!important;height:122px!important;color:#102d53!important;font-size:clamp(.8rem,1.6vw,1.25rem)!important;padding:0 6px 30px!important}
+.stadium-scene[data-stadium-step="3"] .code-btn{background:transparent url('/mission-05/Deux casiers bleus et un sac de sport-2.png') 3% center/420% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:100px!important;height:130px!important;color:#102d53!important;font-size:clamp(.8rem,1.6vw,1.25rem)!important;padding:0 6px 86px!important}
+.stadium-scene .code-btn.selected{filter:drop-shadow(0 0 7px #00a590) drop-shadow(0 0 4px #fff)}

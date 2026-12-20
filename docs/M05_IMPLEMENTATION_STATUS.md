@@ -1,5 +1,11 @@
 # Mission 05 — suivi d'implémentation
 
+## Aperçu de partie — partiel (20 décembre 2026)
+
+L'aperçu de développement `?m05-preview` lance maintenant une première version des écrans raccordée au profil local du navigateur utilisé : il peut donc enregistrer des réponses et des pièces. Utiliser un profil de test séparé. La production ne propose toujours pas la mission. Les questions sont mélangées et la partie reprend après rechargement ; les défis sans contenu admissible sont différés. Une première pièce a été vérifiée sur trois réponses correctes dans Chrome sur un serveur local de test.
+
+Cette interface est un prototype : les six parcours complets, le geste tactile aux deux tailles, les corrections détaillées, les illustrations de toutes les séries, le gadget, l'accès public et la galerie de puzzle restent à terminer ou vérifier. Ne pas considérer M05 comme livrée. L'aperçu utilise actuellement uniquement les séries de livraison dont les images sont disponibles dans l'application. Les vérifications d'une session complète et des anciennes missions restent à faire.
+
 ## Reprise du lot 01 — partiel (20 décembre 2026)
 
 Un aperçu isolé est accessible uniquement sur le serveur Vite de développement avec `?m05-preview` : carte, introduction partagée exacte, retour à l'accueil et écran indiquant que les défis ne sont pas disponibles. Il ne crée ni session, ni résultat, ni pièce. La version de production ne rend pas cet aperçu accessible.
