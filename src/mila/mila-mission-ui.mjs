@@ -1,36 +1,43 @@
 // Écrans de jeu des missions Wonder Mila : introduction, défis (select_one et
-// place), correction non punitive, interlude de pièce et fin de mission.
+// place), correction non punitive et fin de mission. Mise en page reprise de
+// Captain Milo (compteur de défi, pièces, course vers l'objectif, héroïne à
+// gauche qui réagit). Pas de pause ni de reprise : une mission quittée est
+// recommencée (règles Mila v1.3) ; les pièces déjà gagnées restent acquises.
 // Aucune lettre à lire pour l'enfant : pas de bouton A/a ni de police Lecture Milo.
-import { resumeOrStart, startMissionSession, ensureCurrent, answerCurrent, retryCurrent, completeCurrent, markCurrentNotEvaluable, findItem, missionProgress, answerOf } from './mila-mission-session.mjs';
+import { startMissionSession, ensureCurrent, answerCurrent, retryCurrent, completeCurrent, findItem, answerOf } from './mila-mission-session.mjs';
 import { awardMilaPiece, missionRewards, isMissionComplete, MILA_GADGETS } from './mila-rewards.mjs';
 import { scaledObjectSvg, sceneSvg, furnitureZones, boxSvg, chestSvg, sockSvg, objectSvg, introProvisionalSvg, m01IntroIsProvisional, M01_ASSET_FILES } from './missions/m01-art.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function createMissionScreens({ getProfile, save, show, rerender, milaFigure, openPuzzle }) {
-  let mission = null, state = null, ui = { marks: {}, interlude: null, newGadget: null, flash: false };
+  let mission = null, state = null, ui = { marks: {}, justAwarded: false, newGadget: null };
+  const per = () => ({ perChallenge: mission.itemsPerChallenge });
 
-  const resetUi = () => { ui.marks = {}; ui.flash = false; };
+  const resetUi = () => { ui.marks = {}; ui.justAwarded = false; };
+
+  /* Quitter une mission l'abandonne : la prochaine partie repart du début. */
+  function drop() {
+    const profile = getProfile();
+    if (mission && profile.progress?.[mission.id]) { delete profile.progress[mission.id]; save(); }
+    state = null;
+  }
 
   function open(m) {
-    mission = m;
-    state = null; ui = { marks: {}, interlude: null, newGadget: null, flash: false };
+    mission = m; state = null; ui = { marks: {}, justAwarded: false, newGadget: null };
     show('mila-intro');
   }
 
-  function begin(restart = false) {
-    const profile = getProfile();
-    state = restart ? startMissionSession(profile, mission) : resumeOrStart(profile, mission).state;
-    ensureCurrent(state, mission, { perChallenge: mission.itemsPerChallenge });
-    save(); resetUi(); ui.interlude = null;
+  function begin() {
+    state = startMissionSession(getProfile(), mission);
+    ensureCurrent(state, mission, per());
+    save(); resetUi();
     show('mila-game');
   }
 
   function introView() {
-    const saved = missionProgress(getProfile(), mission.id);
-    const resumable = saved && !saved.finished;
     const art = M01_ASSET_FILES.introduction ? `<img class="m01-intro-art" src="${esc(M01_ASSET_FILES.introduction)}" alt="La chambre de Wonder Mila en désordre"/>` : `<div class="m01-intro-art">${introProvisionalSvg()}<img class="m01-intro-mila" src="./wonder-mila-standing.png" alt="Wonder Mila"/></div>`;
-    return `<main class="mila-play mila-intro mila-theme"><button class="quiet-btn" data-mila-home>← Missions</button><div class="mila-intro-grid"><figure>${art}${m01IntroIsProvisional() ? '<figcaption class="small">Illustration provisoire, à remplacer.</figcaption>' : ''}</figure><section><p class="eyebrow">Mission ${esc(mission.number)}</p><h1>${esc(mission.title)}</h1><p class="mila-adult-text"><b>À lire à l’enfant :</b> ${esc(mission.text.intro)}</p><div class="mila-intro-actions">${resumable ? '<button class="primary huge" data-m01-begin>Reprendre la mission</button><button class="quiet-btn" data-m01-restart>Recommencer depuis le début</button>' : '<button class="primary huge" data-m01-begin>C’est parti !</button>'}</div></section></div></main>`;
+    return `<main class="mila-play mila-intro mila-theme"><button class="quiet-btn" data-mila-home>← Missions</button><div class="mila-intro-grid"><figure>${art}${m01IntroIsProvisional() ? '<figcaption class="small">Illustration provisoire, à remplacer.</figcaption>' : ''}</figure><section><p class="eyebrow">Mission ${esc(mission.number)}</p><h1>${esc(mission.title)}</h1><p class="mila-adult-text"><b>À lire à l’enfant :</b> ${esc(mission.text.intro)}</p><div class="mila-intro-actions"><button class="primary huge" data-m01-begin>C’est parti !</button></div></section></div></main>`;
   }
 
   /* ---------- Rendu des items ---------- */
@@ -79,35 +86,51 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     return `<div class="m01-place m01-d4">${reserve}<div class="m01-stage ${shownZone ? `shown ${cur.phase === 'success' ? 'is-success' : 'is-correct-shown'}` : ''}">${sceneSvg(item.furniture, shownZone, item.object.id, item.object.color)}${zones.map(z => `<button class="m01-zone ${tried === z.id ? 'is-tried' : ''}" data-m01-zone="${esc(z.id)}" style="left:${z.left}%;top:${z.top}%;width:${z.width}%;height:${z.height}%" aria-label="Zone"></button>`).join('')}${cur.phase === 'success' ? star : ''}</div></div>`;
   }
 
-  function footer(item, cur) {
-    if (ui.interlude) return '';
-    if (cur.phase === 'success') return `<div class="m01-footer good"><p class="m01-cheer">Bravo !</p><button class="primary huge" data-m01-next>Continuer</button></div>`;
-    if (cur.phase === 'correction') return `<div class="m01-footer"><p class="m01-parent-say"><b>Dites :</b> « ${esc(item.correction)} »</p><button class="primary huge" data-m01-retry>On réessaie</button></div>`;
-    if (cur.phase === 'final') return `<div class="m01-footer"><p class="m01-parent-say"><b>Dites :</b> « ${esc(item.correction)} »</p><button class="primary huge" data-m01-next>Continuer</button></div>`;
+  const parentNote = html => `<details class="parent-note" open><summary>👨‍👩‍👧 Pour l’adulte</summary>${html}</details>`;
+
+  function feedback(item, cur) {
+    const fly = ui.justAwarded ? '<span class="puzzle-fly" aria-hidden="true">🧩</span>' : '';
+    if (cur.phase === 'success') return `${fly}<div class="feedback-message success"><p>Bravo !</p></div><button class="primary" data-m01-next>Continuer ➜</button>`;
+    if (cur.phase === 'correction') return `<div class="feedback-message try"><p>Regardons ensemble.</p><p class="m01-parent-say">Dites : « ${esc(item.correction)} »</p></div><button class="primary" data-m01-retry>On réessaie</button>`;
+    if (cur.phase === 'final') return `${fly}<div class="feedback-message try"><p>Regardons ensemble.</p><p class="m01-parent-say">Dites : « ${esc(item.correction)} »</p></div><button class="primary" data-m01-next>Continuer ➜</button>`;
     return '';
   }
 
-  function progressDots() {
-    return `<ol class="m01-dots" aria-label="Défis">${mission.challenges.map((c, i) => `<li class="${i < state.challengeIndex ? 'done' : i === state.challengeIndex ? 'now' : ''}" title="${esc(c.title)}"></li>`).join('')}</ol>`;
+  /* L'item résolu est-il le dernier du défi ? La pièce est alors gagnée tout de
+     suite (défi terminé, même après correction), comme l'animation de Milo. */
+  function awardIfChallengeDone(cur) {
+    if (cur.demo || !['success', 'final'].includes(cur.phase)) return;
+    if (state.challenge.evaluated.length + 1 < mission.itemsPerChallenge) return;
+    const profile = getProfile();
+    const before = { ...profile.rewards.equipment };
+    ui.justAwarded = awardMilaPiece(profile, mission, state.challenge.id);
+    const gained = Object.keys(profile.rewards.equipment).find(id => profile.rewards.equipment[id] && !before[id]);
+    if (gained) { ui.newGadget = gained; profile.rewards.equipped[gained] = true; }
   }
 
-  function interludeView() {
-    const { challengeId, newPiece } = ui.interlude;
-    const c = mission.challenges.find(x => x.id === challengeId);
-    return `<div class="m01-interlude"><span class="m01-piece" aria-hidden="true">🧩</span><h2>Défi terminé !</h2><p>${newPiece ? 'Une nouvelle pièce de puzzle pour Wonder Mila !' : 'Tu as déjà gagné la pièce de ce défi. Bravo !'}</p><p class="small">${esc(c?.title || '')}</p><button class="primary huge" data-m01-continue>Continuer</button></div>`;
+  function header() {
+    const total = mission.challenges.length;
+    const pieces = missionRewards(getProfile(), mission.id).pieces.length;
+    const cur = state.current;
+    const done = state.completedChallenges.length + (cur && !cur.demo && ['success', 'final'].includes(cur.phase) && state.challenge.evaluated.length + 1 >= mission.itemsPerChallenge ? 1 : 0);
+    const caught = done >= total, position = caught ? 88 : Math.round((done / total) * 76);
+    return `<header class="game-top"><button class="icon-btn" id="leave" data-m01-leave aria-label="Quitter">⌂</button><span class="exercise-count">${Math.min(state.challengeIndex + 1, total)}/${total}</span><span class="piece-live">🧩 ${pieces}/${total}</span><div class="chase mila-chase ${caught ? 'caught' : ''}" aria-label="Wonder Mila avance vers la chambre rangée"><span class="start-point">Départ</span><div class="road"></div><img class="chase-milo chase-mila" src="./wonder-mila-standing.png" alt="Wonder Mila court" style="left:${position}%"/><span class="zoo-goal mila-goal" role="img" aria-label="Chambre rangée">🧸</span>${caught ? '<span class="catch-flash" aria-hidden="true">✨</span>' : ''}</div><button class="icon-btn" id="parent" data-m01-parent aria-label="Espace parent">👨‍👩‍👧</button></header>`;
   }
 
   function gameView() {
-    if (!state || (state.finished && !ui.interlude)) return completeView();
-    if (ui.interlude || !state.current) return `<main class="mila-play mila-game mila-theme"><header class="m01-top"><button class="quiet-btn" data-m01-pause>⏸ Pause</button><div class="m01-title"><b>${esc(mission.title)}</b></div><span class="m01-mila happy">${milaFigure('m01-mila-figure')}</span></header><section class="m01-stage-wrap">${ui.interlude ? interludeView() : ''}</section></main>`;
+    if (!state || state.finished) return completeView();
     const cur = state.current;
     const item = findItem(mission, cur.itemId);
     const challenge = mission.challenges[state.challengeIndex];
-    const ch = state.challenge;
-    const firstOfChallenge = !ch.evaluated.length && !cur.demo;
-    const happy = cur.phase === 'success';
-    const body = ui.interlude ? interludeView() : item.mechanic_id === 'place' ? placeView(item, cur) : selectOneView(item, cur);
-    return `<main class="mila-play mila-game mila-theme"><header class="m01-top"><button class="quiet-btn" data-m01-pause>⏸ Pause</button><div class="m01-title"><b>${esc(challenge.title)}</b>${progressDots()}<span class="m01-item-dots">${Array.from({ length: mission.itemsPerChallenge }, (_, i) => `<i class="${i < ch.evaluated.length ? 'done' : ''}"></i>`).join('')}</span></div><span class="m01-mila ${happy ? 'happy' : ''}">${milaFigure('m01-mila-figure')}</span></header>${ui.interlude ? '' : `<section class="m01-parent ${ui.flash ? 'flash' : ''}">${firstOfChallenge && challenge.transition ? `<p class="m01-transition">${esc(challenge.transition)}</p>` : ''}${cur.demo ? '<p class="m01-tag">Démonstration : montrez d’abord, l’enfant refait ensuite (non comptée).</p>' : ''}${item.parent_hint && cur.phase === 'first' ? `<p class="m01-tag">${esc(item.parent_hint)}</p>` : ''}<p class="m01-instruction"><span>Consigne à dire :</span> « ${esc(item.parent_instruction)} »</p><div class="m01-parent-actions"><button class="quiet-btn" data-m01-repeat>Répéter la consigne</button>${['first', 'retry'].includes(cur.phase) ? `<button class="quiet-btn" data-m01-skip>${cur.demo ? 'Passer la démonstration' : 'Non évaluable'}</button>` : ''}</div></section>`}<section class="m01-stage-wrap">${body}</section>${footer(item, cur)}</main>`;
+    const mood = cur.phase === 'success' ? 'success' : ['correction', 'final'].includes(cur.phase) ? 'try' : 'neutral';
+    const notes = [
+      !state.challenge.evaluated.length && !cur.demo && challenge.transition ? `<p>${esc(challenge.transition)}</p>` : '',
+      cur.demo ? '<p><b>Démonstration</b> (non comptée) : montrez d’abord, l’enfant refait ensuite.</p>' : '',
+      item.parent_hint && cur.phase === 'first' ? `<p>${esc(item.parent_hint)}</p>` : '',
+      `<p>Dites : « ${esc(item.parent_instruction)} »</p>`
+    ].join('');
+    const body = item.mechanic_id === 'place' ? placeView(item, cur) : selectOneView(item, cur);
+    return `<main class="game-shell m2-shell zoo-shell island-shell mila-shell">${header()}<aside class="exercise-milo exercise-mila ${mood}">${milaFigure('m01-side-mila')}${mood === 'try' ? '<span class="mila-think" aria-hidden="true">?</span>' : ''}</aside><section class="challenge zoo-challenge mila-challenge"><h2 class="zoo-title">${esc(challenge.title)}</h2>${parentNote(notes)}<div class="m01-stage-wrap">${body}</div><div class="m01-feedback">${feedback(item, cur)}</div></section></main>`;
   }
 
   function completeView() {
@@ -121,30 +144,21 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
   function answer(value) {
     const res = answerCurrent(state, mission, value);
     if (res.ignored) return;
+    awardIfChallengeDone(state.current);
+    save(); rerender();
+  }
+
+  function retry() {
+    retryCurrent(state);
     save(); rerender();
   }
 
   function next() {
-    const profile = getProfile();
-    const result = completeCurrent(state, profile, mission, { perChallenge: mission.itemsPerChallenge });
+    const result = completeCurrent(state, getProfile(), mission, per());
     if (!result) return;
     resetUi();
-    if (result.challengeDone) {
-      const before = { ...profile.rewards.equipment };
-      const newPiece = awardMilaPiece(profile, mission, result.challengeId);
-      const gained = Object.keys(profile.rewards.equipment).find(id => profile.rewards.equipment[id] && !before[id]);
-      if (gained) { ui.newGadget = gained; profile.rewards.equipped[gained] = true; }
-      ui.interlude = { challengeId: result.challengeId, newPiece };
-    }
-    if (!state.finished && !ui.interlude) ensureCurrent(state, mission, { perChallenge: mission.itemsPerChallenge });
-    save();
-    if (state.finished && !ui.interlude) show('mila-complete'); else rerender();
-  }
-
-  function continueAfterInterlude() {
-    ui.interlude = null;
-    if (state.finished) { show('mila-complete'); return; }
-    ensureCurrent(state, mission, { perChallenge: mission.itemsPerChallenge });
+    if (state.finished) { delete getProfile().progress[mission.id]; save(); show('mila-complete'); return; }
+    ensureCurrent(state, mission, per());
     save(); rerender();
   }
 
@@ -177,19 +191,17 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
 
   function bind(screen) {
     const on = (sel, fn) => document.querySelectorAll(sel).forEach(el => el.addEventListener('click', e => fn(el, e)));
-    if (screen === 'mila-intro') { on('[data-m01-begin]', () => begin(false)); on('[data-m01-restart]', () => begin(true)); return; }
+    if (screen === 'mila-intro' || (screen === 'mila-game' && !state)) { on('[data-m01-begin]', () => begin()); return; }
     if (screen === 'mila-complete') {
       on('[data-m01-puzzle]', () => openPuzzle(mission.id));
-      on('[data-m01-replay]', () => { ui.newGadget = null; begin(true); });
+      on('[data-m01-replay]', () => { ui.newGadget = null; begin(); });
       return;
     }
     if (screen !== 'mila-game' || !state) return;
-    on('[data-m01-pause]', () => show('mila-home'));
-    on('[data-m01-repeat]', () => { ui.flash = true; rerender(); setTimeout(() => { ui.flash = false; document.querySelector('.m01-parent')?.classList.remove('flash'); }, 900); });
-    on('[data-m01-skip]', () => { markCurrentNotEvaluable(state, getProfile(), mission); resetUi(); ensureCurrent(state, mission, { perChallenge: mission.itemsPerChallenge }); save(); rerender(); });
-    on('[data-m01-retry]', () => { retryCurrent(state); save(); rerender(); });
+    on('[data-m01-leave]', () => { drop(); show('mila-home'); });
+    on('[data-m01-parent]', () => { drop(); show('mila-parent'); });
+    on('[data-m01-retry]', () => retry());
     on('[data-m01-next]', () => next());
-    on('[data-m01-continue]', () => continueAfterInterlude());
     on('[data-m01-option]', (el, e) => {
       if (!state.current || locked(state.current)) return;
       const ball = e.target.closest?.('[data-ball]');
@@ -205,7 +217,8 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     bindDrag();
   }
 
+  /* Un écran de jeu sans partie (rechargement de page) renvoie à l'introduction. */
   const handles = screen => ['mila-intro', 'mila-game', 'mila-complete'].includes(screen);
-  const view = screen => !mission ? '' : screen === 'mila-intro' ? introView() : screen === 'mila-game' ? gameView() : completeView();
-  return { open, handles, view, bind, current: () => mission };
+  const view = screen => !mission ? '' : screen === 'mila-intro' || (screen === 'mila-game' && !state) ? introView() : screen === 'mila-game' ? gameView() : completeView();
+  return { open, handles, view, bind, current: () => mission, leave: drop };
 }

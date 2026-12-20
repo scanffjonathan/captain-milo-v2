@@ -17,16 +17,21 @@ Référence : `docs/pedagogie/Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` 
 Référence : `docs/pedagogie/Wonder_Mila_Mission_01_La_chambre_sens_dessus_dessous_v0_2.md` (choix §9 validés par le créateur ; relecture GPT pédagogie encore attendue).
 - Données : `src/mila/missions/m01-data.mjs` recopie exactement les banques D1–D6 (68 items + 3 démonstrations), validées par `validateBank`. Mission déclarée dans `src/mila/missions/m01.mjs` et `MILA_MISSIONS`.
 - Mécanique `place` (`mila-engine.mjs`) : un objet, zones larges ; toucher la zone (objet présélectionné) ou glisser-déposer au doigt (pointer events). Dépôt hors zone : l'objet revient, rien n'est enregistré. Modalité `manipulation`.
-- Déroulé (`mila-mission-session.mjs`) : ordre D1 → D6, 3 items évalués par défi, démonstration non créditée la première fois que le profil rencontre `select_one` (D1) et `place` (D4) ; niveau de départ selon l'état observé puis la déclaration ; montée après 2 réussites autonomes consécutives ; erreur → correction, second essai aidé ; 2 erreurs consécutives → repli R ; « non évaluable » remplace l'item sans erreur ; équilibre des cibles ; tirage sans remise ; reprise exacte (`profile.progress['mila-m01']`).
+- Déroulé (`mila-mission-session.mjs`) : ordre D1 → D6, 3 items évalués par défi, démonstration non créditée la première fois que le profil rencontre `select_one` (D1) et `place` (D4) ; niveau de départ selon l'état observé puis la déclaration ; montée après 2 réussites autonomes consécutives ; erreur → correction, second essai aidé ; 2 erreurs consécutives → repli R ; « non évaluable » remplace l'item sans erreur ; équilibre des cibles ; tirage sans remise ; partie courante dans `profile.progress['mila-m01']`, effacée quand la mission est quittée ou terminée (la fonction de reprise reste testée mais n'est plus utilisée par l'écran).
 - Les réussites en repli sont marquées `fallback` et comptées comme guidées dans le suivi (référentiel §4).
 - Récompenses : une pièce par défi terminé (règles Mila v1.2), puzzle à 6 pièces, diadème étoilé équipé automatiquement au déblocage.
-- Écrans : introduction (texte adulte), jeu (consigne parent, « Répéter la consigne », « Non évaluable »/« Passer la démonstration », pause), interlude de pièce, fin avec suggestions de manipulations réelles. Espace parent : tableau des observations par domaine (déclaré, état, autonome / guidé, non évaluable), « Non évalué » explicite.
+- Écrans : introduction (texte adulte), jeu (voir ajustements ci-dessous), fin avec suggestions de manipulations réelles. Espace parent : tableau des observations par domaine (déclaré, état, autonome / guidé, non évaluable), « Non évalué » explicite.
 - Vérifié : 129 tests, build, parcours complets avec erreurs dans Chromium à 1024 × 768 et 1280 × 800 sans défilement, reprise après rechargement. Pas d'essai sur tablette réelle.
+
+### Ajustements du créateur (2026-12-20, règles Mila v1.3)
+- Écran de jeu au gabarit de Captain Milo : compteur de défi (1/6), compteur de pièces, course de Mila vers l'objectif, Wonder Mila à gauche qui saute de joie (réussite) ou se penche avec un « ? » (essai), retour ⌂ et espace parent en haut à droite. La pièce s'envole vers le compteur dès que le dernier item du défi est résolu.
+- Plus de pause ni de reprise : quitter une mission l'abandonne, la suivante repart du début ; les pièces gagnées restent. Plus de boutons « Répéter la consigne », « Non évaluable » ni « Passer la démonstration » (le moteur sait encore enregistrer un item non évaluable, sans bouton).
+- Espace parent : bouton « Réinitialiser le profil de Wonder Mila » (confirmation), qui efface tout le profil Mila sans toucher à Milo.
 
 ### Illustrations M01 (provisoires)
 Tous les visuels de M01 sont des SVG provisoires (`src/mila/missions/m01-art.mjs`), marqués « Image provisoire » sur l'introduction et le puzzle. Pour les remplacer : placer `public/mila/m01/introduction.png` (16:9) et `public/mila/m01/puzzle.png` (environ 720 × 400, sans quadrillage), puis renseigner leurs chemins (`./mila/m01/introduction.png`, `./mila/m01/puzzle.png`) dans `M01_ASSET_FILES`. Les objets, meubles, coffres, boîtes et chaussettes restent dessinés en SVG recolorable, ancrages fixés par meuble ; une planche illustrée pourra les remplacer plus tard, en revérifiant chaque scène D2/D4.
 
-### Choix techniques M01 à faire valider (non précisés par la fiche)
+### Choix techniques M01 (validés par le créateur le 2026-12-20)
 - Sortie du repli : après une réussite autonome au premier essai en R, retour au N1 du défi.
 - Second essai encore faux : la bonne réponse est montrée, puis « Continuer » ; l'item compte comme terminé (pas de troisième essai).
 - Démonstration « première fois » : déduite de l'historique (aucune tentative avec la mécanique) ; le parent peut la passer.

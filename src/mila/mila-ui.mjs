@@ -1,5 +1,5 @@
 import { MILA_GADGETS, MILA_MISSIONS, loadMilaProfile, saveMilaProfile, missionRewards, pieceCount, isMissionComplete, toggleMilaGadget, completeMilaPuzzle } from './mila-rewards.mjs';
-import { setMilaFirstName, setMilaDeclaration, MILA_FIRST_NAME_MAX } from './mila-profile.mjs';
+import { setMilaFirstName, setMilaDeclaration, MILA_FIRST_NAME_MAX, freshMilaProfile } from './mila-profile.mjs';
 import { DECLARATION_STATUSES, DECLARATION_LABELS, declaredStatus, notionDomain, MILA_DOMAINS } from './mila-notions.mjs';
 import { computeNotionStates } from './mila-engine.mjs';
 import { createMissionScreens } from './mila-mission-ui.mjs';
@@ -52,7 +52,7 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
   /* Réglages parent : prénom facultatif et profil déclaré, séparé des observations. */
   function parentView() {
     const rows = Object.entries(profile.declarations).map(([key, d]) => `<div class="choice mila-declaration"><b>${esc(d.label)}</b>${DECLARATION_STATUSES.map(status => `<button class="${d.status === status ? 'selected' : ''}" data-mila-declare="${esc(key)}:${status}" aria-pressed="${d.status === status}">${DECLARATION_LABELS[status]}</button>`).join('')}</div>`).join('');
-    return `<main class="setup mila-theme mila-parent"><button class="quiet-btn" data-mila-home>← Missions</button><div class="setup-card"><h1>Espace parent</h1><form class="mila-name-form" id="mila-name-form"><label for="mila-first-name">Prénom de l’enfant (facultatif)</label><div><input id="mila-first-name" maxlength="${MILA_FIRST_NAME_MAX}" autocomplete="off" value="${esc(profile.child.firstName)}"/><button class="primary" type="submit">Enregistrer</button></div><p class="small" role="status">${esc(parentNotice)}</p></form><h2>Ce que l’enfant connaît déjà, selon vous</h2><p class="small">Ces déclarations guident le choix des activités. Elles restent séparées des observations faites pendant le jeu et ne comptent jamais comme des réussites.</p>${rows}${observationsView()}</div></main>`;
+    return `<main class="setup mila-theme mila-parent"><button class="quiet-btn" data-mila-home>← Missions</button><div class="setup-card"><h1>Espace parent</h1><form class="mila-name-form" id="mila-name-form"><label for="mila-first-name">Prénom de l’enfant (facultatif)</label><div><input id="mila-first-name" maxlength="${MILA_FIRST_NAME_MAX}" autocomplete="off" value="${esc(profile.child.firstName)}"/><button class="primary" type="submit">Enregistrer</button></div><p class="small" role="status">${esc(parentNotice)}</p></form><h2>Ce que l’enfant connaît déjà, selon vous</h2><p class="small">Ces déclarations guident le choix des activités. Elles restent séparées des observations faites pendant le jeu et ne comptent jamais comme des réussites.</p>${rows}${observationsView()}<h2>Réinitialiser</h2><p class="small">Efface sur cet appareil toutes les données de Wonder Mila : pièces, puzzles, gadgets, observations, déclarations et prénom. Captain Milo n’est pas touché.</p><button class="danger" data-mila-reset>Réinitialiser le profil de Wonder Mila</button></div></main>`;
   }
 
   /* Tableau des observations : notion, cible, modalité, déclaration, état,
@@ -104,6 +104,10 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
       if (name === null) parentNotice = 'Prénom non enregistré : utilisez seulement des lettres, espaces, tirets ou apostrophes.';
       else { save(); parentNotice = name ? `Prénom enregistré : ${name}.` : 'Prénom effacé.'; }
       rerender();
+    });
+    on('[data-mila-reset]', () => {
+      if (!confirm('Réinitialiser toutes les données de Wonder Mila sur cet appareil ? Captain Milo ne sera pas modifié.')) return;
+      screens.leave(); profile = freshMilaProfile(); save(); parentNotice = 'Profil de Wonder Mila réinitialisé.'; show('mila-parent');
     });
     on('[data-mila-play]', el => startMission(el.dataset.milaPlay));
     on('[data-mila-puzzle]', el => openPuzzle(el.dataset.milaPuzzle));
