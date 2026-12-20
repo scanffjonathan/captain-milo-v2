@@ -53,6 +53,8 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 
 ## Dernière intervention
 
+- 2026-12-20 — Codex : lot 01 M05 partiel, registre et introduction préparés hors navigation, six défis et illustrations existants conservés ; reprise et puzzle M05 non raccordés. 92 tests et build réussis ; pas de test tablette ni parcours navigateur. Détails dans docs/M05_IMPLEMENTATION_STATUS.md.
+
 - 2026-12-20 — Claude : accueil à deux héros (Milo et Mila en pleine page), espace Wonder Mila avec accueil animé, repaire, trois gadgets prêts (diadème, baguette, cape des étoiles) et mécanique générique de pièces/puzzles ; aucune mission Mila encore. Build et 91 tests réussis ; vérifié en navigateur à 1280 × 800 et 1024 × 768 (sans défilement, gadgets équipés, puzzle de démonstration complété puis retiré), sans test sur tablette réelle.
 
 - 2026-12-20 — Codex : planification préparatoire des six défis M05 et logique isolée de session et pièces, sans activation ; 86 tests et build réussis. Écrans, suivi, reprise et récompense restent à raccorder ; aucun test tablette.
