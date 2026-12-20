@@ -168,3 +168,17 @@
 .island-shell .sort-bin{width:80px;height:65px}
 .island-shell .zoo-card.deposited{opacity:.7}
 .island-shell [data-island-sort-card]{touch-action:none;user-select:none;cursor:grab}
+/* Accueil : Milo équipé dans une colonne pleine hauteur à gauche */
+.home.home-split{--milo-col:clamp(150px,34vw,470px);display:grid;grid-template-columns:var(--milo-col) minmax(0,1fr);gap:clamp(14px,2.5vw,36px);padding:0 clamp(16px,4vw,60px) 0 0;min-height:100vh}
+.home-split .home-milo-col{position:sticky!important;top:0;width:auto!important;height:100vh!important;margin:0;padding:0;overflow:hidden!important;background:radial-gradient(ellipse at 50% 55%,#2a6bb0 0,#123f78 55%,transparent 80%);border:0;border-radius:0 28px 28px 0;display:block;cursor:pointer}
+.home-split .home-milo-figure{position:absolute;left:50%;top:50%;height:min(calc(100vh - 56px),calc(var(--milo-col) / .55));width:auto;margin:0;transform:translate(-50%,-54%);transition:transform .2s;filter:drop-shadow(0 14px 14px #0008)}
+.home-split .home-milo-col:hover .home-milo-figure,.home-split .home-milo-col:focus-visible .home-milo-figure{transform:translate(-50%,-55%) scale(1.02)}
+.home-split .home-milo-figure img{filter:none;width:100%;height:100%}
+.home-split .hero-tip{position:absolute;left:8px;right:8px;bottom:14px;margin:0;text-align:center;color:#fff;font-weight:700;text-shadow:0 2px 4px #001542}
+.home-split .home-main{min-width:0;padding:22px 0 60px}
+.home-split .hub-intro{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:none;margin:20px 0 22px;padding:0}
+.home-split .hub-copy{max-width:none;min-width:0}
+.home-split .hub-intro h1{white-space:nowrap;font-size:clamp(1.8rem,4.2vw,4rem)}
+.home-split .mission-list{max-width:none;margin:0}
+@media(max-width:1100px){.home-split .milo-choreo{width:200px;height:125px}.home-split .mission-entry{grid-template-columns:130px 1fr auto;gap:14px}.home-split .mission-entry>img{width:130px;height:96px}.home-split .mission-entry h2{font-size:1.45rem}}
+@media(max-width:760px){.home-split .milo-choreo{display:none}.home-split .mission-entry{grid-template-columns:1fr auto}.home-split .mission-entry>img{display:none}}

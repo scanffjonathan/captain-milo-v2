@@ -17,7 +17,7 @@ Avant toute conception ou modification d'une mission, consulter les trois docume
 - Tablette en paysage : exercices, réponses et action principale visibles sans défilement, Milo dégagé ; tester 1280 × 800 et 1024 × 768 pour les changements concernés.
 - Progression : une avancée par défi entièrement réussi dans la session ; une erreur ne fait pas avancer Milo.
 - Récompenses : une pièce par défi réussi, sans doublon ; le gadget est débloqué quand tous les défis ont été réussis, même sur plusieurs tentatives.
-- Repaire : un seul gadget par mission terminée ; les gadgets gagnés restent sélectionnables et visibles sur Milo. Chaque mission présente son propre objectif sur la jauge.
+- Repaire : un seul gadget par mission terminée ; les gadgets gagnés restent sélectionnables et visibles sur Milo, y compris sur l'accueil (colonne gauche pleine hauteur, Milo équipé, qui ouvre le repaire). Chaque mission présente son propre objectif sur la jauge.
 - Puzzle : nombre de pièces égal au nombre de défis, image découpée sans déformation ; les puzzles terminés restent consultables et rejouables.
 - Images : permettre de changer le groupe avant réponse sans enregistrer d'erreur ni changer la compétence visée ; vérifier que la mécanique concernée le prend réellement en charge.
 - Correction des exercices avec images : afficher sous chaque image le mot écrit après validation, pour les missions existantes et futures ; ne pas le dévoiler avant la réponse quand il donne un indice.
@@ -51,6 +51,7 @@ Ces règles priment sur les anciennes fiches pédagogiques, y compris pour chaqu
 
 ## Dernière intervention
 
+- 2026-12-20 — Claude : accueil refait, Milo équipé (cape, bouclier, jumelles, casque selon le repaire) dans une colonne gauche pleine hauteur qui ouvre le repaire ; titre « Captain Milo » sur une ligne. Build et 51 tests réussis ; vérifié en navigateur à 1280 × 800 et 1024 × 768, sans défilement horizontal, gadget retiré du repaire bien retiré de l'accueil.
 - 2026-12-20 — Codex : mission 4 intégrée avec règles v1.2, illustrations, sept défis, reprise de partie et casque d’explorateur débloqué par les sept défis cumulés. Build et 51 tests réussis ; contrôles navigateur aux deux formats, dont un parcours complet, un tri avec glisser-déposer et le casque équipé. La réserve facultative AL/IL/MAL reste à réaliser.
 - 2026-12-19 — Codex : bibliothèque étendue aux activités réussies sur le mot entier, anciennes constructions récupérées et fiche M03 v1.2 conservée. Build et 39 tests réussis ; espace parent vérifié en navigateur local, formats tablette non vérifiés.
 - 2026-12-19 — Codex : ajout des trois documents pédagogiques fournis et de leur index ; divergence sur la bibliothèque des mots signalée, sans modifier l'application. Documentation seule ; pas de test tablette nécessaire.
