@@ -1,6 +1,6 @@
 import { M05_CHALLENGES } from './mission-05-plan.mjs';
 
-// Répertoire préparatoire : ne pas exposer avant l'intégration des défis.
+// Métadonnées et identifiants stables de la mission du stade.
 export const MISSION_05 = Object.freeze({
   id: 'mission.05.stadium',
   title: 'Le stade en folie',

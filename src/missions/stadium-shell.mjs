@@ -1,6 +1,6 @@
 import { MISSION_05 } from './mission-05.mjs';
 
-// Prévisualisation de développement uniquement : aucune création de session ni de pièce.
+// Introduction et puzzle partagés avec le contrôleur de partie M05.
 export function createStadiumShell({getProfile, save, setScreen, rerender, puzzleShapes, introView, startGame}) {
   let puzzle = null;
   const show = screen => { setScreen(screen); rerender(); };

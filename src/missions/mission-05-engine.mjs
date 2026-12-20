@@ -10,6 +10,7 @@ export function startM05(profile, makeId, images=[]) {
   }
   if (!profile.m05Novelty) profile.m05Novelty=selectM05Novelty(profile);
   const session=createM05Session(makeId(), profile.m05Novelty);
+  session.visit=(profile.sessions||[]).filter(entry=>entry.mission==='m05').length;
   session.needsIntro=!!session.novelty && !profile.m05Presented;
   session.presented=!!profile.m05Presented;
   session.previousTargets=[];
@@ -34,7 +35,7 @@ export function refreshM05Pending(profile,session){
 
 export function prepareNextM05(profile,session) {
   if (session.completed || session.challengeIndex>=M05_CHALLENGES.length) return;
-  const plan=planM05Challenge(profile,session.challengeIndex,{novelty:session.novelty,presented:session.presented,previousTargets:session.previousTargets,availableImages:session.images});
+  const plan=planM05Challenge(profile,session.challengeIndex,{novelty:session.novelty,presented:session.presented,previousTargets:session.previousTargets,availableImages:session.images,visit:session.visit||0});
   const shuffled=values=>{
     const result=[...values];
     for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}

@@ -1,5 +1,13 @@
 # Mission 05 — suivi d'implémentation
 
+## Intégration de la mission (20 décembre 2026)
+
+La mission est reliée à l'accueil et propose ses six défis, l'introduction, la reprise, l'historique, les pièces cumulées, les crampons éclair équipables et le puzzle à six pièces. Les questions déjà présentées sont conservées à la reprise ; si une déclaration parentale rend les questions restantes indisponibles, le défi est différé sans pièce. Les sons et mots disponibles tournent entre les sessions ; une difficulté récente réduit les choix. Les portiques utilisent une seule ligne de contrastes autorisée et le son cible est donné par l'adulte.
+
+Contrôles : parcours complet avec profil fictif, six pièces, puzzle, rejeu et équipement vérifiés dans l'aperçu à 1024 × 768 ; correction d'une erreur et écrans de lecture et livraison contrôlés à 1280 × 800. Carte, introduction et premier défi ont été ouverts dans le build de production local ; introductions M01–M04 et accueil Mila vérifiés après fusion. Les interactions ont été simulées en navigateur, sans matériel tactile réel.
+
+Limites : les structures VC/CVC/CCV de l'extension facultative et les mots nécessitant une confirmation préalable de vocabulaire sont reportés. Les livraisons utilisent les séries complètes LAMA, PUMA et MILO ; les autres restent différées tant que toutes leurs illustrations ne sont pas raccordées. Les retours visuels sont courts, sans simulation physique du ballon. La proportion 50/30/20 reste un objectif général du projet.
+
 ## Aperçu de partie — partiel (20 décembre 2026)
 
 L'aperçu de développement `?m05-preview` lance maintenant une première version des écrans raccordée au profil local du navigateur utilisé : il peut donc enregistrer des réponses et des pièces. Utiliser un profil de test séparé. La production ne propose toujours pas la mission. Les questions sont mélangées et la partie reprend après rechargement ; les défis sans contenu admissible sont différés. Une première pièce a été vérifiée sur trois réponses correctes dans Chrome sur un serveur local de test.

@@ -53,6 +53,33 @@ test('une série de portiques ne mélange pas plusieurs lignes de contrastes',as
  assert.ok(allowed.some(row=>codes.every(code=>row.includes(code))));
 });
 
+test('les visites font tourner le réservoir R17 et priorisent une difficulté récente',async()=>{
+ const {planM05Challenge}=await import('../src/missions/mission-05-plan.mjs');
+ const p=profile('lmptszrdfjvbnauio');
+ const seen=new Set();
+ for(let visit=0;visit<12;visit++)for(const item of planM05Challenge(p,0,{visit}).items)for(const letter of item.target.toLowerCase())seen.add(letter);
+ for(const graph of 'lmptszrdfjvbnauio')assert.ok(seen.has(graph),`son ${graph} absent`);
+ p.history=[{target:'ZI',primaryObjective:'SYL_ENC.CV',correct:false},{target:'ZI',primaryObjective:'SYL_ENC.CV',correct:false}];
+ assert.equal(planM05Challenge(p,0).items[0].target,'ZI');
+});
+
+test('les groupes consonantiques restent différés sans prérequis de structure',async()=>{
+ const {m05WordsForProfile}=await import('../src/missions/mission-05-plan.mjs');
+ const p=profile('lmptszrdfjvbnauio');p.parentSyllableFamilies=Object.fromEntries([...'lmptszrdfjvbn'].map(letter=>[letter,true]));
+ assert.ok(!m05WordsForProfile(p).includes('PLI'));
+});
+
+test('des difficultés récentes réduisent les propositions sans retirer l’écrit',async()=>{
+ const {m05PrefixOptions}=await import('../src/missions/mission-05-plan.mjs');
+ const p=profile('amilpt');
+ p.history=[{target:'PA',correct:false},{target:'PA',correct:false}];
+ const balloon=m05BalloonChoices(p,'PA');
+ const gates=m05PrefixOptions(p,'PA');
+ assert.equal(balloon.choices.length,3);
+ assert.equal(gates.choices.length,4);
+ assert.ok(gates.expected.length>=1 && gates.choices.some(word=>!gates.expected.includes(word)));
+});
+
 test('la reconnaissance propose un contraste de début dans un pool autorisé', async()=>{
  const {m05LockerOptions}=await import('../src/missions/mission-05-plan.mjs');
  const p=profile('amilp'); p.parentSyllableFamilies={m:true,l:true,p:true};

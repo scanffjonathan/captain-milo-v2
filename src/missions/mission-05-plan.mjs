@@ -3,6 +3,10 @@ import { M05_CV, M05_PREFIX_GROUPS, M05_WORD_POOLS } from './mission-05-content.
 
 // Une déclaration parentale rend la correspondance utilisable sans créer de preuve.
 const ready = (profile, graph) => graphReadiness(profile, graph, 'decode') && graphReadiness(profile, graph, 'encode');
+const recentDifficulty=(profile,target)=>{
+  const recent=(profile.history||[]).filter(entry=>String(entry.target||'').toUpperCase()===target && entry.interpretable!==false && !entry.help && !entry.nearModel).slice(-2);
+  return recent.length===2 && recent.every(entry=>entry.correct===false);
+};
 
 // Le choix est fourni par la sauvegarde dès qu'il a été arrêté, y compris null
 // (session sans nouveauté), afin de ne pas enseigner un second son à la reprise.
@@ -24,7 +28,7 @@ export function m05BalloonChoices(profile, code, { novelty = null, presented = f
   const available=graph=>ready(profile,graph) || (graph===novelty && presented && graphWasTaught(profile,graph));
   const allowed=value=>[...value.toLowerCase()].every(available);
   if (!allowed(code)) return null;
-  const choices=[code,...item.distractors.filter(allowed)];
+  const choices=[code,...item.distractors.filter(allowed)].slice(0,recentDifficulty(profile,code)?3:6);
   if (choices.length<2) return null;
   return { id:`M05.D01.${code}.choose`, type:'choice', mechanic:'syllable_choice', objective:'SYL_ENC.CV', target:code, expected:code, choices, mode:'auto_oral_prompt' };
 }
@@ -32,7 +36,7 @@ export function m05BalloonChoices(profile, code, { novelty = null, presented = f
 // Les structures VC/CVC/CCV ne sont pas déduites des graphèmes seuls.
 // Cette première banque active se limite aux mots dont les blocs CV peuvent
 // être vérifiés individuellement. Les autres mots restent différés.
-const WORD_BLOCKS = Object.freeze({LAMA:['LA','MA'], AMI:['A','MI'], MILO:['MI','LO'], PAPA:['PA','PA'], PAPI:['PA','PI'], PUMA:['PU','MA'], TATA:['TA','TA'], TUBA:['TU','BA'], LAVABO:['LA','VA','BO'], SALAMI:['SA','LA','MI']});
+const WORD_BLOCKS = Object.freeze({LAMA:['LA','MA'], AMI:['A','MI'], MILO:['MI','LO'], PAPA:['PA','PA'], PAPI:['PA','PI'], PUMA:['PU','MA'], TATA:['TA','TA'], TUBA:['TU','BA'], JUDO:['JU','DO'], LAVABO:['LA','VA','BO'], SALAMI:['SA','LA','MI']});
 const PREFIX_CONTRASTS = [
  'MA MI LA LI','MO LO MA MI','PA PI MA LA MI LI','PO MO LO PA','PU PI PA TU',
  'TA TI PA SA PI','TU PU JU TI','FA FI VA SA','FU JU PU FI','SA SI TA FA',
@@ -62,8 +66,9 @@ export function m05PrefixOptions(profile, target, {novelty=null,presented=false}
     .sort((a,b)=>b.length-a.length);
   const contrasts=rows[0]||[];
   const other=contrasts.flatMap(code=>M05_PREFIX_GROUPS.find(group=>group.code===code)?.words||[]);
-  const targets=targetGroup.words.slice(0,3);
-  const choices=[...targets,...other.slice(0,Math.max(1,6-targets.length))];
+  const reduced=recentDifficulty(profile,target);
+  const targets=targetGroup.words.slice(0,reduced?2:3);
+  const choices=[...targets,...other.slice(0,Math.max(1,(reduced?4:6)-targets.length))];
   if (choices.length<2 || !other.length) return null;
   return {id:`M05.D02.${target}.${[...choices].sort().join('-')}`,type:'prefix',mechanic:'word_prefix_selection',objective:'WORD_PREFIX.initial',target,expected:targets,choices,mode:'auto_oral_prompt'};
 }
@@ -95,7 +100,7 @@ export function m05LockerOptions(profile, target, options={}) {
   if (!pool || !m05WordAvailable(profile,target,options)) return null;
   const candidates=pool.words.filter(word=>word!==target && m05WordAvailable(profile,word,options));
   const close=candidates.filter(word=>word.slice(0,2)===target.slice(0,2));
-  const choices=[target,...close,...candidates.filter(word=>!close.includes(word))].slice(0,6);
+  const choices=[target,...close,...candidates.filter(word=>!close.includes(word))].slice(0,recentDifficulty(profile,target)?3:6);
   return {id:`M05.D04.${pool.id}.${target}`,type:'wordChoice',mechanic:'written_word_recognition',objective:'WORD_RECOG.heard',target,expected:target,choices,mode:'auto_oral_prompt',isWord:true};
 }
 
@@ -143,12 +148,21 @@ export { M05_CHALLENGES };
 // Le moteur appelant conserve l'ordre tiré et ne crédite pas de défi reporté.
 // La banque et les prérequis sont recalculés à chaque nouveau défi, après les
 // réponses précédentes ; une reprise recharge les items déjà préparés.
-export function planM05Challenge(profile, index, {novelty=null,presented=false,previousTargets=[],availableImages=[]}={}) {
+export function planM05Challenge(profile, index, {novelty=null,presented=false,previousTargets=[],availableImages=[],visit=0}={}) {
   const options={novelty,presented};
-  const codes=M05_CV.map(item=>item.code);
+  const allCodes=M05_CV.map(item=>item.code);
+  const offset=(Math.max(0,visit)*3)%allCodes.length;
+  const codes=[...allCodes.slice(offset),...allCodes.slice(0,offset)];
+  const urgency=code=>{
+    const recent=(profile.history||[]).filter(entry=>String(entry.target||'').toUpperCase()===code && /^(SYL_|WORD_PREFIX)/.test(entry.primaryObjective||'') && entry.interpretable!==false).slice(-2);
+    const due=['read','encode'].some(direction=>{const date=profile.notions?.[`syl.${code.toLowerCase()}.${direction}`]?.nextReview;return date && Date.parse(date)<=Date.now();});
+    return (recent.length===2 && recent.every(entry=>entry.correct===false)?2:0)+(due?1:0);
+  };
   const prioritize=(values)=>[...values.filter(value=>!previousTargets.includes(value)),...values.filter(value=>previousTargets.includes(value))];
-  const eligibleCodes=codes.filter(code=>[...code.toLowerCase()].every(graph=>ready(profile,graph) || (graph===novelty && presented && graphWasTaught(profile,graph))));
-  const words=prioritize(m05WordsForProfile(profile,options));
+  const eligibleCodes=codes.filter(code=>[...code.toLowerCase()].every(graph=>ready(profile,graph) || (graph===novelty && presented && graphWasTaught(profile,graph)))).sort((a,b)=>urgency(b)-urgency(a));
+  const wordPool=m05WordsForProfile(profile,options);
+  const wordOffset=wordPool.length?(Math.max(0,visit)*3)%wordPool.length:0;
+  const words=prioritize([...wordPool.slice(wordOffset),...wordPool.slice(0,wordOffset)]);
   let items=[];
   if(index===0){
     const ordered=prioritize(eligibleCodes);
