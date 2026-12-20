@@ -1,13 +1,22 @@
 import { MILA_GADGETS, MILA_MISSIONS, loadMilaProfile, saveMilaProfile, missionRewards, pieceCount, isMissionComplete, toggleMilaGadget, completeMilaPuzzle } from './mila-rewards.mjs';
 import { setMilaFirstName, setMilaDeclaration, MILA_FIRST_NAME_MAX } from './mila-profile.mjs';
-import { DECLARATION_STATUSES, DECLARATION_LABELS } from './mila-notions.mjs';
+import { DECLARATION_STATUSES, DECLARATION_LABELS, declaredStatus, notionDomain, MILA_DOMAINS } from './mila-notions.mjs';
+import { computeNotionStates } from './mila-engine.mjs';
+import { createMissionScreens } from './mila-mission-ui.mjs';
 import './mila.css';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const shuffle = list => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-/* Écrans : 'portal' (choix du héros), 'mila-home', 'mila-lair', 'mila-puzzle', 'mila-parent'. */
-export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure, startMission = () => {}, missions = MILA_MISSIONS }) {
+/* Libellés parent des notions suivies (référentiel Mila §2). */
+const NOTION_LABELS = { 'gra.size.recognize': 'Reconnaître grand / petit', 'esp.on': 'Dessus (sur)', 'esp.under': 'Dessous (sous)', 'num.count': 'Dénombrer 1 à 3 objets', 'tri.color': 'Trier par couleur', 'log.match_identical': 'Retrouver l’objet identique' };
+const STATE_LABELS = { non_evalue: 'Non évalué', decouverte: 'Découverte', en_acquisition: 'En acquisition', acquise: 'Acquise', consolidee: 'Consolidée' };
+const targetLabel = t => !t ? '—' : t === 'recognize' ? 'reconnaître' : t === 'placement' ? 'placer' : t.replace(/^size=big$/, 'grand').replace(/^size=small$/, 'petit').replace(/^n=/, 'quantité ').replace(/^colors=/, 'coffres ').replace(/^attribute=/, '').replace(/,/g, ', ').replace('+', ' + ');
+const MODALITY_LABELS = { recognition: 'reconnaissance', manipulation: 'manipulation', oral: 'oral', reproduction: 'reproduction' };
+
+/* Écrans : 'portal' (choix du héros), 'mila-home', 'mila-lair', 'mila-puzzle', 'mila-parent',
+   et pour les missions 'mila-intro', 'mila-game', 'mila-complete'. */
+export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure, missions = MILA_MISSIONS }) {
   let profile = loadMilaProfile();
   let puzzle = null;
   let parentNotice = '';
@@ -15,6 +24,8 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
   const show = screen => { setScreen(screen); rerender(); };
   const rewards = () => profile.rewards;
   const owned = () => Object.keys(MILA_GADGETS).filter(id => rewards().equipment[id]);
+  const screens = createMissionScreens({ getProfile: () => profile, save, show, rerender, milaFigure: (...a) => milaFigure(...a), openPuzzle: id => openPuzzle(id) });
+  const startMission = id => { const mission = missions.find(m => m.id === id); if (mission) screens.open(mission); };
 
   function milaFigure(extraClass = '') {
     const worn = owned().filter(id => rewards().equipped[id]);
@@ -41,7 +52,22 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
   /* Réglages parent : prénom facultatif et profil déclaré, séparé des observations. */
   function parentView() {
     const rows = Object.entries(profile.declarations).map(([key, d]) => `<div class="choice mila-declaration"><b>${esc(d.label)}</b>${DECLARATION_STATUSES.map(status => `<button class="${d.status === status ? 'selected' : ''}" data-mila-declare="${esc(key)}:${status}" aria-pressed="${d.status === status}">${DECLARATION_LABELS[status]}</button>`).join('')}</div>`).join('');
-    return `<main class="setup mila-theme mila-parent"><button class="quiet-btn" data-mila-home>← Missions</button><div class="setup-card"><h1>Espace parent</h1><form class="mila-name-form" id="mila-name-form"><label for="mila-first-name">Prénom de l’enfant (facultatif)</label><div><input id="mila-first-name" maxlength="${MILA_FIRST_NAME_MAX}" autocomplete="off" value="${esc(profile.child.firstName)}"/><button class="primary" type="submit">Enregistrer</button></div><p class="small" role="status">${esc(parentNotice)}</p></form><h2>Ce que l’enfant connaît déjà, selon vous</h2><p class="small">Ces déclarations guident le choix des activités. Elles restent séparées des observations faites pendant le jeu et ne comptent jamais comme des réussites.</p>${rows}</div></main>`;
+    return `<main class="setup mila-theme mila-parent"><button class="quiet-btn" data-mila-home>← Missions</button><div class="setup-card"><h1>Espace parent</h1><form class="mila-name-form" id="mila-name-form"><label for="mila-first-name">Prénom de l’enfant (facultatif)</label><div><input id="mila-first-name" maxlength="${MILA_FIRST_NAME_MAX}" autocomplete="off" value="${esc(profile.child.firstName)}"/><button class="primary" type="submit">Enregistrer</button></div><p class="small" role="status">${esc(parentNotice)}</p></form><h2>Ce que l’enfant connaît déjà, selon vous</h2><p class="small">Ces déclarations guident le choix des activités. Elles restent séparées des observations faites pendant le jeu et ne comptent jamais comme des réussites.</p>${rows}${observationsView()}</div></main>`;
+  }
+
+  /* Tableau des observations : notion, cible, modalité, déclaration, état,
+     preuves autonomes et guidées distinctes. Sans observation : « non évalué ». */
+  function observationsView() {
+    const states = Object.values(computeNotionStates(profile.history.attempts));
+    const tracked = [...new Set(missions.flatMap(m => m.challenges.flatMap(c => c.notions.map(n => n.notion))))];
+    const rowsFor = notion => {
+      const mine = states.filter(s => s.notion === notion);
+      const declared = target => DECLARATION_LABELS[declaredStatus(profile.declarations, notion, target)];
+      if (!mine.length) return `<tr><td>${esc(NOTION_LABELS[notion] || notion)}</td><td>—</td><td>${esc(declared())}</td><td><span class="mila-state non_evalue">Non évalué</span></td><td>—</td><td>—</td></tr>`;
+      return mine.map(s => `<tr><td>${esc(NOTION_LABELS[notion] || notion)}</td><td>${esc(targetLabel(s.target))} · ${esc(MODALITY_LABELS[s.modality] || s.modality)}</td><td>${esc(declared(s.target))}</td><td><span class="mila-state ${s.state}">${STATE_LABELS[s.state]}</span>${s.needsReview ? ' <span class="small">à revoir</span>' : ''}</td><td>${s.autonomousSuccess}/${s.autonomous}${s.distinctItems ? ` <span class="small">(${s.distinctItems} items, ${s.sessionCount} séance${s.sessionCount > 1 ? 's' : ''})</span>` : ''}</td><td>${s.guided}${s.ignored ? ` <span class="small">+${s.ignored} non évaluable${s.ignored > 1 ? 's' : ''}</span>` : ''}</td></tr>`).join('');
+    };
+    const domains = [...new Set(tracked.map(notionDomain))];
+    return `<h2>Observations pendant le jeu</h2><p class="small">Réussites autonomes au premier essai / essais autonomes. Les démonstrations, essais aidés et replis sont comptés à part et ne prouvent pas une maîtrise.</p><div class="mila-obs"><table><thead><tr><th>Notion</th><th>Cible · modalité</th><th>Déclaré</th><th>État observé</th><th>Autonome</th><th>Guidé</th></tr></thead>${domains.map(d => `<tbody><tr class="mila-obs-domain"><th colspan="6">${esc(MILA_DOMAINS[d]?.label || d)}</th></tr>${tracked.filter(n => notionDomain(n) === d).map(rowsFor).join('')}</tbody>`).join('')}</table></div>`;
   }
 
   function openPuzzle(missionId, replay = false) {
@@ -60,10 +86,11 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
   }
 
   const handles = screen => screen === 'portal' || screen.startsWith('mila-');
-  const view = screen => screen === 'portal' ? portalView() : screen === 'mila-home' ? homeView() : screen === 'mila-lair' ? lairView() : screen === 'mila-parent' ? parentView() : screen === 'mila-puzzle' && puzzle ? puzzleView() : homeView();
+  const view = screen => screens.handles(screen) && screens.current() ? screens.view(screen) : screen === 'portal' ? portalView() : screen === 'mila-home' ? homeView() : screen === 'mila-lair' ? lairView() : screen === 'mila-parent' ? parentView() : screen === 'mila-puzzle' && puzzle ? puzzleView() : homeView();
   const on = (selector, fn) => document.querySelectorAll(selector).forEach(el => el.addEventListener('click', () => fn(el)));
 
   function bind(screen) {
+    if (screens.handles(screen)) screens.bind(screen);
     on('[data-portal]', () => show('portal'));
     on('[data-mila-home]', () => show('mila-home'));
     on('#portal-milo', () => show('home'));

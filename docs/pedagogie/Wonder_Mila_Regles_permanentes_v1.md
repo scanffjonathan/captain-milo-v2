@@ -1,5 +1,5 @@
 # Wonder Mila — Règles permanentes de conception
-Version 1.1 — 20 décembre 2026
+Version 1.2 — 20 décembre 2026
 
 ## 1. Périmètre et priorité
 Ce document s'applique exclusivement à Wonder Mila, parcours indépendant dans le même site que Captain Milo. Enfant initialement âgée de 3 ans et demi, en petite section. Objectif : développer les premières notions mathématiques, le repérage spatial et temporel, le raisonnement, le langage et l'éveil à l'écrit, en jouant avec un parent.
@@ -39,6 +39,7 @@ Les seuils proposés dans le référentiel sont des heuristiques de jeu ajustabl
 
 ## 6. Contrat de conception et livrables
 ChatGPT prépare la pédagogie, les banques exactes, consignes, bonnes réponses, distracteurs, variantes, replis, objectifs de suivi et prompts visuels. Codex implémente avec les composants génériques existants ou de nouveaux composants réutilisables ; il signale les incohérences, ne crée pas de nouveaux items évalués ou décisions pédagogiques au hasard. Le créateur et Codex définissent les animations et récompenses ; pas de système punitif.
+Récompenses (décision du créateur, v1.2, 20 décembre 2026, appliquée dès M01) : une pièce de puzzle par défi **terminé**, c'est-à-dire chaque item évalué résolu, même après erreur et correction, sans doublon entre tentatives ; le gadget de la mission est débloqué quand tous ses défis ont été terminés, même sur plusieurs parties. Contrairement à Captain Milo, une erreur n'empêche pas la pièce : le progrès ludique reste indépendant de la maîtrise, qui est suivie à part.
 Pour chaque nouvelle mission, fournir séparément :
 1. Une fiche Markdown versionnée : scénario court, défis, consignes, objectifs, banques contrôlées, réponses, adaptations, correction, assets et critères d'acceptation.
 2. Prompt d'illustration de l'introduction (Wonder Mila selon modèle validé, problème avant résolution, sans texte).

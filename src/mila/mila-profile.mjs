@@ -31,6 +31,8 @@ export function normalizeMilaProfile(profile) {
   p.history = p.history && typeof p.history === 'object' ? p.history : {};
   if (!Array.isArray(p.history.sessions)) p.history.sessions = [];
   if (!Array.isArray(p.history.attempts)) p.history.attempts = [];
+  /* Parties en cours par mission (reprise au défi et à l'item en cours). */
+  if (!p.progress || typeof p.progress !== 'object' || Array.isArray(p.progress)) p.progress = {};
   return p;
 }
 

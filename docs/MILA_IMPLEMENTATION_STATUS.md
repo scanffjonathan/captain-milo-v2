@@ -13,6 +13,27 @@ Référence : `docs/pedagogie/Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` 
 - Suivi par notion + cible + modalité, recalculé depuis l'historique : non évalué, découverte, en acquisition, acquise, consolidée, et signal de révision ciblée. Seuils du référentiel §4 dans `MILA_MASTERY_DEFAULTS`, paramétrables.
 - Fixtures non productives : `tests/fixtures/mila-items.fixture.mjs` (`fixture: true`).
 
+## Étape 3 — Mission 01 « La chambre sens dessus dessous » (2026-12-20, Claude)
+Référence : `docs/pedagogie/Wonder_Mila_Mission_01_La_chambre_sens_dessus_dessous_v0_2.md` (choix §9 validés par le créateur ; relecture GPT pédagogie encore attendue).
+- Données : `src/mila/missions/m01-data.mjs` recopie exactement les banques D1–D6 (68 items + 3 démonstrations), validées par `validateBank`. Mission déclarée dans `src/mila/missions/m01.mjs` et `MILA_MISSIONS`.
+- Mécanique `place` (`mila-engine.mjs`) : un objet, zones larges ; toucher la zone (objet présélectionné) ou glisser-déposer au doigt (pointer events). Dépôt hors zone : l'objet revient, rien n'est enregistré. Modalité `manipulation`.
+- Déroulé (`mila-mission-session.mjs`) : ordre D1 → D6, 3 items évalués par défi, démonstration non créditée la première fois que le profil rencontre `select_one` (D1) et `place` (D4) ; niveau de départ selon l'état observé puis la déclaration ; montée après 2 réussites autonomes consécutives ; erreur → correction, second essai aidé ; 2 erreurs consécutives → repli R ; « non évaluable » remplace l'item sans erreur ; équilibre des cibles ; tirage sans remise ; reprise exacte (`profile.progress['mila-m01']`).
+- Les réussites en repli sont marquées `fallback` et comptées comme guidées dans le suivi (référentiel §4).
+- Récompenses : une pièce par défi terminé (règles Mila v1.2), puzzle à 6 pièces, diadème étoilé équipé automatiquement au déblocage.
+- Écrans : introduction (texte adulte), jeu (consigne parent, « Répéter la consigne », « Non évaluable »/« Passer la démonstration », pause), interlude de pièce, fin avec suggestions de manipulations réelles. Espace parent : tableau des observations par domaine (déclaré, état, autonome / guidé, non évaluable), « Non évalué » explicite.
+- Vérifié : 129 tests, build, parcours complets avec erreurs dans Chromium à 1024 × 768 et 1280 × 800 sans défilement, reprise après rechargement. Pas d'essai sur tablette réelle.
+
+### Illustrations M01 (provisoires)
+Tous les visuels de M01 sont des SVG provisoires (`src/mila/missions/m01-art.mjs`), marqués « Image provisoire » sur l'introduction et le puzzle. Pour les remplacer : placer `public/mila/m01/introduction.png` (16:9) et `public/mila/m01/puzzle.png` (environ 720 × 400, sans quadrillage), puis renseigner leurs chemins (`./mila/m01/introduction.png`, `./mila/m01/puzzle.png`) dans `M01_ASSET_FILES`. Les objets, meubles, coffres, boîtes et chaussettes restent dessinés en SVG recolorable, ancrages fixés par meuble ; une planche illustrée pourra les remplacer plus tard, en revérifiant chaque scène D2/D4.
+
+### Choix techniques M01 à faire valider (non précisés par la fiche)
+- Sortie du repli : après une réussite autonome au premier essai en R, retour au N1 du défi.
+- Second essai encore faux : la bonne réponse est montrée, puis « Continuer » ; l'item compte comme terminé (pas de troisième essai).
+- Démonstration « première fois » : déduite de l'historique (aucune tentative avec la mécanique) ; le parent peut la passer.
+- Défis à deux notions (D2, D4) : niveau de départ le plus accessible des deux.
+- Équilibre D5 « 3 jouets différents » : interprété comme 3 types d'objets différents quand la banque le permet.
+- Pas de filtre par domaine ni de dates de révision dans le tableau parent (le tableau est groupé par domaine) ; sélection 50/30/20 sans objet pour une mission à ordre fixe.
+
 ## Choix techniques à faire valider
 - Correspondance libellés déclarés → identifiants (ex. « Formes simples » → `for.recognize` seulement ; « Lettres » → `ecr.letter.recognize` et `ecr.letter.name`).
 - Alias : `col.sort` → `tri.color`, `for.sort` → `tri.shape`.
@@ -20,5 +41,5 @@ Référence : `docs/pedagogie/Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` 
 - Modalité par défaut : `recognition` pour `select_one`, `oral` pour `parent_oral`.
 
 ## Reste à faire
-- Deuxième mécanique requise par M01 : à choisir quand la fiche M01 sera fournie (non implémentée pour éviter une décision arbitraire).
-- Écran de jeu des items, reprise de mission, tableau parent des notions, sélection adaptative 50/30/20 et dates de révision : étape 3 (M01).
+- Illustrations définitives de M01 (voir ci-dessus) et relecture de la fiche par le GPT pédagogie.
+- Dates de révision, filtres du tableau parent, sélection adaptative 50/30/20 entre missions : à prévoir avec M02–M04.

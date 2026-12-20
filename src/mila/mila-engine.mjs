@@ -1,7 +1,8 @@
 // Moteur minimal Wonder Mila : contrat des items, validation des banques,
 // mécanique select_one, voie de validation parentale orale, enregistrement
 // des tentatives et suivi des notions (référentiel Mila §4, cahier §4–5).
-// Aucun item de production n'est défini ici : les banques viendront des fiches.
+// Mécaniques implémentées : select_one, place (M01) et la voie parent_oral.
+// Aucun item de production n'est défini ici : les banques viennent des fiches.
 import { MILA_TRACK, isMilaNotion, canonicalNotion } from './mila-notions.mjs';
 import { normalizeMilaProfile } from './mila-profile.mjs';
 
@@ -10,10 +11,10 @@ export const MODALITIES = ['recognition', 'manipulation', 'oral', 'reproduction'
 /* Les huit moteurs du cahier §3. Seuls ceux de IMPLEMENTED_MECHANICS sont
    acceptés ; les autres attendent la fiche de mission qui les requiert. */
 export const PLANNED_MECHANICS = ['select_one', 'select_many', 'sort', 'match', 'place', 'distribute', 'order', 'complete'];
-export const IMPLEMENTED_MECHANICS = ['select_one', 'parent_oral'];
+export const IMPLEMENTED_MECHANICS = ['select_one', 'place', 'parent_oral'];
 export const PARENT_VERDICTS = ['correct', 'to_review', 'not_evaluable'];
 export const OUTCOMES = ['completed', 'abandoned', 'not_evaluable'];
-const DEFAULT_MODALITY = { select_one: 'recognition', parent_oral: 'oral' };
+const DEFAULT_MODALITY = { select_one: 'recognition', place: 'manipulation', parent_oral: 'oral' };
 
 /* Repères du référentiel §4, paramétrables et indépendants de Captain Milo. */
 export const MILA_MASTERY_DEFAULTS = Object.freeze({ minDistinctItems: 5, minSessions: 2, window: 10, minWindow: 5, successRate: 0.8, consolidationDelayDays: 7, consolidationSuccesses: 2, reviewWindow: 3, reviewErrors: 2 });
@@ -49,6 +50,19 @@ export function validateItem(item) {
     if (!accepted.length) err('aucune réponse acceptée');
     if (accepted.some(a => !ids.includes(a))) err('réponse acceptée absente des options');
     if (accepted.length >= options.length && options.length) err('toutes les options sont acceptées : rien à distinguer');
+  }
+  if (item.mechanic_id === 'place') {
+    /* Un seul objet mobile, déposé dans une zone parmi plusieurs (fiche M01 §3). */
+    if (item.mode === 'parent_oral') err('place est validé automatiquement, pas par le parent');
+    if (!item.object || typeof item.object !== 'object' || !nonEmpty(item.object.id)) err('objet à placer manquant');
+    const zones = Array.isArray(item.zones) ? item.zones : [];
+    const ids = zones.map(z => z?.id);
+    if (zones.length < 2) err('au moins deux zones');
+    if (ids.some(id => !nonEmpty(id)) || new Set(ids).size !== ids.length) err('identifiants de zones manquants ou en double');
+    const accepted = Array.isArray(item.accepted_answers) ? item.accepted_answers : [];
+    if (!accepted.length) err('aucune zone acceptée');
+    if (accepted.some(a => !ids.includes(a))) err('zone acceptée absente des zones');
+    if (accepted.length >= zones.length && zones.length) err('toutes les zones sont acceptées : rien à distinguer');
   }
   return errors;
 }
@@ -89,6 +103,13 @@ export function evaluateSelectOne(item, answerId) {
   return { evaluable: true, correct: item.accepted_answers.includes(answerId) };
 }
 
+/* Un dépôt hors de toute zone n'est pas une réponse : l'objet revient dans la
+   réserve, sans erreur (fiche M01 §3). */
+export function evaluatePlace(item, zoneId) {
+  if (!item.zones.some(z => z.id === zoneId)) return { evaluable: false, correct: null };
+  return { evaluable: true, correct: item.accepted_answers.includes(zoneId) };
+}
+
 export function evaluateParentVerdict(verdict) {
   if (!PARENT_VERDICTS.includes(verdict) || verdict === 'not_evaluable') return { evaluable: false, correct: null };
   return { evaluable: true, correct: verdict === 'correct' };
@@ -105,7 +126,8 @@ export function markRevealingHelp(run) {
 }
 
 export function answerItemRun(run, answer) {
-  const result = run.item.mechanic_id === 'parent_oral' ? evaluateParentVerdict(answer) : evaluateSelectOne(run.item, answer);
+  const m = run.item.mechanic_id;
+  const result = m === 'parent_oral' ? evaluateParentVerdict(answer) : m === 'place' ? evaluatePlace(run.item, answer) : evaluateSelectOne(run.item, answer);
   run.answers.push({ answer, ...result });
   return result;
 }
@@ -130,7 +152,9 @@ export function finishItemRun(run, { outcome = 'completed', now = new Date() } =
     final_correct: evaluable.length ? evaluable[evaluable.length - 1].correct : null,
     later_answers: evaluable.slice(1).map(a => a.answer),
     outcome: finalOutcome,
-    option_order: run.optionOrder
+    option_order: run.optionOrder,
+    ...(item.fallback ? { fallback: true } : {}),
+    ...(context.levelCode ? { level_code: context.levelCode } : {}),
   };
 }
 
@@ -154,7 +178,9 @@ export function computeNotionStates(attempts, thresholds = {}) {
     s.lastAt = a.at;
     if (a.outcome !== 'completed') { s.ignored++; continue; }
     s.attempts++;
-    if (a.status !== 'autonomous') { s.guided++; if (s.state === 'non_evalue') s.state = 'decouverte'; continue; }
+    /* Une réussite en repli (fallback) encourage mais ne crédite pas le niveau
+       initial (référentiel §4) : elle compte comme une preuve guidée. */
+    if (a.status !== 'autonomous' || a.fallback) { s.guided++; if (s.state === 'non_evalue') s.state = 'decouverte'; continue; }
     const ok = a.first_correct === true;
     s.autonomous++; if (ok) s.autonomousSuccess++;
     s.items.add(a.item_id); if (a.session_id) s.sessions.add(a.session_id);

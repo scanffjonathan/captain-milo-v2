@@ -18,7 +18,7 @@ test('items de fixture valides, banque refusée en production', () => {
 
 test('la validation refuse les items incomplets ou ambigus', () => {
   const bad = extra => validateItem(fixtureSelectOne(1, extra));
-  assert.ok(bad({ mechanic_id: 'place' }).some(e => e.includes('pas encore implémentée')));
+  assert.ok(bad({ mechanic_id: 'sort' }).some(e => e.includes('pas encore implémentée')));
   assert.ok(bad({ primary_objective: 'lecture.ma' }).some(e => e.includes('notion primaire')));
   assert.ok(bad({ mode: 'test' }).some(e => e.includes('mode')));
   assert.ok(bad({ parent_instruction: ' ' }).some(e => e.includes('consigne')));
