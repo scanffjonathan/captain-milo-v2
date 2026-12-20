@@ -217,7 +217,12 @@
 .stadium-character{display:block;width:80px;height:72px;margin:auto;object-fit:contain}
 .worn-stadium-boots{position:absolute;left:34%;bottom:3%;width:35%;z-index:4;filter:drop-shadow(0 3px 2px #00133888)}
 .worn-stadium-boots svg{display:block;width:100%}
-.game-shell.island-shell .stadium-scene{background-image:linear-gradient(#ffffffba,#ffffffba),var(--stadium-bg);background-size:cover;background-position:center}
+.game-shell.island-shell .stadium-scene{background-size:cover;background-position:center}
+.game-shell.island-shell .stadium-scene[data-stadium-step="0"],.game-shell.island-shell .stadium-scene[data-stadium-step="1"]{background-image:linear-gradient(#ffffffba,#ffffffba),url('/mission-05/Stade coloré, pelouse dégagée.png')}
+.game-shell.island-shell .stadium-scene[data-stadium-step="2"]{background-image:linear-gradient(#ffffffba,#ffffffba),url('/mission-05/Vestiaire de football chaleureux et coloré.png')}
+.game-shell.island-shell .stadium-scene[data-stadium-step="3"]{background-image:linear-gradient(#ffffffba,#ffffffba),url('/mission-05/Réserve de stade lumineuse et colorée.png')}
+.game-shell.island-shell .stadium-scene[data-stadium-step="4"]{background-image:linear-gradient(#ffffffba,#ffffffba),url('/mission-05/scoreboard.png')}
+.game-shell.island-shell .stadium-scene[data-stadium-step="5"]{background-image:linear-gradient(#ffffffba,#ffffffba),url('/mission-05/Cour logistique du stade.png')}
 .game-shell .stadium-scene .zoo-title,.game-shell .stadium-scene .child-copy,.game-shell .stadium-scene .feedback-message{color:#102d53;text-shadow:none}
 .stadium-scene[data-stadium-step="0"] .code-btn{background:transparent url('/mission-05/Ballon et but de football-4.png') left center/240% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:100px!important;height:100px!important;color:#102d53!important}
 .stadium-scene[data-stadium-step="1"] .code-btn{background:transparent url('/mission-05/Portes de stade ouvertes et fermées-1.png') left center/200% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:100px!important;height:100px!important;color:#102d53!important;font-size:clamp(.75rem,1.5vw,1.1rem)!important;padding:0 5px 25px!important}
@@ -226,3 +231,14 @@
 .stadium-scene .code-btn.selected{filter:drop-shadow(0 0 7px #00a590) drop-shadow(0 0 4px #fff)}
 .stadium-scene .code-btn.good{filter:drop-shadow(0 0 7px #038b4d) drop-shadow(0 0 4px #fff)}
 .stadium-scene .code-btn.wrong{filter:drop-shadow(0 0 7px #c51f31) drop-shadow(0 0 4px #fff)}
+.stadium-scene .code-btn{position:relative}
+.stadium-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;line-height:1;color:#102d53}
+.stadium-scene[data-stadium-step="1"] .stadium-label{top:34%;font-size:clamp(.7rem,1.3vw,1rem)}
+.stadium-scene[data-stadium-step="3"] .stadium-label{top:11%;font-size:clamp(.7rem,1.3vw,1rem);background:#fff5d5;border-radius:4px;padding:1px 3px}
+.stadium-scene[data-stadium-step="2"] .zoo-build{display:flex;flex-direction:column;gap:8px;max-width:100%}
+.stadium-scene[data-stadium-step="2"] .zoo-slots{flex-wrap:nowrap}
+.stadium-scene[data-stadium-step="2"] .zoo-slots .slot{width:55px;height:60px}
+.stadium-scene[data-stadium-step="2"] .zoo-tiles{justify-content:center;flex-wrap:wrap}
+.stadium-scene[data-stadium-step="4"] .hero-letter{font-size:clamp(3rem,7vw,5.5rem);line-height:1.05}
+.stadium-scene .refresh-images{background:#123d68;color:#fff;border:2px solid #fff;opacity:1}
+@media(max-width:1299px){.stadium-scene[data-stadium-step="0"] .code-btn,.stadium-scene[data-stadium-step="1"] .code-btn,.stadium-scene[data-stadium-step="3"] .code-btn{width:80px!important;height:90px!important}.stadium-scene .zoo-choice-row{max-width:100%;gap:5px!important}}

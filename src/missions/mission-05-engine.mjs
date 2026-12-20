@@ -1,10 +1,13 @@
-import { selectM05Novelty, planM05Challenge, M05_CHALLENGES } from './mission-05-plan.mjs';
+import { selectM05Novelty, planM05Challenge, m05ItemAvailable, M05_CHALLENGES } from './mission-05-plan.mjs';
 import { createM05Session, prepareM05Challenge, advanceM05Session, recordM05Result, creditM05Challenge } from './mission-05-session.mjs';
 import { unlockStadiumBootsIfComplete } from './stadium-reward.mjs';
 
 // Le choix reste associé à la mission, même après une partie terminée.
 export function startM05(profile, makeId, images=[]) {
-  if (profile.m05Progress && !profile.m05Progress.completed) return profile.m05Progress;
+  if (profile.m05Progress && !profile.m05Progress.completed) {
+    refreshM05Pending(profile,profile.m05Progress);
+    return profile.m05Progress;
+  }
   if (!profile.m05Novelty) profile.m05Novelty=selectM05Novelty(profile);
   const session=createM05Session(makeId(), profile.m05Novelty);
   session.needsIntro=!!session.novelty && !profile.m05Presented;
@@ -16,6 +19,17 @@ export function startM05(profile, makeId, images=[]) {
   profile.sessions.push({id:session.id,mission:'m05',missionId:session.missionId,startedAt:session.startedAt,chaseWins:{}});
   prepareNextM05(profile,session);
   return session;
+}
+
+export function refreshM05Pending(profile,session){
+  if(session.needsIntro||session.feedback||session.deferred||session.completed)return;
+  const options={novelty:session.novelty,presented:session.presented,availableImages:session.images||[]};
+  if(session.questions.slice(session.itemIndex).every(item=>m05ItemAvailable(profile,item,options)))return;
+  // Ne pas effacer l'historique déjà enregistré ni attribuer la pièce :
+  // le défi sera repris dans une partie ultérieure avec un plan admissible.
+  session.deferred=true;
+  session.selected=[];
+  session.tileIds=[];
 }
 
 export function prepareNextM05(profile,session) {
@@ -63,5 +77,6 @@ export function continueM05(profile,session) {
     const saved=(profile.sessions||[]).find(entry=>entry.id===session.id);
     if (saved) saved.finishedAt=new Date().toISOString();
   } else if (oldIndex!==session.challengeIndex) prepareNextM05(profile,session);
+  else refreshM05Pending(profile,session);
   return true;
 }

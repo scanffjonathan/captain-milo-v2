@@ -83,3 +83,17 @@ test('un profil admissible peut terminer les six défis et recevoir un seul gadg
  assert.equal(p.rewards.equipment.stadiumBoots,true);
  assert.deepEqual(p.rewards.missions.m04.pieces,['old']);
 });
+
+test('une déclaration retirée pendant la pause diffère la question devenue inaccessible',()=>{
+ const p=profile('amilptf');
+ const session=startM05(p,()=> 'one');
+ const questionIds=session.questions.map(item=>item.id);
+ const removed=session.questions[0].target[0].toLowerCase();
+ p.parentDeclarations[removed]='unknown';
+ const resumed=startM05(p,()=> 'two');
+ assert.equal(resumed.deferred,true);
+ assert.deepEqual(resumed.questions.map(item=>item.id),questionIds);
+ assert.equal(p.rewards.missions.m05,undefined);
+ assert.equal(continueM05(p,resumed),true);
+ assert.equal(resumed.challengeIndex,1);
+});

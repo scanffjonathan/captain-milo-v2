@@ -73,6 +73,21 @@ export function m05WordsForProfile(profile, options={}) {
 }
 export function m05WordBlocks(word) { return WORD_BLOCKS[word] ? [...WORD_BLOCKS[word]] : null; }
 
+// Vérification d'un item sauvegardé après une modification du profil parent.
+export function m05ItemAvailable(profile,item,{novelty=null,presented=false,availableImages=[]}={}) {
+  const allowed=graph=>ready(profile,graph) || (graph===novelty && presented && graphWasTaught(profile,graph));
+  const allowedCode=code=>[...code.toLowerCase()].every(allowed);
+  const options={novelty,presented};
+  if(item.isWord && !m05WordAvailable(profile,item.target,options))return false;
+  if(!item.isWord && !allowedCode(item.target))return false;
+  if(item.type==='choice')return item.choices.every(allowedCode);
+  if(item.type==='prefix')return item.choices.every(word=>allowedCode(word.slice(0,2)));
+  if(item.type==='wordChoice')return item.choices.every(word=>m05WordAvailable(profile,word,options));
+  if(item.type==='build')return item.tiles.every(tile=>allowedCode(tile.value));
+  if(item.type==='comprehension')return item.images.every(image=>availableImages.includes(image));
+  return item.type==='read';
+}
+
 
 // Une sélection de casier n'est proposée qu'avec un contraste de même début.
 export function m05LockerOptions(profile, target, options={}) {
