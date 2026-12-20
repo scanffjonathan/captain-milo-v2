@@ -29,7 +29,8 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_01_La_chambre_sens_dessus_dess
 - Espace parent : bouton « Réinitialiser le profil de Wonder Mila » (confirmation), qui efface tout le profil Mila sans toucher à Milo.
 
 ### Retours du créateur (2026-12-20, règles Mila v1.4)
-- Poses de Mila comme Milo : `public/wonder-mila-success.png` (saute, bras levé, bouche ouverte) et `public/wonder-mila-try.png` (regard baissé, bouche gênée, bras tombants). Versions provisoires obtenues en retouchant `wonder-mila-standing.png` (bras redessinés) ; à remplacer par des illustrations aux mêmes noms et au même cadrage 1100 × 1430.
+- Poses de Mila comme Milo : `public/wonder-mila-success.png` (saute, bras levé, bouche ouverte) et `public/wonder-mila-try.png` (regard baissé, bouche gênée, bras tombants). Obtenues en retouchant `wonder-mila-standing.png` (bras redessinés) et validées par le créateur le 2026-12-20 : pas d'autre illustration prévue.
+- Gadgets équipés visibles partout : portail, accueil, animation d'accueil, course en haut de l'écran de jeu, Mila à gauche (toutes poses, baguette suivant la main), fin de mission, repaire.
 - Encadré « Pour l'adulte » : uniquement la phrase à dire ; les indications de repli (`parent_hint`) et les phrases de transition ne sont plus affichées.
 - D3 : plus de marquage des balles au toucher (remplace le choix §9.6 de la fiche).
 - Accueil Mila : route jaune et noire retirée sous l'animation.

@@ -33,7 +33,8 @@
 /* ---------- Écran de jeu : gabarit de Captain Milo (game-top, course, héroïne à gauche) ---------- */
 .game-shell.mila-shell{height:100vh;overflow:hidden;background:linear-gradient(135deg,#3a0d4f,#7b2471);display:flex;flex-direction:column}
 .mila-shell .chase .road{background:repeating-linear-gradient(90deg,#4a1a5b 0 19px,#ffd23f 19px 28px,#4a1a5b 28px 47px)!important;box-shadow:0 3px 0 #2a0838!important}
-.mila-shell .chase .chase-mila{object-fit:contain}
+.mila-shell .chase .chase-mila{position:absolute;display:block;transition:left .5s ease}
+.chase-mila .mila-figure{height:100%}
 .mila-shell .start-point{color:#ffd1ec!important}
 .mila-shell .mila-goal{font-size:2.6rem}
 .exercise-mila .mila-figure{height:100%;margin:0 auto}
@@ -119,3 +120,12 @@
 
 /* Accueil Mila : pas de route jaune et noire sous l'animation (choix du créateur). */
 .home.mila-theme .milo-choreo.mila-choreo .choreo-road{display:none!important}
+
+/* Gadgets visibles partout : la course et l'animation d'accueil utilisent la
+   figure équipée de Mila (les règles .milo-choreo img de Milo masquent les img). */
+.milo-choreo.mila-choreo span.mila-move{position:absolute;display:block}
+.milo-choreo.mila-choreo .mila-move .mila-figure{height:100%}
+.milo-choreo.mila-choreo .mila-move img{opacity:1!important;position:absolute;inset:0;width:100%!important;height:100%!important;animation:none!important;filter:none}
+/* Baguette tenue dans la main levée (réussite) ou tombante (essai). */
+.mila-figure.pose-success .worn-mila-wand{left:75%;top:6%}
+.mila-figure.pose-try .worn-mila-wand{left:62%;top:48%}
