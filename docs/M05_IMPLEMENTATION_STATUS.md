@@ -1,5 +1,17 @@
 # Mission 05 — suivi d'implémentation
 
+## Reprise du lot 01 — partiel (20 décembre 2026)
+
+Un aperçu isolé est accessible uniquement sur le serveur Vite de développement avec `?m05-preview` : carte, introduction partagée exacte, retour à l'accueil et écran indiquant que les défis ne sont pas disponibles. Il ne crée ni session, ni résultat, ni pièce. La version de production ne rend pas cet aperçu accessible.
+
+Le puzzle M05 réutilise `puzzleShapes`, les classes et les interactions du puzzle existant : six pièces, sélection ou glisser-déposer, sauvegarde de la complétion et rejeu. Il est verrouillé sans les six identifiants `M05.D01` à `M05.D06`. Les tests du contrôleur utilisent exclusivement un profil fictif en mémoire ; aucune récompense fictive n'est inscrite dans le profil réel. Les images d'introduction et de puzzle restent distinctes.
+
+**Limite de reprise :** l'aperçu conserve intact un éventuel `m05Progress`, mais ne sait pas reprendre un défi : aucun écran de défi M05 n'est encore raccordé. Le contrôleur M04 ne peut pas être utilisé tel quel, car il exécute son propre plan et contient des références au puzzle M04. Ne pas considérer la reprise jouable comme validée avant l'intégration des défis. Aucune modification du schéma de sauvegarde n'a été effectuée.
+
+Fichiers supplémentaires : `src/missions/stadium-shell.mjs`, `tests/stadium-shell.test.mjs`, `src/main.js` et une règle propre au puzzle M05 dans `src/style.css`. Les missions 1 à 4 n'ont pas été modifiées.
+
+Vérifications : 94 tests réussis, notamment retour, absence de création de résultats, verrouillage, six pièces, complétion et rejeu sur profil fictif ; build réussi avec l'avertissement existant `city-blackout.png`. Le navigateur intégré ne parvient pas à joindre le serveur local (délai de connexion dépassé) : parcours visuels M01–M04, navigation réelle M05, puzzle tactile et formats 1280 × 800 / 1024 × 768 non vérifiés. Les tests existants passent mais ne remplacent pas ces contrôles. Prochaine action pour terminer la validation du lot : accéder à un navigateur pouvant joindre le serveur local et effectuer ces vérifications ; la reprise d'un défi devra être raccordée et vérifiée quand un vrai défi sera disponible, sans créer de faux résultats.
+
 ## Lot 01 — partiel (20 décembre 2026)
 
 Audit : main a été mise à jour jusqu'à c9b197c avant intervention. Les banques `mission-05-content.mjs`, le plan `mission-05-plan.mjs` et la session `mission-05-session.mjs` existaient déjà et sont conservés. Le moteur de M04 est lié à ses écrans, son plan R17 et son puzzle M04 ; il ne sait pas jouer les défis M05 incomplets. Aucun mécanisme existant de publication conditionnelle des missions n'a été trouvé : le registre M05 reste donc hors navigation publique jusqu'au lot 11. Aucun résultat ni donnée de profil n'est créé par ce lot.

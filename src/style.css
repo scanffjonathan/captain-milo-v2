@@ -164,6 +164,7 @@
 .island-art{background-image:url('/mission-04-imagier.png');background-size:200% 200%}
 .island-goal{padding:5px 10px;background:#fff;border-radius:16px}
 .island-puzzle-board .m2-puzzle-slot.filled{background:url('/mission-04-puzzle.png') center/cover no-repeat!important}
+.stadium-puzzle-board .m2-puzzle-slot.filled{background:url('/mission-05-puzzle.png') center/cover no-repeat!important}
 .island-shell .sort-bins{margin:6px auto;gap:10px}
 .island-shell .sort-bin{width:80px;height:65px}
 .island-shell .zoo-card.deposited{opacity:.7}
