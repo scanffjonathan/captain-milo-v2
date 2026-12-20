@@ -27,10 +27,13 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
   const screens = createMissionScreens({ getProfile: () => profile, save, show, rerender, milaFigure: (...a) => milaFigure(...a), openPuzzle: id => openPuzzle(id) });
   const startMission = id => { const mission = missions.find(m => m.id === id); if (mission) screens.open(mission); };
 
-  function milaFigure(extraClass = '') {
+  /* Poses : 'standing' (neutre), 'success' (saute, bras levé), 'try' (regard
+     baissé, bras tombants). Les poses success/try sont provisoires. */
+  const POSES = { standing: './wonder-mila-standing.png', success: './wonder-mila-success.png', try: './wonder-mila-try.png' };
+  function milaFigure(extraClass = '', pose = 'standing') {
     const worn = owned().filter(id => rewards().equipped[id]);
     const layer = where => worn.filter(id => MILA_GADGETS[id].layer === where).map(id => `<div class="${MILA_GADGETS[id].className}">${MILA_GADGETS[id].art}</div>`).join('');
-    return `<span class="mila-figure ${extraClass}">${layer('back')}<img class="equipment-mila" src="./wonder-mila-standing.png" alt="Wonder Mila équipée"/>${layer('front')}</span>`;
+    return `<span class="mila-figure ${extraClass} pose-${pose}">${layer('back')}<img class="equipment-mila" src="${POSES[pose] || POSES.standing}" alt="Wonder Mila équipée"/>${layer('front')}</span>`;
   }
 
   const portalView = () => `<main class="hero-portal"><button class="portal-hero portal-milo" id="portal-milo" aria-label="Entrer dans l’univers de Captain Milo">${miloFigure()}<span class="portal-name">Captain Milo</span></button><button class="portal-hero portal-mila" id="portal-mila" aria-label="Entrer dans l’univers de Wonder Mila">${milaFigure('portal-mila-figure')}<span class="portal-name">Wonder Mila</span></button></main>`;

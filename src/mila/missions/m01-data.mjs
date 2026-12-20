@@ -103,7 +103,7 @@ const D4_BANK = [
   d4('R', 1, 'table', 'chat', 'under'), d4('R', 2, 'table', 'ballon', 'on')
 ];
 const D4_DEMO = [
-  { ...d4('N1', 1, 'table', 'nounours', 'on'), item_id: 'M01-D4-DEMO-01', mode: 'discovery', level_code: 'DEMO', parent_instruction: 'Regarde, je prends le nounours et je le mets sur la table. (Montrez le geste, puis laissez l’enfant le refaire.)' },
+  { ...d4('N1', 1, 'table', 'nounours', 'on'), item_id: 'M01-D4-DEMO-01', mode: 'discovery', level_code: 'DEMO', parent_instruction: 'Regarde, je prends le nounours et je le mets sur la table. À toi !' },
   { ...d4('N1', 2, 'table', 'ballon', 'under'), item_id: 'M01-D4-DEMO-02', mode: 'discovery', level_code: 'DEMO', parent_instruction: 'À toi, mets le ballon sous la table.' }
 ];
 

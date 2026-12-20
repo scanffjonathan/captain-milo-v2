@@ -28,6 +28,12 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_01_La_chambre_sens_dessus_dess
 - Plus de pause ni de reprise : quitter une mission l'abandonne, la suivante repart du début ; les pièces gagnées restent. Plus de boutons « Répéter la consigne », « Non évaluable » ni « Passer la démonstration » (le moteur sait encore enregistrer un item non évaluable, sans bouton).
 - Espace parent : bouton « Réinitialiser le profil de Wonder Mila » (confirmation), qui efface tout le profil Mila sans toucher à Milo.
 
+### Retours du créateur (2026-12-20, règles Mila v1.4)
+- Poses de Mila comme Milo : `public/wonder-mila-success.png` (saute, bras levé, bouche ouverte) et `public/wonder-mila-try.png` (regard baissé, bouche gênée, bras tombants). Versions provisoires obtenues en retouchant `wonder-mila-standing.png` (bras redessinés) ; à remplacer par des illustrations aux mêmes noms et au même cadrage 1100 × 1430.
+- Encadré « Pour l'adulte » : uniquement la phrase à dire ; les indications de repli (`parent_hint`) et les phrases de transition ne sont plus affichées.
+- D3 : plus de marquage des balles au toucher (remplace le choix §9.6 de la fiche).
+- Accueil Mila : route jaune et noire retirée sous l'animation.
+
 ### Illustrations M01 (provisoires)
 Tous les visuels de M01 sont des SVG provisoires (`src/mila/missions/m01-art.mjs`), marqués « Image provisoire » sur l'introduction et le puzzle. Pour les remplacer : placer `public/mila/m01/introduction.png` (16:9) et `public/mila/m01/puzzle.png` (environ 720 × 400, sans quadrillage), puis renseigner leurs chemins (`./mila/m01/introduction.png`, `./mila/m01/puzzle.png`) dans `M01_ASSET_FILES`. Les objets, meubles, coffres, boîtes et chaussettes restent dessinés en SVG recolorable, ancrages fixés par meuble ; une planche illustrée pourra les remplacer plus tard, en revérifiant chaque scène D2/D4.
 

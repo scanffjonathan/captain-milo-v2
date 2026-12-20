@@ -73,10 +73,11 @@ export const furnitureZones = (furniture, relations) => relations.map(r => {
   return { id: r, left: (x / SCENE.width) * 100, top: (y / SCENE.height) * 100, width: (w / SCENE.width) * 100, height: (h / SCENE.height) * 100 };
 });
 
-/* D3 : boîte ouverte identique, balles de même taille et même espacement. */
-export const boxSvg = (count, color, marked = []) => {
+/* D3 : boîte ouverte identique, balles de même taille et même espacement.
+   Pas de marquage des balles au toucher (choix du créateur) : seule la boîte répond. */
+export const boxSvg = (count, color) => {
   const r = 15, gap = 40, start = 100 - ((count - 1) * gap) / 2;
-  const balls = Array.from({ length: count }, (_, i) => `<g class="m01-ball ${marked.includes(i) ? 'marked' : ''}" data-ball="${i}"><circle cx="${start + i * gap}" cy="78" r="${r}" fill="${PALETTE[color]}" ${stroke}/><circle cx="${start + i * gap - 5}" cy="72" r="4" fill="#fff" fill-opacity=".7"/>${marked.includes(i) ? `<circle cx="${start + i * gap}" cy="78" r="5" fill="#fff" stroke="${INK}" stroke-width="2"/>` : ''}</g>`).join('');
+  const balls = Array.from({ length: count }, (_, i) => `<g class="m01-ball"><circle cx="${start + i * gap}" cy="78" r="${r}" fill="${PALETTE[color]}" ${stroke}/><circle cx="${start + i * gap - 5}" cy="72" r="4" fill="#fff" fill-opacity=".7"/></g>`).join('');
   return `<svg viewBox="0 0 200 120" aria-hidden="true"><path d="M14 46 L30 112 L170 112 L186 46 Z" fill="#d7b98e" ${stroke}/><path d="M14 46 L4 30 L60 30 L70 46 M186 46 L196 30 L140 30 L130 46" fill="#e8d2ae" ${stroke}/>${balls}</svg>`;
 };
 

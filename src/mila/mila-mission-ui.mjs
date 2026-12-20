@@ -11,10 +11,10 @@ import { scaledObjectSvg, sceneSvg, furnitureZones, boxSvg, chestSvg, sockSvg, o
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function createMissionScreens({ getProfile, save, show, rerender, milaFigure, openPuzzle }) {
-  let mission = null, state = null, ui = { marks: {}, justAwarded: false, newGadget: null };
+  let mission = null, state = null, ui = { justAwarded: false, newGadget: null };
   const per = () => ({ perChallenge: mission.itemsPerChallenge });
 
-  const resetUi = () => { ui.marks = {}; ui.justAwarded = false; };
+  const resetUi = () => { ui.justAwarded = false; };
 
   /* Quitter une mission l'abandonne : la prochaine partie repart du début. */
   function drop() {
@@ -24,7 +24,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
   }
 
   function open(m) {
-    mission = m; state = null; ui = { marks: {}, justAwarded: false, newGadget: null };
+    mission = m; state = null; ui = { justAwarded: false, newGadget: null };
     show('mila-intro');
   }
 
@@ -56,7 +56,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     const ch = state.challenge.id;
     if (ch === 'D1') return `<span class="m01-d1-slot">${scaledObjectSvg(item.object, option.scale)}</span>`;
     if (ch === 'D2') return `<span class="m01-card-scene">${sceneSvg(item.furniture, option.relation, item.object)}</span>`;
-    if (ch === 'D3') return `<span class="m01-box">${boxSvg(option.count, item.color, ui.marks[option.id] || [])}</span>`;
+    if (ch === 'D3') return `<span class="m01-box">${boxSvg(option.count, item.color)}</span>`;
     if (ch === 'D6') return `<span class="m01-sock">${sockSvg(option.color, option.pattern)}</span>`;
     return esc(option.label);
   }
@@ -91,8 +91,8 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
   function feedback(item, cur) {
     const fly = ui.justAwarded ? '<span class="puzzle-fly" aria-hidden="true">🧩</span>' : '';
     if (cur.phase === 'success') return `${fly}<div class="feedback-message success"><p>Bravo !</p></div><button class="primary" data-m01-next>Continuer ➜</button>`;
-    if (cur.phase === 'correction') return `<div class="feedback-message try"><p>Regardons ensemble.</p><p class="m01-parent-say">Dites : « ${esc(item.correction)} »</p></div><button class="primary" data-m01-retry>On réessaie</button>`;
-    if (cur.phase === 'final') return `${fly}<div class="feedback-message try"><p>Regardons ensemble.</p><p class="m01-parent-say">Dites : « ${esc(item.correction)} »</p></div><button class="primary" data-m01-next>Continuer ➜</button>`;
+    if (cur.phase === 'correction') return `<div class="feedback-message try"><p>Regardons ensemble.</p><p class="m01-parent-say">« ${esc(item.correction)} »</p></div><button class="primary" data-m01-retry>On réessaie</button>`;
+    if (cur.phase === 'final') return `${fly}<div class="feedback-message try"><p>Regardons ensemble.</p><p class="m01-parent-say">« ${esc(item.correction)} »</p></div><button class="primary" data-m01-next>Continuer ➜</button>`;
     return '';
   }
 
@@ -123,14 +123,10 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     const item = findItem(mission, cur.itemId);
     const challenge = mission.challenges[state.challengeIndex];
     const mood = cur.phase === 'success' ? 'success' : ['correction', 'final'].includes(cur.phase) ? 'try' : 'neutral';
-    const notes = [
-      !state.challenge.evaluated.length && !cur.demo && challenge.transition ? `<p>${esc(challenge.transition)}</p>` : '',
-      cur.demo ? '<p><b>Démonstration</b> (non comptée) : montrez d’abord, l’enfant refait ensuite.</p>' : '',
-      item.parent_hint && cur.phase === 'first' ? `<p>${esc(item.parent_hint)}</p>` : '',
-      `<p>Dites : « ${esc(item.parent_instruction)} »</p>`
-    ].join('');
+    /* Pour l'adulte : seulement la phrase à dire (choix du créateur). */
+    const notes = `<p>« ${esc(item.parent_instruction)} »</p>`;
     const body = item.mechanic_id === 'place' ? placeView(item, cur) : selectOneView(item, cur);
-    return `<main class="game-shell m2-shell zoo-shell island-shell mila-shell">${header()}<aside class="exercise-milo exercise-mila ${mood}">${milaFigure('m01-side-mila')}${mood === 'try' ? '<span class="mila-think" aria-hidden="true">?</span>' : ''}</aside><section class="challenge zoo-challenge mila-challenge"><h2 class="zoo-title">${esc(challenge.title)}</h2>${parentNote(notes)}<div class="m01-stage-wrap">${body}</div><div class="m01-feedback">${feedback(item, cur)}</div></section></main>`;
+    return `<main class="game-shell m2-shell zoo-shell island-shell mila-shell">${header()}<aside class="exercise-milo exercise-mila ${mood}">${milaFigure('m01-side-mila', mood === 'neutral' ? 'standing' : mood)}</aside><section class="challenge zoo-challenge mila-challenge"><h2 class="zoo-title">${esc(challenge.title)}</h2>${parentNote(notes)}<div class="m01-stage-wrap">${body}</div><div class="m01-feedback">${feedback(item, cur)}</div></section></main>`;
   }
 
   function completeView() {
@@ -202,15 +198,8 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     on('[data-m01-parent]', () => { drop(); show('mila-parent'); });
     on('[data-m01-retry]', () => retry());
     on('[data-m01-next]', () => next());
-    on('[data-m01-option]', (el, e) => {
+    on('[data-m01-option]', el => {
       if (!state.current || locked(state.current)) return;
-      const ball = e.target.closest?.('[data-ball]');
-      if (ball) { // marquer une balle aide à compter, sans répondre
-        const id = el.dataset.m01Option, i = +ball.dataset.ball;
-        ui.marks[id] ||= [];
-        if (!ui.marks[id].includes(i)) { ui.marks[id].push(i); rerender(); }
-        return;
-      }
       answer(el.dataset.m01Option);
     });
     on('[data-m01-zone]', el => { if (state.current && !locked(state.current)) answer(el.dataset.m01Zone); });
