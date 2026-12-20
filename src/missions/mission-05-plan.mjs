@@ -1,5 +1,5 @@
-import { graphReadiness, graphWasTaught, syllableConstructionDifficulty } from './readiness.mjs';
-import { M05_CV } from './mission-05-content.mjs';
+import { graphReadiness, graphWasTaught, syllableConstructionDifficulty, syllableReadiness } from './readiness.mjs';
+import { M05_CV, M05_PREFIX_GROUPS, M05_WORD_POOLS } from './mission-05-content.mjs';
 
 // Une déclaration parentale rend la correspondance utilisable sans créer de preuve.
 const ready = (profile, graph) => graphReadiness(profile, graph, 'decode') && graphReadiness(profile, graph, 'encode');
@@ -27,4 +27,86 @@ export function m05BalloonChoices(profile, code, { novelty = null, presented = f
   const choices=[code,...item.distractors.filter(allowed)];
   if (choices.length<2) return null;
   return { id:`M05.D01.${code}.choose`, type:'choice', mechanic:'syllable_choice', objective:'SYL_ENC.CV', target:code, expected:code, choices, mode:'auto_oral_prompt' };
+}
+
+// Les structures VC/CVC/CCV ne sont pas déduites des graphèmes seuls.
+// Cette première banque active se limite aux mots dont les blocs CV peuvent
+// être vérifiés individuellement. Les autres mots restent différés.
+const WORD_BLOCKS = Object.freeze({LAMA:['LA','MA'], AMI:['A','MI'], MILO:['MI','LO'], PAPA:['PA','PA'], PAPI:['PA','PI'], PUMA:['PU','MA'], TATA:['TA','TA'], TUBA:['TU','BA'], LAVABO:['LA','VA','BO'], SALAMI:['SA','LA','MI']});
+const PREFIX_CONTRASTS = [
+ 'MA MI LA LI','MO LO MA MI','PA PI MA LA MI LI','PO MO LO PA','PU PI PA TU',
+ 'TA TI PA SA PI','TU PU JU TI','FA FI VA SA','FU JU PU FI','SA SI TA FA',
+ 'ZI ZU SI JU','RA RI LA LI','DA DI TA TI','DO MO LO DA','JU PU TU ZU',
+ 'VA VI FA FI','BA BI PA PI','BU PU TU BI','NA NI MA MI'
+].map(line=>line.split(' '));
+
+export function m05WordAvailable(profile, word, {novelty=null,presented=false}={}) {
+  const blocks=WORD_BLOCKS[word];
+  if (!blocks) return false;
+  const allowed=graph=>ready(profile,graph) || (graph===novelty && presented && graphWasTaught(profile,graph));
+  if (![...word.toLowerCase()].every(allowed)) return false;
+  // BO est autorisé par la fiche uniquement dans LAVABO ; une réussite sur
+  // la syllabe ou une déclaration de famille reste nécessaire.
+  return blocks.every(block=>block.length===1 || syllableReadiness(profile,block.toLowerCase(),'read'));
+}
+
+export function m05PrefixOptions(profile, target) {
+  const permitted=code=>[...code.toLowerCase()].every(graph=>ready(profile,graph));
+  if (!permitted(target)) return null;
+  const targetGroup=M05_PREFIX_GROUPS.find(group=>group.code===target);
+  if (!targetGroup) return null;
+  const contrasts=[...new Set(PREFIX_CONTRASTS.filter(group=>group.includes(target)).flat())]
+    .filter(code=>code!==target && permitted(code));
+  const other=contrasts.flatMap(code=>M05_PREFIX_GROUPS.find(group=>group.code===code)?.words||[]);
+  const targets=targetGroup.words.slice(0,3);
+  const choices=[...targets,...other.slice(0,Math.max(1,6-targets.length))];
+  if (choices.length<2 || !other.length) return null;
+  return {id:`M05.D02.${target}.${[...choices].sort().join('-')}`,type:'prefix',mechanic:'word_prefix_selection',objective:'WORD_PREFIX.initial',target,expected:targets,choices,mode:'auto_oral_prompt'};
+}
+
+export function m05WordsForProfile(profile, options={}) {
+  return Object.keys(WORD_BLOCKS).filter(word=>m05WordAvailable(profile,word,options));
+}
+export function m05WordBlocks(word) { return WORD_BLOCKS[word] ? [...WORD_BLOCKS[word]] : null; }
+
+
+// Une sélection de casier n'est proposée qu'avec un contraste de même début.
+export function m05LockerOptions(profile, target, options={}) {
+  const pool=M05_WORD_POOLS.find(row=>row.words.includes(target) && row.words.some(word=>word!==target && word.slice(0,2)===target.slice(0,2) && m05WordAvailable(profile,word,options)));
+  if (!pool || !m05WordAvailable(profile,target,options)) return null;
+  const candidates=pool.words.filter(word=>word!==target && m05WordAvailable(profile,word,options));
+  const close=candidates.filter(word=>word.slice(0,2)===target.slice(0,2));
+  const choices=[target,...close,...candidates.filter(word=>!close.includes(word))].slice(0,6);
+  return {id:`M05.D04.${pool.id}.${target}`,type:'wordChoice',mechanic:'written_word_recognition',objective:'WORD_RECOG.heard',target,expected:target,choices,mode:'auto_oral_prompt',isWord:true};
+}
+
+// Variante B de la fiche : les lettres répétées restent des tuiles distinctes.
+export function m05BuildWord(profile, target, options={}) {
+  if (!m05WordAvailable(profile,target,options)) return null;
+  const letters=[...target];
+  const extras=[...'LMAIOPTFUBDRSZJVN'].filter(letter=>!letters.includes(letter) && ready(profile,letter.toLowerCase())).slice(0,3);
+  const tiles=[...letters,...extras].map((value,index)=>({id:`tile-${index}`,value}));
+  return {id:`M05.D03.letters.${target}`,type:'build',mechanic:'word_builder',objective:['LAVABO','SALAMI'].includes(target)?'WORD_BUILD.3plus':'WORD_BUILD.2syl',target,expected:letters,tiles,mode:'auto_oral_prompt',isWord:true};
+}
+
+
+// Les images d'une série sont indivisibles : si une illustration manque,
+// l'item est différé et aucune compréhension n'est imputée.
+const DELIVERY_ITEMS=[
+ {id:'C1',word:'LAMA',images:['lama','lapin','lion','loup','limace'],objective:'WORD_COMP.same_initial'},
+ {id:'C2',word:'PUMA',images:['puma','lama','lion','loup','lapin'],objective:'WORD_COMP.distinct_images'},
+ {id:'C3',word:'LAVABO',images:['lavabo','lit','lapin','marteau','micro'],objective:'WORD_COMP.same_initial'},
+ {id:'C4',word:'TUBA',images:['tuba','piano','micro','vélo','moto'],objective:'WORD_COMP.distinct_images'},
+ {id:'C5',word:'SALAMI',images:['salami','avocat','ananas','melon','riz'],objective:'WORD_COMP.distinct_images'},
+ {id:'C6',word:'BUS',images:['bus','moto','vélo','avion','bateau'],objective:'WORD_COMP.distinct_images'},
+ {id:'C7',word:'FIL',images:['fil','tuba','marteau','micro','ballon'],objective:'WORD_COMP.distinct_images'},
+ {id:'C8',word:'MUR',images:['mur','maison','arbre','lampe','lit'],objective:'WORD_COMP.distinct_images'},
+ {id:'C9',word:'MILO',images:['captain_milo','docteur_panne','pirate','robot','lama'],objective:'WORD_COMP.distinct_images'}
+];
+export function m05DeliveryItems(profile, availableImages, options={}) {
+  const available=new Set(availableImages);
+  return DELIVERY_ITEMS.filter(item=>m05WordAvailable(profile,item.word,options) && item.images.every(image=>available.has(image))).map(item=>({
+    id:`M05.D06.${item.id}`,type:'comprehension',mechanic:'word_image_match',objective:item.objective,
+    target:item.word,expected:item.word,images:[...item.images],answer:item.images[0],mode:'auto_silent_target',isWord:true
+  }));
 }

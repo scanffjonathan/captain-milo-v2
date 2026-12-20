@@ -52,6 +52,8 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 
 ## Dernière intervention
 
+- 2026-12-20 — Codex : panneau du stade fourni ajouté et planification non activée étendue aux mots, portiques, casiers, constructions et livraisons avec images disponibles. Build et 80 tests réussis ; mission non jouable, pas de test tablette.
+
 - 2026-12-20 — Codex : préparation non activée des banques fermées de la mission 5 et premières règles de sélection P/T/F et des ballons ; 75 tests et build réussis. Aucun défi intégré ni test tablette ; les décors et objets restent à raccorder.
 
 - 2026-12-20 — Codex : préparation non activée de la mission 5 : fiche et illustrations fournies copiées ; les défis, la progression et les récompenses ne sont pas encore intégrés. Build et 70 tests existants réussis avant cette préparation ; aucun test tablette ni publication de la mission.
