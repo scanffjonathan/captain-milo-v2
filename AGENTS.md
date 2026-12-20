@@ -51,6 +51,7 @@ Ces règles priment sur les anciennes fiches pédagogiques, y compris pour chaqu
 
 ## Dernière intervention
 
+- 2026-12-20 — Codex : mission 4, le pont évite de reconstruire une syllabe déjà construite dans la partie et ne répète pas une transformation en sens inverse ; les parties en cours sont corrigées à la reprise sans effacer leurs résultats. Build et 53 tests réussis ; reprise et exercices vérifiés aux deux formats tablette.
 - 2026-12-20 — Claude : accueil refait, Milo équipé (cape, bouclier, jumelles, casque selon le repaire) dans une colonne gauche pleine hauteur qui ouvre le repaire ; titre « Captain Milo » sur une ligne. Build et 51 tests réussis ; vérifié en navigateur à 1280 × 800 et 1024 × 768, sans défilement horizontal, gadget retiré du repaire bien retiré de l'accueil.
 - 2026-12-20 — Codex : mission 4 intégrée avec règles v1.2, illustrations, sept défis, reprise de partie et casque d’explorateur débloqué par les sept défis cumulés. Build et 51 tests réussis ; contrôles navigateur aux deux formats, dont un parcours complet, un tri avec glisser-déposer et le casque équipé. La réserve facultative AL/IL/MAL reste à réaliser.
 - 2026-12-19 — Codex : bibliothèque étendue aux activités réussies sur le mot entier, anciennes constructions récupérées et fiche M03 v1.2 conservée. Build et 39 tests réussis ; espace parent vérifié en navigateur local, formats tablette non vérifiés.

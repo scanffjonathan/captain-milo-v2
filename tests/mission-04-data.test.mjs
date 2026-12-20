@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MISSION_04, M04_PREFIX_BANK, M04_FIND_BANK, M04_SEQUENCES, M04_WORDS, planIslandProfile } from '../src/missions/mission-04.mjs';
-import { planIslandChallenge } from '../src/missions/island-plan.mjs';
+import { planIslandChallenge, hasRepeatedIslandManipulation } from '../src/missions/island-plan.mjs';
 const profile=(graphs={},families={})=>({parentDeclarations:graphs,parentSyllableFamilies:families,notions:{},history:[...Object.entries(graphs).filter(([,value])=>value==='known').map(([g])=>({primaryObjective:`gp.${g}.${g}`,validation:'parent',correct:true,help:false,nearModel:false})),...Object.keys(families).filter(g=>families[g]&&graphs[g]==='known').flatMap(g=>['a','i','o'].filter(v=>graphs[v]==='known').map(v=>({primaryObjective:'SYL_READ.CV',secondaryNotions:[`syl.${g}${v}.read`],validation:'parent',correct:true,help:false,nearModel:false})))],sessions:[]});
 
 test('la mission et ses banques gardent les identifiants et réponses de la fiche',()=>{
@@ -67,4 +67,31 @@ test('une difficulté de fusion récente reporte la présentation de O',()=>{
  const p=profile({a:'known',m:'known',i:'known',l:'known'},{m:true,l:true});
  p.history.push(...[false,false].map(correct=>({primaryObjective:'SYL_ENC.CV',secondaryNotions:['syl.mi.encode'],target:'MI',correct,nearModel:false,help:false})));
  assert.equal(planIslandProfile(p).fragile,true);assert.equal(planIslandProfile(p).canIntroduceO,false);
+});
+
+test('le pont ne redemande pas une construction déjà réalisée, indépendamment de la casse',()=>{
+ const previous=[{type:'build',target:'ma'}];
+ const limited=profile({a:'known',m:'known'});
+ const fallback=planIslandChallenge(limited,2,0,{previousActivities:previous});
+ assert.deepEqual(fallback.map(x=>x.type),['read']);
+ assert.equal(fallback[0].target,'MA');
+ const p=profile({a:'known',m:'known',i:'known'});
+ for(let visit=0;visit<8;visit++){
+  const items=planIslandChallenge(p,2,visit,{previousActivities:previous});
+  assert.ok(items.some(x=>x.type==='build'&&x.target==='MI'));
+  assert.equal(hasRepeatedIslandManipulation(previous,items),false);
+ }
+});
+
+test('les transformations inverses ne sont pas répétées, y compris dans une ancienne partie',()=>{
+ const p=profile({a:'known',m:'known',i:'known',l:'known',o:'known'},{m:true,l:true});
+ const previous=[{type:'transform',id:'M04-TRF8',target:'la'}];
+ assert.equal(hasRepeatedIslandManipulation(previous,[{type:'transform',id:'M04-TRF12',from:'LA',target:'MA'}]),true);
+ for(const candidate of [p,profile({a:'known',m:'known',i:'known'}),profile({a:'known',m:'known',i:'known',l:'known'})]){
+  for(let visit=0;visit<12;visit++){
+   const items=planIslandChallenge(candidate,2,visit,{previousActivities:previous});
+   assert.equal(hasRepeatedIslandManipulation(previous,items),false);
+   for(const item of items.filter(x=>x.type==='transform'))assert.equal([...item.from].filter((c,i)=>c!==item.target[i]).length,1);
+  }
+ }
 });

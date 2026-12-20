@@ -18,6 +18,18 @@ const readCode=(code,final=false)=>({id:final?`M04-LIRE${lireId[code]}`:`M04-DEC
 const buildCode=(code,available,guided=false)=>({id:code==='MA'&&available.length===1?'M04-CON-R1':`M04-CON${{MO:1,LO:2,LI:3,MA:4,MI:5,LA:6}[code]}`,type:'build',mechanic:'syllable_builder',objective:'SYL_ENC.CV',target:code,expected:[...code],choices:available.includes('MO')?['M','L','A','I','O']:['M','A','I','N','L'],secondary:[`syl.${code.toLowerCase()}.encode`],guided});
 const defer=()=>({id:'M04-REPORT',type:'deferred',message:'Pour continuer, révisez d’abord les sons A et M avec votre enfant dans les missions précédentes, puis revenez à la mission.'});
 const readyAll=(p,values)=>values.every(x=>p.ready[x]);
+const normalized=value=>String(value||'').trim().toUpperCase();
+const transformPair=(from,target)=>[normalized(from),normalized(target)].sort().join('→');
+const previousPair=a=>{const original=M04_TRANSFORMS.find(item=>item.id===a.id);const from=a.from||original?.from;return from?transformPair(from,a.target||original.target):null;};
+export function hasRepeatedIslandManipulation(previous,upcoming){
+ const built=new Set(),pairs=new Set();
+ for(const a of previous){if(a.type==='build'&&!a.isWord)built.add(normalized(a.target));if(a.type==='transform'){const pair=previousPair(a);if(pair)pairs.add(pair);}}
+ for(const a of upcoming){
+  if(a.type==='build'&&!a.isWord){const target=normalized(a.target);if(built.has(target))return true;built.add(target);}
+  if(a.type==='transform'){const pair=previousPair(a);if(pair&&pairs.has(pair))return true;if(pair)pairs.add(pair);}
+ }
+ return false;
+}
 
 export function planIslandChallenge(profile,step,visit=0,{oPresented=false,previousActivities=[]}={}) {
  const p=planIslandProfile(profile), available=codesFor(profile,oPresented), known=available.filter(code=>p.ready[code]);
@@ -49,10 +61,19 @@ export function planIslandChallenge(profile,step,visit=0,{oPresented=false,previ
  if(step===2){
   const transformations=M04_TRANSFORMS.filter(item=>available.includes(item.from)&&available.includes(item.target));
   const targets=oPresented&&full?['MO','LO']:cycle(available,Math.min(2,available.length));
-  const builders=targets.map(code=>buildCode(code,available,available.length===1||!p.ready[code]));
-  if(!transformations.length)return builders;
-  const variants=cycle(transformations,Math.min(3,transformations.length),1).map(item=>({...item,type:'transform',mechanic:'syllable_transform',objective:item.from[0]===item.target[0]?'SYL_MAN.replace_vowel':'SYL_MAN.replace_consonant',choices:available.includes('MO')?['M','L','A','I','O']:['M','A','I','N','L'],expected:[...item.target],secondary:[`syl.${item.target.toLowerCase()}.encode`]}));
-  return [...builders,...variants];
+  const built=new Set(previousActivities.filter(a=>a.type==='build'&&!a.isWord).map(a=>normalized(a.target)));
+  const ordered=[...targets,...available.filter(code=>!targets.includes(code))];
+  const builders=ordered.filter(code=>!built.has(normalized(code))).slice(0,Math.min(2,available.length)).map(code=>buildCode(code,available,available.length===1||!p.ready[code]));
+  const pairs=new Set(previousActivities.filter(a=>a.type==='transform').map(previousPair).filter(Boolean));
+  const variants=[];
+  let last=normalized(builders.at(-1)?.target||previousActivities.at(-1)?.target);
+  for(let i=0;i<transformations.length&&variants.length<3;i++){
+   const item=pick(transformations,visit+i+1),pair=transformPair(item.from,item.target);
+   if(pairs.has(pair)||normalized(item.target)===last)continue;
+   pairs.add(pair);last=normalized(item.target);
+   variants.push({...item,type:'transform',mechanic:'syllable_transform',objective:item.from[0]===item.target[0]?'SYL_MAN.replace_vowel':'SYL_MAN.replace_consonant',choices:available.includes('MO')?['M','L','A','I','O']:['M','A','I','N','L'],expected:[...item.target],secondary:[`syl.${item.target.toLowerCase()}.encode`]});
+  }
+  return builders.length||variants.length?[...builders,...variants]:[readCode(pick(accessible,visit))];
  }
  if(step===3){
   const recent=(profile.history||[]).filter(entry=>entry.missionId==='mission.04.treasure_island' && entry.primaryObjective==='WORD_PREFIX.code' && entry.interpretable!==false && !entry.help && !entry.nearModel).slice(-2);
