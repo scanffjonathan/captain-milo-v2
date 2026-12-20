@@ -68,3 +68,18 @@ test('les crampons exigent les six défis distincts cumulés sans modifier les a
  assert.deepEqual(rewards.equipment,{cape:true,stadiumBoots:true});
  assert.deepEqual(rewards.equipped,{cape:true});
 });
+
+test('un profil admissible peut terminer les six défis et recevoir un seul gadget',()=>{
+ const p=profile('amiloptub');
+ p.parentSyllableFamilies={l:true,m:true,p:true,t:true,b:true};
+ const session=startM05(p,()=> 'six',['lama','lapin','lion','loup','limace','puma','captain_milo','docteur_panne','pirate','robot']);
+ if(session.needsIntro)presentM05(p,session);
+ while(!session.completed){
+  assert.equal(session.deferred,false,`défi ${session.challengeIndex+1} différé`);
+  assert.ok(answerM05(p,session,true));
+  assert.equal(continueM05(p,session),true);
+ }
+ assert.deepEqual(p.rewards.missions.m05.pieces,['M05.D01','M05.D02','M05.D03','M05.D04','M05.D05','M05.D06']);
+ assert.equal(p.rewards.equipment.stadiumBoots,true);
+ assert.deepEqual(p.rewards.missions.m04.pieces,['old']);
+});

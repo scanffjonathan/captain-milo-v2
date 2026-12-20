@@ -55,8 +55,12 @@ export function m05PrefixOptions(profile, target, {novelty=null,presented=false}
   if (!permitted(target)) return null;
   const targetGroup=M05_PREFIX_GROUPS.find(group=>group.code===target);
   if (!targetGroup) return null;
-  const contrasts=[...new Set(PREFIX_CONTRASTS.filter(group=>group.includes(target)).flat())]
-    .filter(code=>code!==target && permitted(code));
+  // Ne pas fusionner plusieurs lignes : seules les combinaisons prévues par
+  // une même ligne de la banque fermée constituent une série admissible.
+  const rows=PREFIX_CONTRASTS.filter(group=>group.includes(target))
+    .map(group=>group.filter(code=>code!==target && permitted(code)))
+    .sort((a,b)=>b.length-a.length);
+  const contrasts=rows[0]||[];
   const other=contrasts.flatMap(code=>M05_PREFIX_GROUPS.find(group=>group.code===code)?.words||[]);
   const targets=targetGroup.words.slice(0,3);
   const choices=[...targets,...other.slice(0,Math.max(1,6-targets.length))];

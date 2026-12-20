@@ -217,9 +217,12 @@
 .stadium-character{display:block;width:80px;height:72px;margin:auto;object-fit:contain}
 .worn-stadium-boots{position:absolute;left:34%;bottom:3%;width:35%;z-index:4;filter:drop-shadow(0 3px 2px #00133888)}
 .worn-stadium-boots svg{display:block;width:100%}
-.stadium-scene{background-image:linear-gradient(#ffffffe0,#ffffffe0),var(--stadium-bg);background-size:cover;background-position:center}
-.stadium-scene .zoo-title,.stadium-scene .child-copy,.stadium-scene .feedback-message{color:#102d53;text-shadow:none}
+.game-shell.island-shell .stadium-scene{background-image:linear-gradient(#ffffffba,#ffffffba),var(--stadium-bg);background-size:cover;background-position:center}
+.game-shell .stadium-scene .zoo-title,.game-shell .stadium-scene .child-copy,.game-shell .stadium-scene .feedback-message{color:#102d53;text-shadow:none}
 .stadium-scene[data-stadium-step="0"] .code-btn{background:transparent url('/mission-05/Ballon et but de football-4.png') left center/240% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:100px!important;height:100px!important;color:#102d53!important}
-.stadium-scene[data-stadium-step="1"] .code-btn{background:transparent url('/mission-05/Portes de stade ouvertes et fermées-1.png') left center/200% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:120px!important;height:122px!important;color:#102d53!important;font-size:clamp(.8rem,1.6vw,1.25rem)!important;padding:0 6px 30px!important}
+.stadium-scene[data-stadium-step="1"] .code-btn{background:transparent url('/mission-05/Portes de stade ouvertes et fermées-1.png') left center/200% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:100px!important;height:100px!important;color:#102d53!important;font-size:clamp(.75rem,1.5vw,1.1rem)!important;padding:0 5px 25px!important}
+.stadium-scene[data-stadium-step="1"] .zoo-choice-row{max-width:100%;gap:5px!important}
 .stadium-scene[data-stadium-step="3"] .code-btn{background:transparent url('/mission-05/Deux casiers bleus et un sac de sport-2.png') 3% center/420% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:100px!important;height:130px!important;color:#102d53!important;font-size:clamp(.8rem,1.6vw,1.25rem)!important;padding:0 6px 86px!important}
 .stadium-scene .code-btn.selected{filter:drop-shadow(0 0 7px #00a590) drop-shadow(0 0 4px #fff)}
+.stadium-scene .code-btn.good{filter:drop-shadow(0 0 7px #038b4d) drop-shadow(0 0 4px #fff)}
+.stadium-scene .code-btn.wrong{filter:drop-shadow(0 0 7px #c51f31) drop-shadow(0 0 4px #fff)}

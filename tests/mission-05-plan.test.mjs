@@ -44,6 +44,15 @@ test('les portiques respectent le groupe initial et filtrent les contrastes', as
  assert.equal(m05PrefixOptions(profile('am'),'PI'),null);
 });
 
+test('une série de portiques ne mélange pas plusieurs lignes de contrastes',async()=>{
+ const {m05PrefixOptions}=await import('../src/missions/mission-05-plan.mjs');
+ const p=profile('amilopt');
+ const item=m05PrefixOptions(p,'MA');
+ const codes=item.choices.filter(word=>!item.expected.includes(word)).map(word=>word.slice(0,2));
+ const allowed=[['MI','LA','LI'],['MO','LO','MI'],['PA','PI','LA','MI','LI']];
+ assert.ok(allowed.some(row=>codes.every(code=>row.includes(code))));
+});
+
 test('la reconnaissance propose un contraste de début dans un pool autorisé', async()=>{
  const {m05LockerOptions}=await import('../src/missions/mission-05-plan.mjs');
  const p=profile('amilp'); p.parentSyllableFamilies={m:true,l:true,p:true};
