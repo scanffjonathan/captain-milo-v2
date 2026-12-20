@@ -13,3 +13,11 @@ export function applyDefaultSounds(profile){
  profile.simpleSoundsDefaultsVersion=VERSION;
  return true;
 }
+
+export function setParentSoundDeclaration(profile,sound,known,now=new Date().toISOString()){
+ profile.parentDeclarations ||= {};
+ profile.parentDeclarations[sound]=known?'known':'unknown';
+ profile.parentSoundDeclarationDetails ||= {};
+ profile.parentSoundDeclarationDetails[sound]={value:known?'known':'unknown',source:'parent',updatedAt:now};
+ profile.defaultSimpleSounds=(profile.defaultSimpleSounds||[]).filter(value=>value!==sound);
+}

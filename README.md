@@ -21,63 +21,42 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 
 ## Documents pédagogiques
 
-Les documents de référence fournis par le créateur sont conservés dans `docs/pedagogie/` : les règles permanentes (version interne 1.3), le cahier des charges pédagogique v2 et le référentiel pédagogique v2. Les consulter avec la fiche de mission avant chaque conception ou modification ; toute nouvelle décision pédagogique durable est à reporter dans les règles permanentes. Les fiches et documents pédagogiques décrivent aussi des objectifs futurs : leur présence ne signifie pas que tout est déjà implémenté.
+Les documents de référence fournis par le créateur sont conservés dans `docs/pedagogie/` : les règles permanentes (version interne 1.3), le cahier des charges pédagogique V2.1 et le référentiel pédagogique V2.1. Les consulter avec la fiche de mission avant chaque conception ou modification ; toute nouvelle décision pédagogique durable est à reporter dans les règles permanentes. Les fiches et documents pédagogiques décrivent aussi des objectifs futurs : leur présence ne signifie pas que tout est déjà implémenté.
 
-La fiche de mission 3 v1.2 est également conservée dans ce dossier. Son ajout ne modifie pas à lui seul les exercices existants.
-La fiche de mission 4 et les règles permanentes sont conservées dans le même dossier. Avec les sons simples connus par défaut, O ne constitue plus une nouveauté en M04 : une fiche adaptée est nécessaire pour introduire un autre son.
+Les fiches des missions 3 et 4 sont conservées comme références historiques. Leur contenu pédagogique a été migré à la demande du créateur ; les scénarios, illustrations, récompenses et puzzles sont conservés.
 
 ## Ce qui est livré
 
-- Mission 01 conservée telle quelle.
-- Mission 02 : recherche de lettres par casse, son → graphème, tri/chasse des sons initiaux, construction et transformation MA/MI, première syllabe orale, code et lecture orale validée par le parent.
-- Mission 03 : sept défis adaptatifs autour des sons, de MA/MI/LA/LI, du repérage de débuts écrits et des mots LAMA/AMI ; introduction et puzzle du zoo distincts, avec jumelles à gagner.
-- Mission 04 : introduction et puzzle de l’île, sept défis adaptatifs, reprise après interruption et casque d’explorateur gagné après les sept défis. La réserve avancée facultative AL/IL/MAL n’est pas encore activée ; la nouvelle correspondance à enseigner reste à définir dans sa fiche.
-- Adaptation M02 : I n’est présenté que lorsque A/M sont disponibles ; sinon la session révise le prérequis manquant et reporte I. Une réponse effectuée après la présentation de I est marquée comme entraînement (`nearModel`).
-- Modes automatique, découverte non évaluée et validation parentale.
-- Correction visible après la première réponse ; l'historique conserve ce premier résultat.
-- États distincts de notion, déclarations parentales, historique détaillé, sessions et prochaine révision, avec règles de maîtrise paramétrables dans `src/store.js`. Une réponse faite juste après modèle (`nearModel`) reste un entraînement et ne crédite pas une maîtrise autonome.
-- Tableau de bord parent séparé, historique et états de notion persistants.
-- Récompenses graphiques non pédagogiques : une pièce de puzzle par défi entièrement réussi. Le gadget de mission est débloqué dès que chacun de ses défis a été réussi au moins une fois, y compris sur plusieurs tentatives de la mission.
+- Les quatre missions utilisent les correspondances R17 disponibles dans le profil, sans verrou lié au numéro de mission.
+- Chaque mission présente au maximum une correspondance simple non fonctionnelle lorsqu'une combinaison admissible existe, puis propose des activités écrites et des révisions. Si les 17 sont disponibles ou si aucun prérequis n'est accessible, la nouveauté est reportée ; les sons complexes ne sont pas introduits automatiquement.
+- Le zoo et les autres missions proposent des recherches sur images avec cible écrite lorsqu'un groupe compatible existe. Les mots sont révélés à la correction.
+- Une pièce est gagnée par défi entièrement réussi, sans doublon ; le gadget est débloqué une fois tous les défis réussis, même sur plusieurs parties. Les quatre puzzles restent consultables après déblocage.
+- Les parties migrées reprennent au même défi. Une réponse ancienne non validée peut être à refaire ; les réponses déjà enregistrées, erreurs, pièces et récompenses sont conservées.
 
 ## Architecture
 
 | Fichier | Rôle |
 |---|---|
-| `src/data.js` | Banques de contenu M01/M02, objectifs et statuts. |
+| `src/data.js` | Banques historiques, objectifs et statuts. |
 | `src/store.js` | Profil persistant, historique brut et calcul de maîtrise. |
 | `src/main.js` | Orchestration adaptative, écrans et mini-jeux réutilisables. |
 | `src/style.css` | Interface tactile, responsive et univers graphique. |
-| `src/missions/` | Contenu et planification de la mission 3, variantes de cartes réutilisables et suivi associé. |
+| `src/missions/` | Banques R17, planification commune, contrôleurs et contenu historique des missions. |
 
 ## Moteur pédagogique
 
-Les quatre premiers points décrivent les mécanismes historiques des missions 1 et 2 ; le cadrage prioritaire de lecture s'applique à partir de la mission 3.
-
-- La reconnaissance visuelle dispose de cinq paliers : une lettre parmi trois, plusieurs occurrences, casse mélangée, distracteurs visuellement proches, puis recherche dans des mots. Le palier monte seulement après des réussites observées ; il redescend naturellement à un palier simple lorsque les observations sont insuffisantes.
-- Les sons des lettres restent validés par le parent et sont stockés séparément de la reconnaissance visuelle et du nom des lettres.
-- Les chasses au son alternent A et M dès qu'ils sont connus. Elles deviennent multi-réponses après des observations suffisantes, avec plusieurs exemples dans une même question.
-- Le comptage syllabique est présenté au début puis devient une révision espacée : après maîtrise, une session sur cinq au maximum le propose ; les autres sessions utilisent une révision plus utile de son initial.
-- À partir de la mission 3, le cadrage de lecture de AGENTS.md prime sur les anciennes fiches, y compris pour les variantes et replis : chaque activité comporte un support écrit et une action de l’enfant ou une véritable lecture à voix haute. Une correspondance nouvelle peut être présentée brièvement ; une difficulté identifiée peut justifier une question son → lettre.
-- Le premier défi du zoo propose une syllabe écrite à lire lorsque A/M/I sont disponibles. Sinon, il présente au besoin la lettre puis demande de choisir des images correspondant à la lettre écrite. Une association réussie rend la lettre utilisable pour la lecture sans inventer une réussite son → lettre ; une réponse après modèle ne prouve pas une maîtrise autonome.
-- Le zoo privilégie les transformations et les mots lorsque les prérequis sont disponibles, suit les activités de la partie pour limiter les répétitions et simplifie les recherches d’images en cas de difficulté. Les cibles restent écrites : aucun repli ne remplace la lecture par une fusion ou une recherche exclusivement orale. Les déclarations parentales et les observations restent distinctes.
-- En mission 3, le plan est composé de sept défis dont les variantes sont choisies parmi des banques préparées à l'avance : lecture d'une syllabe, lettre écrite et images, construction ou transformation, débuts de mots, choix de code écrit, construction de mot, puis lecture ou compréhension. Si les prérequis manquent, certains défis se replient sur des recherches d'images avec cible écrite ; ces replis peuvent se ressembler lorsque la banque est limitée.
-- Pour choisir une variante du zoo, le moteur examine les déclarations parentales, les notions et les observations autonomes utilisables, les difficultés récentes, les activités déjà proposées dans la partie et le nombre de parties. Une réussite d'association entre lettre écrite et image peut rendre cette lettre disponible pour la lecture, sans prouver séparément sa reconnaissance à partir d'un son. Des erreurs récentes peuvent déclencher une révision ciblée ou réduire les choix ; elles ne rendent pas automatiquement toute une famille inconnue.
-- Les familles de syllabes déclarées et les syllabes observées peuvent influencer l'adaptation du zoo. La bibliothèque des mots est actuellement un suivi : le moteur ne compose pas encore automatiquement de nouveaux exercices ou textes à partir de cette bibliothèque. Les proportions 50/30/20 restent une cible souple pour certains choix de syllabes, et non une garantie pour chaque mission ou partie.
-- Dans le défi « Retrouver les animaux », toutes les variantes montrent des images sans mots jusqu'à la correction, même après changement d'images. Les variantes d'images légendées, cartes mixtes et mots seuls restent disponibles dans les défis qui ciblent la lecture des débuts de mots écrits ; leur consigne le précise.
-- Dans l'espace parent, on peut cocher les lettres dont l'enfant connaît le son et les familles de syllabes simples qu'il sait lire et former. Les choix sont conservés dans le profil et peuvent être retirés. Les sons déclarés et les états observés dans les missions sont affichés séparément.
-- Les syllabes réussies apparaissent aussi automatiquement, séparément des familles cochées. Le suivi précise l'activité (lecture, construction, transformation, choix de code, fusion orale ou séquence) et signale les réussites après aide ou modèle. Il est reconstruit à partir des traces suffisamment explicites de l'historique et ne transforme pas une réussite en maîtrise de toute une famille.
-- La bibliothèque parentale des mots est reconstruite depuis les activités réussies sur un mot entier : lecture orale validée, choix du mot, construction ou association mot-image. Un préfixe, une image nommée ou une correction ne suffisent pas. Une réussite après nouvel essai compte lorsque l'absence de solution révélée est explicitement enregistrée ; les anciennes traces ambiguës restent exclues. Les constructions M03 clairement identifiables sont reprises. Aucun statut ni niveau de maîtrise par mot n'est créé.
-- `syllableCatalog` contient les combinaisons cumulatives possibles. Une combinaison n'est proposée que si tous ses graphèmes ont déjà été déclarés/enseignés. La Mission 01 n'utilise donc que **MA** : I, L et O sont prévus pour les prochaines fiches, jamais injectés dans la première mission.
-
-La répartition 50 % acquis / 30 % en acquisition / 20 % nouveaux est une cible du planificateur multi-missions. Elle ne peut pas être appliquée strictement à la Mission 01, qui ne contient volontairement que A et M ; le moteur privilégie alors la notion la moins sûre et alterne les deux dès que possible.
-
-Les ressources source sont conservées dans `public/`. Les pictogrammes utilisés pour les objets de la banque B1 sont des remplaçants clairement temporaires : les illustrations isolées prévues par la fiche ne figuraient pas parmi les ressources transmises.
+- Les 17 correspondances simples choisies précédemment par le parent sont connues par défaut. L'espace parent permet de les modifier ; une déclaration ne crée aucune observation ni maîtrise et les modifications récentes sont datées. Les anciennes cases nulles ne permettaient pas de distinguer absence de choix et retrait : vérifier les coches après migration.
+- Le fichier r17-content.mjs contient les syllabes, séquences et mots statiques ainsi que leurs prérequis ; r17-plan.mjs filtre les propositions selon le profil, les réponses et les activités de la partie. Les mots entiers demandent leurs graphèmes et syllabes fonctionnels ; les distracteurs écrits utilisent seulement les sons disponibles. Aucune combinaison complexe n'est introduite par défaut.
+- Le parent présente la nouveauté sans défi de lettre isolée. Les réponses après présentation immédiate sont marquées comme accompagnées par modèle ; elles ne constituent pas une maîtrise autonome. Les difficultés répétées réduisent le nombre de choix, et les révisions échues sont prioritaires quand elles sont admissibles.
+- Les modes de validation automatique et parentale restent distincts. Les résultats, identifiants de défis et seuils historiques sont conservés ; la progression des récompenses ne prouve pas une maîtrise pédagogique.
+- Les syllabes réussies sont reconstruites depuis les réponses. La bibliothèque parentale contient les mots entiers réussis, sans statut de maîtrise ni ajout à partir d'un simple préfixe ou d'une correction.
+- Les proportions 50/30/20, la consolidation à J+7 et la progression vers les graphèmes complexes restent des objectifs à compléter ; le planificateur actuel ne garantit pas ces proportions et ne crée pas automatiquement de textes.
 
 ## Ajouter une mission
 
-Chaque mission peut utiliser l’écran narratif partagé : ajouter son titre, ses paragraphes, son invitation et le chemin de son illustration dans `MISSION_INTROS` de `src/main.js`. L’illustration d’introduction est distincte de celle du puzzle. Les missions existantes utilisent `public/mission-01-introduction.png`, `public/mission-02-introduction.png` et `public/mission-03-introduction.png` ; en leur absence, Milo est affiché temporairement.
+Chaque mission peut utiliser l’écran narratif partagé : ajouter son titre, ses paragraphes, son invitation et le chemin de son illustration dans `MISSION_INTROS` de `src/main.js`. L’illustration d’introduction est distincte de celle du puzzle. Les quatre missions possèdent chacune leur illustration narrative et leur puzzle.
 
-1. Ajouter les graphèmes introduits, les items validés, leurs prérequis et leurs objectifs stables dans `src/data.js` (ou, pour la suite, dans un nouveau module `src/missions/mission-XX.js`). Ajouter uniquement les nouvelles syllabes permises au `syllableCatalog`.
+1. Ajouter les graphèmes introduits, les items validés, leurs prérequis et leurs objectifs stables dans une banque versionnée. Ajouter les syllabes ou mots contrôlés au répertoire approprié, sans génération arbitraire.
 2. Décrire le défi par son `mechanic_id`, son mode de validation et ses objectifs principaux/secondaires. Ne créditer que l'objectif réellement mesuré.
 3. Ajouter le composant de mécanique réutilisable dans `src/main.js`, puis l'orchestration dans le plan de session. Une découverte appelle `setDiscovery`; un item évalué appelle `record` via `logItem`.
 4. Ajouter les illustrations isolées dans `public/` et référencer leur `asset_id`, plutôt que d'inventer des mots ou des réponses.
@@ -119,5 +98,4 @@ Ces règles s'appliquent à **toutes les missions existantes et futures**. Elles
 ## Limites à traiter avant une expérimentation longue
 
 - Certains éléments B1 restent représentés par des emoji. La banque M02 utilise les planches d’illustrations fournies, découpées à l’affichage sans texte avant la réponse.
-- La disponibilité M02 de A/M/I exige désormais à la fois une déclaration parentale et une réponse observée sans modèle récent (ou un état acquis/consolidé). Cette disponibilité sert à choisir les exercices ; elle ne vaut pas maîtrise durable.
 - Le calcul de consolidation à J+7, l'équilibrage fin 50/30/20 et le planificateur multi-missions restent des paramètres de travail : les seuils dans `src/store.js` sont modifiables sans perdre l'historique et ne doivent pas être présentés comme validés scientifiquement.

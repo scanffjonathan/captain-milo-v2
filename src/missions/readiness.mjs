@@ -4,7 +4,7 @@ const ORAL_MODES = new Set(['parent_oral', 'oral_parent']);
 const AUTO_MODES = new Set(['automatic', 'auto', 'auto_oral_prompt']);
 
 export function graphWasTaught(profile, graph) {
-  return (profile.history || []).some(entry=>entry.primaryObjective==='READ_INIT.image.phoneme' && String(entry.target || '').toLowerCase()===graph) || profile.parentDeclarations?.[graph] === 'known' || !!profile.m03TaughtGraphs?.[graph] || (profile.knownGraphemes || []).includes(graph) || ['découverte','acquise','consolidée'].includes(profile.notions?.[`gp.${graph}.${graph}`]?.status) || ['ENC','DEC'].some(direction=>['acquise','consolidée'].includes(profile.notions?.[`GP_${direction}.gp.${graph}.${graph}`]?.status));
+  return (profile.history || []).some(entry=>entry.primaryObjective==='READ_INIT.image.phoneme' && String(entry.target || '').toLowerCase()===graph) || profile.parentDeclarations?.[graph] === 'known' || !!profile.m03TaughtGraphs?.[graph] || !!profile.r17TaughtGraphs?.[graph] || (profile.knownGraphemes || []).includes(graph) || ['découverte','acquise','consolidée'].includes(profile.notions?.[`gp.${graph}.${graph}`]?.status) || ['ENC','DEC'].some(direction=>['acquise','consolidée'].includes(profile.notions?.[`GP_${direction}.gp.${graph}.${graph}`]?.status));
 }
 
 export function graphReadiness(profile, graph, direction) {

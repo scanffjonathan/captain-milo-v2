@@ -1,16 +1,16 @@
 # Captain Milo — Cahier des charges pédagogique et fonctionnel
 
 **Document à transmettre à Codex**  
-Version 2.0 — 19 décembre 2026  
+Version 2.1 — 20 décembre 2026  
 Objet : définir le fonctionnement général du moteur pédagogique et des futures missions, en préservant l’application existante.
 
 ---
 
 ## 0. Statut et priorité
 
-Ces documents forment un ensemble : le cahier des charges V2 décrit le moteur et ses exigences fonctionnelles ; le référentiel V2 fixe le code, les prérequis et le suivi ; les règles permanentes (fichier de nom stable `Captain_Milo_Regles_permanentes_v1.md`, version interne 1.1 ou ultérieure) fixent les règles de conception les plus récentes ; les fiches de mission donnent les activités et banques concrètes. En cas de contradiction pédagogique, les règles permanentes les plus récentes puis les consignes explicites de la nouvelle mission priment, sans recalculer arbitrairement les seuils validés ni réécrire les anciennes missions. M01 v1.0 et M02 v1.1 sont des références historiques : ne pas appliquer rétroactivement leurs variantes devenues interdites à M03 ou aux suivantes. M03 v1.2 remplace les versions précédentes de sa fiche. Les décisions déjà implémentées restent en place, sauf correction ciblée demandée par le créateur.
+Ces documents forment un ensemble : le cahier des charges V2.1 décrit le moteur et ses exigences fonctionnelles ; le référentiel V2.1 fixe le code, les prérequis et le suivi ; les règles permanentes (fichier de nom stable `Captain_Milo_Regles_permanentes_v1.md`, version interne 1.3 ou ultérieure) fixent les règles de conception les plus récentes ; les fiches de mission donnent les activités et banques concrètes. En cas de contradiction pédagogique, les règles permanentes les plus récentes puis les consignes explicites de la nouvelle mission priment, sans recalculer arbitrairement les seuils validés ni réécrire les anciennes missions. M01 v1.0 et M02 v1.1 sont des références historiques : ne pas appliquer rétroactivement leurs variantes devenues interdites à M03 ou aux suivantes. M03 v1.2 remplace les versions précédentes de sa fiche. Les décisions déjà implémentées restent en place, sauf correction ou migration expressément demandée par le créateur. Les révisions V2.1/V1.3 définissent le nouveau cadre ; elles n’autorisent pas à elles seules la réécriture des missions 1 à 4. Lors d’une migration expressément demandée, ce cadre prime sur les répertoires fermés et les anciens défis élémentaires des fiches ; préserver leurs scénarios, visuels, récompenses et historique.
 
-Cette V2 harmonise le cahier des charges avec les essais et décisions jusqu’à M03 ; elle ne commande pas une refonte du code, du design ou des niveaux existants.
+Cette V2.1 adapte le moteur au réservoir initial R17 (option B) et à une nouveauté principale par mission, sans modifier les états de maîtrise, les seuils ni ordonner une refonte du design ou des niveaux existants.
 
 ## 1. Contexte et objectif
 
@@ -19,7 +19,7 @@ Je développe un jeu vidéo éducatif pour apprendre progressivement à lire à 
 ### Profil initial de l'enfant
 
 - Reconnaît déjà les lettres majuscules et minuscules script.
-- Connaît quelques sons de lettres, mais leur inventaire précis reste à établir.
+- Connaît quelques sons de lettres, mais leur inventaire précis reste à établir. Le parent peut renseigner les 17 correspondances simples connues dans le profil ; celles-ci sont disponibles pour des exercices adaptés dès le début, sans être considérées comme acquises.
 - Ne sait pas encore identifier de manière fiable le premier phonème d'un mot.
 - Ne lit pas encore les syllabes de manière autonome.
 - Joue accompagné d'un parent, qui lit les consignes et prononce les sons ou les mots lorsque nécessaire.
@@ -93,7 +93,7 @@ Les phases suivantes se chevauchent ; il ne s'agit pas de niveaux strictement cl
 | 2 | Correspondances lettres-sons | Associer A à /a/, M à /m/, L à /l/. |
 | 3 | Fusion phonémique | /m/ + /a/ = /ma/, puis MA, MI, LA, LI. |
 | 4 | Manipulation des sons et syllabes écrites | Compléter MA, transformer MA en MI, lire AL, MAL. |
-| 5 | Lecture et construction de mots simples | LAMA, MOTO, VÉLO lorsque tous les graphèmes requis ont été enseignés. |
+| 5 | Lecture et construction de mots simples | LAMA, MOTO, VÉLO lorsque tous les graphèmes et règles requis sont fonctionnels. |
 | 6 | Complexification progressive | Syllabes fermées, groupes consonantiques, graphèmes OU, CH, ON, etc. |
 | 7 | Lecture et compréhension de phrases | Associer une phrase à une scène, exécuter une consigne écrite. |
 | 8 | Compréhension de petits textes | Lire quelques phrases, retrouver une information, ordonner des événements. |
@@ -103,9 +103,9 @@ Les phases suivantes se chevauchent ; il ne s'agit pas de niveaux strictement cl
 - Distinguer le nom d'une lettre du son qu'elle représente. Le parent prononce /m/ (« mmmm »), pas « ème », pour un exercice de fusion.
 - Distinguer une lettre, un graphème (une ou plusieurs lettres représentant un son) et un phonème (unité sonore).
 - Ne pas attendre la connaissance de tous les sons avant de commencer la fusion et la lecture de syllabes.
-- Travailler les correspondances, la fusion et la conscience phonologique dans des exercices écrits et manipulations du code. Exclure les chasses visuelles aux lettres et appariements de casse isolés, la chasse de sons/syllabes sur images seules sans lettre à interpréter, le comptage de syllabes de routine, la fusion/segmentation sur écran neutre et les QCM son→lettre isolés répétitifs pour des acquis. Le parent peut expliquer oralement ; cette présentation ne constitue pas un défi évalué.
+- Travailler les correspondances, la fusion et la conscience phonologique dans des exercices écrits et manipulations du code. Exclure les chasses visuelles aux lettres et appariements de casse isolés, la chasse de sons/syllabes sur images seules sans lettre à interpréter, le comptage de syllabes de routine, la fusion/segmentation sur écran neutre et les QCM son→lettre isolés répétitifs et les défis dédiés à la découverte d’une lettre isolée (à compter de M04 et lors des migrations explicitement demandées). Le parent peut expliquer oralement ; cette présentation ne constitue pas un défi évalué.
 - Distinguer les syllabes orales du découpage écrit ; par exemple « tomate » comporte généralement deux syllabes orales, même si l'on utilise TO-MA-TE comme découpage écrit d'assemblage.
-- Pour une activité de lecture autonome, utiliser des mots et phrases déchiffrables à partir des correspondances et particularités orthographiques déjà enseignées. Les exceptions éventuellement enseignées devront être explicitement répertoriées.
+- Pour une activité de lecture autonome, utiliser des mots et phrases déchiffrables à partir des correspondances fonctionnelles (enseignées ou connues auparavant) et des particularités orthographiques nécessaires enseignées ou confirmées. Les exceptions éventuellement enseignées devront être explicitement répertoriées.
 - Les mots illustrés ou utilisés pour le repérage d’un début régulier peuvent contenir des graphèmes inconnus dans la partie non évaluée. Leur affichage après correction est une exposition à l’écrit, pas une preuve de lecture du mot entier.
 - Ne pas confondre reconnaissance visuelle, encodage (passer du son à l'écrit), décodage (passer de l'écrit au son) et compréhension.
 - Une image peut soutenir la compréhension, le tri vers une destination écrite, l’encodage ou la lecture ; elle ne doit pas permettre de contourner le décodage évalué. Les séries mixtes distinguent les preuves fournies par les cartes illustrées et écrites. Dès que possible, privilégier les mots écrits seuls.
@@ -142,7 +142,7 @@ Un son connu ne signifie pas automatiquement que l'enfant sait le retrouver au d
 
 Une notion non évaluée ne doit pas être assimilée à une notion échouée. Une notion acquise peut redevenir prioritaire en révision si les erreurs se répètent. Ne pas imposer de régression sur une seule erreur.
 
-Le profil initial indique que l’alphabet est reconnu d’après le parent. Enregistrer cette information comme **déclarée**, et non comme 52 réussites réellement observées. Ne pas réintégrer des défis VIS/CASE en routine ni en repli des nouvelles missions. Déterminer le profil des sons par des activités écrites et les véritables observations.
+Le profil initial indique que l’alphabet est reconnu d’après le parent. Enregistrer cette information comme **déclarée**, et non comme 52 réussites réellement observées. Ne pas réintégrer des défis VIS/CASE en routine ni en repli des nouvelles missions. Déterminer le profil des sons par les déclarations parentales et les véritables observations dans des activités écrites. Réutiliser le profil existant ou prévoir un renseignement simple et modifiable des correspondances R17 connues, inconnues ou incertaines/non renseignées, par direction si cette donnée existe. Ne pas rendre ce renseignement obligatoire pour jouer et ne pas imposer un test exhaustif de lettres. Stocker la provenance et la date de la déclaration distinctement de l’observation ; ne pas passer une notion en acquise par déclaration, simuler un résultat, ni écraser l’historique. Le parent peut actualiser son appréciation.
 
 ### 5.3. Historique des réponses
 
@@ -168,7 +168,7 @@ Conserver l'historique afin de pouvoir recalculer la maîtrise si les règles é
 - Un mot seulement rencontré, montré en correction, prononcé, utilisé comme distracteur, traité par son initiale ou son début n'entre pas dans la bibliothèque pour cette seule raison. Un code de syllabes sans statut de mot réel n'y entre pas non plus.
 - Conserver une seule entrée pour le mot, indépendamment de la casse et des réutilisations ; conserver son orthographe et ses accents. Aucun statut « découvert », « en acquisition », « acquis », « consolidé », aucune catégorie « lu/construit/reconnu/compris », aucun score ni exigence de reclassement dans cette bibliothèque. Une erreur ultérieure ne retire pas un mot déjà ajouté.
 - L'historique normal des activités conserve les réponses et leurs objectifs pédagogiques pour le suivi des compétences. Ne pas effacer ces informations ni confondre la présence d'un mot dans la bibliothèque avec une preuve de maîtrise de toutes les compétences de lecture. Les états de maîtrise et les pourcentages des graphèmes, syllabes et compétences restent inchangés ; aucun état de maîtrise propre au mot dans la bibliothèque.
-- Réutiliser les mots de cette liste dans des activités variées, avec les prérequis linguistiques adaptés. L'appartenance à la bibliothèque n'autorise pas de proposer un mot en lecture autonome avant que le code et les règles nécessaires soient enseignés (sauf exception explicitement apprise). Les banques de contenus validés et les mots rencontrés dans l'historique restent distincts de cette bibliothèque personnelle.
+- Réutiliser les mots de cette liste dans des activités variées, avec les prérequis linguistiques adaptés. L'appartenance à la bibliothèque n'autorise pas de proposer un mot en lecture autonome avant que le code et les règles nécessaires soient fonctionnels (enseignement ou connaissance antérieure confirmée, sauf exception explicitement apprise). Les banques de contenus validés et les mots rencontrés dans l'historique restent distincts de cette bibliothèque personnelle.
 
 Exemples : retrouver MOTO parmi des mots écrits après l'avoir entendu, construire LAMA ou relier LAMA à la bonne image après lecture ajoute le mot à la même liste, sans distinction de modalité. Retrouver MAMAN dans une chasse aux mots commençant par MA ou voir MAMAN en correction ne l'ajoute pas. La lecture autonome complète de MOTO demeure une preuve pédagogique différente de sa reconnaissance à partir de l'oral, dans l'historique des activités, et non dans la bibliothèque.
 
@@ -263,8 +263,8 @@ Exemple : une session comportant dix items planifiés peut contenir cinq items d
 
 1. Lire le profil pédagogique et les prérequis des défis disponibles.
 2. Choisir les révisions dues, en privilégiant les notions fragiles et celles non retravaillées depuis longtemps.
-3. Sélectionner une nouveauté compatible avec les acquis et l'ordre d'enseignement fourni par ChatGPT.
-4. Par défaut, introduire au maximum **une nouvelle correspondance graphème-phonème par session** au début de l'apprentissage. Ce plafond est paramétrable. Une nouvelle combinaison de sons déjà connus est différente d'une nouvelle correspondance.
+3. Construire le réservoir de révision à partir de R17 (L, M, P, T, S, Z, R, D, F, J, V, B, N, A, U, I, O dans leurs valeurs initiales décrites au référentiel). Inclure les correspondances simples déjà fonctionnelles ou déclarées connues, indépendamment de la mission qui les a initialement introduites. Une déclaration autorise un premier essai adapté dans le sens pertinent sans test préalable obligatoire ; si non fonctionnel, guider ou substituer un item. Une réussite ou erreur n’est enregistrée que si l’enfant a effectivement répondu. Ne pas confondre connaissance du son et capacité de fusion.
+4. Choisir **une seule correspondance inconnue comme nouveauté principale de la mission**, parmi R17 en priorité, avec possibilité de report en cas de difficulté. Maximum une correspondance réellement nouvelle par mission planifiée et par session au stade initial. Si déjà connue, sélectionner une alternative explicitement validée dans la fiche ou différer ; ne pas inventer une banque. Présenter en direct par le parent et appliquer en contexte écrit, sans défi de lettre isolée. Quand les 17 sont fonctionnelles et la fusion accessible, passer aux correspondances ultérieures (OU, É, AI, CH, etc.). Les combinaisons nouvelles de sons connus sont des transferts, pas des nouveautés graphémiques. Les seuils de maîtrise et les révisions espacées restent inchangés.
 5. Alterner les mécaniques de jeu et mélanger les notions anciennes et nouvelles au fil de la session.
 6. Après une première découverte guidée, proposer une application adaptée, puis réutiliser cette notion dans de futurs défis.
 7. Évaluer les réponses et actualiser les états de maîtrise. Prévoir des révisions espacées, par exemple J+1, J+3, J+7, puis davantage si la maîtrise est stable, avec adaptation selon les résultats. Ces intervalles sont indicatifs.
@@ -273,7 +273,7 @@ Exemple : une session comportant dix items planifiés peut contenir cinq items d
 
 - **Peu de sons sont disponibles :** ne pas chercher à remplir artificiellement les 50 %. Utiliser les écrits accessibles, les découvertes guidées et les révisions de combinaisons connues ; ne pas réutiliser un exercice ancien oral seul ou purement visuel.
 - **En cas de difficultés répétées :** réduire ou supprimer temporairement la nouveauté, simplifier les distracteurs et retravailler le même objectif dans une autre mécanique.
-- **Si une notion est déjà acquise :** remplacer une découverte inutile par une révision ou une nouveauté autorisée, sans changer nécessairement l'histoire de la mission.
+- **Si une notion est déjà acquise ou fonctionnelle :** remplacer une découverte inutile par une révision enrichie ou une nouveauté autorisée, sans changer l’histoire de la mission. Une correspondance déclarée connue n’a pas à attendre son introduction narrative ; tester sa fonctionnalité lors d’une application écrite adaptée et non dans une série de QCM de lettre isolée.
 - **Si un défi de lecture a des prérequis manquants :** choisir une variante écrite accessible, remplacer le défi par un équivalent écrit prévu ou le différer. Ne pas introduire prématurément des graphèmes pour respecter le scénario.
 - **Si aucune variante valide n'existe :** signaler le besoin de contenu pédagogique supplémentaire ; ne pas générer arbitrairement des mots ou des réponses ambiguës.
 - **Si l'enfant est fatigué :** permettre d'arrêter la session et de reprendre la mission ultérieurement sans perte des données.
@@ -380,7 +380,7 @@ ChatGPT fournit quatre livrables par nouvelle mission selon les règles permanen
 
 L’objectif narratif et la progression ludique restent distincts des apprentissages mesurés. Les règles de gratification sont décidées avec le créateur et Codex.
 
-Chaque fiche de mission contiendra : identifiant, titre, scénario, objectifs, prérequis, notions à réviser, notions nouvelles autorisées, liste des défis, variantes possibles, banques de données et conditions de remplacement ou de report.
+Chaque fiche de mission contiendra : identifiant, titre, scénario, objectifs, prérequis, notions à réviser, nouveauté principale et éventuelles alternatives validées, liste des défis, variantes possibles, banques de données diversifiées selon R17 et conditions de remplacement ou de report. Les options nécessitant de lire un graphème doivent respecter la disponibilité fonctionnelle ; le moteur n’invente ni syllabes ambiguës ni mots.
 
 Chaque fiche de défi contiendra autant que nécessaire :
 
@@ -432,7 +432,9 @@ Pour les nouvelles missions et modifications explicitement demandées, vérifier
 - [ ] Une notion inconnue n'est pas affichée comme échouée et les données fictives ne sont pas enregistrées comme résultats réels.
 - [ ] Le moteur peut sélectionner des révisions, consolidations et nouveautés selon la cible 50/30/20, avec les adaptations prévues.
 - [ ] Une mission peut reprendre sur plusieurs sessions et ses défis peuvent utiliser des variantes compatibles avec les acquis.
-- [ ] Un défi de lecture contenant une correspondance non enseignée est écarté, remplacé par une variante écrite validée ou différé ; aucun repli purement oral/visuel.
+- [ ] Un son de R17 connu avant le jeu (p. ex. P, T, Z) peut être utilisé pour réviser dès les premières missions, même s’il n’a pas été introduit dans une mission ; la déclaration ne crédite aucune maîtrise, aucune réponse ni aucun score.
+- [ ] Chaque mission planifie au plus une correspondance nouvelle, avec révision des sons connus ; une cible déjà connue est remplacée uniquement par une alternative validée ou différée. Les correspondances hors R17 sont réservées à l’étape ultérieure.
+- [ ] Un défi de lecture contenant une correspondance indisponible est écarté, remplacé par une variante écrite validée ou différé ; aucun repli purement oral/visuel. Aucun défi standard isolé pour introduire une lettre.
 - [ ] La bibliothèque de mots respecte le critère de réussite sur le mot entier, sans statut ni distinction, sans perdre l’historique.
 - [ ] A/a reste prioritaire et ne change que les lettres de l’exercice, pas son contenu pédagogique ni les autres textes.
 - [ ] Les anciens niveaux et leurs résultats ne sont pas réécrits automatiquement.
@@ -444,7 +446,7 @@ Pour les nouvelles missions et modifications explicitement demandées, vérifier
 
 ## 13. Demande à Codex à réception de ce document
 
-Utiliser cette V2 avec le référentiel V2 et les règles permanentes actualisées. Examiner l’existant avant toute modification ; signaler les incohérences, préserver le moteur validé, les sauvegardes, les identifiants et les choix ludiques. Les missions M01 et M02 sont historiques et ne doivent pas être réécrites. M03 v1.2 décrit les corrections ciblées, à intégrer lorsque le créateur le demande. Ne pas supprimer l’historique de compétences.
+Utiliser cette V2.1 avec le référentiel V2.1 et les règles permanentes V1.3 ou ultérieures. Examiner l’existant avant toute modification ; signaler les incohérences, préserver le moteur validé, les sauvegardes, les identifiants et les choix ludiques. Les fiches M01–M04 sont historiques : ne pas les réécrire sauf demande explicite de migration ; M03 v1.2 décrit les corrections ciblées, à intégrer lorsque le créateur le demande. Ne pas supprimer l’historique de compétences.
 
 Le document n’est pas une autorisation de développer une nouvelle mission, générer des banques d’exercices ou refondre l’interface. Attendre les fiches détaillées de ChatGPT et les arbitrages du créateur. Quand une règle durable change, mettre à jour le fichier permanent, versionner la modification et signaler les conflits.
 
