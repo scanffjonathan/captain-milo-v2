@@ -182,3 +182,33 @@
 .home-split .mission-list{max-width:none;margin:0}
 @media(max-width:1100px){.home-split .milo-choreo{width:200px;height:125px}.home-split .mission-entry{grid-template-columns:130px 1fr auto;gap:14px}.home-split .mission-entry>img{width:130px;height:96px}.home-split .mission-entry h2{font-size:1.45rem}}
 @media(max-width:760px){.home-split .milo-choreo{display:none}.home-split .mission-entry{grid-template-columns:1fr auto}.home-split .mission-entry>img{display:none}}
+/* Wonder Mila : choix du héros, espace, repaire et puzzles (univers séparé de Milo). */
+.hero-portal{display:grid;grid-template-columns:1fr 1fr;height:100dvh;min-height:100vh;overflow:hidden}
+.portal-hero{position:relative;display:flex;align-items:center;justify-content:center;padding:0 0 70px;overflow:hidden;color:#fff;cursor:pointer;transition:filter .2s}
+.portal-milo{background:radial-gradient(ellipse at 50% 50%,#2f78c2 0,#123f78 58%,#061a45 100%)}
+.portal-mila{background:radial-gradient(ellipse at 50% 50%,#e0559c 0,#8a2a7a 58%,#3a0d4f 100%)}
+.portal-hero:hover,.portal-hero:focus-visible{filter:brightness(1.08)}
+.portal-hero .milo-figure,.portal-hero .mila-figure{position:relative;display:block;height:min(76vh,58vw);width:auto;margin:0;transform:none;filter:drop-shadow(0 16px 16px #0009);animation:portal-bob 3.2s ease-in-out infinite}
+.portal-mila .mila-figure{animation-delay:-1.6s}
+.portal-name{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:800 clamp(2rem,4.6vw,3.6rem)/1 'Baloo 2',sans-serif;text-shadow:0 4px 0 #0005}
+@keyframes portal-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.mila-figure{position:relative;display:block;height:100%;aspect-ratio:1100/1430;margin:auto}
+.mila-figure .equipment-mila{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.worn-mila-cape{position:absolute;inset:0;z-index:0}.worn-mila-cape svg{display:block;width:100%;height:100%}
+.worn-mila-tiara{position:absolute;z-index:3;left:37%;top:6%;width:26%;filter:drop-shadow(0 3px 2px #3a0d4f88)}
+.worn-mila-wand{position:absolute;z-index:3;left:71%;top:42%;width:14%;filter:drop-shadow(0 3px 2px #3a0d4f88)}
+.worn-mila-tiara svg,.worn-mila-wand svg{display:block;width:100%}
+.home.mila-theme{background:linear-gradient(135deg,#3a0d4f,#7b2471)}
+.home-split .mila-col{background:radial-gradient(ellipse at 50% 55%,#e0559c 0,#8a2a7a 55%,transparent 80%)}
+.mila-theme .brand{color:#ffd23f}
+.mila-theme .home-main nav{gap:12px}
+.milo-choreo.mila-choreo{background:radial-gradient(circle at 50% 30%,#e06fae,#6d1f66 70%)}
+.milo-choreo.mila-choreo .choreo-road{display:block;background:repeating-linear-gradient(90deg,#4a1a5b 0 20px,#ffd23f 20px 30px,#4a1a5b 30px 48px)}
+.milo-choreo.mila-choreo .mila-move{height:52%;width:auto;aspect-ratio:1100/1430;opacity:1;left:3%;top:31%;animation:mila-choreo 8s linear infinite!important}
+@keyframes mila-choreo{0%{left:3%;top:31%;transform:rotate(0)}5%{top:26%;transform:rotate(6deg)}10%{top:31%;transform:rotate(0)}15%{top:26%;transform:rotate(6deg)}20%{left:34%;top:31%;transform:rotate(0)}29%{left:50%;top:3%;transform:rotate(180deg)}38%{left:64%;top:31%;transform:rotate(360deg)}44%{left:64%;top:31%;transform:rotate(360deg)}52%{left:56%;top:15%;transform:rotate(290deg)}70%{left:14%;top:9%;transform:rotate(290deg)}80%{left:3%;top:31%;transform:rotate(360deg)}100%{left:3%;top:31%;transform:rotate(360deg)}}
+.mila-soon{grid-template-columns:110px 1fr}
+.mila-soon-star{display:flex;align-items:center;justify-content:center;width:110px;height:96px;border-radius:20px;background:linear-gradient(135deg,#ffd23f,#f08bbf);color:#7b2471;font-size:3.4rem}
+.equipment.mila-theme,.puzzle-screen.mila-theme{background:linear-gradient(135deg,#3a0d4f,#7b2471)}
+.equipment.mila-theme .milo-display .mila-figure{height:100%}
+.mila-puzzle-board .m2-puzzle-slot.filled{background:var(--mila-puzzle) center/cover no-repeat!important}
+@media(max-width:760px){.hero-portal{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.portal-hero .milo-figure,.portal-hero .mila-figure{height:36vh}.portal-name{bottom:10px;font-size:1.8rem}}

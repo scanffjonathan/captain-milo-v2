@@ -66,6 +66,10 @@ Chaque écran d'exercice doit proposer A/a, y compris lorsque les mots n'apparai
 
 Pour alimenter la bibliothèque, enregistrer avec `record` une preuve explicite `readingEvidence: { kind, word }` pour une activité portant sur le mot entier : `kind` vaut `oral`, `word_choice`, `image_to_word`, `word_to_image` ou `word_build`. Enregistrer `solutionRevealedBeforeResponse` ; pour un nouvel essai, il doit être explicitement `false` pour distinguer une activité réalisée de la copie d'une solution déjà montrée. Fournir la cible, la réponse et la solution attendue ; le filtre de `src/reading-library.mjs` vérifie la cohérence des preuves et exclut les réponses erronées ou non interprétables. L'historique continue de distinguer les modalités sans attribuer de statut par mot.
 
+## Espace Wonder Mila
+
+L'accueil (`portal`) propose Captain Milo et Wonder Mila. L'espace de Mila est dans `src/mila/` : `mila-rewards.mjs` (profil séparé `wonder-mila-profile-v1`, gadgets, pièces, puzzles) et `mila-ui.mjs` (accueil, repaire, puzzle). Pour ajouter une mission, déclarer dans `MILA_MISSIONS` son `id`, `number`, `title`, `summary`, `challenges` (identifiants stables), `puzzleImage` et le `gadget` débloqué, puis appeler `awardMilaPiece(profil, mission, idDuDéfi)` à chaque défi entièrement réussi et brancher le lancement via `startMission`. Les poses de Mila (course, salto, vol) sont pour l'instant animées à partir d'une seule illustration.
+
 ## Contrat obligatoire — puzzle et tablette
 
 Ces règles s'appliquent à **toutes les missions existantes et futures**. Elles ne sont pas des pistes de design : une mission ne doit pas être considérée comme terminée si elles ne sont pas respectées.

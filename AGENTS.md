@@ -35,6 +35,7 @@ Avant toute conception ou modification d'une mission, consulter les trois docume
 - Casse : dans toutes les missions, proposer le bouton A/a sur chaque écran d'exercice, y compris si les lettres n'apparaissent qu'en correction. Il modifie uniquement les lettres, syllabes et mots de l'exercice et de sa correction, jamais les consignes ou le reste de la page ; préserver les sélections et réponses, et noter la casse affichée dans l'historique. Masquer le bouton et désactiver son effet si l'activité compare volontairement majuscules et minuscules, même si ce choix était actif auparavant ; les futures mécaniques doivent signaler explicitement cette exception.
 - Lisibilité : lettres, mots et consignes lus par l'enfant en police « Lecture Milo » (Andika modifiée et renommée selon la licence OFL, sous-ensemble latin dans `src/fonts` ; I à barres, a d'une seule forme, l minuscule à queue intégré par défaut car l'Andika standard affiche un l en simple barre, confondu avec I) ; titres et interface en Baloo 2. Éviter quand même de proposer un l minuscule à côté de I ou i ; tout nouvel élément affichant des lettres à lire doit utiliser cette police.
 - Écarté : dévoiler automatiquement les mots des images avant la réponse aux exercices de sons, car cela change la compétence évaluée.
+- Deux héros : l'accueil du site (écran `portal`) montre Captain Milo et Wonder Mila côte à côte en pleine page ; Milo ouvre l'application existante, Mila ouvre l'espace de la fille du créateur (3 ans et demi). L'espace Mila (`src/mila/`) a son propre profil `localStorage` (`wonder-mila-profile-v1`), séparé de celui de Milo, et reprend les règles de récompense (une pièce par défi sans doublon, gadget débloqué par cumul, puzzle à autant de pièces que de défis, repaire avec gadgets équipables). Ses missions restent à concevoir ; leur pédagogie, adaptée à 3 ans et demi, n'est pas encore définie et les règles de lecture ci-dessous ne s'y appliquent pas automatiquement.
 
 ## Cadrage prioritaire de lecture — toutes les missions migrées
 
@@ -51,6 +52,8 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 - À partir de M05, privilégier les mots réels et déchiffrables reliés aux syllabes ainsi que les objets interactifs intégrés au décor ; respecter les prérequis, la lisibilité et les replis accessibles définis dans les règles permanentes V1.4. Ne pas modifier automatiquement les missions 1 à 4.
 
 ## Dernière intervention
+
+- 2026-12-20 — Claude : accueil à deux héros (Milo et Mila en pleine page), espace Wonder Mila avec accueil animé, repaire, trois gadgets prêts (diadème, baguette, cape des étoiles) et mécanique générique de pièces/puzzles ; aucune mission Mila encore. Build et 91 tests réussis ; vérifié en navigateur à 1280 × 800 et 1024 × 768 (sans défilement, gadgets équipés, puzzle de démonstration complété puis retiré), sans test sur tablette réelle.
 
 - 2026-12-20 — Codex : planification préparatoire des six défis M05 et logique isolée de session et pièces, sans activation ; 86 tests et build réussis. Écrans, suivi, reprise et récompense restent à raccorder ; aucun test tablette.
 
