@@ -1,0 +1,10 @@
+/* Styles propres à l'espace Wonder Mila (écran parent). */
+.setup.mila-parent{background:linear-gradient(135deg,#3a0d4f,#7b2471);min-height:0;height:100vh;overflow:hidden}
+.mila-parent .setup-card{max-width:760px;margin:2vh auto;max-height:calc(100vh - 110px);overflow:auto}
+.mila-name-form{display:grid;gap:8px;margin:12px 0 18px;text-align:left}
+.mila-name-form label{font-weight:800}
+.mila-name-form div{display:flex;gap:10px;flex-wrap:wrap}
+.mila-name-form input{flex:1;min-width:180px;font:inherit;font-size:1.2rem;padding:10px 14px;border-radius:14px;border:3px solid #7b2471}
+.choice.mila-declaration{grid-template-columns:1fr auto auto auto;margin:8px 0;padding:10px 13px}
+.mila-parent-link{margin-left:auto}
+@media(max-width:650px){.choice.mila-declaration{grid-template-columns:1fr 1fr 1fr}.choice.mila-declaration b{grid-column:span 3}}

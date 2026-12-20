@@ -55,6 +55,8 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 
 ## Dernière intervention
 
+- 2026-12-20 — Claude : Wonder Mila étapes 1 et 2 du cahier des charges : profil v2 migré sans perte (prénom facultatif, déclarations initiales du référentiel éditables dans un espace parent Mila, historique), moteur minimal (contrat d'item, validation des banques, `select_one`, validation parentale orale, tentatives, suivi par notion/cible/modalité aux seuils paramétrables) testé sur fixtures non productives. Uniquement `src/mila/`, tests et docs ; `main.js` et `style.css` non modifiés. Build et 120 tests réussis ; espace parent et accueil Mila vérifiés en navigateur à 1280 × 800 et 1024 × 768, sans tablette réelle. Choix à valider et suite dans docs/MILA_IMPLEMENTATION_STATUS.md.
+
 - 2026-12-20 — Claude : ajout sans modification des trois documents pédagogiques Wonder Mila fournis (règles permanentes v1.1, référentiel v1.0, cahier des charges v1.1) dans `docs/pedagogie/` et référencement dans AGENTS.md. Documentation seule ; aucun code modifié, pas de test tablette nécessaire.
 
 - 2026-12-20 — Codex : portiques limités à une ligne de contrastes autorisée, corrections visuelles enrichies et parcours moteur des six défis testé sur profil fictif ; 103 tests et build réussis. Portiques vus sur Chrome bureau, sans contrôle aux deux formats tablette ; mission M05 toujours masquée en production.
