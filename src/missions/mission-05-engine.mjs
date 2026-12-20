@@ -1,0 +1,56 @@
+import { selectM05Novelty, planM05Challenge, M05_CHALLENGES } from './mission-05-plan.mjs';
+import { createM05Session, prepareM05Challenge, advanceM05Session, recordM05Result, creditM05Challenge } from './mission-05-session.mjs';
+
+// Le choix reste associé à la mission, même après une partie terminée.
+export function startM05(profile, makeId, images=[]) {
+  if (profile.m05Progress && !profile.m05Progress.completed) return profile.m05Progress;
+  if (!profile.m05Novelty) profile.m05Novelty=selectM05Novelty(profile);
+  const session=createM05Session(makeId(), profile.m05Novelty);
+  session.needsIntro=!!session.novelty && !profile.m05Presented;
+  session.presented=!!profile.m05Presented;
+  session.previousTargets=[];
+  session.images=images;
+  profile.m05Progress=session;
+  profile.sessions ||= [];
+  profile.sessions.push({id:session.id,mission:'m05',missionId:session.missionId,startedAt:session.startedAt,chaseWins:{}});
+  prepareNextM05(profile,session);
+  return session;
+}
+
+export function prepareNextM05(profile,session) {
+  if (session.completed || session.challengeIndex>=M05_CHALLENGES.length) return;
+  const plan=planM05Challenge(profile,session.challengeIndex,{novelty:session.novelty,presented:session.presented,previousTargets:session.previousTargets,availableImages:session.images});
+  prepareM05Challenge(session,plan.items);
+}
+
+export function presentM05(profile,session) {
+  if (!session.needsIntro || !session.novelty) return false;
+  profile.r17TaughtGraphs ||= {};
+  profile.r17TaughtGraphs[session.novelty]=new Date().toISOString();
+  profile.m05Presented=true;
+  session.presented=true;
+  session.needsIntro=false;
+  prepareNextM05(profile,session);
+  return true;
+}
+
+export function answerM05(profile,session,correct,details={}) {
+  const item=session.questions[session.itemIndex];
+  if (session.needsIntro || !recordM05Result(session,correct,details)) return null;
+  session.previousTargets.push(item.target);
+  profile.rewards ||= {};
+  creditM05Challenge(session,profile.rewards);
+  const saved=(profile.sessions||[]).find(entry=>entry.id===session.id);
+  if (saved) saved.chaseWins={...session.chaseWins};
+  return item;
+}
+
+export function continueM05(profile,session) {
+  const oldIndex=session.challengeIndex;
+  if (!advanceM05Session(session)) return false;
+  if (session.completed) {
+    const saved=(profile.sessions||[]).find(entry=>entry.id===session.id);
+    if (saved) saved.finishedAt=new Date().toISOString();
+  } else if (oldIndex!==session.challengeIndex) prepareNextM05(profile,session);
+  return true;
+}

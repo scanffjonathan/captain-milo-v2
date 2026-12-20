@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { startM05, presentM05, answerM05, continueM05 } from '../src/missions/mission-05-engine.mjs';
+
+const profile=known=>({parentDeclarations:Object.fromEntries([...known].map(g=>[g,'known'])),notions:{},history:[],sessions:[],rewards:{missions:{m04:{pieces:['old']}}}});
+
+test('la nouveauté et la partie reprennent sans créer une nouvelle session',()=>{
+ const p=profile('amil');
+ const session=startM05(p,()=> 'one');
+ assert.equal(session.novelty,'p');
+ assert.equal(session.needsIntro,true);
+ assert.equal(answerM05(p,session,true),null);
+ assert.equal(presentM05(p,session),true);
+ const restored=JSON.parse(JSON.stringify(p));
+ const resumed=startM05(restored,()=> 'two');
+ assert.equal(resumed.id,'one');
+ assert.equal(resumed.presented,true);
+ assert.equal(restored.sessions.length,1);
+ assert.equal(restored.rewards.missions.m04.pieces[0],'old');
+});
+
+test('une partie peut différer des défis sans fabriquer de réponses ni de pièces',()=>{
+ const p=profile('');
+ const session=startM05(p,()=> 'one');
+ for(let i=0;i<6;i++){
+  assert.equal(session.deferred,true);
+  assert.equal(continueM05(p,session),true);
+ }
+ assert.equal(session.completed,true);
+ assert.equal(p.history.length,0);
+ assert.equal(p.rewards.missions.m05,undefined);
+ assert.ok(p.sessions[0].finishedAt);
+});
+
+test('une nouveauté déjà choisie ne change pas lors des parties suivantes',()=>{
+ const p=profile('amil');
+ const session=startM05(p,()=> 'one');
+ session.completed=true;
+ p.parentDeclarations.p='known';
+ assert.equal(startM05(p,()=> 'two').novelty,'p');
+});
