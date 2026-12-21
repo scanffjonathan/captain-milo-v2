@@ -20,7 +20,7 @@ La direction narrative concerne les missions M03 et suivantes, qui n'existent pa
 - Fixtures non productives : `tests/fixtures/mila-items.fixture.mjs` (`fixture: true`).
 
 ## Étape 3 — Mission 01 « La chambre sens dessus dessous » (2026-12-20, Claude)
-Référence : `docs/pedagogie/Wonder_Mila_Mission_01_La_chambre_sens_dessus_dessous_v0_2.md` (choix §9 validés par le créateur ; relecture GPT pédagogie encore attendue).
+Référence : `docs/pedagogie/Wonder_Mila_Mission_01_La_chambre_sens_dessus_dessous_v1_0.md` (v1.0 du 21 décembre 2026).
 - Données : `src/mila/missions/m01-data.mjs` recopie exactement les banques D1–D6 (68 items + 3 démonstrations), validées par `validateBank`. Mission déclarée dans `src/mila/missions/m01.mjs` et `MILA_MISSIONS`.
 - Mécanique `place` (`mila-engine.mjs`) : un objet, zones larges ; toucher la zone (objet présélectionné) ou glisser-déposer au doigt (pointer events). Dépôt hors zone : l'objet revient, rien n'est enregistré. Modalité `manipulation`.
 - Déroulé (`mila-mission-session.mjs`) : ordre D1 → D6, 3 items évalués par défi, démonstration non créditée la première fois que le profil rencontre `select_one` (D1) et `place` (D4) ; niveau de départ selon l'état observé puis la déclaration ; montée après 2 réussites autonomes consécutives ; erreur → correction, second essai aidé ; 2 erreurs consécutives → repli R ; « non évaluable » remplace l'item sans erreur ; équilibre des cibles ; tirage sans remise ; partie courante dans `profile.progress['mila-m01']`, effacée quand la mission est quittée ou terminée (la fonction de reprise reste testée mais n'est plus utilisée par l'écran).
@@ -41,8 +41,14 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_01_La_chambre_sens_dessus_dess
 - D3 : plus de marquage des balles au toucher (remplace le choix §9.6 de la fiche).
 - Accueil Mila : route jaune et noire retirée sous l'animation.
 
-### Illustrations M01 (provisoires)
-Tous les visuels de M01 sont des SVG provisoires (`src/mila/missions/m01-art.mjs`), marqués « Image provisoire » sur l'introduction et le puzzle. Pour les remplacer : placer `public/mila/m01/introduction.png` (16:9) et `public/mila/m01/puzzle.png` (environ 720 × 400, sans quadrillage), puis renseigner leurs chemins (`./mila/m01/introduction.png`, `./mila/m01/puzzle.png`) dans `M01_ASSET_FILES`. Les objets, meubles, coffres, boîtes et chaussettes restent dessinés en SVG recolorable, ancrages fixés par meuble ; une planche illustrée pourra les remplacer plus tard, en revérifiant chaque scène D2/D4.
+### Illustrations M01
+Introduction et puzzle définitifs fournis par le créateur le 2026-12-21 : `public/mila/m01/introduction.png` et `public/mila/m01/puzzle.png` (1672 × 941), branchés dans `M01_ASSET_FILES` ; plus d'étiquette « Image provisoire ». Les objets, meubles, coffres, boîtes et chaussettes restent dessinés en SVG recolorable, ancrages fixés par meuble ; une planche illustrée pourra les remplacer plus tard, en revérifiant chaque scène D2/D4.
+
+### Corrections M01 v1.0 (2026-12-21, Claude, après l'audit V1.5 de Codex)
+- Déjà conformes et conservés : mélange uniforme des positions (répétitions permises), adaptation par notion/cible/modalité, repli après deux erreurs (D5 compris), pas de baisse après une erreur isolée, libellé « Reconnaître une quantité ».
+- Ajoutés : D3 utilise une règle d'équilibre `vary` (chaque item vise de préférence une quantité différente, donc 1, 2 et 3 dans chaque défi) ; les séries de montée et de repli sont comptées par cible même quand une autre cible s'intercale (avant, toute alternance sur/sous remettait la série à zéro et rendait la montée presque impossible) ; note du tableau parent sur la reconnaissance de quantité sans preuve de comptage.
+- Suivi de maîtrise par notion/cible/modalité, niveau enregistré dans chaque tentative mais hors de la clé de maîtrise (V1.5 : ne pas assimiler changement de difficulté et maîtrise).
+- Animation d'accueil en trois phases (course, salto enroulé, vol) avec les figures équipées, réalisée en CSS à partir des poses existantes : des poses dédiées « course » et « vol » amélioreraient le rendu.
 
 ### Choix techniques M01 (validés par le créateur le 2026-12-20)
 - Sortie du repli : après une réussite autonome au premier essai en R, retour au N1 du défi.
@@ -59,5 +65,5 @@ Tous les visuels de M01 sont des SVG provisoires (`src/mila/missions/m01-art.mjs
 - Modalité par défaut : `recognition` pour `select_one`, `oral` pour `parent_oral`.
 
 ## Reste à faire
-- Illustrations définitives de M01 (voir ci-dessus) et relecture de la fiche par le GPT pédagogie.
+- Poses dédiées de Mila pour l'animation d'accueil (course, enroulé, vol), si le créateur le souhaite.
 - Dates de révision, filtres du tableau parent, sélection adaptative 50/30/20 entre missions : à prévoir avec M02–M04.

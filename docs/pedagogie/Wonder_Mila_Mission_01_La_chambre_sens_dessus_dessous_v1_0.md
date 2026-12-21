@@ -1,18 +1,15 @@
 # Wonder Mila — Mission 01 « La chambre sens dessus dessous »
-Fiche de mission — version 0.2 (choix validés par le créateur, relecture GPT pédagogie attendue) — 20 décembre 2026
+Fiche de mission — version 1.0 — 21 décembre 2026
 
-> **Statut : les 12 choix du §9 ont été acceptés par le créateur le 20 décembre 2026 ; relecture pédagogique par le GPT pédagogie attendue avant transmission à Codex.** Rédigée par Claude à la demande du créateur, en l'absence de crédit ChatGPT, en appliquant strictement les règles permanentes Wonder Mila v1.1, le référentiel v1.0 et le cahier des charges v1.1. Destinataire suivant : le GPT « pédagogie Mila », qui relit, corrige et valide (passage en v1.0) avant transmission à Codex. Les choix marqués **[VALIDÉ CRÉATEUR]** (anciennement « à confirmer ») sont des décisions pédagogiques ou ludiques non tranchées par les documents de référence ; ils sont récapitulés en §9.
+> **Statut : version de référence, intégrée et publiée.** Rédigée par Claude (v0.1–v0.2), choix du §9 validés par le créateur le 20 décembre 2026, puis corrigée le 21 décembre 2026 selon les retours du créateur et de la relecture pédagogique. **Priorité : les règles permanentes Wonder Mila (v1.5 au 21 décembre 2026) priment sur cette fiche, le référentiel et le cahier des charges en cas de contradiction.** Les décisions marquées **[VALIDÉ CRÉATEUR]** sont récapitulées en §9.
 
 ---
 
-## 0. Contexte technique utile au relecteur
+## 0. Mise en œuvre (état au 21 décembre 2026)
 
-État du dépôt au 20 décembre 2026 (`docs/MILA_IMPLEMENTATION_STATUS.md`) :
-- Socle Mila prêt : profil séparé (structure v2, clé `wonder-mila-profile-v1`), déclarations parentales du référentiel §1 sans observation fictive, prénom facultatif, historique.
-- Moteur minimal prêt : contrat d'item (cahier §4), mécanique **`select_one`**, voie **`parent_oral`**, enregistrement des tentatives (premier essai, aide, guidé/autonome, non évaluable), suivi par notion + cible + modalité avec les seuils du référentiel §4.
-- **Une seule mécanique supplémentaire** est prévue pour M01 (cahier §7 étape 2). Cette fiche propose **`place`** (§3).
-- Récompenses Mila prêtes : une pièce par défi sans doublon, gadget par cumul, puzzle à autant de pièces que de défis, repaire. Gadgets disponibles non attribués : diadème étoilé, baguette d'étoiles, cape des étoiles.
-- Modèle graphique de l'héroïne : `public/wonder-mila-standing.png` (seule image validée).
+- Code : `src/mila/missions/m01-data.mjs` (banques exactes de cette fiche), `m01-art.mjs` (dessins des objets et scènes), `src/mila/mila-mission-session.mjs` (déroulé adaptatif), `src/mila/mila-mission-ui.mjs` (écrans), mécanique `place` dans `src/mila/mila-engine.mjs`. Identifiant `mila-m01`.
+- Illustrations définitives d'introduction et de puzzle : `public/mila/m01/introduction.png` et `public/mila/m01/puzzle.png` (fournies par le créateur, 16:9). Poses de Mila : `wonder-mila-standing.png`, `wonder-mila-success.png`, `wonder-mila-try.png`.
+- Écran de jeu au même gabarit que Captain Milo (défi 1/6, compteur de pièces, course, Mila à gauche qui réagit). Pas de pause ni de reprise, pas de boutons « répéter la consigne » ni « non évaluable » (règles v1.3).
 
 ---
 
@@ -80,23 +77,25 @@ Spécification fonctionnelle de `place` pour M01 :
 
 Ordre fixe des défis (alternance des notions pour préserver l'attention) : **D1 → D2 → D3 → D4 → D5 → D6**.
 
-Par défi : **3 items évalués**, précédés d'un item de démonstration la première fois qu'une mécanique est rencontrée par le profil (D1 pour `select_one`, D4 pour `place`). Durée estimée : 6 à 9 minutes. L'arrêt est possible à tout moment, avec reprise au défi et à l'item en cours.
+Par défi : **3 items évalués**, précédés d'un item de démonstration la première fois qu'une mécanique est rencontrée par le profil (D1 pour `select_one`, D4 pour `place`). Durée estimée : 6 à 9 minutes. L'arrêt est possible à tout moment, sans pause ni reprise : une mission quittée se recommence depuis le début, les pièces déjà gagnées restant acquises (règles v1.3).
 
 ### 4.1 Règles d'adaptation communes à tous les défis
 
-- **Niveau de départ** selon l'état observé de la notion primaire (référentiel §4), à défaut selon la déclaration :
+Toutes les décisions de difficulté sont prises **par notion, cible et modalité** (règles v1.5 §5). Exemple : deux réussites sur « sur » font monter « sur », jamais « sous » ; deux erreurs sur « sous » déclenchent le repli de « sous » seulement.
+
+- **Niveau de départ** de chaque cible selon son état observé (référentiel §4), à défaut selon la déclaration :
   - non évaluée + déclaration « partiel » ou « indéterminé » → **N1** ;
   - non évaluée + déclaration « connu » → **N2** (vérification accessible) ;
-  - « en acquisition » → N1, puis N2 dès la règle de montée ;
+  - « découverte » ou « en acquisition » → **N1** ;
   - « acquise » ou « consolidée » → **N2**.
-- **Montée** : après 2 réussites autonomes au premier essai consécutives au même niveau dans la session, l'item suivant passe au niveau supérieur (un seul facteur change, voir chaque défi).
-- **Erreur au premier essai** : correction visuelle + phrase parent (voir chaque défi), puis second essai sur le même item, enregistré comme **guidé**. L'item suivant reste au même niveau, avec un contenu différent.
-- **Deux erreurs au premier essai consécutives dans le défi** → l'item suivant passe au **repli R** du défi. Une réussite en repli ne crédite pas le niveau initial (référentiel §4).
-- **Non évaluable** : le parent peut marquer l'item (fatigue, distraction, geste raté, consigne non comprise) ; il est remplacé par un autre item de même niveau, sans erreur.
-- **Choix des items** : tirage sans remise dans la banque du niveau, en évitant de proposer dans la même session un item déjà joué ; varier l'objet d'un item à l'autre. Si la banque d'un niveau est épuisée, reprendre l'item le moins récemment joué.
-- **Position de la bonne réponse** : mélangée, jamais à la même position que l'item précédent (comportement actuel de `select_one`). En `place`, la position des zones est fixée par la scène ; la cible demandée varie.
-- **Équilibre des cibles** : dans un défi à deux cibles (grand/petit, sur/sous), les 3 items évalués doivent contenir les deux cibles (au moins 1 de chaque).
-- **Démonstration** (mode `discovery`, jamais une preuve) : le parent montre et dit la réponse, l'enfant touche après lui.
+- **Montée** : après **2 réussites autonomes au premier essai consécutives sur la même notion/cible/modalité**, les items suivants de cette cible passent au niveau supérieur (un seul facteur change, voir chaque défi). Un item d'une autre cible intercalé ne casse pas la série et n'y compte pas.
+- **Erreur isolée au premier essai** : correction visuelle et phrase de correction, puis nouvel essai sur le même item, enregistré comme **guidé**. **Aucune baisse automatique de niveau** ; l'item suivant reste au même niveau, avec un contenu différent.
+- **Deux erreurs au premier essai consécutives sur la même notion/cible/modalité** → l'item suivant de cette notion passe au **repli R** du défi (D5 compris). En repli, l'encadré adulte affiche exceptionnellement la courte démonstration prévue par la fiche avant la phrase à dire. Une réussite en repli est enregistrée comme guidée et ne crédite pas le niveau initial (référentiel §4) ; une réussite autonome au premier essai en repli ramène la cible au N1.
+- **Niveau et maîtrise sont distincts** : le niveau de jeu sert seulement à choisir les items. Chaque tentative enregistre son niveau (N1, N2, R ou démonstration), mais les états de maîtrise du tableau parent (découverte, en acquisition, acquise, consolidée) suivent les seuils du référentiel par notion/cible/modalité, à partir des seules réussites autonomes.
+- **Choix des items** : tirage sans remise dans la banque du niveau de chaque cible, en évitant de proposer dans la même session un item déjà joué ; varier l'objet d'un item à l'autre. Si la banque d'un niveau est épuisée, reprendre l'item le moins récemment joué.
+- **Position de la bonne réponse** : mélange aléatoire uniforme à chaque item. La bonne réponse **peut** rester à la même position que l'item précédent ; aucune règle d'alternance (avec deux choix, une alternance forcée deviendrait prévisible gauche/droite). Règle du moteur, valable pour toutes les missions Mila. En `place`, la position des zones est fixée par la scène ; la cible demandée varie.
+- **Équilibre des cibles** : dans un défi à deux cibles (grand/petit, sur/sous), les 3 items évalués contiennent les deux cibles. En D3, chaque item vise de préférence une quantité différente (voir §4.4).
+- **Démonstration** (mode `discovery`, jamais une preuve) : à la première rencontre d'une mécanique par le profil, l'adulte montre et dit la réponse, l'enfant agit après lui.
 
 ### 4.2 Défi D1 — « Le grand et le petit » (`select_one`, `gra.size.recognize`)
 
@@ -173,9 +172,10 @@ Par défi : **3 items évalués**, précédés d'un item de démonstration la pr
 - N2 : 3 boîtes ({1 ; 2 ; 3}), balles alignées. Un seul facteur change : le nombre de propositions et l'écart réduit.
 - Les dispositions variées (triangle, éparpillé sans chevauchement) ne sont **pas** utilisées en M01 ; elles seront le facteur suivant (M02/M03).
 - Éviter que la surface occupée trahisse la quantité : balles de même taille, espacement constant ; ne pas agrandir les balles quand elles sont moins nombreuses.
-- La cible varie (1, 2, 3) ; jamais « toujours la plus pleine ». Au moins une cible différente de 3 dans les 3 items évalués.
+- **Les quantités 1, 2 et 3 sont travaillées régulièrement** : dans un même défi, chaque item vise de préférence une quantité différente (les 3 items couvrent 1, 2 et 3 quand la banque le permet), au niveau propre à chaque quantité. Ne pas privilégier l'opposition 1/3 ; jamais « toujours la plus pleine ».
 - Repli R : 2 boîtes {1 ; 3}, le parent compte d'abord un **autre** exemple à voix haute en touchant chaque balle (démonstration non créditée), puis pose la question.
-- L'enfant peut compter à voix haute ou toucher les balles ; toucher une balle ne valide rien (seul le toucher de la boîte est une réponse) **[VALIDÉ CRÉATEUR]** ; toucher une balle la marque d'un point visuel simple (règles §4 « un objet peut être marqué une fois »), sans effet sur la réponse.
+- Seul le toucher d'une boîte est une réponse. **Pas de marquage des balles au toucher** (règles v1.4) ; l'enfant peut compter à voix haute ou montrer du doigt.
+- **Ce que mesure le défi** : choisir la bonne collection prouve la **reconnaissance d'une quantité** (modalité reconnaissance), sans prouver que l'enfant a compté les objets un par un (règles v1.5 §4). L'identifiant historique `num.count` est conservé ; le tableau parent l'affiche « Reconnaître une quantité ». Les futures tâches de constitution ou de comptage observé seront suivies à part.
 
 **Consigne parent (modèle) :** « Montre-moi la boîte où il y a **trois** balles. »
 
@@ -197,7 +197,7 @@ Par défi : **3 items évalués**, précédés d'un item de démonstration la pr
 
 (Consigne complète : « Montre-moi la boîte où il y a … ». La position des boîtes est mélangée.)
 
-**Correction après erreur :** dans la bonne boîte, les balles s’allument une à une pendant que le parent compte à voix haute (aucun chiffre écrit). Phrase parent : « Comptons ensemble : une, deux, trois. Ici, il y a **trois** balles. »
+**Correction après erreur :** la bonne boîte est mise en évidence et la phrase de correction est affichée ; le parent compte à voix haute (aucun chiffre écrit). Phrase parent : « Comptons ensemble : une, deux, trois. Ici, il y a **trois** balles. »
 
 ### 4.5 Défi D4 — « Chaque jouet à sa place » (`place`, `esp.on` / `esp.under`)
 
@@ -261,7 +261,7 @@ Par défi : **3 items évalués**, précédés d'un item de démonstration la pr
 | M01-D5-N1-04 | N1 | seau rouge (remplace le canard rouge, peu familier) | rouge, bleu | rouge |
 | M01-D5-R-01 | R | ballon bleu | rouge, bleu | bleu |
 
-(N2 étant le niveau de départ, une erreur fait passer au repli puis N1 selon §4.1 ; une montée au-delà de N2 n'existe pas en M01.)
+(N2 étant le niveau de départ, une erreur isolée ne change pas le niveau ; deux erreurs consécutives font passer au repli, puis une réussite autonome en repli ramène au N1, selon §4.1. Une montée au-delà de N2 n'existe pas en M01.)
 
 **Correction après erreur :** le jouet glisse vers le bon coffre, qui s'ouvre. Phrase parent : « Regarde, la voiture est **jaune** : elle va dans le coffre **jaune**. »
 
@@ -303,8 +303,8 @@ Par défi : **3 items évalués**, précédés d'un item de démonstration la pr
 - Validation **automatique** pour tous les items (aucune réponse orale ciblée dans M01). Pas de `parent_oral` évalué.
 - Ne pas dévoiler la réponse avant le premier essai : aucune surbrillance, aucun son, aucune animation préalable de la bonne option.
 - Feedback de réussite et d'erreur **visuel et animé**, jamais par la seule couleur rouge/verte ; l'erreur n'est jamais présentée comme une sanction (pas de croix rouge géante, pas de son négatif).
-- Consigne répétable par le parent sans conséquence ; bouton « Répéter la consigne » côté parent (texte réaffiché).
-- Le parent peut marquer « non évaluable » sur chaque item.
+- L'encadré « Pour l'adulte » contient seulement la phrase à dire (règles v1.4), sauf la démonstration du repli (§4.1). Le parent peut redire la consigne librement ; pas de bouton « Répéter la consigne » ni « Non évaluable » (règles v1.3).
+- Wonder Mila, à gauche, réagit : pose de réussite (saut, bras levé) ou d'essai (regard baissé), jamais punitive (règles v1.4).
 - Pas de bouton A/a ni de police « Lecture Milo » : aucune lettre à lire dans M01 (règles de Captain Milo non applicables).
 
 ---
@@ -322,10 +322,11 @@ Par défi : **3 items évalués**, précédés d'un item de démonstration la pr
 ## 7. Assets
 
 ### 7.1 Assets existants à réutiliser
-- `public/wonder-mila-standing.png` : héroïne (accueil de mission, réactions). Ne pas inventer d'autre apparence.
+- `public/wonder-mila-standing.png`, `wonder-mila-success.png`, `wonder-mila-try.png` : héroïne et ses deux poses validées. Ne pas inventer d'autre apparence.
+- `public/mila/m01/introduction.png` et `public/mila/m01/puzzle.png` : illustrations définitives fournies par le créateur le 21 décembre 2026 (prompts §8.1 et §8.2).
 - Diadème étoilé (SVG du repaire Mila).
 
-### 7.2 Planche d'objets à produire (fonds transparents, un objet par fichier après découpe)
+### 7.2 Planche d'objets (facultative : les objets et meubles sont actuellement dessinés en SVG dans `m01-art.mjs`)
 | Groupe | Objets |
 |---|---|
 | Meubles (vue de face, sans perspective) | lit d'enfant à pieds hauts, table, chaise |
@@ -344,6 +345,8 @@ Pour chaque meuble, Codex définit une fois pour toutes trois points d'ancrage :
 ---
 
 ## 8. Prompts d'illustration
+
+Les illustrations §8.1 et §8.2 ont été produites et intégrées ; les prompts sont conservés pour mémoire.
 
 ### 8.1 Introduction (problème avant résolution)
 > Illustration pour enfants de 3–4 ans, style dessin animé doux, contours nets, couleurs vives mais harmonieuses, format paysage 16:9. Reprendre **exactement** le personnage de l'image de référence jointe (Wonder Mila, `wonder-mila-standing.png`) : même visage, même coiffure, même tenue, mêmes couleurs, sans rien ajouter. Scène : une chambre d'enfant chaleureuse et lumineuse, entièrement en désordre après le passage d'un petit vent farceur (représenté par de légers tourbillons d'air stylisés près d'une fenêtre ouverte, sans visage effrayant). Des nounours de tailles différentes sont renversés, des ballons et des petites voitures sont éparpillés au sol, des chaussettes dépareillées traînent sur le lit et pendent d'une chaise, un coffre à jouets est ouvert et vide, un chat en peluche dépasse de sous le lit. Wonder Mila se tient au premier plan, surprise mais souriante et prête à aider, mains sur les hanches. Ambiance rassurante et amusante, jamais inquiétante. Aucun texte, aucune lettre, aucun chiffre dans l'image. Pas de quadrillage.
@@ -371,9 +374,9 @@ Le créateur a accepté les 12 choix proposés ci-dessous. Le GPT pédagogie peu
 | 1 | 2e mécanique = **`place`** (D4, D5) | `sort` pour le tri, ou `distribute` | Seule mécanique qui permet le niveau « placer » de dessus/dessous ; couvre aussi le tri objet par objet. |
 | 2 | **Pièce par défi terminé**, même avec erreurs corrigées | Pièce seulement si défi réussi sans erreur (règle Milo) | Règles et cahier Mila : progrès ludique indépendant de la maîtrise, aucune sanction. La règle Milo « une erreur ne fait pas avancer » serait punitive à 3 ans et demi. Accepté par le créateur. |
 | 3 | Gadget M01 = **diadème étoilé** | baguette, cape | Premier gadget prêt ; choix ludique du créateur. |
-| 4 | Notion D3 = **`num.count`** (cible n) | `num.instant` | Aligné sur la déclaration « dénombrer 3 objets » ; une sélection ne distingue pas comptage et reconnaissance immédiate. |
+| 4 | Notion D3 = **`num.count`** (cible n), identifiant conservé | `num.instant` | Aligné sur la déclaration « dénombrer 3 objets ». Précision v1.0 : la preuve recueillie est une reconnaissance de quantité, pas un comptage un par un. |
 | 5 | D3-N1-05 propose {2 ; 3} en N1 | Garder N1 strictement {1 ; 3} | Permet d'avoir un item « deux » en N1 ; sinon « deux » n'apparaît qu'en N2. |
-| 6 | Marquage d'une balle au toucher en D3 | Pas de marquage | Règles §4 l'autorisent ; aide au comptage sans révéler la réponse. |
+| 6 | ~~Marquage d'une balle au toucher en D3~~ **Abandonné** (règles v1.4) : pas de marquage | — | Décision du créateur : seule la collection choisie est une réponse. |
 | 7 | Consignes avec « sur / sous » | « dessus / dessous » | Formulation naturelle à cet âge ; la notion reste dessus/dessous. |
 | 8 | Distracteur « à côté » en N2 de D2/D4 | Second meuble | Ajoute une difficulté sans introduire une nouvelle notion évaluée. |
 | 9 | Pas de consigne combinée, pas d'item écrit en M01 | Bonus prénom (§6) | Notions combinées encore partielles ; l'écrit est facultatif (option B). |
@@ -385,24 +388,25 @@ Le créateur a accepté les 12 choix proposés ci-dessous. Le GPT pédagogie peu
 
 ## 10. Critères d'acceptation (pour Codex)
 
-- [ ] M01 apparaît dans l'espace Mila avec son introduction, son illustration et le bouton de démarrage ; Captain Milo et ses données sont inchangés.
-- [ ] Les 6 défis se jouent dans l'ordre D1 → D6, avec 3 items évalués chacun et une démonstration non créditée au premier `select_one` (D1) et au premier `place` (D4) du profil.
-- [ ] Seuls les items des banques de cette fiche sont proposés ; aucun item généré.
-- [ ] Niveau de départ, montée, repli et remplacement des items « non évaluables » conformes à §4.1 ; une réussite en repli ne crédite pas le niveau initial.
-- [ ] Les 3 items évalués d'un défi à deux cibles contiennent les deux cibles ; la position de la bonne réponse varie.
-- [ ] `place` : toucher-puis-toucher et glisser-déposer équivalents, zones larges et non surlignées, dépôt hors zone sans erreur.
-- [ ] Objets de D1 redimensionnés sans déformation, sur une même ligne de sol ; balles de D3 de même taille et même espacement ; aucun chiffre écrit affiché.
-- [ ] Chaque scène D2/D4 utilisée a été vérifiée visuellement : relation sans ambiguïté, objet « dessous » entièrement visible, « dessus » en contact.
-- [ ] Feedback de réussite et d'erreur visuel, animé, non punitif, non limité à la couleur ; correction puis second essai enregistré comme guidé.
-- [ ] Tentatives enregistrées avec notion, cible, modalité (`recognition` / `manipulation`), niveau, premier essai, aide, statut autonome/guidé, non évaluable ; tableau parent mis à jour en conséquence.
-- [ ] Interruption et reprise au défi et à l'item en cours, sans perte ; mission rejouable.
-- [ ] Pièces, puzzle (6 pièces) et gadget selon les choix validés en §9.
-- [ ] Écran sans défilement à 1280 × 800 et 1024 × 768, en paysage.
-- [ ] Tests unitaires : validation des banques M01, mécanique `place`, règles d'adaptation, récompenses ; tests Milo toujours passants.
+- [x] M01 apparaît dans l'espace Mila avec son introduction, son illustration et le bouton de démarrage ; Captain Milo et ses données sont inchangés.
+- [x] Les 6 défis se jouent dans l'ordre D1 → D6, avec 3 items évalués chacun et une démonstration non créditée au premier `select_one` (D1) et au premier `place` (D4) du profil.
+- [x] Seuls les items des banques de cette fiche sont proposés ; aucun item généré.
+- [x] Niveau de départ, montée et repli conformes à §4.1, par notion/cible/modalité ; une erreur isolée ne fait pas baisser ; une réussite en repli ne crédite pas le niveau initial.
+- [x] Les 3 items évalués d'un défi à deux cibles contiennent les deux cibles ; D3 couvre 1, 2 et 3 ; la position de la bonne réponse est tirée au hasard, répétitions comprises.
+- [x] `place` : toucher-puis-toucher et glisser-déposer équivalents, zones larges et non surlignées, dépôt hors zone sans erreur.
+- [x] Objets de D1 redimensionnés sans déformation, sur une même ligne de sol ; balles de D3 de même taille et même espacement ; aucun chiffre écrit affiché.
+- [x] Chaque scène D2/D4 utilisée a été vérifiée visuellement : relation sans ambiguïté, objet « dessous » entièrement visible, « dessus » en contact.
+- [x] Feedback de réussite et d'erreur visuel, animé, non punitif, non limité à la couleur ; correction puis second essai enregistré comme guidé.
+- [x] Tentatives enregistrées avec notion, cible, modalité (`recognition` / `manipulation`), niveau, premier essai, aide, statut autonome/guidé ; tableau parent mis à jour en conséquence.
+- [x] Mission quittée = mission recommencée, pièces gagnées conservées ; mission rejouable.
+- [x] Pièces, puzzle (6 pièces) et gadget selon les choix validés en §9.
+- [x] Écran sans défilement à 1280 × 800 et 1024 × 768, en paysage.
+- [x] Tests unitaires : validation des banques M01, mécanique `place`, règles d'adaptation, récompenses ; tests Milo toujours passants.
 
 ---
 
 ## 11. Historique de la fiche
 
+- v1.0 — 21 décembre 2026 — Corrections ciblées sans recréer la mission : mélange des positions sans alternance forcée (règle du moteur) ; D3 mesure la reconnaissance d'une quantité, 1, 2 et 3 travaillés dans chaque défi, sans marquage des balles ; adaptation par notion/cible/modalité, montée après 2 réussites autonomes pertinentes, repli après 2 erreurs pertinentes (D5 compris), pas de baisse après une erreur isolée ; suppression des indications obsolètes (pause et reprise, « répéter », « non évaluable », marquage) ; illustrations définitives intégrées. Scénario, six défis, banques, récompenses et puzzle inchangés.
 - v0.2 — 20 décembre 2026 — Les 12 choix du §9 acceptés par le créateur (pièce par défi terminé, mécanique `place`, diadème étoilé, etc.). Contenu des défis inchangé.
 - v0.1 — 20 décembre 2026 — Proposition initiale rédigée par Claude à partir de la conversation « pédagogie Mila » et des documents Wonder Mila du dépôt ; à relire et valider par le GPT pédagogie avant transmission à Codex.

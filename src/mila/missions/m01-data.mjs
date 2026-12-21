@@ -1,5 +1,5 @@
 // Wonder Mila — Mission 01 « La chambre sens dessus dessous ».
-// Banques recopiées de la fiche docs/pedagogie/Wonder_Mila_Mission_01_La_chambre_sens_dessus_dessous_v0_2.md
+// Banques recopiées de la fiche docs/pedagogie/Wonder_Mila_Mission_01_La_chambre_sens_dessus_dessous_v1_0.md
 // (§4, choix §9 validés par le créateur). Aucun item n'est généré : seules les
 // options et positions explicitement permises sont mélangées à l'affichage.
 
@@ -155,7 +155,7 @@ const D6_BANK = [
 export const M01_CHALLENGES = [
   { id: 'D1', title: 'Le grand et le petit', transition: 'Les nounours se sont mélangés : il y en a des grands et des petits !', mechanic: 'select_one', notions: [{ notion: 'gra.size.recognize', modality: 'recognition' }], levels: ['N1', 'N2'], bank: D1_BANK, demo: D1_DEMO, balance: { type: 'all', values: ['size=big', 'size=small'] } },
   { id: 'D2', title: 'Où est le chat ?', transition: 'Le chat se cache partout dans la chambre…', mechanic: 'select_one', notions: [{ notion: 'esp.on', modality: 'recognition' }, { notion: 'esp.under', modality: 'recognition' }], levels: ['N1', 'N2'], bank: D2_BANK, balance: { type: 'all', values: ['on', 'under'], key: 'answer' } },
-  { id: 'D3', title: 'Les boîtes à balles', transition: 'Le vent a mis des balles dans toutes les boîtes !', mechanic: 'select_one', notions: [{ notion: 'num.count', target: 'n=3', modality: 'recognition' }], levels: ['N1', 'N2'], bank: D3_BANK, balance: { type: 'notAll', value: 'n=3' } },
+  { id: 'D3', title: 'Les boîtes à balles', transition: 'Le vent a mis des balles dans toutes les boîtes !', mechanic: 'select_one', notions: [{ notion: 'num.count', target: 'n=3', modality: 'recognition' }], levels: ['N1', 'N2'], bank: D3_BANK, balance: { type: 'vary' } },
   { id: 'D4', title: 'Chaque jouet à sa place', transition: 'Il faut remettre chaque jouet à sa place.', mechanic: 'place', notions: [{ notion: 'esp.on', modality: 'manipulation' }, { notion: 'esp.under', modality: 'manipulation' }], levels: ['N1', 'N2'], bank: D4_BANK, demo: D4_DEMO, balance: { type: 'all', values: ['on', 'under'], key: 'answer' } },
   { id: 'D5', title: 'Les coffres à jouets', transition: 'Les jouets doivent retourner dans leur coffre.', mechanic: 'place', notions: [{ notion: 'tri.color', modality: 'manipulation' }], levels: ['N1', 'N2'], bank: D5_BANK, balance: { type: 'distinct', count: 2, key: 'answer' } },
   { id: 'D6', title: 'Les chaussettes jumelles', transition: 'Les chaussettes ont perdu leur jumelle !', mechanic: 'select_one', notions: [{ notion: 'log.match_identical', modality: 'recognition' }], levels: ['N1', 'N2'], bank: D6_BANK }

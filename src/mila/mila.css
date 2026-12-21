@@ -121,11 +121,25 @@
 /* Accueil Mila : pas de route jaune et noire sous l'animation (choix du créateur). */
 .home.mila-theme .milo-choreo.mila-choreo .choreo-road{display:none!important}
 
-/* Gadgets visibles partout : la course et l'animation d'accueil utilisent la
-   figure équipée de Mila (les règles .milo-choreo img de Milo masquent les img). */
-.milo-choreo.mila-choreo span.mila-move{position:absolute;display:block}
-.milo-choreo.mila-choreo .mila-move .mila-figure{height:100%}
-.milo-choreo.mila-choreo .mila-move img{opacity:1!important;position:absolute;inset:0;width:100%!important;height:100%!important;animation:none!important;filter:none}
+/* Gadgets visibles partout : la course utilise la figure équipée de Mila. */
 /* Baguette tenue dans la main levée (réussite) ou tombante (essai). */
 .mila-figure.pose-success .worn-mila-wand{left:75%;top:6%}
 .mila-figure.pose-try .worn-mila-wand{left:62%;top:48%}
+
+/* Animation d'accueil en trois temps, comme Milo (v1.5) : Mila court (rebond
+   et bascule rapides), s'enroule en salto, puis vole bras en avant (pose de
+   réussite couchée) avant de revenir en courant. Figures équipées : les
+   gadgets suivent chaque phase. Cycle de 8 s, calé sur celui de Milo. */
+.milo-choreo.mila-choreo span.mila-act{position:absolute;display:block;height:64%;aspect-ratio:1100/1430;opacity:0;left:2%;top:30%;transform-origin:50% 50%;filter:drop-shadow(0 5px 4px #3a0a35);pointer-events:none}
+.milo-choreo.mila-choreo .mila-act .mila-figure{display:block;position:relative;height:100%}
+.milo-choreo.mila-choreo .mila-act img{opacity:1!important;position:absolute;inset:0;width:100%!important;height:100%!important;animation:none!important;filter:none}
+.milo-choreo.mila-choreo .mila-act-run{animation:mila-act-run 8s linear infinite}
+.milo-choreo.mila-choreo .mila-act-run .mila-figure{transform-origin:50% 100%;animation:mila-stride .32s ease-in-out infinite alternate}
+.milo-choreo.mila-choreo .mila-act-tuck{animation:mila-act-tuck 8s linear infinite}
+.milo-choreo.mila-choreo .mila-act-tuck .mila-figure{transform:scale(.92,.74);transform-origin:50% 60%}
+.milo-choreo.mila-choreo .mila-act-fly{animation:mila-act-fly 8s ease-in-out infinite}
+@keyframes mila-stride{from{transform:translateY(0) rotate(-6deg) scaleY(1)}to{transform:translateY(-9%) rotate(6deg) scaleY(.96)}}
+@keyframes mila-act-run{0%,6%{left:2%;top:30%;opacity:1}19%{left:30%;top:28%;opacity:1}21%,71%{left:32%;top:26%;opacity:0}74%{left:30%;top:30%;opacity:1}94%{left:3%;top:30%;opacity:1}100%{left:2%;top:30%;opacity:1}}
+@keyframes mila-act-tuck{0%,19%{left:32%;top:24%;opacity:0;transform:rotate(0) scale(.88)}21%{left:35%;top:14%;opacity:1;transform:rotate(30deg) scale(.86)}30%{left:46%;top:-4%;opacity:1;transform:rotate(200deg) scale(.8)}39%{left:58%;top:4%;opacity:1;transform:rotate(380deg) scale(.84)}45%{left:66%;top:22%;opacity:1;transform:rotate(540deg) scale(.88)}47%,100%{left:66%;top:22%;opacity:0;transform:rotate(540deg) scale(.88)}}
+@keyframes mila-act-fly{0%,45%{left:64%;top:16%;opacity:0;transform:rotate(-90deg) scale(.9)}48%{left:62%;top:12%;opacity:1;transform:rotate(-90deg) scale(.9)}58%{left:42%;top:0%;opacity:1;transform:rotate(-84deg) scale(.9)}68%{left:30%;top:14%;opacity:1;transform:rotate(-96deg) scale(.9)}72%{left:30%;top:24%;opacity:1;transform:rotate(-40deg) scale(.95)}74%,100%{left:30%;top:28%;opacity:0;transform:rotate(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.milo-choreo.mila-choreo .mila-act,.milo-choreo.mila-choreo .mila-act .mila-figure{animation:none!important}.milo-choreo.mila-choreo .mila-act-run{opacity:1;left:40%}}

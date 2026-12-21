@@ -86,6 +86,7 @@ function satisfiesBalance(balance, chosen, candidate) {
   if (balance.type === 'all') return balance.values.every(v => vals.includes(v));
   if (balance.type === 'notAll') return vals.some(v => v !== balance.value);
   if (balance.type === 'distinct') return new Set(vals).size >= balance.count;
+  if (balance.type === 'vary') return !chosen.map(val).includes(val(candidate));
   return true;
 }
 
@@ -117,7 +118,8 @@ export function pickItem(state, mission, { rng = Math.random, perChallenge = 3 }
     pool = [...eligible].sort((a, b) => lastIndex(a.item_id) - lastIndex(b.item_id)).slice(0, 1);
   }
   const chosen = ch.evaluated.map(id => findItem(mission, id)).filter(Boolean);
-  if (chosen.length === perChallenge - 1 && challenge.balance) {
+  // « vary » : à chaque item, préférer une cible pas encore travaillée dans le défi.
+  if (challenge.balance?.type === 'vary' || (chosen.length === perChallenge - 1 && challenge.balance)) {
     const balanced = pool.filter(i => satisfiesBalance(challenge.balance, chosen, i));
     if (balanced.length) pool = balanced;
   }
@@ -205,8 +207,8 @@ export function completeCurrent(state, profile, mission, { now = new Date(), per
   ch.levels ||= initializeLevels(p, challenge);
   const adaptationKey = item.level_code === 'R' && ch.fallbackKey ? ch.fallbackKey : key;
   const targetState = ch.levels[adaptationKey] ||= { level: 'N1', ok: 0, errors: 0 };
-  // Deux résultats consécutifs doivent concerner la même cible et modalité.
-  if (ch.lastKey !== adaptationKey) { targetState.ok = 0; targetState.errors = 0; }
+  // Séries comptées par notion/cible/modalité : les items d'une autre cible
+  // intercalés ne cassent pas la série, et n'y comptent pas non plus.
   ch.lastKey = adaptationKey;
   if (firstOk) { targetState.ok++; targetState.errors = 0; } else { targetState.errors++; targetState.ok = 0; }
   if (item.level_code === 'R') {

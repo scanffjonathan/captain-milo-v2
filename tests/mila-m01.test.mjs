@@ -246,3 +246,46 @@ test('repli disponible malgré une cible différente dans la banque et sans cré
   assert.ok(states.some(x=>x.target === fallback.target && x.guided === 1));
   assert.ok(states.filter(x=>x.target !== fallback.target).every(x=>x.autonomousSuccess === 0));
 });
+
+test('D3 : chaque défi fait travailler les quantités 1, 2 et 3, quel que soit le tirage', () => {
+  const mission = { ...MILA_M01, challenges: [MILA_M01.challenges[2]] };
+  for (let seed = 0; seed < 40; seed++) {
+    let x = seed / 40 + 0.0123;
+    const rng = () => (x = (x * 9301 + 0.49297) % 1);
+    const p = freshMilaProfile();
+    const state = startMissionSession(p, mission);
+    const targets = [];
+    for (let k = 0; k < 3; k++) {
+      const item = findItem(mission, ensureCurrent(state, mission, { rng, perChallenge: 3 }).itemId);
+      targets.push(item.target);
+      answerCurrent(state, mission, right(item));
+      completeCurrent(state, p, mission, { perChallenge: 3 });
+    }
+    assert.deepEqual([...targets].sort(), ['n=1', 'n=2', 'n=3']);
+  }
+});
+
+test('adaptation : une autre cible intercalée ne casse pas la série de « sur »', () => {
+  const p = freshMilaProfile();
+  const mission = { ...MILA_M01, challenges: [MILA_M01.challenges[1]] };
+  const state = startMissionSession(p, mission);
+  state.challenge.demoQueue = [];
+  const run = (id, correct) => {
+    const item = findItem(mission, id);
+    state.current = { itemId: id, demo: false, optionOrder: item.options.map(o => o.id), answers: [], phase: 'first' };
+    answerCurrent(state, mission, correct ? right(item) : wrong(item));
+    if (!correct) { retryCurrent(state); answerCurrent(state, mission, right(item)); }
+    completeCurrent(state, p, mission, { perChallenge: 20 });
+  };
+  const levelOf = notion => Object.entries(state.challenge.levels).find(([key]) => JSON.parse(key)[0] === notion)[1].level;
+  run('M01-D2-N1-02', true); run('M01-D2-N1-01', true); run('M01-D2-N1-04', true);
+  assert.equal(levelOf('esp.on'), 'N2');
+  assert.equal(levelOf('esp.under'), 'N1');
+  // Une erreur isolée ne fait pas baisser ; deux erreurs pertinentes déclenchent le repli de cette cible.
+  run('M01-D2-N1-03', false);
+  assert.ok(!state.challenge.fallbackKey);
+  run('M01-D2-N2-01', true);
+  run('M01-D2-N1-05', false);
+  assert.equal(JSON.parse(state.challenge.fallbackKey)[0], 'esp.under');
+  assert.equal(levelOf('esp.on'), 'N2');
+});
