@@ -84,8 +84,8 @@ test('parcours complet : démos non créditées, 3 items par défi, montée, éq
   assert.deepEqual(demos.map(a => a.item_id), ['M01-D1-DEMO-01', 'M01-D4-DEMO-01', 'M01-D4-DEMO-02']);
   assert.ok(demos.every(a => a.status === 'guided'));
   for (const [id, items] of Object.entries(evaluatedByChallenge)) assert.equal(items.length, 3, id);
-  // Montée N1 → N2 après deux réussites autonomes consécutives.
-  assert.deepEqual(evaluatedByChallenge.D1.map(i => i.level_code), ['N1', 'N1', 'N2']);
+  // Les cibles distinctes ne partagent pas leur montée.
+  assert.equal(evaluatedByChallenge.D1[2].level_code, 'N1');
   assert.deepEqual(evaluatedByChallenge.D5.map(i => i.level_code), ['N2', 'N2', 'N2']);
   // Équilibre : les deux cibles dans D1, D2, D4 ; au moins une cible ≠ 3 en D3 ; deux couleurs en D5.
   assert.deepEqual(new Set(evaluatedByChallenge.D1.map(i => i.target)), new Set(['size=big', 'size=small']));
@@ -115,6 +115,8 @@ test('erreurs : second essai guidé, repli après deux erreurs, repli non crédi
   assert.equal(a1.revealing_help, true); // second essai après correction = aidé
   assert.equal(a1.final_correct, true);
   assert.equal(state.challenge.level, 'N1');
+  const second = M01_CHALLENGES[0].bank.find(i => i.level_code === 'N1' && i.target === first.item.target && i.item_id !== first.item.item_id);
+  state.current = { itemId: second.item_id, demo: false, optionOrder: second.options.map(o => o.id), answers: [], phase: 'first' };
   play(state, p, 'koko');
   assert.equal(p.history.attempts.at(-1).final_correct, false);
   assert.equal(state.challenge.level, 'R');
@@ -133,12 +135,15 @@ test('sortie du repli vers N1 après une réussite', () => {
   const p = freshMilaProfile();
   p.history.attempts.push({ track: 'wonder-mila', mechanic_id: 'select_one', notion: 'x', outcome: 'completed' }); // démo déjà vue
   const state = startMissionSession(p, MILA_M01);
-  play(state, p, 'ko'); play(state, p, 'ko');
+  const failed = play(state, p, 'ko').item;
+  const same = M01_CHALLENGES[0].bank.find(i => i.level_code === 'N1' && i.target === failed.target && i.item_id !== failed.item_id);
+  state.current = { itemId: same.item_id, demo: false, optionOrder: same.options.map(o => o.id), answers: [], phase: 'first' };
+  play(state, p, 'ko');
   assert.equal(state.challenge.level, 'R');
   play(state, p);
   assert.ok(state.challengeIndex === 1); // 3 items : défi terminé
   const s2 = startMissionSession(p, MILA_M01);
-  s2.challenge.level = 'R';
+  s2.challenge.fallbackKey = JSON.stringify(['gra.size.recognize', 'size=big', 'recognition']);
   play(s2, p);
   assert.equal(s2.challenge.level, 'N1');
 });
@@ -180,4 +185,64 @@ test('ancien profil Mila sans progression : complété sans perte', () => {
   const p = normalizeMilaProfile(old);
   assert.deepEqual(p.progress, {});
   assert.deepEqual(p.rewards.missions['mila-m01'].pieces, ['D1']);
+});
+
+test('adaptation V1.5 : sur et sous ne partagent ni montée ni repli', () => {
+  const p = freshMilaProfile();
+  const state = startMissionSession(p, MILA_M01);
+  state.challengeIndex = 1;
+  const c = MILA_M01.challenges[1];
+  state.challenge = { id: c.id, level: 'N1', levels: {}, evaluated: [], demoQueue: [] };
+  const run = (id, correct) => {
+    const item = findItem(MILA_M01, id);
+    state.current = { itemId: id, demo: false, optionOrder: item.options.map(o => o.id), answers: [], phase: 'first' };
+    answerCurrent(state, MILA_M01, correct ? right(item) : wrong(item));
+    if (!correct) { retryCurrent(state); answerCurrent(state, MILA_M01, right(item)); }
+    completeCurrent(state, p, MILA_M01, { perChallenge: 20 });
+  };
+  run('M01-D2-N1-02', true); run('M01-D2-N1-04', true);
+  const byKey = notion => Object.entries(state.challenge.levels).find(([key]) => JSON.parse(key)[0] === notion)?.[1];
+  assert.equal(byKey('esp.on').level, 'N2');
+  assert.notEqual(byKey('esp.under')?.level, 'N2');
+  run('M01-D2-N1-01', false);
+  assert.ok(!state.challenge.fallbackKey);
+  run('M01-D2-N1-03', false);
+  assert.equal(JSON.parse(state.challenge.fallbackKey)[0], 'esp.under');
+  assert.equal(byKey('esp.on').level, 'N2');
+  const fallback = findItem(MILA_M01, ensureCurrent(state, MILA_M01, { rng: () => 0, perChallenge: 20 }).itemId);
+  assert.equal(fallback.level_code, 'R'); assert.equal(fallback.primary_objective, 'esp.under');
+});
+
+test('quantités : observations séparées par cible, et reconnaissance sans preuve de comptage', () => {
+  const p = freshMilaProfile();
+  setMilaDeclaration(p, 'count3', 'connu');
+  const three = Array.from({length:5}, (_, i) => ({ track:'wonder-mila', notion:'num.count', target:'n=3', modality:'recognition', status:'autonomous', first_correct:true, outcome:'completed', item_id:`n3-${i}`, session_id:i<3?'s1':'s2', at:'2026-12-20T10:00:00Z' }));
+  p.history.attempts.push(...three);
+  const state = startMissionSession(p, MILA_M01); state.challengeIndex = 2;
+  // Repartir d’un défi réel reconstitue ses niveaux à partir du profil.
+  const first = startMissionSession(p, { ...MILA_M01, challenges: [MILA_M01.challenges[2]] });
+  const levels = Object.fromEntries(Object.entries(first.challenge.levels).map(([k,v]) => [JSON.parse(k)[1], v.level]));
+  assert.equal(levels['n=3'], 'N2'); assert.equal(levels['n=1'], 'N1'); assert.equal(levels['n=2'], 'N1');
+  const observations = Object.values(computeNotionStates(p.history.attempts));
+  assert.ok(observations.every(x => x.modality === 'recognition'));
+  assert.equal(observations.some(x => x.modality === 'manipulation'), false);
+});
+
+test('repli disponible malgré une cible différente dans la banque et sans créditer la cible initiale', () => {
+  const p = freshMilaProfile(); const mission = {...MILA_M01, challenges: [MILA_M01.challenges[4]]};
+  const state = startMissionSession(p, mission);
+  for (const id of ['M01-D5-N2-01', 'M01-D5-N2-02']) {
+    const item = findItem(mission, id);
+    state.current = {itemId:id, demo:false, optionOrder:null, answers:[], phase:'first'};
+    answerCurrent(state, mission, wrong(item)); retryCurrent(state); answerCurrent(state, mission, right(item));
+    completeCurrent(state, p, mission, {perChallenge: 20});
+  }
+  assert.ok(state.challenge.fallbackKey);
+  const fallback = findItem(mission, ensureCurrent(state, mission, {rng:()=>0, perChallenge:20}).itemId);
+  assert.equal(fallback.level_code, 'R');
+  answerCurrent(state, mission, right(fallback)); completeCurrent(state, p, mission, {perChallenge:20});
+  assert.equal(p.history.attempts.at(-1).fallback, true);
+  const states = Object.values(computeNotionStates(p.history.attempts));
+  assert.ok(states.some(x=>x.target === fallback.target && x.guided === 1));
+  assert.ok(states.filter(x=>x.target !== fallback.target).every(x=>x.autonomousSuccess === 0));
 });

@@ -2,7 +2,7 @@
 // montée, repli, items « non évaluables » remplacés, équilibre des cibles,
 // démonstrations non créditées, reprise au défi et à l'item en cours.
 // État sérialisable, sauvegardé dans profile.progress[missionId].
-import { arrangeOptions, correctIndex, evaluatePlace, evaluateSelectOne, finishItemRun, recordAttempt, computeNotionStates } from './mila-engine.mjs';
+import { arrangeOptions, correctIndex, itemModality, evaluatePlace, evaluateSelectOne, finishItemRun, recordAttempt, computeNotionStates } from './mila-engine.mjs';
 import { declaredStatus, canonicalNotion } from './mila-notions.mjs';
 import { normalizeMilaProfile, startMilaSession } from './mila-profile.mjs';
 
@@ -29,7 +29,7 @@ export function startLevel(profile, challenge, thresholds) {
   const states = Object.values(computeNotionStates(p.history.attempts, thresholds));
   const levels = challenge.notions.map(({ notion, target, modality }) => {
     const id = canonicalNotion(notion);
-    const mine = states.filter(s => s.notion === id && s.modality === modality).map(s => s.state);
+    const mine = states.filter(s => s.notion === id && s.modality === modality && (!target || s.target === target)).map(s => s.state);
     if (mine.length && mine.every(s => s === 'acquise' || s === 'consolidee')) return 'N2';
     if (mine.includes('en_acquisition')) return 'N1';
     return declaredStatus(p.declarations, id, target) === 'connu' ? 'N2' : 'N1';
@@ -38,11 +38,29 @@ export function startLevel(profile, challenge, thresholds) {
   return challenge.levels.includes(start) ? start : challenge.levels[0];
 }
 
+// Les décisions de difficulté sont locales à la notion, à la cible et à la modalité.
+const itemKey = item => JSON.stringify([canonicalNotion(item.primary_objective), item.target || '', itemModality(item)]);
+function levelForItem(profile, item) {
+  const p = normalizeMilaProfile(profile);
+  const observed = computeNotionStates(p.history.attempts)[[canonicalNotion(item.primary_objective), item.target || '', itemModality(item)].join('|')];
+  if (observed && ['acquise', 'consolidee'].includes(observed.state)) return 'N2';
+  if (observed && ['en_acquisition', 'decouverte'].includes(observed.state)) return 'N1';
+  return declaredStatus(p.declarations, item.primary_objective, item.target || '') === 'connu' ? 'N2' : 'N1';
+}
+function initializeLevels(profile, challenge) {
+  const levels = {};
+  for (const item of challenge.bank) {
+    const key = itemKey(item);
+    if (!levels[key]) levels[key] = { level: levelForItem(profile, item), ok: 0, errors: 0 };
+  }
+  return levels;
+}
+
 function freshChallenge(profile, mission, index) {
   const challenge = mission.challenges[index];
   const level = startLevel(profile, challenge);
   const demos = challenge.demo && !mechanicSeen(profile, challenge.mechanic) ? challenge.demo.map(i => i.item_id) : [];
-  return { id: challenge.id, startLevel: level, level, okStreak: 0, errStreak: 0, evaluated: [], demoQueue: demos };
+  return { id: challenge.id, startLevel: level, level, levels: initializeLevels(profile, challenge), lastKey: null, fallbackKey: null, okStreak: 0, errStreak: 0, evaluated: [], demoQueue: demos };
 }
 
 export function startMissionSession(profile, mission, { now = new Date() } = {}) {
@@ -77,11 +95,26 @@ function satisfiesBalance(balance, chosen, candidate) {
 export function pickItem(state, mission, { rng = Math.random, perChallenge = 3 } = {}) {
   const challenge = mission.challenges[state.challengeIndex];
   const ch = state.challenge;
-  const atLevel = challenge.bank.filter(i => i.level_code === ch.level);
-  let pool = atLevel.filter(i => !state.played.includes(i.item_id));
+  // Anciennes sessions : reconstruire prudemment les niveaux sans effacer la partie.
+  ch.levels ||= Object.fromEntries(challenge.bank.map(i => [itemKey(i), { level: ch.level || 'N1', ok: 0, errors: 0 }]));
+  let eligible = challenge.bank.filter(i => {
+    const stateForTarget = ch.levels[itemKey(i)];
+    const desired = stateForTarget?.level || 'N1';
+    return i.level_code === desired;
+  });
+  if (ch.fallbackKey) {
+    const [notion, , modality] = JSON.parse(ch.fallbackKey);
+    const candidates = challenge.bank.filter(i => i.level_code === 'R' && canonicalNotion(i.primary_objective) === notion && itemModality(i) === modality);
+    const exact = candidates.filter(i => itemKey(i) === ch.fallbackKey);
+    const fallback = exact.length ? exact : candidates;
+    if (fallback.length) eligible = fallback;
+    else ch.fallbackKey = null;
+  }
+  if (!eligible.length) eligible = challenge.bank.filter(i => i.level_code === 'N1');
+  let pool = eligible.filter(i => !state.played.includes(i.item_id));
   if (!pool.length) {
     const lastIndex = id => state.played.lastIndexOf(id);
-    pool = [...atLevel].sort((a, b) => lastIndex(a.item_id) - lastIndex(b.item_id)).slice(0, 1);
+    pool = [...eligible].sort((a, b) => lastIndex(a.item_id) - lastIndex(b.item_id)).slice(0, 1);
   }
   const chosen = ch.evaluated.map(id => findItem(mission, id)).filter(Boolean);
   if (chosen.length === perChallenge - 1 && challenge.balance) {
@@ -168,16 +201,31 @@ export function completeCurrent(state, profile, mission, { now = new Date(), per
   ch.evaluated.push(item.item_id);
   const challenge = mission.challenges[state.challengeIndex];
   const firstOk = attempt.first_correct === true && attempt.status === 'autonomous';
-  if (firstOk) { ch.okStreak += 1; ch.errStreak = 0; } else { ch.errStreak += 1; ch.okStreak = 0; }
-  const has = code => challenge.bank.some(i => i.level_code === code);
-  if (ch.level === 'R') {
-    /* Sortie du repli après une réussite au premier essai : retour au premier niveau. */
-    if (firstOk && has('N1')) { ch.level = 'N1'; ch.okStreak = 0; }
-  } else if (ch.errStreak >= 2 && has('R')) { ch.level = 'R'; ch.errStreak = 0; ch.okStreak = 0; }
-  else if (ch.okStreak >= 2) {
-    const next = challenge.levels[challenge.levels.indexOf(ch.level) + 1];
-    if (next && has(next)) { ch.level = next; ch.okStreak = 0; }
+  const key = itemKey(item);
+  ch.levels ||= initializeLevels(p, challenge);
+  const adaptationKey = item.level_code === 'R' && ch.fallbackKey ? ch.fallbackKey : key;
+  const targetState = ch.levels[adaptationKey] ||= { level: 'N1', ok: 0, errors: 0 };
+  // Deux résultats consécutifs doivent concerner la même cible et modalité.
+  if (ch.lastKey !== adaptationKey) { targetState.ok = 0; targetState.errors = 0; }
+  ch.lastKey = adaptationKey;
+  if (firstOk) { targetState.ok++; targetState.errors = 0; } else { targetState.errors++; targetState.ok = 0; }
+  if (item.level_code === 'R') {
+    if (firstOk) {
+      targetState.level = 'N1';
+      if (!challenge.bank.some(i => i.level_code === 'N1' && itemKey(i) === adaptationKey)) {
+        const [notion, , modality] = JSON.parse(adaptationKey);
+        for (const i of challenge.bank.filter(i => i.level_code === 'N1' && canonicalNotion(i.primary_objective) === notion && itemModality(i) === modality)) ch.levels[itemKey(i)].level = 'N1';
+      }
+    }
+    ch.fallbackKey = null;
+  } else if (targetState.errors >= 2 && challenge.bank.some(i => i.level_code === 'R' && canonicalNotion(i.primary_objective) === canonicalNotion(item.primary_objective) && itemModality(i) === itemModality(item))) {
+    ch.fallbackKey = key;
+    targetState.ok = 0; targetState.errors = 0;
+  } else if (targetState.ok >= 2 && challenge.bank.some(i => i.level_code === 'N2' && itemKey(i) === key)) {
+    targetState.level = 'N2'; targetState.ok = 0;
   }
+  ch.level = ch.fallbackKey ? 'R' : targetState.level;
+  ch.okStreak = targetState.ok; ch.errStreak = targetState.errors;
   if (ch.evaluated.length >= perChallenge) {
     advanceChallenge(state, p, mission);
     return { challengeDone: true, challengeId, missionDone: state.finished };

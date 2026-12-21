@@ -123,8 +123,8 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     const item = findItem(mission, cur.itemId);
     const challenge = mission.challenges[state.challengeIndex];
     const mood = cur.phase === 'success' ? 'success' : ['correction', 'final'].includes(cur.phase) ? 'try' : 'neutral';
-    /* Pour l'adulte : seulement la phrase à dire (choix du créateur). */
-    const notes = `<p>« ${esc(item.parent_instruction)} »</p>`;
+    /* En repli seulement, la fiche prévoit une courte démonstration préalable. */
+    const notes = `${item.fallback && item.parent_hint ? `<p>${esc(item.parent_hint)}</p>` : ''}<p>« ${esc(item.parent_instruction)} »</p>`;
     const body = item.mechanic_id === 'place' ? placeView(item, cur) : selectOneView(item, cur);
     return `<main class="game-shell m2-shell zoo-shell island-shell mila-shell">${header()}<aside class="exercise-milo exercise-mila ${mood}">${milaFigure('m01-side-mila', mood === 'neutral' ? 'standing' : mood)}</aside><section class="challenge zoo-challenge mila-challenge"><h2 class="zoo-title">${esc(challenge.title)}</h2>${parentNote(notes)}<div class="m01-stage-wrap">${body}</div><div class="m01-feedback">${feedback(item, cur)}</div></section></main>`;
   }

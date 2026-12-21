@@ -4,7 +4,9 @@ Référence : `docs/pedagogie/Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` 
 
 ## Règles permanentes V1.5 (2026-12-21)
 
-Le document fourni a remplacé la V1.4. Il ajoute notamment la direction narrative dès M03 et précise la sélection, la reconnaissance de quantités et l'adaptation par cible et modalité. L'application Mila n'a pas été modifiée lors de cette mise à jour documentaire : `arrangeOptions` évite actuellement de répéter la position correcte précédente, ce qui contredit explicitement la V1.5 et devra être corrigé lors d'un prochain lot Mila. La conformité des autres précisions de V1.5 reste à auditer avant de modifier une mission Mila.
+Audit V1.5 : les positions sont mélangées sans interdire les répétitions. La difficulté et les séries de réussites ou d'erreurs sont séparées par notion, cible et modalité ; deux erreurs pertinentes déclenchent un repli de la même notion et modalité, avec la démonstration parentale de la fiche. Quand la cible exacte n'existe pas dans la banque de repli, une cible disponible est utilisée sans lui attribuer la réussite initiale. La sélection de collections reste enregistrée en reconnaissance, et son libellé parental ne prétend pas observer un comptage. Le niveau et les quantités admissibles sont déterminés par cible ; le suivi de maîtrise reste indépendant du niveau de jeu. L'historique et les récompenses existants sont conservés.
+
+La direction narrative concerne les missions M03 et suivantes, qui n'existent pas encore : elle devra être appliquée lors de leur conception, sans réécrire M01 ni M02. M01 garde son histoire. La fiche historique M01 prescrivait une alternance obligatoire ; la règle permanente V1.5 plus récente prévaut. La démonstration avant le repli est affichée uniquement dans ce cas particulier, pour appliquer la fiche et la V1.5 ; les autres items gardent l'encadré adulte limité à la phrase à dire.
 
 ## Étape 1 — socle (2026-12-20, Claude)
 - Profil v2 dans `src/mila/mila-profile.mjs`, toujours sous la clé `wonder-mila-profile-v1` (migration v1 → v2 sans perte : récompenses conservées, champs ajoutés). Identifiant stable, parcours `wonder-mila`, prénom facultatif (`child.firstName`), déclarations parentales, historique (`history.sessions`, `history.attempts`).
@@ -13,7 +15,7 @@ Le document fourni a remplacé la V1.4. Il ajoute notamment la direction narrati
 - Aucune mission fictive : l'accueil affiche toujours « Les missions de Mila arrivent ».
 
 ## Étape 2 — moteur minimal (2026-12-20, Claude)
-- `src/mila/mila-engine.mjs` : contrat d'item (cahier §4), `validateItem` / `validateBank` (refus des fixtures hors tests), mécanique `select_one` (mélange évitant la position correcte précédente, `fixed_order` possible), voie parentale `parent_oral` (correct / à revoir / non évaluable), déroulé d'item (premier essai, aide révélatrice, essais suivants, abandon) et enregistrement des tentatives.
+- `src/mila/mila-engine.mjs` : contrat d'item (cahier §4), `validateItem` / `validateBank` (refus des fixtures hors tests), mécanique `select_one` (à l’origine, mélange évitant la position précédente ; corrigé en V1.5 ci-dessus, `fixed_order` possible), voie parentale `parent_oral` (correct / à revoir / non évaluable), déroulé d'item (premier essai, aide révélatrice, essais suivants, abandon) et enregistrement des tentatives.
 - Suivi par notion + cible + modalité, recalculé depuis l'historique : non évalué, découverte, en acquisition, acquise, consolidée, et signal de révision ciblée. Seuils du référentiel §4 dans `MILA_MASTERY_DEFAULTS`, paramétrables.
 - Fixtures non productives : `tests/fixtures/mila-items.fixture.mjs` (`fixture: true`).
 

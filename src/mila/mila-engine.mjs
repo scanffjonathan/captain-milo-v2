@@ -81,17 +81,11 @@ export function validateBank(items, { allowFixtures = false } = {}) {
   return errors;
 }
 
-/* Ordre d'affichage des options : mélange (sauf fixed_order) en évitant de
-   reprendre la position correcte de l'item précédent quand c'est possible. */
-export function arrangeOptions(item, { rng = Math.random, previousCorrectIndex = null } = {}) {
+/* Mélange uniforme : la position correcte peut rester identique. */
+export function arrangeOptions(item, { rng = Math.random } = {}) {
   const order = item.options.map(o => o.id);
   if (item.fixed_order) return order;
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-  const correct = order.findIndex(id => item.accepted_answers.includes(id));
-  if (previousCorrectIndex !== null && correct === previousCorrectIndex && order.length > 1) {
-    const swap = order.findIndex((id, i) => i !== correct && !item.accepted_answers.includes(id));
-    if (swap >= 0) [order[correct], order[swap]] = [order[swap], order[correct]];
-  }
   return order;
 }
 

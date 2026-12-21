@@ -31,13 +31,10 @@ test('la validation refuse les items incomplets ou ambigus', () => {
   assert.ok(validateItem(fixtureParentOral({ mode: 'independent_action' })).some(e => e.includes('parent_oral')));
 });
 
-test('les options sont mélangées sans garder la position correcte précédente', () => {
-  const item = fixtureSelectOne();
-  for (let prev = 0; prev < 3; prev++) for (let r = 0; r < 20; r++) {
-    const order = arrangeOptions(item, { rng: seq([r / 20, (r * 7 % 20) / 20]), previousCorrectIndex: prev });
-    assert.deepEqual([...order].sort(), ['a', 'b', 'c']);
-    assert.notEqual(correctIndex(item, order), prev);
-  }
+test('les positions mélangées autorisent aussi les répétitions à deux choix', () => {
+  const item = fixtureSelectOne(1, { options: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }], accepted_answers: ['b'] });
+  const positions = [0.1, 0.9].map(n => correctIndex(item, arrangeOptions(item, { rng: () => n, previousCorrectIndex: 1 })));
+  assert.deepEqual(positions, [0, 1]);
   assert.deepEqual(arrangeOptions(fixtureSelectOne(1, { fixed_order: true })), ['a', 'b', 'c']);
 });
 
