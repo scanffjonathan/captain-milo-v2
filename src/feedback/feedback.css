@@ -1,0 +1,32 @@
+/* Observation du parent : bouton discret sous l'icône de l'espace parent. */
+.game-top .observe-btn{position:absolute;right:18px;top:64px;width:44px;height:44px;z-index:16;display:grid;place-items:center;padding:0;border-radius:50%;background:transparent;color:#fff;opacity:.75}
+.observe-btn svg{width:24px;height:24px;padding:4px;box-sizing:content-box;border-radius:50%;background:#1b3f80cc}
+.observe-btn:focus-visible{opacity:1;outline:3px solid #ffd74b}
+@media(max-width:900px){.game-top .observe-btn{right:9px;top:52px}}
+.observe-dialog{width:min(680px,94vw);max-height:94dvh;overflow:auto;border:0;border-radius:22px;padding:18px 22px;background:#fff;color:#112451;font-family:Nunito,system-ui,sans-serif;text-align:left}
+.observe-dialog::backdrop{background:#051537b3}
+.observe-dialog h2{margin:0;font:800 1.4rem/1.2 'Baloo 2',sans-serif}
+.observe-context{margin:2px 0 10px;font-size:.9rem;color:#4a5b80}
+.observe-reasons{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.observe-reasons label{display:flex;align-items:center;gap:9px;min-height:44px;padding:4px 10px;border:2px solid #d5deef;border-radius:12px;cursor:pointer;line-height:1.15}
+.observe-reasons label:has(input:checked){border-color:#2a6fd6;background:#e8f1ff}
+.observe-reasons input{width:20px;height:20px;flex:none}
+.observe-comment{display:grid;gap:4px;margin-top:10px;font-weight:700}
+.observe-comment textarea{font:inherit;font-weight:400;padding:8px 10px;border:2px solid #d5deef;border-radius:12px;resize:none}
+.observe-error{min-height:1.2em;margin:4px 0;color:#b3261e;font-size:.9rem}
+.observe-actions{display:flex;justify-content:flex-end;align-items:center;gap:12px}
+.observe-actions .primary{margin:0}
+.observe-actions .quiet-btn{color:#112451;border:2px solid #d5deef;background:#fff}
+@media(max-width:560px){.observe-reasons{grid-template-columns:1fr}}
+
+/* Export pédagogique (espaces parents). */
+.export-panel{margin:20px 0;padding:18px 20px;border-radius:18px;background:#fff;color:#112451;text-align:left}
+.export-panel h2{margin:0 0 4px}
+.export-panel .small{color:#4a5b80;margin:4px 0}
+.export-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.export-fields label{display:grid;gap:4px;font-weight:700}
+.export-fields select,.export-fields input{font:inherit;font-weight:400;min-height:44px;padding:6px 10px;border:2px solid #c3cfe6;border-radius:12px;background:#fff;color:#112451}
+.export-result{margin-top:12px;padding:12px;border-radius:12px;background:#eef4ff}
+.export-result p{margin:0 0 8px}
+.export-downloads{display:flex;gap:10px;flex-wrap:wrap}
+.export-panel button.primary{margin:0}

@@ -1,0 +1,6981 @@
+{
+  "format": "captain-milo.export-pedagogique",
+  "version_format": "1.0",
+  "date_export": "2026-12-21T21:20:17.668Z",
+  "donnees_de_test": true,
+  "profil": {
+    "id": "captain-milo",
+    "univers": "Captain Milo",
+    "domaine": "Lecture"
+  },
+  "filtre": {
+    "type": "tout",
+    "mission_id": null,
+    "du": null,
+    "au": null,
+    "dernier_export": null
+  },
+  "lexique": {
+    "statuts": {
+      "reussite_autonome": "Réussite autonome au premier essai",
+      "reussite_plusieurs_tentatives": "Réussite après plusieurs tentatives",
+      "reussite_avec_aide": "Réussite avec aide",
+      "reussite_conditions_inconnues": "Réussite, conditions non enregistrées (anciennes données)",
+      "echec": "Échec",
+      "interrompu": "Exercice interrompu",
+      "non_interpretable": "Réponse non interprétable",
+      "demonstration": "Démonstration guidée, non évaluée"
+    },
+    "premier_essai": "Items réussis dès la première réponse, avec ou sans aide, sur les items évalués.",
+    "premier_essai_autonome": "Items réussis dès la première réponse sans aide connue, sur les items évalués.",
+    "items_evalues": "Exclut les démonstrations, les exercices interrompus et les réponses non interprétables.",
+    "etats_de_maitrise": "Calculés par l’application avec ses propres seuils, sur tout l’historique et non sur la sélection. Distincts des taux de réussite.",
+    "temps_reponse_ms": "De l’affichage à la première réponse, hors fenêtre d’observation et page masquée. Avec validation parentale, il inclut le temps du parent. Un temps long n’est pas en soi une difficulté.",
+    "null": "Information indisponible ou sans objet. La liste « indisponible » de chaque item nomme les champs non enregistrés à l’époque.",
+    "correction_montree_avant_reessai": "La solution avait été montrée avant le nouvel essai : cette réussite n’est pas une preuve autonome.",
+    "modele_recent": "La réponse suit de près une présentation ou un exercice sur la même cible. L’application ne la compte pas comme preuve autonome."
+  },
+  "declarations_parentales": {
+    "note": "Déclarations du parent, distinctes des réussites observées.",
+    "sons": [
+      {
+        "son": "l",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      },
+      {
+        "son": "m",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      },
+      {
+        "son": "p",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      },
+      {
+        "son": "t",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      },
+      {
+        "son": "s",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      },
+      {
+        "son": "z",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      },
+      {
+        "son": "r",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      },
+      {
+        "son": "d",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      },
+      {
+        "son": "f",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      },
+      {
+        "son": "j",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      },
+      {
+        "son": "v",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      },
+      {
+        "son": "b",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      },
+      {
+        "son": "n",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      },
+      {
+        "son": "a",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      },
+      {
+        "son": "u",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      },
+      {
+        "son": "i",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      },
+      {
+        "son": "o",
+        "declaration": "connu",
+        "origine": "connu_par_defaut"
+      }
+    ],
+    "familles_de_syllabes": []
+  },
+  "etats_de_maitrise": [
+    {
+      "notion": "SYL_ENC.CV",
+      "libelle": "Reconnaître ou construire une syllabe entendue",
+      "etat": "acquisition",
+      "preuves": 41,
+      "preuves_autonomes": 38,
+      "reussites_autonomes": 30,
+      "prochaine_revision": "2026-12-22T21:20:12.515Z"
+    },
+    {
+      "notion": "syl.la.encode",
+      "libelle": "Syllabe LA : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 1,
+      "preuves_autonomes": 0,
+      "reussites_autonomes": 0,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.lo.encode",
+      "libelle": "Syllabe LO : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 1,
+      "preuves_autonomes": 1,
+      "reussites_autonomes": 1,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.ma.encode",
+      "libelle": "Syllabe MA : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 1,
+      "preuves_autonomes": 1,
+      "reussites_autonomes": 1,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "READ_INIT.image.phoneme",
+      "libelle": "Lire une lettre et trouver les images",
+      "etat": "acquisition",
+      "preuves": 4,
+      "preuves_autonomes": 4,
+      "reussites_autonomes": 2,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "SYL_MAN.replace_consonant",
+      "libelle": "Transformer une syllabe : changer la consonne",
+      "etat": "acquise",
+      "preuves": 12,
+      "preuves_autonomes": 12,
+      "reussites_autonomes": 10,
+      "prochaine_revision": "2026-12-22T21:20:11.132Z"
+    },
+    {
+      "notion": "syl.mi.encode",
+      "libelle": "Syllabe MI : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 2,
+      "preuves_autonomes": 2,
+      "reussites_autonomes": 1,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.mu.encode",
+      "libelle": "Syllabe MU : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 3,
+      "preuves_autonomes": 3,
+      "reussites_autonomes": 2,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.pi.encode",
+      "libelle": "Syllabe PI : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 3,
+      "preuves_autonomes": 3,
+      "reussites_autonomes": 3,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.pa.encode",
+      "libelle": "Syllabe PA : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 2,
+      "preuves_autonomes": 2,
+      "reussites_autonomes": 2,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.pu.encode",
+      "libelle": "Syllabe PU : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 4,
+      "preuves_autonomes": 4,
+      "reussites_autonomes": 3,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.ti.encode",
+      "libelle": "Syllabe TI : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 2,
+      "preuves_autonomes": 2,
+      "reussites_autonomes": 2,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.ta.encode",
+      "libelle": "Syllabe TA : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 3,
+      "preuves_autonomes": 3,
+      "reussites_autonomes": 3,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.tu.encode",
+      "libelle": "Syllabe TU : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 3,
+      "preuves_autonomes": 3,
+      "reussites_autonomes": 3,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.si.encode",
+      "libelle": "Syllabe SI : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 3,
+      "preuves_autonomes": 2,
+      "reussites_autonomes": 0,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "SYL_READ.CV",
+      "libelle": "Lire une syllabe",
+      "etat": "acquise",
+      "preuves": 11,
+      "preuves_autonomes": 11,
+      "reussites_autonomes": 10,
+      "prochaine_revision": "2026-12-22T21:20:15.632Z"
+    },
+    {
+      "notion": "syl.sa.read",
+      "libelle": "Syllabe SA : lire",
+      "etat": "acquisition",
+      "preuves": 1,
+      "preuves_autonomes": 1,
+      "reussites_autonomes": 1,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.su.read",
+      "libelle": "Syllabe SU : lire",
+      "etat": "acquisition",
+      "preuves": 2,
+      "preuves_autonomes": 2,
+      "reussites_autonomes": 2,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.lu.encode",
+      "libelle": "Syllabe LU : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 1,
+      "preuves_autonomes": 1,
+      "reussites_autonomes": 1,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.po.encode",
+      "libelle": "Syllabe PO : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 1,
+      "preuves_autonomes": 1,
+      "reussites_autonomes": 1,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.to.encode",
+      "libelle": "Syllabe TO : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 3,
+      "preuves_autonomes": 3,
+      "reussites_autonomes": 2,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.sa.encode",
+      "libelle": "Syllabe SA : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 3,
+      "preuves_autonomes": 3,
+      "reussites_autonomes": 2,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.so.encode",
+      "libelle": "Syllabe SO : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 3,
+      "preuves_autonomes": 3,
+      "reussites_autonomes": 3,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.za.encode",
+      "libelle": "Syllabe ZA : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 3,
+      "preuves_autonomes": 3,
+      "reussites_autonomes": 3,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.zo.read",
+      "libelle": "Syllabe ZO : lire",
+      "etat": "acquisition",
+      "preuves": 1,
+      "preuves_autonomes": 1,
+      "reussites_autonomes": 1,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.su.encode",
+      "libelle": "Syllabe SU : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 1,
+      "preuves_autonomes": 1,
+      "reussites_autonomes": 0,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.zo.encode",
+      "libelle": "Syllabe ZO : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 2,
+      "preuves_autonomes": 2,
+      "reussites_autonomes": 2,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.ra.encode",
+      "libelle": "Syllabe RA : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 2,
+      "preuves_autonomes": 2,
+      "reussites_autonomes": 1,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.zu.read",
+      "libelle": "Syllabe ZU : lire",
+      "etat": "acquisition",
+      "preuves": 1,
+      "preuves_autonomes": 1,
+      "reussites_autonomes": 1,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.ro.read",
+      "libelle": "Syllabe RO : lire",
+      "etat": "acquisition",
+      "preuves": 1,
+      "preuves_autonomes": 1,
+      "reussites_autonomes": 1,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.zi.encode",
+      "libelle": "Syllabe ZI : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 1,
+      "preuves_autonomes": 1,
+      "reussites_autonomes": 1,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.ro.encode",
+      "libelle": "Syllabe RO : reconnaître ou construire",
+      "etat": "acquisition",
+      "preuves": 1,
+      "preuves_autonomes": 1,
+      "reussites_autonomes": 1,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.ri.read",
+      "libelle": "Syllabe RI : lire",
+      "etat": "acquisition",
+      "preuves": 1,
+      "preuves_autonomes": 1,
+      "reussites_autonomes": 1,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "syl.da.read",
+      "libelle": "Syllabe DA : lire",
+      "etat": "acquisition",
+      "preuves": 1,
+      "preuves_autonomes": 1,
+      "reussites_autonomes": 1,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "WORD_PREFIX.initial",
+      "libelle": "Retrouver des mots par leur début",
+      "etat": "acquisition",
+      "preuves": 3,
+      "preuves_autonomes": 3,
+      "reussites_autonomes": 2,
+      "prochaine_revision": null
+    },
+    {
+      "notion": "WORD_COMP.distinct_images",
+      "libelle": "Lire un mot et choisir l’image",
+      "etat": "acquisition",
+      "preuves": 2,
+      "preuves_autonomes": 2,
+      "reussites_autonomes": 2,
+      "prochaine_revision": null
+    }
+  ],
+  "statistiques_application": {
+    "indicateurs_espace_parent": [
+      {
+        "id": "GP_DEC",
+        "libelle": "Sons des graphèmes",
+        "notions_observees": 0,
+        "notions_suivies": 2,
+        "pourcentage_affiche": null
+      },
+      {
+        "id": "GP_ENC",
+        "libelle": "Sons → graphèmes",
+        "notions_observees": 0,
+        "notions_suivies": 2,
+        "pourcentage_affiche": null
+      },
+      {
+        "id": "PH_INIT",
+        "libelle": "Premier son",
+        "notions_observees": 0,
+        "notions_suivies": 2,
+        "pourcentage_affiche": null
+      },
+      {
+        "id": "OR_SYL",
+        "libelle": "Syllabes orales",
+        "notions_observees": 0,
+        "notions_suivies": 3,
+        "pourcentage_affiche": null
+      },
+      {
+        "id": "FUS",
+        "libelle": "Fusion des sons",
+        "notions_observees": 0,
+        "notions_suivies": 1,
+        "pourcentage_affiche": null
+      },
+      {
+        "id": "SYL_ENC",
+        "libelle": "Construction de syllabes",
+        "notions_observees": 1,
+        "notions_suivies": 1,
+        "pourcentage_affiche": 50
+      },
+      {
+        "id": "SYL_READ",
+        "libelle": "Lecture de syllabes",
+        "notions_observees": 1,
+        "notions_suivies": 1,
+        "pourcentage_affiche": 100
+      }
+    ]
+  },
+  "bibliotheques": {
+    "sons": [
+      {
+        "son": "l",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      },
+      {
+        "son": "m",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      },
+      {
+        "son": "p",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      },
+      {
+        "son": "t",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      },
+      {
+        "son": "s",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      },
+      {
+        "son": "z",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      },
+      {
+        "son": "r",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      },
+      {
+        "son": "d",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      },
+      {
+        "son": "f",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      },
+      {
+        "son": "j",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      },
+      {
+        "son": "v",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      },
+      {
+        "son": "b",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      },
+      {
+        "son": "n",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      },
+      {
+        "son": "a",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      },
+      {
+        "son": "u",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      },
+      {
+        "son": "i",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      },
+      {
+        "son": "o",
+        "etat_observe": "non abordée",
+        "son_vers_lettre": "non abordée",
+        "lettre_vers_son": "non abordée",
+        "presente_en_jeu": false
+      }
+    ],
+    "syllabes_reussies": [
+      {
+        "syllabe": "DA",
+        "activites": [
+          "Lecture"
+        ]
+      },
+      {
+        "syllabe": "LA",
+        "activites": [
+          "Choix du code entendu · après aide ou modèle"
+        ]
+      },
+      {
+        "syllabe": "LO",
+        "activites": [
+          "Choix du code entendu",
+          "Lecture"
+        ]
+      },
+      {
+        "syllabe": "LU",
+        "activites": [
+          "Choix du code entendu"
+        ]
+      },
+      {
+        "syllabe": "MA",
+        "activites": [
+          "Choix du code entendu",
+          "Choix du code entendu · après aide ou modèle",
+          "Construction · après aide ou modèle"
+        ]
+      },
+      {
+        "syllabe": "MI",
+        "activites": [
+          "Choix du code entendu"
+        ]
+      },
+      {
+        "syllabe": "MU",
+        "activites": [
+          "Choix du code entendu",
+          "Transformation"
+        ]
+      },
+      {
+        "syllabe": "PA",
+        "activites": [
+          "Choix du code entendu",
+          "Transformation"
+        ]
+      },
+      {
+        "syllabe": "PI",
+        "activites": [
+          "Choix du code entendu",
+          "Lecture",
+          "Transformation"
+        ]
+      },
+      {
+        "syllabe": "PO",
+        "activites": [
+          "Transformation"
+        ]
+      },
+      {
+        "syllabe": "PU",
+        "activites": [
+          "Choix du code entendu"
+        ]
+      },
+      {
+        "syllabe": "RA",
+        "activites": [
+          "Construction"
+        ]
+      },
+      {
+        "syllabe": "RI",
+        "activites": [
+          "Lecture"
+        ]
+      },
+      {
+        "syllabe": "RO",
+        "activites": [
+          "Construction",
+          "Lecture"
+        ]
+      },
+      {
+        "syllabe": "SA",
+        "activites": [
+          "Lecture",
+          "Transformation"
+        ]
+      },
+      {
+        "syllabe": "SI",
+        "activites": [
+          "Choix du code entendu · après aide ou modèle"
+        ]
+      },
+      {
+        "syllabe": "SO",
+        "activites": [
+          "Choix du code entendu",
+          "Construction",
+          "Transformation"
+        ]
+      },
+      {
+        "syllabe": "SU",
+        "activites": [
+          "Lecture"
+        ]
+      },
+      {
+        "syllabe": "TA",
+        "activites": [
+          "Construction",
+          "Transformation"
+        ]
+      },
+      {
+        "syllabe": "TI",
+        "activites": [
+          "Choix du code entendu"
+        ]
+      },
+      {
+        "syllabe": "TO",
+        "activites": [
+          "Choix du code entendu",
+          "Transformation"
+        ]
+      },
+      {
+        "syllabe": "TU",
+        "activites": [
+          "Choix du code entendu",
+          "Construction"
+        ]
+      },
+      {
+        "syllabe": "ZA",
+        "activites": [
+          "Choix du code entendu",
+          "Construction"
+        ]
+      },
+      {
+        "syllabe": "ZI",
+        "activites": [
+          "Construction"
+        ]
+      },
+      {
+        "syllabe": "ZO",
+        "activites": [
+          "Choix du code entendu",
+          "Construction",
+          "Lecture"
+        ]
+      },
+      {
+        "syllabe": "ZU",
+        "activites": [
+          "Lecture"
+        ]
+      }
+    ],
+    "mots_reussis": [
+      "Milo",
+      "puma"
+    ]
+  },
+  "missions": [
+    {
+      "mission_id": "mission.01.blackout",
+      "titre": "La ville dans le noir",
+      "defis": [
+        {
+          "defi_id": "M01.D01",
+          "titre": "Rallumer les signaux"
+        },
+        {
+          "defi_id": "M01.D02",
+          "titre": "Retrouver les codes"
+        },
+        {
+          "defi_id": "M01.D03",
+          "titre": "Réparer les câbles"
+        },
+        {
+          "defi_id": "M01.D04",
+          "titre": "Ouvrir les passages"
+        },
+        {
+          "defi_id": "M01.D05",
+          "titre": "Remettre le courant"
+        },
+        {
+          "defi_id": "M01.D06",
+          "titre": "Rallumer les maisons"
+        },
+        {
+          "defi_id": "M01.D07",
+          "titre": "Sauver la ville"
+        }
+      ],
+      "pieces_gagnees": 4,
+      "pieces_total": 7,
+      "sessions": 2
+    },
+    {
+      "mission_id": "mission.02.robots",
+      "titre": "L’atelier des robots en panne",
+      "defis": [
+        {
+          "defi_id": "M02.D01",
+          "titre": "Réactiver les machines"
+        },
+        {
+          "defi_id": "M02.D02",
+          "titre": "Retrouver les codes"
+        },
+        {
+          "defi_id": "M02.D03",
+          "titre": "Réparer les circuits"
+        },
+        {
+          "defi_id": "M02.D04",
+          "titre": "Ouvrir l’atelier"
+        },
+        {
+          "defi_id": "M02.D05",
+          "titre": "Rebrancher les robots"
+        },
+        {
+          "defi_id": "M02.D06",
+          "titre": "Réparer les machines"
+        },
+        {
+          "defi_id": "M02.D07",
+          "titre": "Remettre l’atelier en marche"
+        }
+      ],
+      "pieces_gagnees": 5,
+      "pieces_total": 7,
+      "sessions": 1
+    },
+    {
+      "mission_id": "mission.03.zoo",
+      "titre": "Les animaux se sont échappés",
+      "defis": [
+        {
+          "defi_id": "M03.D01",
+          "titre": "Réactiver les portes du zoo"
+        },
+        {
+          "defi_id": "M03.D02",
+          "titre": "Retrouver les animaux"
+        },
+        {
+          "defi_id": "M03.D03",
+          "titre": "Réparer les serrures"
+        },
+        {
+          "defi_id": "M03.D04",
+          "titre": "Suivre les traces"
+        },
+        {
+          "defi_id": "M03.D05",
+          "titre": "Ouvrir les enclos"
+        },
+        {
+          "defi_id": "M03.D06",
+          "titre": "Reconstruire les pancartes"
+        },
+        {
+          "defi_id": "M03.D07",
+          "titre": "Ramener les animaux chez eux"
+        }
+      ],
+      "pieces_gagnees": 4,
+      "pieces_total": 7,
+      "sessions": 2
+    },
+    {
+      "mission_id": "mission.04.treasure_island",
+      "titre": "L’île aux trésors",
+      "defis": [
+        {
+          "defi_id": "M04.D01",
+          "titre": "Déchiffrer la carte au trésor"
+        },
+        {
+          "defi_id": "M04.D02",
+          "titre": "Trier les objets échoués"
+        },
+        {
+          "defi_id": "M04.D03",
+          "titre": "Réparer le pont suspendu"
+        },
+        {
+          "defi_id": "M04.D04",
+          "titre": "Trouver le bon chemin"
+        },
+        {
+          "defi_id": "M04.D05",
+          "titre": "Entrer dans le temple secret"
+        },
+        {
+          "defi_id": "M04.D06",
+          "titre": "Ouvrir les coffres"
+        },
+        {
+          "defi_id": "M04.D07",
+          "titre": "Découvrir le trésor final"
+        }
+      ],
+      "pieces_gagnees": 4,
+      "pieces_total": 7,
+      "sessions": 1
+    },
+    {
+      "mission_id": "mission.05.stadium",
+      "titre": "Le stade en folie",
+      "defis": [
+        {
+          "defi_id": "M05.D01",
+          "titre": "Les ballons d'entraînement"
+        },
+        {
+          "defi_id": "M05.D02",
+          "titre": "Les portiques du stade"
+        },
+        {
+          "defi_id": "M05.D03",
+          "titre": "Les maillots mélangés"
+        },
+        {
+          "defi_id": "M05.D04",
+          "titre": "Les casiers fermés"
+        },
+        {
+          "defi_id": "M05.D05",
+          "titre": "Le tableau d'affichage"
+        },
+        {
+          "defi_id": "M05.D06",
+          "titre": "La livraison au bord du terrain"
+        }
+      ],
+      "pieces_gagnees": 2,
+      "pieces_total": 6,
+      "sessions": 1
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "test-ancienne",
+      "mission_id": "mission.03.zoo",
+      "debut": "2026-12-19T15:00:00.000Z",
+      "fin": null,
+      "terminee": null
+    },
+    {
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "debut": "2026-12-21T21:19:54.438Z",
+      "fin": "2026-12-21T21:20:01.583Z",
+      "terminee": true
+    },
+    {
+      "session_id": "f77f2e0b-e733-4064-a5f1-e3c689eb3dbe",
+      "mission_id": "mission.02.robots",
+      "debut": "2026-12-21T21:20:01.707Z",
+      "fin": "2026-12-21T21:20:05.150Z",
+      "terminee": true
+    },
+    {
+      "session_id": "222e0ea7-99e2-49fe-bb7d-ab98f6770991",
+      "mission_id": "mission.03.zoo",
+      "debut": "2026-12-21T21:20:05.268Z",
+      "fin": "2026-12-21T21:20:09.017Z",
+      "terminee": true
+    },
+    {
+      "session_id": "56605d15-bee9-4d60-9468-5314bf82854e",
+      "mission_id": "mission.04.treasure_island",
+      "debut": "2026-12-21T21:20:09.299Z",
+      "fin": "2026-12-21T21:20:12.899Z",
+      "terminee": true
+    },
+    {
+      "session_id": "cbccc9e9-ba90-4900-acc4-d0f4c5813936",
+      "mission_id": "mission.05.stadium",
+      "debut": "2026-12-21T21:20:13.049Z",
+      "fin": "2026-12-21T21:20:16.633Z",
+      "terminee": true
+    },
+    {
+      "session_id": "a3134b21-9a18-4b16-bac6-3f106f4a0f99",
+      "mission_id": "mission.01.blackout",
+      "debut": "2026-12-21T21:20:16.866Z",
+      "fin": null,
+      "terminee": null
+    }
+  ],
+  "statistiques_selection": {
+    "nombre_sessions": 8,
+    "items_presentes": 76,
+    "items_evalues": 75,
+    "premier_essai": {
+      "reussites": 60,
+      "items": 75,
+      "pourcentage": 80
+    },
+    "premier_essai_autonome": {
+      "reussites": 56,
+      "items": 75,
+      "pourcentage": 75
+    },
+    "resultat_final": {
+      "reussites": 61,
+      "items": 75,
+      "pourcentage": 81
+    },
+    "par_statut": {
+      "reussite_autonome": 56,
+      "reussite_plusieurs_tentatives": 1,
+      "reussite_avec_aide": 3,
+      "reussite_conditions_inconnues": 1,
+      "echec": 14,
+      "interrompu": 1,
+      "non_interpretable": 0,
+      "demonstration": 0
+    }
+  },
+  "confusions": [
+    {
+      "type": "réponse",
+      "cible": "MA",
+      "attendu": "MA",
+      "donne": "AM",
+      "notion": "SYL_ENC.CV",
+      "occurrences": 1,
+      "items": [
+        "M03-CON-MA"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "MI",
+      "attendu": "MI",
+      "donne": "AI",
+      "notion": "SYL_MAN.replace_consonant",
+      "occurrences": 1,
+      "items": [
+        "R17-TRF-LI-MI"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "PU",
+      "attendu": "PU",
+      "donne": "PA",
+      "notion": "SYL_ENC.CV",
+      "occurrences": 1,
+      "items": [
+        "R17-SEL-PU"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "SI",
+      "attendu": "SI",
+      "donne": "IS",
+      "notion": "SYL_ENC.CV",
+      "occurrences": 1,
+      "items": [
+        "R17-CON-SI"
+      ]
+    },
+    {
+      "type": "oubli",
+      "cible": "i",
+      "attendu": "iguane",
+      "donne": "non sélectionné",
+      "notion": "READ_INIT.image.phoneme",
+      "occurrences": 1,
+      "items": [
+        "M03-CHA3"
+      ]
+    },
+    {
+      "type": "choix en trop",
+      "cible": "i",
+      "attendu": "à ne pas choisir",
+      "donne": "lama",
+      "notion": "READ_INIT.image.phoneme",
+      "occurrences": 1,
+      "items": [
+        "M03-CHA3"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "SA",
+      "attendu": "SA",
+      "donne": "MA",
+      "notion": "SYL_ENC.CV",
+      "occurrences": 1,
+      "items": [
+        "R17-SEL-SA"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "MU",
+      "attendu": "MU",
+      "donne": "MI",
+      "notion": "SYL_ENC.CV",
+      "occurrences": 1,
+      "items": [
+        "R17-SEL-MU"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "TO",
+      "attendu": "TO",
+      "donne": "IO",
+      "notion": "SYL_MAN.replace_consonant",
+      "occurrences": 1,
+      "items": [
+        "R17-TRF-LO-TO"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "SU",
+      "attendu": "SU",
+      "donne": "US",
+      "notion": "SYL_ENC.CV",
+      "occurrences": 1,
+      "items": [
+        "R17-CON-SU"
+      ]
+    },
+    {
+      "type": "oubli",
+      "cible": "m",
+      "attendu": "micro",
+      "donne": "non sélectionné",
+      "notion": "READ_INIT.image.phoneme",
+      "occurrences": 1,
+      "items": [
+        "M03-CHA2"
+      ]
+    },
+    {
+      "type": "choix en trop",
+      "cible": "m",
+      "attendu": "à ne pas choisir",
+      "donne": "lune",
+      "notion": "READ_INIT.image.phoneme",
+      "occurrences": 1,
+      "items": [
+        "M03-CHA2"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "SI",
+      "attendu": "SI",
+      "donne": "PI",
+      "notion": "SYL_ENC.CV",
+      "occurrences": 1,
+      "items": [
+        "R17-SEL-SI"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "RA",
+      "attendu": "RA",
+      "donne": "AR",
+      "notion": "SYL_ENC.CV",
+      "occurrences": 1,
+      "items": [
+        "R17-CON-RA"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "SI",
+      "attendu": "SI",
+      "donne": "SA",
+      "notion": "SYL_ENC.CV",
+      "occurrences": 1,
+      "items": [
+        "M05.D01.SI.choose"
+      ]
+    },
+    {
+      "type": "oubli",
+      "cible": "LA",
+      "attendu": "LAMA",
+      "donne": "non sélectionné",
+      "notion": "WORD_PREFIX.initial",
+      "occurrences": 1,
+      "items": [
+        "M05.D02.LA.LAMA-LAPIN-LAVABO-PANIER-PAPA-PAPI"
+      ]
+    },
+    {
+      "type": "choix en trop",
+      "cible": "LA",
+      "attendu": "à ne pas choisir",
+      "donne": "PAPI",
+      "notion": "WORD_PREFIX.initial",
+      "occurrences": 1,
+      "items": [
+        "M05.D02.LA.LAMA-LAPIN-LAVABO-PANIER-PAPA-PAPI"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "essai_id": "t3",
+      "profil": "captain-milo",
+      "date": "2026-12-18T15:02:00.000Z",
+      "session_id": "test-ancienne2",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D01",
+      "version_du_defi": "ancienne_version",
+      "type_mini_jeu": "radar",
+      "item_id": "VIS-A-1",
+      "version_contenu": null,
+      "notion_principale": "VIS.A.L1",
+      "notions_secondaires": [],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": null,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": null
+      },
+      "cible": null,
+      "propositions": null,
+      "reponse_attendue": null,
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": null,
+          "correcte": true,
+          "temps_ms": null
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_conditions_inconnues",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": null,
+      "repris_apres_interruption": null,
+      "interruptions": 0,
+      "casse_affichee": null,
+      "indisponible": [
+        "consigne",
+        "propositions",
+        "reponse_attendue",
+        "reponse_donnee",
+        "temps_reponse_ms",
+        "version_contenu",
+        "cible"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "t1",
+      "profil": "captain-milo",
+      "date": "2026-12-19T15:01:00.000Z",
+      "session_id": "test-ancienne",
+      "mission_id": "mission.03.zoo",
+      "defi_id": "M03.D03",
+      "version_du_defi": "ancienne_version",
+      "type_mini_jeu": "build",
+      "item_id": "M03-CON-MA",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": null
+      },
+      "cible": "MA",
+      "propositions": [
+        "M",
+        "A"
+      ],
+      "reponse_attendue": [
+        "M",
+        "A"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "A",
+            "M"
+          ],
+          "correcte": false,
+          "temps_ms": null
+        },
+        {
+          "numero": 2,
+          "reponse": [
+            "M",
+            "A"
+          ],
+          "correcte": true,
+          "temps_ms": null
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 2,
+      "resultat_final": "reussi",
+      "statut": "reussite_plusieurs_tentatives",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "A",
+        "M"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": true
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": null,
+      "repris_apres_interruption": null,
+      "interruptions": 0,
+      "casse_affichee": null,
+      "indisponible": [
+        "consigne",
+        "temps_reponse_ms",
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-b00cc79a-c7a5-4755-aee9-e04b50c35ca3",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:19:57.469Z",
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-LA",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.la.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe la. » Ne montrez pas la réponse."
+      },
+      "cible": "LA",
+      "propositions": [
+        "MA",
+        "LI",
+        "PA",
+        "LO",
+        "LA",
+        "LU"
+      ],
+      "reponse_attendue": "LA",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "LA",
+          "correcte": true,
+          "temps_ms": 200
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_avec_aide",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": true,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 200,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": [
+        "obs-174e71b2-a1a9-46fe-a0e4-9fef0ebd79ab"
+      ]
+    },
+    {
+      "essai_id": "run-110a4b2b-f1f8-429c-8054-abd74397f43d",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:19:58.419Z",
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-LO",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.lo.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe lo. » Ne montrez pas la réponse."
+      },
+      "cible": "LO",
+      "propositions": [
+        "PO",
+        "LO",
+        "LU",
+        "MO",
+        "LA",
+        "LI"
+      ],
+      "reponse_attendue": "LO",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "LO",
+          "correcte": true,
+          "temps_ms": null
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": null,
+      "repris_apres_interruption": true,
+      "interruptions": 2,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "temps_reponse_ms",
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-28e195e0-3f1b-43ea-9141-9793cd013e8c",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:19:58.616Z",
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-MA",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.ma.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe ma. » Ne montrez pas la réponse."
+      },
+      "cible": "MA",
+      "propositions": [
+        "LA",
+        "MI",
+        "MU",
+        "PA",
+        "MO",
+        "MA"
+      ],
+      "reponse_attendue": "MA",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "MA",
+          "correcte": true,
+          "temps_ms": 115
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 115,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-3d674c93-ff10-4a3f-a0ae-2318a6e34724",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:19:58.902Z",
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D02",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "card_multiselect",
+      "item_id": "M03-CHA1",
+      "version_contenu": null,
+      "notion_principale": "READ_INIT.image.phoneme",
+      "notions_secondaires": [],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 5,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Lis la lettre, puis trouve les images qui commencent pareil.",
+        "adulte": "Invitez l’enfant à lire la lettre affichée. Ne prononcez pas le son recherché. Si nécessaire, nommez les images : micro, lapin, igloo, maison, avion."
+      },
+      "cible": "l",
+      "propositions": [
+        {
+          "mot": "micro",
+          "presentation": "image"
+        },
+        {
+          "mot": "lapin",
+          "presentation": "image"
+        },
+        {
+          "mot": "igloo",
+          "presentation": "image"
+        },
+        {
+          "mot": "maison",
+          "presentation": "image"
+        },
+        {
+          "mot": "avion",
+          "presentation": "image"
+        }
+      ],
+      "reponse_attendue": [
+        "lapin"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "lapin"
+          ],
+          "correcte": true,
+          "temps_ms": 232
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": {
+        "choisies": [
+          "lapin"
+        ],
+        "oubliees": [],
+        "en_trop": []
+      },
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 232,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-1620a9f5-2b16-487e-b676-fdcf335c6822",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:19:59.401Z",
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D03",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_transform",
+      "item_id": "R17-TRF-LI-MI",
+      "version_contenu": null,
+      "notion_principale": "SYL_MAN.replace_consonant",
+      "notions_secondaires": [
+        "syl.mi.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Change une carte pour transformer le code.",
+        "adulte": "Dites : « Transforme ce code en mi. »"
+      },
+      "cible": "MI",
+      "point_de_depart": "LI",
+      "propositions": [
+        "M",
+        "L",
+        "A",
+        "U",
+        "I",
+        "O",
+        "P"
+      ],
+      "reponse_attendue": [
+        "M",
+        "I"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "A",
+            "I"
+          ],
+          "correcte": false,
+          "temps_ms": 231
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 1,
+      "resultat_final": "echec",
+      "statut": "echec",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "A",
+        "I"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 231,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-e6598cd9-f98d-4fa1-ab1d-5e033a1c6f36",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:19:59.667Z",
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D03",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_transform",
+      "item_id": "R17-TRF-LU-MU",
+      "version_contenu": null,
+      "notion_principale": "SYL_MAN.replace_consonant",
+      "notions_secondaires": [
+        "syl.mu.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Change une carte pour transformer le code.",
+        "adulte": "Dites : « Transforme ce code en mu. »"
+      },
+      "cible": "MU",
+      "point_de_depart": "LU",
+      "propositions": [
+        "P",
+        "A",
+        "L",
+        "I",
+        "U",
+        "M",
+        "O"
+      ],
+      "reponse_attendue": [
+        "M",
+        "U"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "M",
+            "U"
+          ],
+          "correcte": true,
+          "temps_ms": 197
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "M",
+        "U"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 197,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-ecd904f7-371c-4eef-9016-c75919699c63",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:19:59.916Z",
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D03",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_transform",
+      "item_id": "R17-TRF-LI-PI",
+      "version_contenu": null,
+      "notion_principale": "SYL_MAN.replace_consonant",
+      "notions_secondaires": [
+        "syl.pi.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Change une carte pour transformer le code.",
+        "adulte": "Dites : « Transforme ce code en pi. »"
+      },
+      "cible": "PI",
+      "point_de_depart": "LI",
+      "propositions": [
+        "U",
+        "P",
+        "O",
+        "M",
+        "I",
+        "L",
+        "A"
+      ],
+      "reponse_attendue": [
+        "P",
+        "I"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "P",
+            "I"
+          ],
+          "correcte": true,
+          "temps_ms": 198
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "P",
+        "I"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 198,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-11f5c86a-9ae9-4d51-9518-e390a4b68d3d",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:00.051Z",
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D04",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-PA",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.pa.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe pa. » Ne montrez pas la réponse."
+      },
+      "cible": "PA",
+      "propositions": [
+        "PU",
+        "LA",
+        "PO",
+        "PA",
+        "MA",
+        "PI"
+      ],
+      "reponse_attendue": "PA",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "PA",
+          "correcte": true,
+          "temps_ms": 97
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 97,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-d1226be8-9e9a-43dd-8f89-0ff81a2a500e",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:00.185Z",
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D04",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-PU",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.pu.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe pu. » Ne montrez pas la réponse."
+      },
+      "cible": "PU",
+      "propositions": [
+        "PA",
+        "PU",
+        "MU",
+        "PO",
+        "PI",
+        "LU"
+      ],
+      "reponse_attendue": "PU",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "PA",
+          "correcte": false,
+          "temps_ms": 99
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 1,
+      "resultat_final": "echec",
+      "statut": "echec",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 99,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-73d8e3b9-04a2-4e3d-be9b-3c39eb8a34dd",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:00.320Z",
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D04",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-TI",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.ti.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe ti. » Ne montrez pas la réponse."
+      },
+      "cible": "TI",
+      "propositions": [
+        "MI",
+        "PI",
+        "LI",
+        "TI",
+        "TO",
+        "TA"
+      ],
+      "reponse_attendue": "TI",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "TI",
+          "correcte": true,
+          "temps_ms": 98
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 98,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-89bb73c6-86bc-4af6-ab3c-3b3549a11652",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:00.654Z",
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D05",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_builder",
+      "item_id": "R17-CON-TA",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.ta.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Glisse les cartes dans les cases, dans l’ordre.",
+        "adulte": "Dites : « Fabrique ta. »"
+      },
+      "cible": "TA",
+      "propositions": [
+        "M",
+        "O",
+        "A",
+        "I",
+        "T",
+        "P",
+        "L"
+      ],
+      "reponse_attendue": [
+        "T",
+        "A"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "T",
+            "A"
+          ],
+          "correcte": true,
+          "temps_ms": 283
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "T",
+        "A"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 283,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-b81cbd6a-9f6d-40a2-9781-b43cd5a77e8c",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:00.950Z",
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D05",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_builder",
+      "item_id": "R17-CON-TU",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.tu.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Glisse les cartes dans les cases, dans l’ordre.",
+        "adulte": "Dites : « Fabrique tu. »"
+      },
+      "cible": "TU",
+      "propositions": [
+        "M",
+        "P",
+        "A",
+        "U",
+        "L",
+        "I",
+        "T"
+      ],
+      "reponse_attendue": [
+        "T",
+        "U"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "T",
+            "U"
+          ],
+          "correcte": true,
+          "temps_ms": 239
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "T",
+        "U"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 239,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-1121cfc8-a574-4b9a-a8fc-8fbcb98f0d2d",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:01.217Z",
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D05",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_builder",
+      "item_id": "R17-CON-SI",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.si.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Glisse les cartes dans les cases, dans l’ordre.",
+        "adulte": "Dites : « Fabrique si. »"
+      },
+      "cible": "SI",
+      "propositions": [
+        "A",
+        "T",
+        "P",
+        "S",
+        "L",
+        "M",
+        "I"
+      ],
+      "reponse_attendue": [
+        "S",
+        "I"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "I",
+            "S"
+          ],
+          "correcte": false,
+          "temps_ms": 232
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 1,
+      "resultat_final": "echec",
+      "statut": "echec",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "I",
+        "S"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 232,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-d1129b96-d1dc-47be-9808-09f36e21b507",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:01.401Z",
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D06",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "oral_reading",
+      "item_id": "R17-LIRE-SA",
+      "version_contenu": null,
+      "notion_principale": "SYL_READ.CV",
+      "notions_secondaires": [
+        "syl.sa.read"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Lis ce code.",
+        "adulte": "Demandez « Lis ce code » sans prononcer la réponse, puis validez la lecture orale."
+      },
+      "cible": "SA",
+      "propositions": null,
+      "reponse_attendue": "SA",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": null,
+          "correcte": true,
+          "temps_ms": 150
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "parentale",
+      "note_reponse": "Réponse orale non enregistrée : seul le jugement du parent est connu.",
+      "temps_reponse_ms": 150,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-798430ab-d7e5-493a-9d7c-4def69811a22",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:01.536Z",
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D07",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "oral_reading",
+      "item_id": "R17-LIRE-SU",
+      "version_contenu": null,
+      "notion_principale": "SYL_READ.CV",
+      "notions_secondaires": [
+        "syl.su.read"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Lis ce code.",
+        "adulte": "Demandez « Lis ce code » sans prononcer la réponse, puis validez la lecture orale."
+      },
+      "cible": "SU",
+      "propositions": null,
+      "reponse_attendue": "SU",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": null,
+          "correcte": true,
+          "temps_ms": 96
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "parentale",
+      "note_reponse": "Réponse orale non enregistrée : seul le jugement du parent est connu.",
+      "temps_reponse_ms": 96,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-eacdb6e8-34ef-4580-93b6-35a66b4561a5",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:01.867Z",
+      "session_id": "f77f2e0b-e733-4064-a5f1-e3c689eb3dbe",
+      "mission_id": "mission.02.robots",
+      "defi_id": "M02.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-LU",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.lu.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe lu. » Ne montrez pas la réponse."
+      },
+      "cible": "LU",
+      "propositions": [
+        "PU",
+        "LO",
+        "LA",
+        "MU",
+        "LI",
+        "LU"
+      ],
+      "reponse_attendue": "LU",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "LU",
+          "correcte": true,
+          "temps_ms": 158
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 158,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-44264735-5c6d-4b9b-b318-caa613c4f8db",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:02.017Z",
+      "session_id": "f77f2e0b-e733-4064-a5f1-e3c689eb3dbe",
+      "mission_id": "mission.02.robots",
+      "defi_id": "M02.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-MI",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.mi.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe mi. » Ne montrez pas la réponse."
+      },
+      "cible": "MI",
+      "propositions": [
+        "LI",
+        "MO",
+        "MI",
+        "MA",
+        "MU",
+        "PI"
+      ],
+      "reponse_attendue": "MI",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "MI",
+          "correcte": true,
+          "temps_ms": 111
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 111,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-92f96264-dccb-4ab4-ad4e-54b9604f3f86",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:02.154Z",
+      "session_id": "f77f2e0b-e733-4064-a5f1-e3c689eb3dbe",
+      "mission_id": "mission.02.robots",
+      "defi_id": "M02.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-MU",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.mu.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe mu. » Ne montrez pas la réponse."
+      },
+      "cible": "MU",
+      "propositions": [
+        "MI",
+        "MU",
+        "PU",
+        "MA",
+        "MO",
+        "LU"
+      ],
+      "reponse_attendue": "MU",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "MU",
+          "correcte": true,
+          "temps_ms": 100
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 100,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-f162fce0-3011-4961-954f-314e11805aaa",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:02.393Z",
+      "session_id": "f77f2e0b-e733-4064-a5f1-e3c689eb3dbe",
+      "mission_id": "mission.02.robots",
+      "defi_id": "M02.D02",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "card_multiselect",
+      "item_id": "M03-CHA3",
+      "version_contenu": null,
+      "notion_principale": "READ_INIT.image.phoneme",
+      "notions_secondaires": [],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Lis la lettre, puis trouve les images qui commencent pareil.",
+        "adulte": "Invitez l’enfant à lire la lettre affichée. Ne prononcez pas le son recherché. Si nécessaire, nommez les images : lama, micro, iguane, arbre, lit, pirate."
+      },
+      "cible": "i",
+      "propositions": [
+        {
+          "mot": "lama",
+          "presentation": "image"
+        },
+        {
+          "mot": "micro",
+          "presentation": "image"
+        },
+        {
+          "mot": "iguane",
+          "presentation": "image"
+        },
+        {
+          "mot": "arbre",
+          "presentation": "image"
+        },
+        {
+          "mot": "lit",
+          "presentation": "image"
+        },
+        {
+          "mot": "pirate",
+          "presentation": "image"
+        }
+      ],
+      "reponse_attendue": [
+        "iguane"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "lama"
+          ],
+          "correcte": false,
+          "temps_ms": 187
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 1,
+      "resultat_final": "echec",
+      "statut": "echec",
+      "details_selection": {
+        "choisies": [
+          "lama"
+        ],
+        "oubliees": [
+          "iguane"
+        ],
+        "en_trop": [
+          "lama"
+        ]
+      },
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 187,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-17f9bcff-7afb-4d63-8000-b0819a57c0d9",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:02.882Z",
+      "session_id": "f77f2e0b-e733-4064-a5f1-e3c689eb3dbe",
+      "mission_id": "mission.02.robots",
+      "defi_id": "M02.D03",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_transform",
+      "item_id": "R17-TRF-LA-PA",
+      "version_contenu": null,
+      "notion_principale": "SYL_MAN.replace_consonant",
+      "notions_secondaires": [
+        "syl.pa.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Change une carte pour transformer le code.",
+        "adulte": "Dites : « Transforme ce code en pa. »"
+      },
+      "cible": "PA",
+      "point_de_depart": "LA",
+      "propositions": [
+        "L",
+        "O",
+        "P",
+        "A",
+        "I",
+        "U",
+        "M"
+      ],
+      "reponse_attendue": [
+        "P",
+        "A"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "P",
+            "A"
+          ],
+          "correcte": true,
+          "temps_ms": 230
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "P",
+        "A"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 230,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-13e5a48e-e72f-4516-bb81-95a9f4cb7bc5",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:03.143Z",
+      "session_id": "f77f2e0b-e733-4064-a5f1-e3c689eb3dbe",
+      "mission_id": "mission.02.robots",
+      "defi_id": "M02.D03",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_transform",
+      "item_id": "R17-TRF-LO-PO",
+      "version_contenu": null,
+      "notion_principale": "SYL_MAN.replace_consonant",
+      "notions_secondaires": [
+        "syl.po.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Change une carte pour transformer le code.",
+        "adulte": "Dites : « Transforme ce code en po. »"
+      },
+      "cible": "PO",
+      "point_de_depart": "LO",
+      "propositions": [
+        "M",
+        "A",
+        "L",
+        "P",
+        "O",
+        "U",
+        "I"
+      ],
+      "reponse_attendue": [
+        "P",
+        "O"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "P",
+            "O"
+          ],
+          "correcte": true,
+          "temps_ms": 226
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "P",
+        "O"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 226,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-5c892898-5dd0-4627-aff9-5233f2726edf",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:03.385Z",
+      "session_id": "f77f2e0b-e733-4064-a5f1-e3c689eb3dbe",
+      "mission_id": "mission.02.robots",
+      "defi_id": "M02.D03",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_transform",
+      "item_id": "R17-TRF-LA-TA",
+      "version_contenu": null,
+      "notion_principale": "SYL_MAN.replace_consonant",
+      "notions_secondaires": [
+        "syl.ta.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Change une carte pour transformer le code.",
+        "adulte": "Dites : « Transforme ce code en ta. »"
+      },
+      "cible": "TA",
+      "point_de_depart": "LA",
+      "propositions": [
+        "A",
+        "P",
+        "O",
+        "M",
+        "T",
+        "I",
+        "L"
+      ],
+      "reponse_attendue": [
+        "T",
+        "A"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "T",
+            "A"
+          ],
+          "correcte": true,
+          "temps_ms": 198
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "T",
+        "A"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 198,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-334e7854-a5cc-4fee-af62-a5c9b615e381",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:03.532Z",
+      "session_id": "f77f2e0b-e733-4064-a5f1-e3c689eb3dbe",
+      "mission_id": "mission.02.robots",
+      "defi_id": "M02.D04",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-PU",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.pu.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe pu. » Ne montrez pas la réponse."
+      },
+      "cible": "PU",
+      "propositions": [
+        "LU",
+        "PO",
+        "PA",
+        "PI",
+        "PU",
+        "MU"
+      ],
+      "reponse_attendue": "PU",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "PU",
+          "correcte": true,
+          "temps_ms": 104
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 104,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-9a008a34-c90e-40a3-b2a4-ee043b2dc656",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:03.687Z",
+      "session_id": "f77f2e0b-e733-4064-a5f1-e3c689eb3dbe",
+      "mission_id": "mission.02.robots",
+      "defi_id": "M02.D04",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-TO",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.to.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe to. » Ne montrez pas la réponse."
+      },
+      "cible": "TO",
+      "propositions": [
+        "TO",
+        "LO",
+        "PO",
+        "TI",
+        "MO",
+        "TA"
+      ],
+      "reponse_attendue": "TO",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "TO",
+          "correcte": true,
+          "temps_ms": 117
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 117,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-3e57bc6f-e136-44dd-8bdd-f8fa94660a25",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:03.850Z",
+      "session_id": "f77f2e0b-e733-4064-a5f1-e3c689eb3dbe",
+      "mission_id": "mission.02.robots",
+      "defi_id": "M02.D04",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-SA",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.sa.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe sa. » Ne montrez pas la réponse."
+      },
+      "cible": "SA",
+      "propositions": [
+        "MA",
+        "LA",
+        "TA",
+        "PA",
+        "SA",
+        "SI"
+      ],
+      "reponse_attendue": "SA",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "MA",
+          "correcte": false,
+          "temps_ms": 98
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 1,
+      "resultat_final": "echec",
+      "statut": "echec",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 98,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-7965e78e-fe97-441f-b72a-dbe3b70eccc9",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:04.183Z",
+      "session_id": "f77f2e0b-e733-4064-a5f1-e3c689eb3dbe",
+      "mission_id": "mission.02.robots",
+      "defi_id": "M02.D05",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_builder",
+      "item_id": "R17-CON-TU",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.tu.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Glisse les cartes dans les cases, dans l’ordre.",
+        "adulte": "Dites : « Fabrique tu. »"
+      },
+      "cible": "TU",
+      "propositions": [
+        "A",
+        "T",
+        "L",
+        "I",
+        "M",
+        "P",
+        "U"
+      ],
+      "reponse_attendue": [
+        "T",
+        "U"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "T",
+            "U"
+          ],
+          "correcte": true,
+          "temps_ms": 287
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "T",
+        "U"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 287,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-272c4e17-a1d8-42a2-a55f-8369bea6afcd",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:04.468Z",
+      "session_id": "f77f2e0b-e733-4064-a5f1-e3c689eb3dbe",
+      "mission_id": "mission.02.robots",
+      "defi_id": "M02.D05",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_builder",
+      "item_id": "R17-CON-SO",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.so.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Glisse les cartes dans les cases, dans l’ordre.",
+        "adulte": "Dites : « Fabrique so. »"
+      },
+      "cible": "SO",
+      "propositions": [
+        "S",
+        "M",
+        "P",
+        "O",
+        "L",
+        "T",
+        "A"
+      ],
+      "reponse_attendue": [
+        "S",
+        "O"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "S",
+            "O"
+          ],
+          "correcte": true,
+          "temps_ms": 246
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "S",
+        "O"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 246,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-f4935557-eafe-4c6e-a4ae-62f7ca944737",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:04.749Z",
+      "session_id": "f77f2e0b-e733-4064-a5f1-e3c689eb3dbe",
+      "mission_id": "mission.02.robots",
+      "defi_id": "M02.D05",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_builder",
+      "item_id": "R17-CON-ZA",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.za.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Glisse les cartes dans les cases, dans l’ordre.",
+        "adulte": "Dites : « Fabrique za. »"
+      },
+      "cible": "ZA",
+      "propositions": [
+        "S",
+        "M",
+        "Z",
+        "A",
+        "T",
+        "L",
+        "P"
+      ],
+      "reponse_attendue": [
+        "Z",
+        "A"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "Z",
+            "A"
+          ],
+          "correcte": true,
+          "temps_ms": 238
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "Z",
+        "A"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 238,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-1df97c9c-ce11-4289-a842-80fe93ec4480",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:04.951Z",
+      "session_id": "f77f2e0b-e733-4064-a5f1-e3c689eb3dbe",
+      "mission_id": "mission.02.robots",
+      "defi_id": "M02.D06",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "oral_reading",
+      "item_id": "R17-LIRE-SU",
+      "version_contenu": null,
+      "notion_principale": "SYL_READ.CV",
+      "notions_secondaires": [
+        "syl.su.read"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Lis ce code.",
+        "adulte": "Demandez « Lis ce code » sans prononcer la réponse, puis validez la lecture orale."
+      },
+      "cible": "SU",
+      "propositions": null,
+      "reponse_attendue": "SU",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": null,
+          "correcte": true,
+          "temps_ms": 146
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "parentale",
+      "note_reponse": "Réponse orale non enregistrée : seul le jugement du parent est connu.",
+      "temps_reponse_ms": 146,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-24588a8e-cfb2-4998-83fd-62ce526b4f3f",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:05.116Z",
+      "session_id": "f77f2e0b-e733-4064-a5f1-e3c689eb3dbe",
+      "mission_id": "mission.02.robots",
+      "defi_id": "M02.D07",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "oral_reading",
+      "item_id": "R17-LIRE-ZO",
+      "version_contenu": null,
+      "notion_principale": "SYL_READ.CV",
+      "notions_secondaires": [
+        "syl.zo.read"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Lis ce code.",
+        "adulte": "Demandez « Lis ce code » sans prononcer la réponse, puis validez la lecture orale."
+      },
+      "cible": "ZO",
+      "propositions": null,
+      "reponse_attendue": "ZO",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": null,
+          "correcte": true,
+          "temps_ms": 112
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "parentale",
+      "note_reponse": "Réponse orale non enregistrée : seul le jugement du parent est connu.",
+      "temps_reponse_ms": 112,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-b51b7ec7-7427-45e6-b1a5-337574327a75",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:05.485Z",
+      "session_id": "222e0ea7-99e2-49fe-bb7d-ab98f6770991",
+      "mission_id": "mission.03.zoo",
+      "defi_id": "M03.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-MU",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.mu.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe mu. » Ne montrez pas la réponse."
+      },
+      "cible": "MU",
+      "propositions": [
+        "MI",
+        "LU",
+        "PU",
+        "MU",
+        "MA",
+        "MO"
+      ],
+      "reponse_attendue": "MU",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "MI",
+          "correcte": false,
+          "temps_ms": 213
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 1,
+      "resultat_final": "echec",
+      "statut": "echec",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 213,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-0a0b4201-6237-4a49-beb4-ba4c3bf63208",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:05.650Z",
+      "session_id": "222e0ea7-99e2-49fe-bb7d-ab98f6770991",
+      "mission_id": "mission.03.zoo",
+      "defi_id": "M03.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-PI",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.pi.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe pi. » Ne montrez pas la réponse."
+      },
+      "cible": "PI",
+      "propositions": [
+        "PA",
+        "PI",
+        "PU",
+        "PO",
+        "MI",
+        "LI"
+      ],
+      "reponse_attendue": "PI",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "PI",
+          "correcte": true,
+          "temps_ms": 114
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 114,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-f9eb3ffe-d45e-44e4-b0e0-b0e055365c9c",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:05.821Z",
+      "session_id": "222e0ea7-99e2-49fe-bb7d-ab98f6770991",
+      "mission_id": "mission.03.zoo",
+      "defi_id": "M03.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-PU",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.pu.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe pu. » Ne montrez pas la réponse."
+      },
+      "cible": "PU",
+      "propositions": [
+        "LU",
+        "PU",
+        "MU",
+        "PO",
+        "PI",
+        "PA"
+      ],
+      "reponse_attendue": "PU",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "PU",
+          "correcte": true,
+          "temps_ms": 118
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 118,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-ebd51c75-b338-4a5c-8618-2f8ef52549af",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:06.068Z",
+      "session_id": "222e0ea7-99e2-49fe-bb7d-ab98f6770991",
+      "mission_id": "mission.03.zoo",
+      "defi_id": "M03.D02",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "card_multiselect",
+      "item_id": "M03-CHA7",
+      "version_contenu": null,
+      "notion_principale": "READ_INIT.image.phoneme",
+      "notions_secondaires": [],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 5,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Lis la lettre, puis trouve les images qui commencent pareil.",
+        "adulte": "Invitez l’enfant à lire la lettre affichée. Ne prononcez pas le son recherché. Si nécessaire, nommez les images : pirate, micro, igloo, avion, moto."
+      },
+      "cible": "i",
+      "propositions": [
+        {
+          "mot": "pirate",
+          "presentation": "image"
+        },
+        {
+          "mot": "micro",
+          "presentation": "image"
+        },
+        {
+          "mot": "igloo",
+          "presentation": "image"
+        },
+        {
+          "mot": "avion",
+          "presentation": "image"
+        },
+        {
+          "mot": "moto",
+          "presentation": "image"
+        }
+      ],
+      "reponse_attendue": [
+        "igloo"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "igloo"
+          ],
+          "correcte": true,
+          "temps_ms": 201
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": {
+        "choisies": [
+          "igloo"
+        ],
+        "oubliees": [],
+        "en_trop": []
+      },
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 201,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-a10120f9-3e6d-45f4-8411-c31f28d62796",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:06.600Z",
+      "session_id": "222e0ea7-99e2-49fe-bb7d-ab98f6770991",
+      "mission_id": "mission.03.zoo",
+      "defi_id": "M03.D03",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_transform",
+      "item_id": "R17-TRF-LA-TA",
+      "version_contenu": null,
+      "notion_principale": "SYL_MAN.replace_consonant",
+      "notions_secondaires": [
+        "syl.ta.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Change une carte pour transformer le code.",
+        "adulte": "Dites : « Transforme ce code en ta. »"
+      },
+      "cible": "TA",
+      "point_de_depart": "LA",
+      "propositions": [
+        "P",
+        "O",
+        "T",
+        "I",
+        "M",
+        "A",
+        "L"
+      ],
+      "reponse_attendue": [
+        "T",
+        "A"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "T",
+            "A"
+          ],
+          "correcte": true,
+          "temps_ms": 275
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "T",
+        "A"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 275,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-d175d501-00e3-466f-9d36-b0f8a6ff0f5e",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:06.846Z",
+      "session_id": "222e0ea7-99e2-49fe-bb7d-ab98f6770991",
+      "mission_id": "mission.03.zoo",
+      "defi_id": "M03.D03",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_transform",
+      "item_id": "R17-TRF-LO-TO",
+      "version_contenu": null,
+      "notion_principale": "SYL_MAN.replace_consonant",
+      "notions_secondaires": [
+        "syl.to.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Change une carte pour transformer le code.",
+        "adulte": "Dites : « Transforme ce code en to. »"
+      },
+      "cible": "TO",
+      "point_de_depart": "LO",
+      "propositions": [
+        "I",
+        "O",
+        "T",
+        "P",
+        "M",
+        "L",
+        "A"
+      ],
+      "reponse_attendue": [
+        "T",
+        "O"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "I",
+            "O"
+          ],
+          "correcte": false,
+          "temps_ms": 212
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 1,
+      "resultat_final": "echec",
+      "statut": "echec",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "I",
+        "O"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 212,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-5e122d8f-80ad-4abc-b4b7-91dba5d5319d",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:07.101Z",
+      "session_id": "222e0ea7-99e2-49fe-bb7d-ab98f6770991",
+      "mission_id": "mission.03.zoo",
+      "defi_id": "M03.D03",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_transform",
+      "item_id": "R17-TRF-LA-SA",
+      "version_contenu": null,
+      "notion_principale": "SYL_MAN.replace_consonant",
+      "notions_secondaires": [
+        "syl.sa.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Change une carte pour transformer le code.",
+        "adulte": "Dites : « Transforme ce code en sa. »"
+      },
+      "cible": "SA",
+      "point_de_depart": "LA",
+      "propositions": [
+        "S",
+        "A",
+        "I",
+        "M",
+        "T",
+        "P",
+        "L"
+      ],
+      "reponse_attendue": [
+        "S",
+        "A"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "S",
+            "A"
+          ],
+          "correcte": true,
+          "temps_ms": 201
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "S",
+        "A"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 201,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-ac514f01-b35f-4eba-b039-c656b8dd867a",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:07.249Z",
+      "session_id": "222e0ea7-99e2-49fe-bb7d-ab98f6770991",
+      "mission_id": "mission.03.zoo",
+      "defi_id": "M03.D04",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-TU",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.tu.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe tu. » Ne montrez pas la réponse."
+      },
+      "cible": "TU",
+      "propositions": [
+        "TU",
+        "PU",
+        "TA",
+        "LU",
+        "TI",
+        "MU"
+      ],
+      "reponse_attendue": "TU",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "TU",
+          "correcte": true,
+          "temps_ms": 97
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 97,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-72b42a9b-7a51-46f1-ae77-4c76908d7f6a",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:07.416Z",
+      "session_id": "222e0ea7-99e2-49fe-bb7d-ab98f6770991",
+      "mission_id": "mission.03.zoo",
+      "defi_id": "M03.D04",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-SO",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.so.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe so. » Ne montrez pas la réponse."
+      },
+      "cible": "SO",
+      "propositions": [
+        "TO",
+        "SA",
+        "SO",
+        "MO",
+        "LO",
+        "PO"
+      ],
+      "reponse_attendue": "SO",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "SO",
+          "correcte": true,
+          "temps_ms": 115
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 115,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-48cd8fe1-e359-47ce-a1d7-2a3f593e0ff3",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:07.559Z",
+      "session_id": "222e0ea7-99e2-49fe-bb7d-ab98f6770991",
+      "mission_id": "mission.03.zoo",
+      "defi_id": "M03.D04",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-ZA",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.za.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe za. » Ne montrez pas la réponse."
+      },
+      "cible": "ZA",
+      "propositions": [
+        "ZA",
+        "MA",
+        "TA",
+        "LA",
+        "PA",
+        "SA"
+      ],
+      "reponse_attendue": "ZA",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "ZA",
+          "correcte": true,
+          "temps_ms": 109
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 109,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-188bb69d-741f-4784-8ff3-0baa79c48dfb",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:07.886Z",
+      "session_id": "222e0ea7-99e2-49fe-bb7d-ab98f6770991",
+      "mission_id": "mission.03.zoo",
+      "defi_id": "M03.D05",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_builder",
+      "item_id": "R17-CON-SU",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.su.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Glisse les cartes dans les cases, dans l’ordre.",
+        "adulte": "Dites : « Fabrique su. »"
+      },
+      "cible": "SU",
+      "propositions": [
+        "U",
+        "L",
+        "S",
+        "A",
+        "T",
+        "M",
+        "P"
+      ],
+      "reponse_attendue": [
+        "S",
+        "U"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "U",
+            "S"
+          ],
+          "correcte": false,
+          "temps_ms": 279
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 1,
+      "resultat_final": "echec",
+      "statut": "echec",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "U",
+        "S"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 279,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-555ccf22-1ec3-4b5b-866a-f9d0049b7a5f",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:08.187Z",
+      "session_id": "222e0ea7-99e2-49fe-bb7d-ab98f6770991",
+      "mission_id": "mission.03.zoo",
+      "defi_id": "M03.D05",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_builder",
+      "item_id": "R17-CON-ZO",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.zo.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Glisse les cartes dans les cases, dans l’ordre.",
+        "adulte": "Dites : « Fabrique zo. »"
+      },
+      "cible": "ZO",
+      "propositions": [
+        "Z",
+        "S",
+        "O",
+        "M",
+        "L",
+        "P",
+        "T"
+      ],
+      "reponse_attendue": [
+        "Z",
+        "O"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "Z",
+            "O"
+          ],
+          "correcte": true,
+          "temps_ms": 251
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "Z",
+        "O"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 251,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-d159f8de-1b87-4232-b26e-81166a9e5f4e",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:08.540Z",
+      "session_id": "222e0ea7-99e2-49fe-bb7d-ab98f6770991",
+      "mission_id": "mission.03.zoo",
+      "defi_id": "M03.D05",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_builder",
+      "item_id": "R17-CON-RA",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.ra.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Glisse les cartes dans les cases, dans l’ordre.",
+        "adulte": "Dites : « Fabrique ra. »"
+      },
+      "cible": "RA",
+      "propositions": [
+        "R",
+        "A",
+        "T",
+        "L",
+        "M",
+        "P",
+        "S"
+      ],
+      "reponse_attendue": [
+        "R",
+        "A"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "R",
+            "A"
+          ],
+          "correcte": true,
+          "temps_ms": 293
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "R",
+        "A"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 293,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-996bfc7d-5b18-4665-b31c-b273719ad26a",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:08.770Z",
+      "session_id": "222e0ea7-99e2-49fe-bb7d-ab98f6770991",
+      "mission_id": "mission.03.zoo",
+      "defi_id": "M03.D06",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "oral_reading",
+      "item_id": "R17-LIRE-ZU",
+      "version_contenu": null,
+      "notion_principale": "SYL_READ.CV",
+      "notions_secondaires": [
+        "syl.zu.read"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Lis ce code.",
+        "adulte": "Demandez « Lis ce code » sans prononcer la réponse, puis validez la lecture orale."
+      },
+      "cible": "ZU",
+      "propositions": null,
+      "reponse_attendue": "ZU",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": null,
+          "correcte": true,
+          "temps_ms": 185
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "parentale",
+      "note_reponse": "Réponse orale non enregistrée : seul le jugement du parent est connu.",
+      "temps_reponse_ms": 185,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-37b8af6b-2309-4d7d-bb7a-9c6a81ba6979",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:08.965Z",
+      "session_id": "222e0ea7-99e2-49fe-bb7d-ab98f6770991",
+      "mission_id": "mission.03.zoo",
+      "defi_id": "M03.D07",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "oral_reading",
+      "item_id": "R17-LIRE-RO",
+      "version_contenu": null,
+      "notion_principale": "SYL_READ.CV",
+      "notions_secondaires": [
+        "syl.ro.read"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Lis ce code.",
+        "adulte": "Demandez « Lis ce code » sans prononcer la réponse, puis validez la lecture orale."
+      },
+      "cible": "RO",
+      "propositions": null,
+      "reponse_attendue": "RO",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": null,
+          "correcte": true,
+          "temps_ms": 127
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "parentale",
+      "note_reponse": "Réponse orale non enregistrée : seul le jugement du parent est connu.",
+      "temps_reponse_ms": 127,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-91e3a436-c7c8-4aed-b06d-d869753a976f",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:09.482Z",
+      "session_id": "56605d15-bee9-4d60-9468-5314bf82854e",
+      "mission_id": "mission.04.treasure_island",
+      "defi_id": "M04.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-PI",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.pi.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe pi. » Ne montrez pas la réponse."
+      },
+      "cible": "PI",
+      "propositions": [
+        "LI",
+        "PI",
+        "PU",
+        "PA",
+        "MI",
+        "PO"
+      ],
+      "reponse_attendue": "PI",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "PI",
+          "correcte": true,
+          "temps_ms": 176
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 176,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-2efffef2-5c4f-497a-a819-32b7c4744653",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:09.683Z",
+      "session_id": "56605d15-bee9-4d60-9468-5314bf82854e",
+      "mission_id": "mission.04.treasure_island",
+      "defi_id": "M04.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-PU",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.pu.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe pu. » Ne montrez pas la réponse."
+      },
+      "cible": "PU",
+      "propositions": [
+        "MU",
+        "PO",
+        "PA",
+        "LU",
+        "PU",
+        "PI"
+      ],
+      "reponse_attendue": "PU",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "PU",
+          "correcte": true,
+          "temps_ms": 145
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 145,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-af1fd90f-d606-4e9e-b7ab-b21a919e80af",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:09.849Z",
+      "session_id": "56605d15-bee9-4d60-9468-5314bf82854e",
+      "mission_id": "mission.04.treasure_island",
+      "defi_id": "M04.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-TI",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.ti.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe ti. » Ne montrez pas la réponse."
+      },
+      "cible": "TI",
+      "propositions": [
+        "TO",
+        "LI",
+        "PI",
+        "TA",
+        "TI",
+        "MI"
+      ],
+      "reponse_attendue": "TI",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "TI",
+          "correcte": true,
+          "temps_ms": 115
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 115,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-60fa2db0-97d6-40c8-942c-126d3dbcfb3a",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:10.082Z",
+      "session_id": "56605d15-bee9-4d60-9468-5314bf82854e",
+      "mission_id": "mission.04.treasure_island",
+      "defi_id": "M04.D02",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "card_multiselect",
+      "item_id": "M03-CHA2",
+      "version_contenu": null,
+      "notion_principale": "READ_INIT.image.phoneme",
+      "notions_secondaires": [],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 5,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Lis la lettre, puis trouve les images qui commencent pareil.",
+        "adulte": "Invitez l’enfant à lire la lettre affichée. Ne prononcez pas le son recherché. Si nécessaire, nommez les images : lune, micro, image, iguane, lion."
+      },
+      "cible": "m",
+      "propositions": [
+        {
+          "mot": "lune",
+          "presentation": "image"
+        },
+        {
+          "mot": "micro",
+          "presentation": "image"
+        },
+        {
+          "mot": "image",
+          "presentation": "image"
+        },
+        {
+          "mot": "iguane",
+          "presentation": "image"
+        },
+        {
+          "mot": "lion",
+          "presentation": "image"
+        }
+      ],
+      "reponse_attendue": [
+        "micro"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "lune"
+          ],
+          "correcte": false,
+          "temps_ms": 180
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 1,
+      "resultat_final": "echec",
+      "statut": "echec",
+      "details_selection": {
+        "choisies": [
+          "lune"
+        ],
+        "oubliees": [
+          "micro"
+        ],
+        "en_trop": [
+          "lune"
+        ]
+      },
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 180,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-dc4bc61f-8163-439f-8c1c-31e759540728",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:10.599Z",
+      "session_id": "56605d15-bee9-4d60-9468-5314bf82854e",
+      "mission_id": "mission.04.treasure_island",
+      "defi_id": "M04.D03",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_transform",
+      "item_id": "R17-TRF-LO-TO",
+      "version_contenu": null,
+      "notion_principale": "SYL_MAN.replace_consonant",
+      "notions_secondaires": [
+        "syl.to.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Change une carte pour transformer le code.",
+        "adulte": "Dites : « Transforme ce code en to. »"
+      },
+      "cible": "TO",
+      "point_de_depart": "LO",
+      "propositions": [
+        "T",
+        "M",
+        "L",
+        "P",
+        "O",
+        "A",
+        "I"
+      ],
+      "reponse_attendue": [
+        "T",
+        "O"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "T",
+            "O"
+          ],
+          "correcte": true,
+          "temps_ms": 247
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "T",
+        "O"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 247,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-d277954f-8e12-4bb0-9703-a4a2a43dea70",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:10.849Z",
+      "session_id": "56605d15-bee9-4d60-9468-5314bf82854e",
+      "mission_id": "mission.04.treasure_island",
+      "defi_id": "M04.D03",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_transform",
+      "item_id": "R17-TRF-LA-SA",
+      "version_contenu": null,
+      "notion_principale": "SYL_MAN.replace_consonant",
+      "notions_secondaires": [
+        "syl.sa.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Change une carte pour transformer le code.",
+        "adulte": "Dites : « Transforme ce code en sa. »"
+      },
+      "cible": "SA",
+      "point_de_depart": "LA",
+      "propositions": [
+        "M",
+        "I",
+        "S",
+        "A",
+        "P",
+        "L",
+        "T"
+      ],
+      "reponse_attendue": [
+        "S",
+        "A"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "S",
+            "A"
+          ],
+          "correcte": true,
+          "temps_ms": 215
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "S",
+        "A"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 215,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-67422fe7-ab7d-4556-a521-04ebc94c7395",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:11.132Z",
+      "session_id": "56605d15-bee9-4d60-9468-5314bf82854e",
+      "mission_id": "mission.04.treasure_island",
+      "defi_id": "M04.D03",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_transform",
+      "item_id": "R17-TRF-LO-SO",
+      "version_contenu": null,
+      "notion_principale": "SYL_MAN.replace_consonant",
+      "notions_secondaires": [
+        "syl.so.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Change une carte pour transformer le code.",
+        "adulte": "Dites : « Transforme ce code en so. »"
+      },
+      "cible": "SO",
+      "point_de_depart": "LO",
+      "propositions": [
+        "L",
+        "S",
+        "O",
+        "M",
+        "T",
+        "A",
+        "P"
+      ],
+      "reponse_attendue": [
+        "S",
+        "O"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "S",
+            "O"
+          ],
+          "correcte": true,
+          "temps_ms": 246
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "S",
+        "O"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 246,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-6bc09c3b-cabd-4dec-b279-a8a639048266",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:11.282Z",
+      "session_id": "56605d15-bee9-4d60-9468-5314bf82854e",
+      "mission_id": "mission.04.treasure_island",
+      "defi_id": "M04.D04",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-SI",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.si.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe si. » Ne montrez pas la réponse."
+      },
+      "cible": "SI",
+      "propositions": [
+        "PI",
+        "MI",
+        "LI",
+        "SI",
+        "SA",
+        "TI"
+      ],
+      "reponse_attendue": "SI",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "PI",
+          "correcte": false,
+          "temps_ms": 112
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 1,
+      "resultat_final": "echec",
+      "statut": "echec",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 112,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-a869b2a5-3023-41e2-b250-081b3a267b3d",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:11.449Z",
+      "session_id": "56605d15-bee9-4d60-9468-5314bf82854e",
+      "mission_id": "mission.04.treasure_island",
+      "defi_id": "M04.D04",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-ZA",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.za.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe za. » Ne montrez pas la réponse."
+      },
+      "cible": "ZA",
+      "propositions": [
+        "LA",
+        "ZA",
+        "SA",
+        "PA",
+        "MA",
+        "TA"
+      ],
+      "reponse_attendue": "ZA",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "ZA",
+          "correcte": true,
+          "temps_ms": 113
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 113,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-ae4be086-d4c3-402d-ab62-a3f07e2c0e31",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:11.615Z",
+      "session_id": "56605d15-bee9-4d60-9468-5314bf82854e",
+      "mission_id": "mission.04.treasure_island",
+      "defi_id": "M04.D04",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-ZO",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.zo.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe zo. » Ne montrez pas la réponse."
+      },
+      "cible": "ZO",
+      "propositions": [
+        "LO",
+        "ZO",
+        "PO",
+        "MO",
+        "SO",
+        "TO"
+      ],
+      "reponse_attendue": "ZO",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "ZO",
+          "correcte": true,
+          "temps_ms": 113
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 113,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-f8557074-cf18-4699-8bba-f9a846f2927d",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:11.950Z",
+      "session_id": "56605d15-bee9-4d60-9468-5314bf82854e",
+      "mission_id": "mission.04.treasure_island",
+      "defi_id": "M04.D05",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_builder",
+      "item_id": "R17-CON-ZI",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.zi.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Glisse les cartes dans les cases, dans l’ordre.",
+        "adulte": "Dites : « Fabrique zi. »"
+      },
+      "cible": "ZI",
+      "propositions": [
+        "P",
+        "T",
+        "M",
+        "I",
+        "Z",
+        "L",
+        "S"
+      ],
+      "reponse_attendue": [
+        "Z",
+        "I"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "Z",
+            "I"
+          ],
+          "correcte": true,
+          "temps_ms": 299
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "Z",
+        "I"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 299,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-b0d39c21-5608-4f2c-80a1-d678aa41f930",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:12.234Z",
+      "session_id": "56605d15-bee9-4d60-9468-5314bf82854e",
+      "mission_id": "mission.04.treasure_island",
+      "defi_id": "M04.D05",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_builder",
+      "item_id": "R17-CON-RA",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.ra.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Glisse les cartes dans les cases, dans l’ordre.",
+        "adulte": "Dites : « Fabrique ra. »"
+      },
+      "cible": "RA",
+      "propositions": [
+        "P",
+        "T",
+        "M",
+        "R",
+        "A",
+        "L",
+        "S"
+      ],
+      "reponse_attendue": [
+        "R",
+        "A"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "A",
+            "R"
+          ],
+          "correcte": false,
+          "temps_ms": 250
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 1,
+      "resultat_final": "echec",
+      "statut": "echec",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "A",
+        "R"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 250,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-2e733ac1-a43f-448a-ae2f-87fffc24535d",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:12.515Z",
+      "session_id": "56605d15-bee9-4d60-9468-5314bf82854e",
+      "mission_id": "mission.04.treasure_island",
+      "defi_id": "M04.D05",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_builder",
+      "item_id": "R17-CON-RO",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.ro.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 7,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Glisse les cartes dans les cases, dans l’ordre.",
+        "adulte": "Dites : « Fabrique ro. »"
+      },
+      "cible": "RO",
+      "propositions": [
+        "R",
+        "L",
+        "P",
+        "M",
+        "S",
+        "T",
+        "O"
+      ],
+      "reponse_attendue": [
+        "R",
+        "O"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "R",
+            "O"
+          ],
+          "correcte": true,
+          "temps_ms": 247
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "R",
+        "O"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 247,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-3bcaf1c9-a0e0-40fa-b1fb-f0b37591d4f4",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:12.715Z",
+      "session_id": "56605d15-bee9-4d60-9468-5314bf82854e",
+      "mission_id": "mission.04.treasure_island",
+      "defi_id": "M04.D06",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "oral_reading",
+      "item_id": "R17-LIRE-RI",
+      "version_contenu": null,
+      "notion_principale": "SYL_READ.CV",
+      "notions_secondaires": [
+        "syl.ri.read"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Lis ce code.",
+        "adulte": "Demandez « Lis ce code » sans prononcer la réponse, puis validez la lecture orale."
+      },
+      "cible": "RI",
+      "propositions": null,
+      "reponse_attendue": "RI",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": null,
+          "correcte": true,
+          "temps_ms": 164
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "parentale",
+      "note_reponse": "Réponse orale non enregistrée : seul le jugement du parent est connu.",
+      "temps_reponse_ms": 164,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-abe161ba-ab14-4f70-b6a2-3403b0f4dd3e",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:12.865Z",
+      "session_id": "56605d15-bee9-4d60-9468-5314bf82854e",
+      "mission_id": "mission.04.treasure_island",
+      "defi_id": "M04.D07",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "oral_reading",
+      "item_id": "R17-LIRE-DA",
+      "version_contenu": null,
+      "notion_principale": "SYL_READ.CV",
+      "notions_secondaires": [
+        "syl.da.read"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "revision"
+      },
+      "consigne": {
+        "enfant": "Lis ce code.",
+        "adulte": "Demandez « Lis ce code » sans prononcer la réponse, puis validez la lecture orale."
+      },
+      "cible": "DA",
+      "propositions": null,
+      "reponse_attendue": "DA",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": null,
+          "correcte": true,
+          "temps_ms": 114
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "parentale",
+      "note_reponse": "Réponse orale non enregistrée : seul le jugement du parent est connu.",
+      "temps_reponse_ms": 114,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-8aed87f3-c0a5-4718-9cca-1885a7cfd723",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:13.284Z",
+      "session_id": "cbccc9e9-ba90-4900-acc4-d0f4c5813936",
+      "mission_id": "mission.05.stadium",
+      "defi_id": "M05.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_choice",
+      "item_id": "M05.D01.SI.choose",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.si.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 3,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": "Choisis le ballon qui porte la syllabe entendue.",
+        "adulte": "Dites : « Trouve si. » Ne montrez pas la réponse."
+      },
+      "cible": "SI",
+      "propositions": [
+        "SA",
+        "LI",
+        "SI"
+      ],
+      "reponse_attendue": "SI",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "SA",
+          "correcte": false,
+          "temps_ms": 221
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 1,
+      "resultat_final": "echec",
+      "statut": "echec",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 221,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-1ca25216-f68a-41fa-be11-f7fd1e22b9c3",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:13.499Z",
+      "session_id": "cbccc9e9-ba90-4900-acc4-d0f4c5813936",
+      "mission_id": "mission.05.stadium",
+      "defi_id": "M05.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_choice",
+      "item_id": "M05.D01.MA.choose",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.ma.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": "Choisis le ballon qui porte la syllabe entendue.",
+        "adulte": "Dites : « Trouve ma. » Ne montrez pas la réponse."
+      },
+      "cible": "MA",
+      "propositions": [
+        "LA",
+        "MA",
+        "LI",
+        "PA",
+        "MI",
+        "MO"
+      ],
+      "reponse_attendue": "MA",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "MA",
+          "correcte": true,
+          "temps_ms": 158
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 158,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-f1d0865a-a69f-488d-abc1-f14f8bb164c6",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:13.702Z",
+      "session_id": "cbccc9e9-ba90-4900-acc4-d0f4c5813936",
+      "mission_id": "mission.05.stadium",
+      "defi_id": "M05.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_choice",
+      "item_id": "M05.D01.MI.choose",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.mi.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": "Choisis le ballon qui porte la syllabe entendue.",
+        "adulte": "Dites : « Trouve mi. » Ne montrez pas la réponse."
+      },
+      "cible": "MI",
+      "propositions": [
+        "MI",
+        "PI",
+        "LA",
+        "LI",
+        "MO",
+        "MA"
+      ],
+      "reponse_attendue": "MI",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "MI",
+          "correcte": true,
+          "temps_ms": 168
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 168,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-08b56ccf-7acb-4048-bef7-91a5b61b6ada",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:14.007Z",
+      "session_id": "cbccc9e9-ba90-4900-acc4-d0f4c5813936",
+      "mission_id": "mission.05.stadium",
+      "defi_id": "M05.D02",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "word_prefix_selection",
+      "item_id": "M05.D02.MO.LOT-MAGIE-MALADE-MAMAN-MICRO-MOT",
+      "version_contenu": null,
+      "notion_principale": "WORD_PREFIX.initial",
+      "notions_secondaires": [],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": "Ouvre tous les portiques dont le mot commence par le son entendu.",
+        "adulte": "Dites : « Ouvre toutes les portes où le mot commence par mo. Tu n’as pas besoin de lire le reste. » Ne lisez pas les mots."
+      },
+      "cible": "MO",
+      "propositions": [
+        "MICRO",
+        "LOT",
+        "MAMAN",
+        "MOT",
+        "MAGIE",
+        "MALADE"
+      ],
+      "reponse_attendue": [
+        "MOT"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "MOT"
+          ],
+          "correcte": true,
+          "temps_ms": 240
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": {
+        "choisies": [
+          "MOT"
+        ],
+        "oubliees": [],
+        "en_trop": []
+      },
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 240,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-8d71a5da-9fec-404f-a925-65375111161f",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:14.306Z",
+      "session_id": "cbccc9e9-ba90-4900-acc4-d0f4c5813936",
+      "mission_id": "mission.05.stadium",
+      "defi_id": "M05.D02",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "word_prefix_selection",
+      "item_id": "M05.D02.LA.LAMA-LAPIN-LAVABO-PANIER-PAPA-PAPI",
+      "version_contenu": null,
+      "notion_principale": "WORD_PREFIX.initial",
+      "notions_secondaires": [],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": "Ouvre tous les portiques dont le mot commence par le son entendu.",
+        "adulte": "Dites : « Ouvre toutes les portes où le mot commence par la. Tu n’as pas besoin de lire le reste. » Ne lisez pas les mots."
+      },
+      "cible": "LA",
+      "propositions": [
+        "PAPI",
+        "PANIER",
+        "PAPA",
+        "LAVABO",
+        "LAMA",
+        "LAPIN"
+      ],
+      "reponse_attendue": [
+        "LAMA",
+        "LAPIN",
+        "LAVABO"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "LAPIN",
+            "LAVABO",
+            "PAPI"
+          ],
+          "correcte": false,
+          "temps_ms": 236
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 1,
+      "resultat_final": "echec",
+      "statut": "echec",
+      "details_selection": {
+        "choisies": [
+          "LAPIN",
+          "LAVABO",
+          "PAPI"
+        ],
+        "oubliees": [
+          "LAMA"
+        ],
+        "en_trop": [
+          "PAPI"
+        ]
+      },
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 236,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-41ecbf55-5856-4929-818b-d484d5d9da3b",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:14.587Z",
+      "session_id": "cbccc9e9-ba90-4900-acc4-d0f4c5813936",
+      "mission_id": "mission.05.stadium",
+      "defi_id": "M05.D02",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "word_prefix_selection",
+      "item_id": "M05.D02.LI.LICORNE-LIMACE-LIT-PANIER-PAPA-PAPI",
+      "version_contenu": null,
+      "notion_principale": "WORD_PREFIX.initial",
+      "notions_secondaires": [],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": "Ouvre tous les portiques dont le mot commence par le son entendu.",
+        "adulte": "Dites : « Ouvre toutes les portes où le mot commence par li. Tu n’as pas besoin de lire le reste. » Ne lisez pas les mots."
+      },
+      "cible": "LI",
+      "propositions": [
+        "PANIER",
+        "LIMACE",
+        "LICORNE",
+        "PAPA",
+        "PAPI",
+        "LIT"
+      ],
+      "reponse_attendue": [
+        "LIMACE",
+        "LICORNE",
+        "LIT"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "LICORNE",
+            "LIMACE",
+            "LIT"
+          ],
+          "correcte": true,
+          "temps_ms": 219
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": {
+        "choisies": [
+          "LICORNE",
+          "LIMACE",
+          "LIT"
+        ],
+        "oubliees": [],
+        "en_trop": []
+      },
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 219,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-ca6c786e-1039-45e9-b307-30d1b975cbd3",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:15.001Z",
+      "session_id": "cbccc9e9-ba90-4900-acc4-d0f4c5813936",
+      "mission_id": "mission.05.stadium",
+      "defi_id": "M05.D03",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "syllable_builder",
+      "item_id": "M05.D03.MA.build",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.ma.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": true,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": "Fabrique la syllabe pour réparer le maillot.",
+        "adulte": "Dites : « Fabrique ma. » Montrez comment assembler les sons."
+      },
+      "cible": "MA",
+      "propositions": [
+        "M",
+        "A"
+      ],
+      "reponse_attendue": [
+        "M",
+        "A"
+      ],
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": [
+            "M",
+            "A"
+          ],
+          "correcte": true,
+          "temps_ms": 348
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_avec_aide",
+      "details_selection": null,
+      "sequence_assemblee": [
+        "M",
+        "A"
+      ],
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": true,
+        "modele_recent": true,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 348,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-e5dc0676-a4e9-4eb7-8f5c-47802e25073d",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:15.299Z",
+      "session_id": "cbccc9e9-ba90-4900-acc4-d0f4c5813936",
+      "mission_id": "mission.05.stadium",
+      "defi_id": "M05.D05",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "parent_read",
+      "item_id": "M05.D05.LO.sylread",
+      "version_contenu": null,
+      "notion_principale": "SYL_READ.CV",
+      "notions_secondaires": [
+        "syl.lo.read"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": "Lis ce qui est écrit pour allumer le panneau.",
+        "adulte": "Demandez à l’enfant de lire sans prononcer la réponse."
+      },
+      "cible": "LO",
+      "propositions": null,
+      "reponse_attendue": "LO",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": null,
+          "correcte": true,
+          "temps_ms": 196
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "parentale",
+      "note_reponse": "Réponse orale non enregistrée : seul le jugement du parent est connu.",
+      "temps_reponse_ms": 196,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-e874e3af-6120-45e4-8ed8-92de9fd7d8bd",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:15.464Z",
+      "session_id": "cbccc9e9-ba90-4900-acc4-d0f4c5813936",
+      "mission_id": "mission.05.stadium",
+      "defi_id": "M05.D05",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "parent_read",
+      "item_id": "M05.D05.PA.sylread",
+      "version_contenu": null,
+      "notion_principale": "SYL_READ.CV",
+      "notions_secondaires": [
+        "syl.pa.read"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": "Lis ce qui est écrit pour allumer le panneau.",
+        "adulte": "Demandez à l’enfant de lire sans prononcer la réponse."
+      },
+      "cible": "PA",
+      "propositions": null,
+      "reponse_attendue": "PA",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": null,
+          "correcte": false,
+          "temps_ms": 109
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 1,
+      "resultat_final": "echec",
+      "statut": "echec",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "parentale",
+      "note_reponse": "Réponse orale non enregistrée : seul le jugement du parent est connu.",
+      "temps_reponse_ms": 109,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-2f1b4891-0061-4499-8a9e-a26e2283341b",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:15.632Z",
+      "session_id": "cbccc9e9-ba90-4900-acc4-d0f4c5813936",
+      "mission_id": "mission.05.stadium",
+      "defi_id": "M05.D05",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "parent_read",
+      "item_id": "M05.D05.PI.sylread",
+      "version_contenu": null,
+      "notion_principale": "SYL_READ.CV",
+      "notions_secondaires": [
+        "syl.pi.read"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": "Lis ce qui est écrit pour allumer le panneau.",
+        "adulte": "Demandez à l’enfant de lire sans prononcer la réponse."
+      },
+      "cible": "PI",
+      "propositions": null,
+      "reponse_attendue": "PI",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": null,
+          "correcte": true,
+          "temps_ms": 130
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "parentale",
+      "note_reponse": "Réponse orale non enregistrée : seul le jugement du parent est connu.",
+      "temps_reponse_ms": 130,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-61f8d7a2-f863-4179-937b-fd384c8e32a8",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:15.917Z",
+      "session_id": "cbccc9e9-ba90-4900-acc4-d0f4c5813936",
+      "mission_id": "mission.05.stadium",
+      "defi_id": "M05.D06",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "word_image_match",
+      "item_id": "M05.D06.C2",
+      "version_contenu": null,
+      "notion_principale": "WORD_COMP.distinct_images",
+      "notions_secondaires": [],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 5,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": "Lis le bon puis choisis l’objet à livrer.",
+        "adulte": "Ne prononcez pas le mot. Vous pouvez nommer toutes les images sans désigner la réponse."
+      },
+      "cible": "PUMA",
+      "propositions": [
+        "puma",
+        "loup",
+        "lama",
+        "lion",
+        "lapin"
+      ],
+      "reponse_attendue": "PUMA",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "PUMA",
+          "correcte": true,
+          "temps_ms": 243
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 243,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-5fbe4190-0bd5-4dee-872e-9a84f32ca06c",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:16.383Z",
+      "session_id": "cbccc9e9-ba90-4900-acc4-d0f4c5813936",
+      "mission_id": "mission.05.stadium",
+      "defi_id": "M05.D06",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "word_image_match",
+      "item_id": "M05.D06.C9",
+      "version_contenu": null,
+      "notion_principale": "WORD_COMP.distinct_images",
+      "notions_secondaires": [],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 5,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": "Lis le bon puis choisis l’objet à livrer.",
+        "adulte": "Ne prononcez pas le mot. Vous pouvez nommer toutes les images sans désigner la réponse."
+      },
+      "cible": "MILO",
+      "propositions": [
+        "captain_milo",
+        "docteur_panne",
+        "robot",
+        "lama",
+        "pirate"
+      ],
+      "reponse_attendue": "MILO",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "MILO",
+          "correcte": true,
+          "temps_ms": 181
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 181,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": []
+    },
+    {
+      "essai_id": "run-fd64daf4-e00e-4a51-9c82-e0f44012b940",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:16.948Z",
+      "session_id": "a3134b21-9a18-4b16-bac6-3f106f4a0f99",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-SI",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [
+        "syl.si.encode"
+      ],
+      "difficulte": {
+        "niveau": null,
+        "code": null,
+        "repli": null,
+        "nombre_propositions": 6,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": "difficulte"
+      },
+      "consigne": {
+        "enfant": "Choisis la syllabe entendue.",
+        "adulte": "Dites : « Trouve la syllabe si. » Ne montrez pas la réponse."
+      },
+      "cible": "SI",
+      "propositions": [
+        "TI",
+        "PI",
+        "SA",
+        "SI",
+        "LI",
+        "MI"
+      ],
+      "reponse_attendue": "SI",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "SI",
+          "correcte": true,
+          "temps_ms": 77
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_avec_aide",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": true,
+        "aide_du_parcours": false,
+        "modele_recent": false,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 77,
+      "repris_apres_interruption": false,
+      "interruptions": 0,
+      "casse_affichee": "origine",
+      "indisponible": [
+        "version_contenu"
+      ],
+      "observations": [
+        "obs-d39230e2-fe17-4450-b594-db06b87554ae"
+      ]
+    },
+    {
+      "essai_id": "run-39d66bea-6a94-4739-9aba-5a210d4aad75",
+      "profil": "captain-milo",
+      "date": "2026-12-21T21:20:17.582Z",
+      "session_id": "a3134b21-9a18-4b16-bac6-3f106f4a0f99",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D01",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "spoken_syllable_choice",
+      "item_id": "R17-SEL-LO",
+      "version_contenu": null,
+      "notion_principale": "SYL_ENC.CV",
+      "notions_secondaires": [],
+      "difficulte": null,
+      "consigne": {
+        "enfant": null,
+        "adulte": null
+      },
+      "cible": "LO",
+      "propositions": null,
+      "reponse_attendue": null,
+      "tentatives": [],
+      "reussite_premier_essai": null,
+      "nombre_tentatives": 0,
+      "resultat_final": null,
+      "statut": "interrompu",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false
+      },
+      "correction_montree": null,
+      "validation": null,
+      "temps_reponse_ms": null,
+      "motif_interruption": "exercice_quitte",
+      "indisponible": [
+        "consigne",
+        "propositions",
+        "reponse_attendue",
+        "temps_reponse_ms",
+        "version_contenu"
+      ],
+      "observations": [
+        "obs-5e9be13d-27e1-479e-b628-a9e521917e0b",
+        "obs-cfa497a6-d698-46b4-93df-277740ed22e4"
+      ]
+    }
+  ],
+  "observations_parentales": [
+    {
+      "observation_id": "obs-174e71b2-a1a9-46fe-a0e4-9fef0ebd79ab",
+      "date": "2026-12-21T21:19:57.417Z",
+      "session_id": "a21886bd-ec2b-4f5d-ae4d-1932e656f89f",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D01",
+      "item_id": "R17-SEL-LA",
+      "essai_id": "run-b00cc79a-c7a5-4755-aee9-e04b50c35ca3",
+      "moment": "avant_reponse",
+      "motifs": [
+        {
+          "id": "instruction_misunderstood",
+          "libelle": "Consigne mal comprise"
+        },
+        {
+          "id": "parent_help",
+          "libelle": "Aide du parent"
+        }
+      ],
+      "aide_signalee": true,
+      "commentaire": "Consigne relue deux fois (exemple fictif)."
+    },
+    {
+      "observation_id": "obs-d39230e2-fe17-4450-b594-db06b87554ae",
+      "date": "2026-12-21T21:20:17.118Z",
+      "session_id": "a3134b21-9a18-4b16-bac6-3f106f4a0f99",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D01",
+      "item_id": "R17-SEL-SI",
+      "essai_id": "run-fd64daf4-e00e-4a51-9c82-e0f44012b940",
+      "moment": "apres_reponse",
+      "motifs": [
+        {
+          "id": "parent_help",
+          "libelle": "Aide du parent"
+        }
+      ],
+      "aide_signalee": true,
+      "commentaire": null
+    },
+    {
+      "observation_id": "obs-5e9be13d-27e1-479e-b628-a9e521917e0b",
+      "date": "2026-12-21T21:20:17.349Z",
+      "session_id": "a3134b21-9a18-4b16-bac6-3f106f4a0f99",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D01",
+      "item_id": "R17-SEL-LO",
+      "essai_id": "run-39d66bea-6a94-4739-9aba-5a210d4aad75",
+      "moment": "avant_reponse",
+      "motifs": [
+        {
+          "id": "fatigue",
+          "libelle": "Fatigue ou manque de concentration"
+        },
+        {
+          "id": "other",
+          "libelle": "Autre"
+        }
+      ],
+      "aide_signalee": false,
+      "commentaire": "Fin de journée (exemple fictif)."
+    },
+    {
+      "observation_id": "obs-cfa497a6-d698-46b4-93df-277740ed22e4",
+      "date": "2026-12-21T21:20:17.465Z",
+      "session_id": "a3134b21-9a18-4b16-bac6-3f106f4a0f99",
+      "mission_id": "mission.01.blackout",
+      "defi_id": "M01.D01",
+      "item_id": "R17-SEL-LO",
+      "essai_id": "run-39d66bea-6a94-4739-9aba-5a210d4aad75",
+      "moment": "avant_reponse",
+      "motifs": [
+        {
+          "id": "too_hard",
+          "libelle": "Trop difficile"
+        }
+      ],
+      "aide_signalee": false,
+      "commentaire": null
+    }
+  ],
+  "couverture_notions": {
+    "notions": [
+      {
+        "notion": "SYL_ENC.CV",
+        "libelle": "Reconnaître ou construire une syllabe entendue",
+        "items_evalues": 42
+      },
+      {
+        "notion": "SYL_READ.CV",
+        "libelle": "Lire une syllabe",
+        "items_evalues": 11
+      },
+      {
+        "notion": "SYL_MAN.replace_vowel",
+        "libelle": "Transformer une syllabe : changer la voyelle",
+        "items_evalues": 0
+      },
+      {
+        "notion": "SYL_MAN.replace_consonant",
+        "libelle": "Transformer une syllabe : changer la consonne",
+        "items_evalues": 12
+      },
+      {
+        "notion": "SYL_SEQ.two_CV",
+        "libelle": "Reconnaître une suite de deux syllabes",
+        "items_evalues": 0
+      },
+      {
+        "notion": "READ_INIT.image.phoneme",
+        "libelle": "Lire une lettre et trouver les images",
+        "items_evalues": 4
+      },
+      {
+        "notion": "WORD_PREFIX.initial",
+        "libelle": "Retrouver des mots par leur début",
+        "items_evalues": 3
+      },
+      {
+        "notion": "WORD_RECOG.heard",
+        "libelle": "Reconnaître un mot écrit entendu",
+        "items_evalues": 0
+      },
+      {
+        "notion": "WORD_BUILD.2syl",
+        "libelle": "Construire un mot",
+        "items_evalues": 0
+      },
+      {
+        "notion": "WORD_BUILD.3plus",
+        "libelle": "Construire un mot",
+        "items_evalues": 0
+      },
+      {
+        "notion": "WORD_READ.2syl",
+        "libelle": "Lire un mot",
+        "items_evalues": 0
+      },
+      {
+        "notion": "WORD_READ.3plus",
+        "libelle": "Lire un mot",
+        "items_evalues": 0
+      },
+      {
+        "notion": "WORD_COMP.same_initial",
+        "libelle": "Lire un mot et choisir l’image",
+        "items_evalues": 0
+      },
+      {
+        "notion": "WORD_COMP.distinct_images",
+        "libelle": "Lire un mot et choisir l’image",
+        "items_evalues": 2
+      },
+      {
+        "notion": "VIS.A.L1",
+        "libelle": "Reconnaître visuellement une lettre",
+        "items_evalues": 1
+      }
+    ],
+    "sons_dans_les_cibles": [
+      {
+        "son": "l",
+        "items_evalues": 8
+      },
+      {
+        "son": "m",
+        "items_evalues": 14
+      },
+      {
+        "son": "p",
+        "items_evalues": 13
+      },
+      {
+        "son": "t",
+        "items_evalues": 11
+      },
+      {
+        "son": "s",
+        "items_evalues": 14
+      },
+      {
+        "son": "z",
+        "items_evalues": 8
+      },
+      {
+        "son": "r",
+        "items_evalues": 5
+      },
+      {
+        "son": "d",
+        "items_evalues": 1
+      },
+      {
+        "son": "f",
+        "items_evalues": 0
+      },
+      {
+        "son": "j",
+        "items_evalues": 0
+      },
+      {
+        "son": "v",
+        "items_evalues": 0
+      },
+      {
+        "son": "b",
+        "items_evalues": 0
+      },
+      {
+        "son": "n",
+        "items_evalues": 0
+      },
+      {
+        "son": "a",
+        "items_evalues": 23
+      },
+      {
+        "son": "u",
+        "items_evalues": 16
+      },
+      {
+        "son": "i",
+        "items_evalues": 19
+      },
+      {
+        "son": "o",
+        "items_evalues": 16
+      }
+    ]
+  }
+}

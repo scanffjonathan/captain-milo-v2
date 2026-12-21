@@ -31,6 +31,10 @@ export function normalizeMilaProfile(profile) {
   p.history = p.history && typeof p.history === 'object' ? p.history : {};
   if (!Array.isArray(p.history.sessions)) p.history.sessions = [];
   if (!Array.isArray(p.history.attempts)) p.history.attempts = [];
+  /* Observations du parent et exercices interrompus : séparés des tentatives,
+     ils n'entrent ni dans la maîtrise ni dans l'adaptation. */
+  if (!Array.isArray(p.observations)) p.observations = [];
+  if (!Array.isArray(p.interruptions)) p.interruptions = [];
   /* Parties en cours par mission (reprise au défi et à l'item en cours). */
   if (!p.progress || typeof p.progress !== 'object' || Array.isArray(p.progress)) p.progress = {};
   return p;

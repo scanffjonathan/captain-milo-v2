@@ -1,0 +1,37 @@
+# Retour pédagogique : suivi détaillé, observations et export
+
+Ce système complète le suivi existant. Il ne change ni les seuils de maîtrise, ni les récompenses, ni le contenu des missions.
+
+## Où sont les données
+
+| Donnée | Captain Milo (`captain-milo-profile-v1`) | Wonder Mila (`wonder-mila-profile-v1`) |
+|---|---|---|
+| Réponses (existant, complété) | `history[]`, nouveau champ `trace` | `history.attempts[]`, nouveaux champs `run_id`, `shown_at`, `instruction`, `response_ms`, `presented`, `expected`, `secondary` |
+| Aide signalée par le parent | `help` et `parentHelp` | `parent_help` |
+| Observations | `observations[]` | `observations[]` |
+| Exercices quittés sans réponse | `interruptions[]` | `interruptions[]` |
+| Date du dernier export complet | `lastPedagogicalExportAt` | `lastPedagogicalExportAt` |
+
+Les interruptions sont hors de l'historique, car celui-ci sert à l'adaptation. Une page fermée pendant un exercice est reconnue au lancement suivant ; son heure de fin reste inconnue.
+
+## Aide du parent
+
+Une aide signalée rend l'essai non autonome, avec la règle déjà appliquée aux essais guidés. La réponse, la pièce et les seuils ne changent pas. Chez Mila, la série de montée ou de repli de la partie en cours n'est pas modifiée. Les autres motifs n'ont aucun effet.
+
+## Code
+
+`src/feedback/` : `item-trace.mjs` (temps, consigne affichée, interruptions), `observations.mjs`, `observation-ui.mjs`, `export-common.mjs` (statuts, filtres, statistiques), `export-milo.mjs`, `export-mila.mjs`, `export-report.mjs` (Markdown écrit depuis le JSON), `export-ui.mjs`.
+
+## Ajouter une mission
+
+- Mila : rien à faire si la mission est dans `MILA_MISSIONS`.
+- Milo : ajouter la mission à `MILO_EXPORT_MISSIONS` (`src/main.js`). Un nouveau contrôleur doit appeler `tracker.show`, `tracker.answered`, `tracker.recorded`, `tracker.leave` et `mountObservation`, comme `island-ui.mjs`. Sa partie est sauvegardée dans `mNNProgress`.
+
+Changer la structure des fichiers exportés impose d'augmenter `EXPORT_VERSION`.
+
+## Limites
+
+- Captain Milo n'a ni niveau de difficulté ni version de contenu : l'export les indique indisponibles et donne le nombre de propositions et le motif de sélection.
+- Le temps de réponse n'est pas mesuré quand un exercice de Milo est repris après une interruption.
+- Tout reste dans `localStorage`, dont la capacité est limitée (environ 5 Mo selon le navigateur). Un item occupe environ 1 à 1,5 Ko.
+- `docs/exemples-export/` contient des exports fictifs, produits par un parcours automatisé.

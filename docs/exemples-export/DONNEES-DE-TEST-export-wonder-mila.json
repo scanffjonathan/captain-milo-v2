@@ -1,0 +1,6128 @@
+{
+  "format": "captain-milo.export-pedagogique",
+  "version_format": "1.0",
+  "date_export": "2026-12-21T21:20:09.604Z",
+  "donnees_de_test": true,
+  "profil": {
+    "id": "wonder-mila",
+    "univers": "Wonder Mila",
+    "domaine": "Référentiel Wonder Mila"
+  },
+  "filtre": {
+    "type": "tout",
+    "mission_id": null,
+    "du": null,
+    "au": null,
+    "dernier_export": null
+  },
+  "lexique": {
+    "statuts": {
+      "reussite_autonome": "Réussite autonome au premier essai",
+      "reussite_plusieurs_tentatives": "Réussite après plusieurs tentatives",
+      "reussite_avec_aide": "Réussite avec aide",
+      "reussite_conditions_inconnues": "Réussite, conditions non enregistrées (anciennes données)",
+      "echec": "Échec",
+      "interrompu": "Exercice interrompu",
+      "non_interpretable": "Réponse non interprétable",
+      "demonstration": "Démonstration guidée, non évaluée"
+    },
+    "premier_essai": "Items réussis dès la première réponse, avec ou sans aide, sur les items évalués.",
+    "premier_essai_autonome": "Items réussis dès la première réponse sans aide connue, sur les items évalués.",
+    "items_evalues": "Exclut les démonstrations, les exercices interrompus et les réponses non interprétables.",
+    "etats_de_maitrise": "Calculés par l’application avec ses propres seuils, sur tout l’historique et non sur la sélection. Distincts des taux de réussite.",
+    "temps_reponse_ms": "De l’affichage à la première réponse, hors fenêtre d’observation et page masquée. Avec validation parentale, il inclut le temps du parent. Un temps long n’est pas en soi une difficulté.",
+    "null": "Information indisponible ou sans objet. La liste « indisponible » de chaque item nomme les champs non enregistrés à l’époque.",
+    "correction_montree_avant_reessai": "La solution avait été montrée avant le nouvel essai : cette réussite n’est pas une preuve autonome.",
+    "modele_recent": "La réponse suit de près une présentation ou un exercice sur la même cible. L’application ne la compte pas comme preuve autonome."
+  },
+  "declarations_parentales": {
+    "note": "Déclarations du parent, distinctes des réussites observées.",
+    "notions": [
+      {
+        "libelle": "Couleurs principales",
+        "statut": "connu",
+        "notions": [
+          "col.recognize",
+          "col.name"
+        ],
+        "origine": "profil_initial",
+        "mise_a_jour": null
+      },
+      {
+        "libelle": "Tri par couleur",
+        "statut": "connu",
+        "notions": [
+          "tri.color"
+        ],
+        "origine": "profil_initial",
+        "mise_a_jour": null
+      },
+      {
+        "libelle": "Formes simples",
+        "statut": "connu",
+        "notions": [
+          "for.recognize"
+        ],
+        "origine": "profil_initial",
+        "mise_a_jour": null
+      },
+      {
+        "libelle": "Petit/grand",
+        "statut": "partiel",
+        "notions": [
+          "gra.size.recognize"
+        ],
+        "origine": "profil_initial",
+        "mise_a_jour": null
+      },
+      {
+        "libelle": "Dessus/dessous",
+        "statut": "partiel",
+        "notions": [
+          "esp.on",
+          "esp.under"
+        ],
+        "origine": "profil_initial",
+        "mise_a_jour": null
+      },
+      {
+        "libelle": "Devant/derrière",
+        "statut": "partiel",
+        "notions": [
+          "esp.front",
+          "esp.behind"
+        ],
+        "origine": "profil_initial",
+        "mise_a_jour": null
+      },
+      {
+        "libelle": "Dénombrer réellement 3 objets",
+        "statut": "partiel",
+        "notions": [
+          "num.count/n=3"
+        ],
+        "origine": "profil_initial",
+        "mise_a_jour": null
+      },
+      {
+        "libelle": "Suites simples de couleurs",
+        "statut": "partiel",
+        "notions": [
+          "mot.continue"
+        ],
+        "origine": "profil_initial",
+        "mise_a_jour": null
+      },
+      {
+        "libelle": "Dénombrer 5 objets",
+        "statut": "indetermine",
+        "notions": [
+          "num.count/n=5"
+        ],
+        "origine": "profil_initial",
+        "mise_a_jour": null
+      },
+      {
+        "libelle": "Chiffres 1 à 3",
+        "statut": "indetermine",
+        "notions": [
+          "num.digit.recognize/n=1",
+          "num.digit.recognize/n=2",
+          "num.digit.recognize/n=3"
+        ],
+        "origine": "profil_initial",
+        "mise_a_jour": null
+      },
+      {
+        "libelle": "Lettres",
+        "statut": "indetermine",
+        "notions": [
+          "ecr.letter.recognize",
+          "ecr.letter.name"
+        ],
+        "origine": "profil_initial",
+        "mise_a_jour": null
+      }
+    ]
+  },
+  "etats_de_maitrise": [
+    {
+      "notion": "gra.size.recognize",
+      "libelle": "Reconnaître grand / petit",
+      "domaine": "Grandeurs",
+      "cible": "size=big",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 2,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "gra.size.recognize",
+      "libelle": "Reconnaître grand / petit",
+      "domaine": "Grandeurs",
+      "cible": "size=small",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 0,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "esp.under",
+      "libelle": "Dessous (sous)",
+      "domaine": "Espace",
+      "cible": "recognize",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 2,
+      "reussites_autonomes": 1,
+      "essais_guides": 0,
+      "items_distincts": 2,
+      "sessions": 1
+    },
+    {
+      "notion": "esp.on",
+      "libelle": "Dessus (sur)",
+      "domaine": "Espace",
+      "cible": "recognize",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 0,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "num.count",
+      "libelle": "Reconnaître ou dénombrer une quantité",
+      "domaine": "Quantités",
+      "cible": "n=3",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 3,
+      "reussites_autonomes": 2,
+      "essais_guides": 0,
+      "items_distincts": 3,
+      "sessions": 3
+    },
+    {
+      "notion": "num.count",
+      "libelle": "Reconnaître ou dénombrer une quantité",
+      "domaine": "Quantités",
+      "cible": "n=1",
+      "modalite": "recognition",
+      "etat": "decouverte",
+      "a_revoir": true,
+      "essais_autonomes": 2,
+      "reussites_autonomes": 0,
+      "essais_guides": 1,
+      "items_distincts": 2,
+      "sessions": 2
+    },
+    {
+      "notion": "num.count",
+      "libelle": "Reconnaître ou dénombrer une quantité",
+      "domaine": "Quantités",
+      "cible": "n=2",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 3,
+      "reussites_autonomes": 3,
+      "essais_guides": 0,
+      "items_distincts": 3,
+      "sessions": 3
+    },
+    {
+      "notion": "esp.on",
+      "libelle": "Dessus (sur)",
+      "domaine": "Espace",
+      "cible": "placement",
+      "modalite": "manipulation",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 3,
+      "reussites_autonomes": 3,
+      "essais_guides": 1,
+      "items_distincts": 3,
+      "sessions": 2
+    },
+    {
+      "notion": "esp.under",
+      "libelle": "Dessous (sous)",
+      "domaine": "Espace",
+      "cible": "placement",
+      "modalite": "manipulation",
+      "etat": "en_acquisition",
+      "a_revoir": true,
+      "essais_autonomes": 3,
+      "reussites_autonomes": 1,
+      "essais_guides": 1,
+      "items_distincts": 3,
+      "sessions": 2
+    },
+    {
+      "notion": "tri.color",
+      "libelle": "Trier par couleur",
+      "domaine": "Tri",
+      "cible": "colors=rouge,bleu,jaune",
+      "modalite": "manipulation",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 3,
+      "reussites_autonomes": 2,
+      "essais_guides": 0,
+      "items_distincts": 3,
+      "sessions": 1
+    },
+    {
+      "notion": "log.match_identical",
+      "libelle": "Retrouver l’objet identique",
+      "domaine": "Logique",
+      "cible": "attribute=motif",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 3,
+      "reussites_autonomes": 2,
+      "essais_guides": 0,
+      "items_distincts": 3,
+      "sessions": 1
+    },
+    {
+      "notion": "esp.front",
+      "libelle": "Devant",
+      "domaine": "Espace",
+      "cible": "recognize",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 1,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "esp.behind",
+      "libelle": "Derrière",
+      "domaine": "Espace",
+      "cible": "recognize",
+      "modalite": "recognition",
+      "etat": "decouverte",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 0,
+      "essais_guides": 1,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "esp.inside",
+      "libelle": "Dedans (à l’intérieur)",
+      "domaine": "Espace",
+      "cible": "recognize",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 1,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "esp.outside",
+      "libelle": "Dehors (à l’extérieur)",
+      "domaine": "Espace",
+      "cible": "recognize",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 2,
+      "reussites_autonomes": 2,
+      "essais_guides": 0,
+      "items_distincts": 2,
+      "sessions": 1
+    },
+    {
+      "notion": "esp.behind",
+      "libelle": "Derrière",
+      "domaine": "Espace",
+      "cible": "placement",
+      "modalite": "manipulation",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 1,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "esp.front",
+      "libelle": "Devant",
+      "domaine": "Espace",
+      "cible": "placement",
+      "modalite": "manipulation",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 0,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "esp.inside",
+      "libelle": "Dedans (à l’intérieur)",
+      "domaine": "Espace",
+      "cible": "placement",
+      "modalite": "manipulation",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 1,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "esp.outside",
+      "libelle": "Dehors (à l’extérieur)",
+      "domaine": "Espace",
+      "cible": "placement",
+      "modalite": "manipulation",
+      "etat": "decouverte",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 0,
+      "essais_guides": 0,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "mot.continue",
+      "libelle": "Continuer une suite",
+      "domaine": "Motifs",
+      "cible": "pattern=AB",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 3,
+      "reussites_autonomes": 2,
+      "essais_guides": 1,
+      "items_distincts": 3,
+      "sessions": 1
+    },
+    {
+      "notion": "num.make",
+      "libelle": "Constituer une quantité",
+      "domaine": "Quantités",
+      "cible": "n=2",
+      "modalite": "manipulation",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 1,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "num.make",
+      "libelle": "Constituer une quantité",
+      "domaine": "Quantités",
+      "cible": "n=1",
+      "modalite": "manipulation",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 0,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "num.make",
+      "libelle": "Constituer une quantité",
+      "domaine": "Quantités",
+      "cible": "n=3",
+      "modalite": "manipulation",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 0,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "num.one_to_one",
+      "libelle": "Donner un objet à chacun",
+      "domaine": "Quantités",
+      "cible": "destinataires=2",
+      "modalite": "manipulation",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 2,
+      "reussites_autonomes": 2,
+      "essais_guides": 1,
+      "items_distincts": 2,
+      "sessions": 1
+    },
+    {
+      "notion": "num.one_to_one",
+      "libelle": "Donner un objet à chacun",
+      "domaine": "Quantités",
+      "cible": "destinataires=3",
+      "modalite": "manipulation",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 0,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "num.compare.more",
+      "libelle": "Comparer : le plus",
+      "domaine": "Quantités",
+      "cible": "collections",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 1,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "num.compare.less",
+      "libelle": "Comparer : le moins",
+      "domaine": "Quantités",
+      "cible": "collections",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 0,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "num.compare.equal",
+      "libelle": "Comparer : autant",
+      "domaine": "Quantités",
+      "cible": "collections",
+      "modalite": "recognition",
+      "etat": "decouverte",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 0,
+      "essais_guides": 1,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "for.recognize",
+      "libelle": "Reconnaître une forme",
+      "domaine": "Formes",
+      "cible": "forme=triangle",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 1,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "for.recognize",
+      "libelle": "Reconnaître une forme",
+      "domaine": "Formes",
+      "cible": "forme=carre",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 0,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "for.recognize",
+      "libelle": "Reconnaître une forme",
+      "domaine": "Formes",
+      "cible": "forme=rond",
+      "modalite": "recognition",
+      "etat": "decouverte",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 0,
+      "essais_guides": 0,
+      "items_distincts": 1,
+      "sessions": 1
+    },
+    {
+      "notion": "tem.after",
+      "libelle": "Après",
+      "domaine": "Chronologie",
+      "cible": "two_states",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 2,
+      "reussites_autonomes": 1,
+      "essais_guides": 1,
+      "items_distincts": 2,
+      "sessions": 1
+    },
+    {
+      "notion": "tem.before",
+      "libelle": "Avant",
+      "domaine": "Chronologie",
+      "cible": "two_states",
+      "modalite": "recognition",
+      "etat": "en_acquisition",
+      "a_revoir": false,
+      "essais_autonomes": 1,
+      "reussites_autonomes": 1,
+      "essais_guides": 0,
+      "items_distincts": 1,
+      "sessions": 1
+    }
+  ],
+  "statistiques_application": {
+    "taux_recent_par_notion": [
+      {
+        "notion": "gra.size.recognize",
+        "cible": "size=big",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "gra.size.recognize",
+        "cible": "size=small",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "esp.under",
+        "cible": "recognize",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 50,
+        "essais_autonomes": 2
+      },
+      {
+        "notion": "esp.on",
+        "cible": "recognize",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "num.count",
+        "cible": "n=3",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 67,
+        "essais_autonomes": 3
+      },
+      {
+        "notion": "num.count",
+        "cible": "n=1",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 0,
+        "essais_autonomes": 2
+      },
+      {
+        "notion": "num.count",
+        "cible": "n=2",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 3
+      },
+      {
+        "notion": "esp.on",
+        "cible": "placement",
+        "modalite": "manipulation",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 3
+      },
+      {
+        "notion": "esp.under",
+        "cible": "placement",
+        "modalite": "manipulation",
+        "taux_reussite_autonome_recent": 33,
+        "essais_autonomes": 3
+      },
+      {
+        "notion": "tri.color",
+        "cible": "colors=rouge,bleu,jaune",
+        "modalite": "manipulation",
+        "taux_reussite_autonome_recent": 67,
+        "essais_autonomes": 3
+      },
+      {
+        "notion": "log.match_identical",
+        "cible": "attribute=motif",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 67,
+        "essais_autonomes": 3
+      },
+      {
+        "notion": "esp.front",
+        "cible": "recognize",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "esp.behind",
+        "cible": "recognize",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 0,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "esp.inside",
+        "cible": "recognize",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "esp.outside",
+        "cible": "recognize",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 2
+      },
+      {
+        "notion": "esp.behind",
+        "cible": "placement",
+        "modalite": "manipulation",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "esp.front",
+        "cible": "placement",
+        "modalite": "manipulation",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "esp.inside",
+        "cible": "placement",
+        "modalite": "manipulation",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "esp.outside",
+        "cible": "placement",
+        "modalite": "manipulation",
+        "taux_reussite_autonome_recent": 0,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "mot.continue",
+        "cible": "pattern=AB",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 67,
+        "essais_autonomes": 3
+      },
+      {
+        "notion": "num.make",
+        "cible": "n=2",
+        "modalite": "manipulation",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "num.make",
+        "cible": "n=1",
+        "modalite": "manipulation",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "num.make",
+        "cible": "n=3",
+        "modalite": "manipulation",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "num.one_to_one",
+        "cible": "destinataires=2",
+        "modalite": "manipulation",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 2
+      },
+      {
+        "notion": "num.one_to_one",
+        "cible": "destinataires=3",
+        "modalite": "manipulation",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "num.compare.more",
+        "cible": "collections",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "num.compare.less",
+        "cible": "collections",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "num.compare.equal",
+        "cible": "collections",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 0,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "for.recognize",
+        "cible": "forme=triangle",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "for.recognize",
+        "cible": "forme=carre",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "for.recognize",
+        "cible": "forme=rond",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 0,
+        "essais_autonomes": 1
+      },
+      {
+        "notion": "tem.after",
+        "cible": "two_states",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 50,
+        "essais_autonomes": 2
+      },
+      {
+        "notion": "tem.before",
+        "cible": "two_states",
+        "modalite": "recognition",
+        "taux_reussite_autonome_recent": 100,
+        "essais_autonomes": 1
+      }
+    ]
+  },
+  "bibliotheques": null,
+  "missions": [
+    {
+      "mission_id": "mila-m01",
+      "titre": "La chambre sens dessus dessous",
+      "defis": [
+        {
+          "defi_id": "D1",
+          "titre": "Le grand et le petit"
+        },
+        {
+          "defi_id": "D2",
+          "titre": "Où est le chat ?"
+        },
+        {
+          "defi_id": "D3",
+          "titre": "Les boîtes à balles"
+        },
+        {
+          "defi_id": "D4",
+          "titre": "Chaque jouet à sa place"
+        },
+        {
+          "defi_id": "D5",
+          "titre": "Les coffres à jouets"
+        },
+        {
+          "defi_id": "D6",
+          "titre": "Les chaussettes jumelles"
+        }
+      ],
+      "pieces_gagnees": 6,
+      "pieces_total": 6,
+      "sessions": 2
+    },
+    {
+      "mission_id": "mila-m02",
+      "titre": "Les animaux cachés",
+      "defis": [
+        {
+          "defi_id": "D1",
+          "titre": "Devant ou derrière ?"
+        },
+        {
+          "defi_id": "D2",
+          "titre": "Dans l’enclos ou dehors ?"
+        },
+        {
+          "defi_id": "D3",
+          "titre": "Combien d’animaux ?"
+        },
+        {
+          "defi_id": "D4",
+          "titre": "Aide les animaux à se placer"
+        },
+        {
+          "defi_id": "D5",
+          "titre": "Autour du banc"
+        },
+        {
+          "defi_id": "D6",
+          "titre": "Les fanions du goûter"
+        }
+      ],
+      "pieces_gagnees": 6,
+      "pieces_total": 6,
+      "sessions": 2
+    },
+    {
+      "mission_id": "mila-m03",
+      "titre": "L’anniversaire enchanté",
+      "defis": [
+        {
+          "defi_id": "D1",
+          "titre": "Retrouve les décorations"
+        },
+        {
+          "defi_id": "D2",
+          "titre": "Remplis les paniers magiques"
+        },
+        {
+          "defi_id": "D3",
+          "titre": "Un gâteau pour chaque licorne"
+        },
+        {
+          "defi_id": "D4",
+          "titre": "Compare les réserves du château"
+        },
+        {
+          "defi_id": "D5",
+          "titre": "Les pierres de la couronne"
+        },
+        {
+          "defi_id": "D6",
+          "titre": "Prépare la fête dans le bon ordre"
+        }
+      ],
+      "pieces_gagnees": 6,
+      "pieces_total": 6,
+      "sessions": 1
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "debut": "2026-12-21T21:19:54.207Z",
+      "fin": "2026-12-21T21:19:58.337Z",
+      "terminee": true
+    },
+    {
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "debut": "2026-12-21T21:19:58.456Z",
+      "fin": "2026-12-21T21:20:02.988Z",
+      "terminee": true
+    },
+    {
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "debut": "2026-12-21T21:20:03.107Z",
+      "fin": "2026-12-21T21:20:08.758Z",
+      "terminee": true
+    },
+    {
+      "session_id": "s-mxxs3m6f-kn5k1u",
+      "mission_id": "mila-m01",
+      "debut": "2026-12-21T21:20:08.967Z",
+      "fin": null,
+      "terminee": null
+    },
+    {
+      "session_id": "s-mxxs3md8-edb59t",
+      "mission_id": "mila-m02",
+      "debut": "2026-12-21T21:20:09.212Z",
+      "fin": null,
+      "terminee": null
+    }
+  ],
+  "statistiques_selection": {
+    "nombre_sessions": 5,
+    "items_presentes": 71,
+    "items_evalues": 55,
+    "premier_essai": {
+      "reussites": 41,
+      "items": 55,
+      "pourcentage": 75
+    },
+    "premier_essai_autonome": {
+      "reussites": 38,
+      "items": 55,
+      "pourcentage": 69
+    },
+    "resultat_final": {
+      "reussites": 55,
+      "items": 55,
+      "pourcentage": 100
+    },
+    "par_statut": {
+      "reussite_autonome": 38,
+      "reussite_plusieurs_tentatives": 14,
+      "reussite_avec_aide": 3,
+      "reussite_conditions_inconnues": 0,
+      "echec": 0,
+      "interrompu": 2,
+      "non_interpretable": 0,
+      "demonstration": 14
+    }
+  },
+  "confusions": [
+    {
+      "type": "réponse",
+      "cible": "n=1",
+      "attendu": "quantité 1",
+      "donne": "quantité 3",
+      "notion": "num.count",
+      "occurrences": 2,
+      "items": [
+        "M01-D3-N1-02",
+        "M02-D3-04"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "placement",
+      "attendu": "sous",
+      "donne": "sur",
+      "notion": "esp.under",
+      "occurrences": 2,
+      "items": [
+        "M01-D4-N1-01",
+        "M02-D5-04"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "recognize",
+      "attendu": "sous",
+      "donne": "sur",
+      "notion": "esp.under",
+      "occurrences": 1,
+      "items": [
+        "M01-D2-N1-05"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "colors=rouge,bleu,jaune",
+      "attendu": "jaune",
+      "donne": "rouge",
+      "notion": "tri.color",
+      "occurrences": 1,
+      "items": [
+        "M01-D5-N2-01"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "attribute=motif",
+      "attendu": "bleu, etoiles",
+      "donne": "bleu, rayures",
+      "notion": "log.match_identical",
+      "occurrences": 1,
+      "items": [
+        "M01-D6-N1-01"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "recognize",
+      "attendu": "derrière",
+      "donne": "devant",
+      "notion": "esp.behind",
+      "occurrences": 1,
+      "items": [
+        "M02-D1-03"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "placement",
+      "attendu": "dehors",
+      "donne": "dedans",
+      "notion": "esp.outside",
+      "occurrences": 1,
+      "items": [
+        "M02-D4-08"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "pattern=AB",
+      "attendu": "jaune",
+      "donne": "vert",
+      "notion": "mot.continue",
+      "occurrences": 1,
+      "items": [
+        "M02-D6-02"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "n=3",
+      "attendu": "quantité 3",
+      "donne": "quantité 2",
+      "notion": "num.count",
+      "occurrences": 1,
+      "items": [
+        "M03-D1-06"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "collections",
+      "attendu": "quantité 1",
+      "donne": "quantité 3",
+      "notion": "num.compare.equal",
+      "occurrences": 1,
+      "items": [
+        "M03-D4-06"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "forme=rond",
+      "attendu": "rond",
+      "donne": "triangle",
+      "notion": "for.recognize",
+      "occurrences": 1,
+      "items": [
+        "M03-D5-01"
+      ]
+    },
+    {
+      "type": "réponse",
+      "cible": "two_states",
+      "attendu": "après",
+      "donne": "avant",
+      "notion": "tem.after",
+      "occurrences": 1,
+      "items": [
+        "M03-D6-04"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "essai_id": "run-2fc1d85c-4e7e-4a67-bcf8-e7e34625a350",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:54.488Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D1",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M01-D1-DEMO-01",
+      "version_contenu": 1,
+      "notion_principale": "gra.size.recognize",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "DEMO",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": true,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Regarde, celui-ci est grand, et celui-là est petit. Je touche le grand nounours. À toi : touche le grand nounours."
+      },
+      "cible": "size=big",
+      "objet": "nounours",
+      "propositions": [
+        "petit",
+        "grand"
+      ],
+      "reponse_attendue": "grand",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "grand",
+          "correcte": true,
+          "temps_ms": 223
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "demonstration",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 223,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-e7155e01-99fa-4c60-b0a6-74cdeed300b4",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:54.653Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D1",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M01-D1-N1-04",
+      "version_contenu": 1,
+      "notion_principale": "gra.size.recognize",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le petit canard."
+      },
+      "cible": "size=small",
+      "objet": "canard",
+      "propositions": [
+        "petit",
+        "grand"
+      ],
+      "reponse_attendue": "petit",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "petit",
+          "correcte": true,
+          "temps_ms": 111
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 111,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-6e9aa1b7-2ddc-41e1-8b43-2c91e9c2bc49",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:54.801Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D1",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M01-D1-N1-03",
+      "version_contenu": 1,
+      "notion_principale": "gra.size.recognize",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi la grande voiture."
+      },
+      "cible": "size=big",
+      "objet": "voiture",
+      "propositions": [
+        "grand",
+        "petit"
+      ],
+      "reponse_attendue": "grand",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "grand",
+          "correcte": true,
+          "temps_ms": 97
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 97,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-95a0e4d9-8ead-4793-92f2-448d0d4310ef",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:55.068Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D1",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M01-D1-N1-01",
+      "version_contenu": 1,
+      "notion_principale": "gra.size.recognize",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le grand nounours."
+      },
+      "cible": "size=big",
+      "objet": "nounours",
+      "propositions": [
+        "grand",
+        "petit"
+      ],
+      "reponse_attendue": "grand",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "grand",
+          "correcte": true,
+          "temps_ms": 134
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_avec_aide",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": true,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 134,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": [
+        "obs-4a2f4a2c-6b78-4aed-905c-9ed3689cdda1"
+      ]
+    },
+    {
+      "essai_id": "run-0973da7e-2167-494f-87a3-6f684a70a7e1",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:55.316Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D2",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M01-D2-N1-05",
+      "version_contenu": 1,
+      "notion_principale": "esp.under",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi l’image où le chat est sous la table."
+      },
+      "cible": "recognize",
+      "objet": "chat",
+      "propositions": [
+        "sous",
+        "sur"
+      ],
+      "reponse_attendue": "sous",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "sur",
+          "correcte": false,
+          "temps_ms": 93
+        },
+        {
+          "numero": 2,
+          "reponse": "sous",
+          "correcte": true,
+          "temps_ms": 77
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 2,
+      "resultat_final": "reussi",
+      "statut": "reussite_plusieurs_tentatives",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": true
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 93,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-5ad9e3dc-003a-4aed-9285-10d8973e33a9",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:55.567Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D2",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M01-D2-N1-03",
+      "version_contenu": 1,
+      "notion_principale": "esp.under",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi l’image où le nounours est sous la chaise."
+      },
+      "cible": "recognize",
+      "objet": "nounours",
+      "propositions": [
+        "sur",
+        "sous"
+      ],
+      "reponse_attendue": "sous",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "sous",
+          "correcte": true,
+          "temps_ms": 136
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 136,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": [
+        "obs-7ac67b5f-8b87-4eb6-8c45-e37277b9abd8"
+      ]
+    },
+    {
+      "essai_id": "run-df2d4fda-e4b7-418e-8b7f-dbc5555a7329",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:55.702Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D2",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M01-D2-N1-02",
+      "version_contenu": 1,
+      "notion_principale": "esp.on",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi l’image où le ballon est sur la table."
+      },
+      "cible": "recognize",
+      "objet": "ballon",
+      "propositions": [
+        "sur",
+        "sous"
+      ],
+      "reponse_attendue": "sur",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "sur",
+          "correcte": true,
+          "temps_ms": 101
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 101,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-4cd3a9ee-2e07-4097-8264-9d1522ed3898",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:55.818Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D3",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M01-D3-N1-01",
+      "version_contenu": 1,
+      "notion_principale": "num.count",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi la boîte où il y a trois balles."
+      },
+      "cible": "n=3",
+      "objet": "balle",
+      "propositions": [
+        "quantité 3",
+        "quantité 1"
+      ],
+      "reponse_attendue": "quantité 3",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "quantité 3",
+          "correcte": true,
+          "temps_ms": 81
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 81,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-5bc32270-529a-421e-bdee-b03a0514d301",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:56.050Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D3",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M01-D3-N1-02",
+      "version_contenu": 1,
+      "notion_principale": "num.count",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi la boîte où il y a une balle."
+      },
+      "cible": "n=1",
+      "objet": "balle",
+      "propositions": [
+        "quantité 3",
+        "quantité 1"
+      ],
+      "reponse_attendue": "quantité 1",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "quantité 3",
+          "correcte": false,
+          "temps_ms": 80
+        },
+        {
+          "numero": 2,
+          "reponse": "quantité 1",
+          "correcte": true,
+          "temps_ms": 82
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 2,
+      "resultat_final": "reussi",
+      "statut": "reussite_plusieurs_tentatives",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": true
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 80,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-fcb693be-349b-4f13-9a8e-5397e24409f9",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:56.169Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D3",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M01-D3-N1-05",
+      "version_contenu": 1,
+      "notion_principale": "num.count",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi la boîte où il y a deux balles."
+      },
+      "cible": "n=2",
+      "objet": "balle",
+      "propositions": [
+        "quantité 2",
+        "quantité 3"
+      ],
+      "reponse_attendue": "quantité 2",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "quantité 2",
+          "correcte": true,
+          "temps_ms": 82
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 82,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-9a28313d-75ac-4d8b-a8f3-63008e8f76d9",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:56.358Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D4",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M01-D4-DEMO-01",
+      "version_contenu": 1,
+      "notion_principale": "esp.on",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "DEMO",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": true,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Regarde, je prends le nounours et je le mets sur la table. À toi !"
+      },
+      "cible": "placement",
+      "objet": "nounours",
+      "propositions": [
+        "sur",
+        "sous"
+      ],
+      "reponse_attendue": "sur",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "sur",
+          "correcte": true,
+          "temps_ms": 147
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "demonstration",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 147,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-523af97e-df23-4935-a09a-681ab360b3ea",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:56.501Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D4",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M01-D4-DEMO-02",
+      "version_contenu": 1,
+      "notion_principale": "esp.under",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "DEMO",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": true,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "À toi, mets le ballon sous la table."
+      },
+      "cible": "placement",
+      "objet": "ballon",
+      "propositions": [
+        "sur",
+        "sous"
+      ],
+      "reponse_attendue": "sous",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "sous",
+          "correcte": true,
+          "temps_ms": 108
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "demonstration",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 108,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-61c50313-953d-43bd-937f-9dffbce23d20",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:56.768Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D4",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M01-D4-N1-01",
+      "version_contenu": 1,
+      "notion_principale": "esp.under",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Mets le nounours sous la table."
+      },
+      "cible": "placement",
+      "objet": "nounours",
+      "propositions": [
+        "sur",
+        "sous"
+      ],
+      "reponse_attendue": "sous",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "sur",
+          "correcte": false,
+          "temps_ms": 97
+        },
+        {
+          "numero": 2,
+          "reponse": "sous",
+          "correcte": true,
+          "temps_ms": 99
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 2,
+      "resultat_final": "reussi",
+      "statut": "reussite_plusieurs_tentatives",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": true
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 97,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-8888f68c-2f5f-4b11-a5fc-ceebd4e78518",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:56.902Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D4",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M01-D4-N1-02",
+      "version_contenu": 1,
+      "notion_principale": "esp.on",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Mets le ballon sur le lit."
+      },
+      "cible": "placement",
+      "objet": "ballon",
+      "propositions": [
+        "sur",
+        "sous"
+      ],
+      "reponse_attendue": "sur",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "sur",
+          "correcte": true,
+          "temps_ms": 98
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 98,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-0c2821ba-f297-4d07-b175-fb5fabd91ca5",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:57.053Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D4",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M01-D4-N1-06",
+      "version_contenu": 1,
+      "notion_principale": "esp.on",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Mets la voiture sur la chaise."
+      },
+      "cible": "placement",
+      "objet": "voiture",
+      "propositions": [
+        "sur",
+        "sous"
+      ],
+      "reponse_attendue": "sur",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "sur",
+          "correcte": true,
+          "temps_ms": 98
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 98,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-7caa77cb-200c-47d0-a636-fe77324a49e2",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:57.187Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D5",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M01-D5-N2-06",
+      "version_contenu": 1,
+      "notion_principale": "tri.color",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 2,
+        "code": "N2",
+        "repli": false,
+        "nombre_propositions": 3,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Range le cube dans le coffre de sa couleur."
+      },
+      "cible": "colors=rouge,bleu,jaune",
+      "objet": "cube",
+      "propositions": [
+        "rouge",
+        "bleu",
+        "jaune"
+      ],
+      "reponse_attendue": "bleu",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "bleu",
+          "correcte": true,
+          "temps_ms": 97
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 97,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-4fbc04f8-7a67-4126-b009-fb7ba180a94f",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:57.468Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D5",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M01-D5-N2-01",
+      "version_contenu": 1,
+      "notion_principale": "tri.color",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 2,
+        "code": "N2",
+        "repli": false,
+        "nombre_propositions": 3,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Range la voiture dans le coffre de sa couleur."
+      },
+      "cible": "colors=rouge,bleu,jaune",
+      "objet": "voiture",
+      "propositions": [
+        "rouge",
+        "bleu",
+        "jaune"
+      ],
+      "reponse_attendue": "jaune",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "rouge",
+          "correcte": false,
+          "temps_ms": 97
+        },
+        {
+          "numero": 2,
+          "reponse": "jaune",
+          "correcte": true,
+          "temps_ms": 110
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 2,
+      "resultat_final": "reussi",
+      "statut": "reussite_plusieurs_tentatives",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": true
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 97,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-09fe623f-8759-4541-baf2-8e01e2ae85ac",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:57.638Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D5",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M01-D5-N2-02",
+      "version_contenu": 1,
+      "notion_principale": "tri.color",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 2,
+        "code": "N2",
+        "repli": false,
+        "nombre_propositions": 3,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Range le ballon dans le coffre de sa couleur."
+      },
+      "cible": "colors=rouge,bleu,jaune",
+      "objet": "ballon",
+      "propositions": [
+        "rouge",
+        "bleu",
+        "jaune"
+      ],
+      "reponse_attendue": "bleu",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "bleu",
+          "correcte": true,
+          "temps_ms": 100
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 100,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-0dec16f5-3bcf-48e0-8e15-5698e173da76",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:57.835Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D6",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M01-D6-N1-02",
+      "version_contenu": 1,
+      "notion_principale": "log.match_identical",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Cette chaussette a perdu sa jumelle. Montre-moi la chaussette pareille."
+      },
+      "cible": "attribute=motif",
+      "objet": "chaussette",
+      "propositions": [
+        "rouge, coeurs",
+        "rouge, pois"
+      ],
+      "reponse_attendue": "rouge, pois",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "rouge, pois",
+          "correcte": true,
+          "temps_ms": 121
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 121,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-b3c6661b-5c6d-4cec-9a17-350c9e26acd3",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:57.986Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D6",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M01-D6-N1-03",
+      "version_contenu": 1,
+      "notion_principale": "log.match_identical",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Cette chaussette a perdu sa jumelle. Montre-moi la chaussette pareille."
+      },
+      "cible": "attribute=motif",
+      "objet": "chaussette",
+      "propositions": [
+        "jaune, pois",
+        "jaune, rayures"
+      ],
+      "reponse_attendue": "jaune, rayures",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "jaune, rayures",
+          "correcte": true,
+          "temps_ms": 112
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 112,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-a7d01c64-4c37-4f68-a480-a7312349b9b3",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:58.337Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D6",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M01-D6-N1-01",
+      "version_contenu": 1,
+      "notion_principale": "log.match_identical",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Cette chaussette a perdu sa jumelle. Montre-moi la chaussette pareille."
+      },
+      "cible": "attribute=motif",
+      "objet": "chaussette",
+      "propositions": [
+        "bleu, etoiles",
+        "bleu, rayures"
+      ],
+      "reponse_attendue": "bleu, etoiles",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "bleu, rayures",
+          "correcte": false,
+          "temps_ms": 98
+        },
+        {
+          "numero": 2,
+          "reponse": "bleu, etoiles",
+          "correcte": true,
+          "temps_ms": 115
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 2,
+      "resultat_final": "reussi",
+      "statut": "reussite_plusieurs_tentatives",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": true
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 98,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-9ebe966d-0ac8-4cc7-934e-e0d473b3dee7",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:58.687Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D1",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M02-D1-DEMO-01",
+      "version_contenu": 1,
+      "notion_principale": "esp.front",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "DEMO",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": true,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Regarde : ici, le lapin est devant le chien, du côté de sa tête. Là, il est derrière le chien, du côté de sa queue. À toi : montre-moi l’image où le lapin est devant le chien."
+      },
+      "cible": "recognize",
+      "objet": "lapin",
+      "propositions": [
+        "devant",
+        "derrière"
+      ],
+      "reponse_attendue": "devant",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "devant",
+          "correcte": true,
+          "temps_ms": 178
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "demonstration",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 178,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-621a4177-2697-438d-919c-76f1a64e222e",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:58.987Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D1",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M02-D1-03",
+      "version_contenu": 1,
+      "notion_principale": "esp.behind",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi l’image où le chat est derrière le poney."
+      },
+      "cible": "recognize",
+      "objet": "chat",
+      "propositions": [
+        "devant",
+        "derrière"
+      ],
+      "reponse_attendue": "derrière",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "devant",
+          "correcte": false,
+          "temps_ms": 111
+        },
+        {
+          "numero": 2,
+          "reponse": "derrière",
+          "correcte": true,
+          "temps_ms": 92
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 2,
+      "resultat_final": "reussi",
+      "statut": "reussite_plusieurs_tentatives",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": true
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 111,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-d642e318-ca05-4818-a4b7-1fdcc0f8ca1e",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:59.269Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D1",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M02-D1-06",
+      "version_contenu": 1,
+      "notion_principale": "esp.behind",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi l’image où le caneton est derrière le canard."
+      },
+      "cible": "recognize",
+      "objet": "caneton",
+      "propositions": [
+        "devant",
+        "derrière"
+      ],
+      "reponse_attendue": "derrière",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "derrière",
+          "correcte": true,
+          "temps_ms": 151
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_avec_aide",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": true,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 151,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": [
+        "obs-361bbc97-a225-40e5-ad6a-5e54db9c2597"
+      ]
+    },
+    {
+      "essai_id": "run-772a91ce-7f5c-47ef-afc7-16453f433459",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:59.400Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D1",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M02-D1-01",
+      "version_contenu": 1,
+      "notion_principale": "esp.front",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi l’image où le lapin est devant le chien."
+      },
+      "cible": "recognize",
+      "objet": "lapin",
+      "propositions": [
+        "devant",
+        "derrière"
+      ],
+      "reponse_attendue": "devant",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "devant",
+          "correcte": true,
+          "temps_ms": 95
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 95,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-bc77bbd9-86a1-4d79-bb76-9158a1cfe710",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:59.535Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D2",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M02-D2-DEMO-01",
+      "version_contenu": 1,
+      "notion_principale": "esp.inside",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "DEMO",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": true,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Regarde : ici, le chat est dedans, à l’intérieur de l’enclos. Là, le chat est dehors, à l’extérieur. À toi : montre-moi le chat dans l’enclos."
+      },
+      "cible": "recognize",
+      "objet": "chat",
+      "propositions": [
+        "dehors",
+        "dedans"
+      ],
+      "reponse_attendue": "dedans",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "dedans",
+          "correcte": true,
+          "temps_ms": 98
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "demonstration",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 98,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-a6de3d42-eec6-456e-912f-cfb09fcb150b",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:59.785Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D2",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M02-D2-06",
+      "version_contenu": 1,
+      "notion_principale": "esp.outside",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le lapin en dehors de l’enclos."
+      },
+      "cible": "recognize",
+      "objet": "lapin",
+      "propositions": [
+        "dedans",
+        "dehors"
+      ],
+      "reponse_attendue": "dehors",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "dehors",
+          "correcte": true,
+          "temps_ms": 136
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 136,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": [
+        "obs-6783ae8d-8154-4886-a2b5-ab2d0a997cac"
+      ]
+    },
+    {
+      "essai_id": "run-a3c6fb1a-57c3-41c0-a0dd-d5fe50bafb62",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:19:59.918Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D2",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M02-D2-02",
+      "version_contenu": 1,
+      "notion_principale": "esp.outside",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le caneton en dehors de l’enclos."
+      },
+      "cible": "recognize",
+      "objet": "caneton",
+      "propositions": [
+        "dedans",
+        "dehors"
+      ],
+      "reponse_attendue": "dehors",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "dehors",
+          "correcte": true,
+          "temps_ms": 98
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 98,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-911f37d3-ffa0-4e58-b953-bec178dcd3fd",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:00.051Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D2",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M02-D2-03",
+      "version_contenu": 1,
+      "notion_principale": "esp.inside",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le chat dans le panier."
+      },
+      "cible": "recognize",
+      "objet": "chat",
+      "propositions": [
+        "dedans",
+        "dehors"
+      ],
+      "reponse_attendue": "dedans",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "dedans",
+          "correcte": true,
+          "temps_ms": 97
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 97,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-0aca7ed3-4673-41d1-9e20-5d8fca3e431e",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:00.319Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D3",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M02-D3-04",
+      "version_contenu": 1,
+      "notion_principale": "num.count",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le groupe où il y a un chien."
+      },
+      "cible": "n=1",
+      "objet": "chien",
+      "propositions": [
+        "quantité 1",
+        "quantité 3"
+      ],
+      "reponse_attendue": "quantité 1",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "quantité 3",
+          "correcte": false,
+          "temps_ms": 104
+        },
+        {
+          "numero": 2,
+          "reponse": "quantité 1",
+          "correcte": true,
+          "temps_ms": 83
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 2,
+      "resultat_final": "reussi",
+      "statut": "reussite_plusieurs_tentatives",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": true
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 104,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-bbaca7b0-94e4-40b5-bf30-95cf0a8790ca",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:00.468Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D3",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M02-D3-02",
+      "version_contenu": 1,
+      "notion_principale": "num.count",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le groupe où il y a deux canetons."
+      },
+      "cible": "n=2",
+      "objet": "caneton",
+      "propositions": [
+        "quantité 2",
+        "quantité 1"
+      ],
+      "reponse_attendue": "quantité 2",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "quantité 2",
+          "correcte": true,
+          "temps_ms": 100
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 100,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-2a726b5a-4eea-4230-9c3f-cd1349c431d1",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:00.605Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D3",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M02-D3-03",
+      "version_contenu": 1,
+      "notion_principale": "num.count",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le groupe où il y a trois chats."
+      },
+      "cible": "n=3",
+      "objet": "chat",
+      "propositions": [
+        "quantité 1",
+        "quantité 3"
+      ],
+      "reponse_attendue": "quantité 3",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "quantité 3",
+          "correcte": true,
+          "temps_ms": 96
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 96,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-d2006a99-c991-41b3-bb40-cdcc7266bb83",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:00.804Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D4",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M02-D4-DEMO-01",
+      "version_contenu": 1,
+      "notion_principale": "esp.behind",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "DEMO",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": true,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Regarde : je mets le chat derrière le poney, du côté de sa queue. De l’autre côté, près de sa tête, il serait devant. À toi : mets le chat derrière le poney."
+      },
+      "cible": "placement",
+      "objet": "chat",
+      "propositions": [
+        "devant",
+        "derrière"
+      ],
+      "reponse_attendue": "derrière",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "derrière",
+          "correcte": true,
+          "temps_ms": 160
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "demonstration",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 160,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-926bddda-c08c-4a8d-bb6b-e8ae1a15eeba",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:00.973Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D4",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M02-D4-04",
+      "version_contenu": 1,
+      "notion_principale": "esp.behind",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Mets le lapin derrière le poney."
+      },
+      "cible": "placement",
+      "objet": "lapin",
+      "propositions": [
+        "devant",
+        "derrière"
+      ],
+      "reponse_attendue": "derrière",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "derrière",
+          "correcte": true,
+          "temps_ms": 113
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 113,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-cf06e974-54fd-449f-8716-ec6cf8c6ca72",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:01.119Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D4",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M02-D4-03",
+      "version_contenu": 1,
+      "notion_principale": "esp.front",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Mets le caneton devant le poney."
+      },
+      "cible": "placement",
+      "objet": "caneton",
+      "propositions": [
+        "devant",
+        "derrière"
+      ],
+      "reponse_attendue": "devant",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "devant",
+          "correcte": true,
+          "temps_ms": 109
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 109,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-6a5ab321-660d-4899-93da-f469f731c495",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:01.250Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D4",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M02-D4-DEMO-02",
+      "version_contenu": 1,
+      "notion_principale": "esp.inside",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "DEMO",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": true,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Regarde : je mets le lapin dans l’enclos, à l’intérieur. Dehors, ce serait à l’extérieur. À toi : mets le lapin dans l’enclos."
+      },
+      "cible": "placement",
+      "objet": "lapin",
+      "propositions": [
+        "dedans",
+        "dehors"
+      ],
+      "reponse_attendue": "dedans",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "dedans",
+          "correcte": true,
+          "temps_ms": 96
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "demonstration",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 96,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-f0f617a8-6097-4473-8912-35a9047a126a",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:01.550Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D4",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M02-D4-08",
+      "version_contenu": 1,
+      "notion_principale": "esp.outside",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Mets le poney en dehors de l’enclos."
+      },
+      "cible": "placement",
+      "objet": "poney",
+      "propositions": [
+        "dedans",
+        "dehors"
+      ],
+      "reponse_attendue": "dehors",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "dedans",
+          "correcte": false,
+          "temps_ms": 117
+        },
+        {
+          "numero": 2,
+          "reponse": "dehors",
+          "correcte": true,
+          "temps_ms": 97
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 2,
+      "resultat_final": "reussi",
+      "statut": "reussite_plusieurs_tentatives",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": true
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 117,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-e42ac11e-4b3a-4896-8910-e5384c5ccf31",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:01.689Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D4",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M02-D4-07",
+      "version_contenu": 1,
+      "notion_principale": "esp.inside",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Mets le chat dans le panier."
+      },
+      "cible": "placement",
+      "objet": "chat",
+      "propositions": [
+        "dedans",
+        "dehors"
+      ],
+      "reponse_attendue": "dedans",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "dedans",
+          "correcte": true,
+          "temps_ms": 99
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 99,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-da48b175-c916-4f85-88a1-81a413198d50",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:01.867Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D5",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M02-D5-03",
+      "version_contenu": 1,
+      "notion_principale": "esp.on",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Mets le caneton sur la table."
+      },
+      "cible": "placement",
+      "objet": "caneton",
+      "propositions": [
+        "sur",
+        "sous"
+      ],
+      "reponse_attendue": "sur",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "sur",
+          "correcte": true,
+          "temps_ms": 127
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 127,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-bade9529-0016-4e94-89da-adae8ee151f1",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:02.170Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D5",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M02-D5-04",
+      "version_contenu": 1,
+      "notion_principale": "esp.under",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Mets le chat sous la table."
+      },
+      "cible": "placement",
+      "objet": "chat",
+      "propositions": [
+        "sur",
+        "sous"
+      ],
+      "reponse_attendue": "sous",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "sur",
+          "correcte": false,
+          "temps_ms": 114
+        },
+        {
+          "numero": 2,
+          "reponse": "sous",
+          "correcte": true,
+          "temps_ms": 111
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 2,
+      "resultat_final": "reussi",
+      "statut": "reussite_plusieurs_tentatives",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": true
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 114,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-cec40079-1d30-4958-a7c2-d69a403bc7eb",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:02.318Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D5",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "place",
+      "item_id": "M02-D5-02",
+      "version_contenu": 1,
+      "notion_principale": "esp.under",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Mets le lapin sous le banc."
+      },
+      "cible": "placement",
+      "objet": "lapin",
+      "propositions": [
+        "sur",
+        "sous"
+      ],
+      "reponse_attendue": "sous",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "sous",
+          "correcte": true,
+          "temps_ms": 115
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 115,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-31d3f855-2e54-464c-9817-cedcbf31d74f",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:02.452Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D6",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M02-D6-DEMO-01",
+      "version_contenu": 1,
+      "notion_principale": "mot.continue",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "DEMO",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": true,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Regarde, je montre les fanions : vert, bleu, vert, bleu… Après, c’est vert ! À toi : montre-moi le fanion qui manque."
+      },
+      "cible": "pattern=AB",
+      "objet": "fanion",
+      "propositions": [
+        "vert",
+        "bleu"
+      ],
+      "reponse_attendue": "vert",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "vert",
+          "correcte": true,
+          "temps_ms": 95
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "demonstration",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 95,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-c1a8650f-e29e-4174-81a2-325659dcd80a",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:02.720Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D6",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M02-D6-02",
+      "version_contenu": 1,
+      "notion_principale": "mot.continue",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Quel fanion vient juste après ? Montre-moi celui qui manque."
+      },
+      "cible": "pattern=AB",
+      "objet": "fanion",
+      "propositions": [
+        "jaune",
+        "vert"
+      ],
+      "reponse_attendue": "jaune",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "vert",
+          "correcte": false,
+          "temps_ms": 97
+        },
+        {
+          "numero": 2,
+          "reponse": "jaune",
+          "correcte": true,
+          "temps_ms": 98
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 2,
+      "resultat_final": "reussi",
+      "statut": "reussite_plusieurs_tentatives",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": true
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 97,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-e05a4cbb-b593-4ac6-b0e5-e3392a3916e2",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:02.850Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D6",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M02-D6-06",
+      "version_contenu": 1,
+      "notion_principale": "mot.continue",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Quel fanion vient juste après ? Montre-moi celui qui manque."
+      },
+      "cible": "pattern=AB",
+      "objet": "fanion",
+      "propositions": [
+        "vert",
+        "bleu"
+      ],
+      "reponse_attendue": "vert",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "vert",
+          "correcte": true,
+          "temps_ms": 95
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 95,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-ae76e6de-fb81-439d-b722-ee89d783922c",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:02.988Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D6",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M02-D6-01",
+      "version_contenu": 1,
+      "notion_principale": "mot.continue",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Quel fanion vient juste après ? Montre-moi celui qui manque."
+      },
+      "cible": "pattern=AB",
+      "objet": "fanion",
+      "propositions": [
+        "bleu",
+        "rouge"
+      ],
+      "reponse_attendue": "rouge",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "rouge",
+          "correcte": true,
+          "temps_ms": 96
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 96,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-60bc2021-e091-479e-9017-bf7435f41580",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:03.436Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D1",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M03-D1-06",
+      "version_contenu": 1,
+      "notion_principale": "num.count",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le groupe où il y a trois ballons."
+      },
+      "cible": "n=3",
+      "objet": "ballon",
+      "propositions": [
+        "quantité 2",
+        "quantité 3"
+      ],
+      "reponse_attendue": "quantité 3",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "quantité 2",
+          "correcte": false,
+          "temps_ms": 156
+        },
+        {
+          "numero": 2,
+          "reponse": "quantité 3",
+          "correcte": true,
+          "temps_ms": 95
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 2,
+      "resultat_final": "reussi",
+      "statut": "reussite_plusieurs_tentatives",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": true
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 156,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-fa987b7f-f4e7-491b-96e2-4dca6b34d6ba",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:03.586Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D1",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M03-D1-05",
+      "version_contenu": 1,
+      "notion_principale": "num.count",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le groupe où il y a deux étoiles."
+      },
+      "cible": "n=2",
+      "objet": "etoile",
+      "propositions": [
+        "quantité 3",
+        "quantité 2"
+      ],
+      "reponse_attendue": "quantité 2",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "quantité 2",
+          "correcte": true,
+          "temps_ms": 112
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 112,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-6281dbc1-3814-456f-a12e-1056aa1bfcdd",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:03.876Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D1",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M03-D1-04",
+      "version_contenu": 1,
+      "notion_principale": "num.count",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le groupe où il y a un cœur."
+      },
+      "cible": "n=1",
+      "objet": "coeur",
+      "propositions": [
+        "quantité 1",
+        "quantité 3"
+      ],
+      "reponse_attendue": "quantité 1",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "quantité 1",
+          "correcte": true,
+          "temps_ms": 146
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_avec_aide",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": true,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 146,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": [
+        "obs-950ab3b9-5be1-49e7-807c-5cd1510f7fed"
+      ]
+    },
+    {
+      "essai_id": "run-935aa19a-c41f-41d5-9967-e70b1c4b4d9f",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:04.185Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D2",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "distribute",
+      "item_id": "M03-D2-DEMO-01",
+      "version_contenu": 1,
+      "notion_principale": "num.make",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "DEMO",
+        "repli": false,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": true,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Mets deux étoiles dans le panier, puis touche la coche."
+      },
+      "cible": "n=2",
+      "objet": "etoile",
+      "propositions": {
+        "destinations": [
+          "panier"
+        ],
+        "reserve": 3
+      },
+      "reponse_attendue": {
+        "panier": 2
+      },
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": {
+            "panier": 2
+          },
+          "correcte": true,
+          "temps_ms": 260
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "demonstration",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 260,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-27b97a1b-d715-4f70-ac58-ea37702cadbc",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:04.371Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D2",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "distribute",
+      "item_id": "M03-D2-01",
+      "version_contenu": 1,
+      "notion_principale": "num.make",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Mets un petit gâteau dans le panier."
+      },
+      "cible": "n=1",
+      "objet": "cupcake",
+      "propositions": {
+        "destinations": [
+          "panier"
+        ],
+        "reserve": 4
+      },
+      "reponse_attendue": {
+        "panier": 1
+      },
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": {
+            "panier": 1
+          },
+          "correcte": true,
+          "temps_ms": 147
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 147,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-40a779a0-7155-4042-99f3-60c8b8317054",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:04.772Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D2",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "distribute",
+      "item_id": "M03-D2-03",
+      "version_contenu": 1,
+      "notion_principale": "num.make",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Mets trois biscuits dans le panier."
+      },
+      "cible": "n=3",
+      "objet": "biscuit",
+      "propositions": {
+        "destinations": [
+          "panier"
+        ],
+        "reserve": 4
+      },
+      "reponse_attendue": {
+        "panier": 3
+      },
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": {
+            "panier": 3
+          },
+          "correcte": true,
+          "temps_ms": 272
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 272,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": [
+        "obs-ee0559d5-2c3e-4535-824e-0fbda3691f89"
+      ]
+    },
+    {
+      "essai_id": "run-d35863b6-ede5-4498-9cb1-c5be381ae5e2",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:05.057Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D2",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "distribute",
+      "item_id": "M03-D2-02",
+      "version_contenu": 1,
+      "notion_principale": "num.make",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Mets deux fraises dans le panier."
+      },
+      "cible": "n=2",
+      "objet": "fraise",
+      "propositions": {
+        "destinations": [
+          "panier"
+        ],
+        "reserve": 4
+      },
+      "reponse_attendue": {
+        "panier": 2
+      },
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": {
+            "panier": 2
+          },
+          "correcte": true,
+          "temps_ms": 227
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 227,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-d1649629-a441-4b85-ac28-c9d4eeb36ec0",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:05.351Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D3",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "distribute",
+      "item_id": "M03-D3-DEMO-01",
+      "version_contenu": 1,
+      "notion_principale": "num.one_to_one",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "DEMO",
+        "repli": false,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": true,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Donne une étoile à chaque lapin, puis touche la coche."
+      },
+      "cible": "destinataires=2",
+      "objet": "etoile",
+      "propositions": {
+        "destinations": [
+          "lapin1",
+          "lapin2"
+        ],
+        "reserve": 3
+      },
+      "reponse_attendue": {
+        "lapin1": 1,
+        "lapin2": 1
+      },
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": {
+            "lapin1": 1,
+            "lapin2": 1
+          },
+          "correcte": true,
+          "temps_ms": 239
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "demonstration",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 239,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-1a3165cc-27a7-407d-a8d7-8d7880254638",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:05.649Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D3",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "distribute",
+      "item_id": "M03-D3-01",
+      "version_contenu": 1,
+      "notion_principale": "num.one_to_one",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Donne un petit gâteau à chaque licorne."
+      },
+      "cible": "destinataires=2",
+      "objet": "cupcake",
+      "propositions": {
+        "destinations": [
+          "licorne1",
+          "licorne2"
+        ],
+        "reserve": 3
+      },
+      "reponse_attendue": {
+        "licorne1": 1,
+        "licorne2": 1
+      },
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": {
+            "licorne1": 1,
+            "licorne2": 1
+          },
+          "correcte": true,
+          "temps_ms": 250
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 250,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-bb68ffc8-ad44-40cd-a720-93bd4513d865",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:06.016Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D3",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "distribute",
+      "item_id": "M03-D3-02",
+      "version_contenu": 1,
+      "notion_principale": "num.one_to_one",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Donne une fraise à chaque licorne."
+      },
+      "cible": "destinataires=3",
+      "objet": "fraise",
+      "propositions": {
+        "destinations": [
+          "licorne1",
+          "licorne2",
+          "licorne3"
+        ],
+        "reserve": 4
+      },
+      "reponse_attendue": {
+        "licorne1": 1,
+        "licorne2": 1,
+        "licorne3": 1
+      },
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": {
+            "licorne1": 1,
+            "licorne2": 1,
+            "licorne3": 1
+          },
+          "correcte": true,
+          "temps_ms": 316
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 316,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-bf96ab71-e0d7-400c-98e9-123d3cedb38b",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:06.283Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D3",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "distribute",
+      "item_id": "M03-D3-03",
+      "version_contenu": 1,
+      "notion_principale": "num.one_to_one",
+      "notions_secondaires": [],
+      "modalite": "manipulation",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": null,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Donne un biscuit à chaque licorne."
+      },
+      "cible": "destinataires=2",
+      "objet": "biscuit",
+      "propositions": {
+        "destinations": [
+          "licorne1",
+          "licorne2"
+        ],
+        "reserve": 3
+      },
+      "reponse_attendue": {
+        "licorne1": 1,
+        "licorne2": 1
+      },
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": {
+            "licorne1": 1,
+            "licorne2": 1
+          },
+          "correcte": true,
+          "temps_ms": 233
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 233,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-60c1cf60-4584-40eb-b178-f4f534bea355",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:06.417Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D4",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M03-D4-DEMO-01",
+      "version_contenu": 1,
+      "notion_principale": "num.compare.more",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "DEMO",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": true,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le groupe où il y a le plus de petits gâteaux."
+      },
+      "cible": "collections",
+      "objet": "cupcake",
+      "propositions": [
+        "quantité 3",
+        "quantité 1"
+      ],
+      "reponse_attendue": "quantité 3",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "quantité 3",
+          "correcte": true,
+          "temps_ms": 97
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "demonstration",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 97,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-3d99520e-5a6f-47af-9fa1-2041bb2aa460",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:06.551Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D4",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M03-D4-01",
+      "version_contenu": 1,
+      "notion_principale": "num.compare.more",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le groupe où il y a le plus d’étoiles."
+      },
+      "cible": "collections",
+      "objet": "etoile",
+      "propositions": [
+        "quantité 3",
+        "quantité 1"
+      ],
+      "reponse_attendue": "quantité 3",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "quantité 3",
+          "correcte": true,
+          "temps_ms": 98
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 98,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-54fed569-3511-498d-b6b3-26cdef3a09a9",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:06.733Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D4",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M03-D4-02",
+      "version_contenu": 1,
+      "notion_principale": "num.compare.less",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le groupe où il y a le moins de cœurs."
+      },
+      "cible": "collections",
+      "objet": "coeur",
+      "propositions": [
+        "quantité 1",
+        "quantité 3"
+      ],
+      "reponse_attendue": "quantité 1",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "quantité 1",
+          "correcte": true,
+          "temps_ms": 129
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 129,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-ad58eb84-6175-4030-badc-3b2f48ebd0aa",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:06.874Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D4",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M03-D4-DEMO-02",
+      "version_contenu": 1,
+      "notion_principale": "num.compare.equal",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "DEMO",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": true,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le groupe où il y a autant de petits gâteaux que dans le modèle."
+      },
+      "cible": "collections",
+      "objet": "cupcake",
+      "propositions": [
+        "quantité 1",
+        "quantité 2"
+      ],
+      "reponse_attendue": "quantité 2",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "quantité 2",
+          "correcte": true,
+          "temps_ms": 97
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "demonstration",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 97,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-ae3fb3de-56c9-4be1-91a0-0a9e25ac973d",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:07.166Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D4",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M03-D4-06",
+      "version_contenu": 1,
+      "notion_principale": "num.compare.equal",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le groupe où il y a autant de cœurs que dans le modèle."
+      },
+      "cible": "collections",
+      "objet": "coeur",
+      "propositions": [
+        "quantité 3",
+        "quantité 1"
+      ],
+      "reponse_attendue": "quantité 1",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "quantité 3",
+          "correcte": false,
+          "temps_ms": 108
+        },
+        {
+          "numero": 2,
+          "reponse": "quantité 1",
+          "correcte": true,
+          "temps_ms": 93
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 2,
+      "resultat_final": "reussi",
+      "statut": "reussite_plusieurs_tentatives",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": true
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 108,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-a0c6f59f-cd92-4b78-b379-da55929cae12",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:07.315Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D5",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M03-D5-DEMO-01",
+      "version_contenu": 1,
+      "notion_principale": "for.recognize",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "DEMO",
+        "repli": false,
+        "nombre_propositions": 3,
+        "guide_par_le_parcours": true,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi la pierre en forme de triangle."
+      },
+      "cible": "forme=triangle",
+      "objet": "triangle",
+      "propositions": [
+        "triangle",
+        "carré",
+        "rond"
+      ],
+      "reponse_attendue": "triangle",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "triangle",
+          "correcte": true,
+          "temps_ms": 96
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "demonstration",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 96,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-a8eb4900-fefb-4c99-a186-a2009fd7f48a",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:07.471Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D5",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M03-D5-06",
+      "version_contenu": 1,
+      "notion_principale": "for.recognize",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi la pierre en forme de carré."
+      },
+      "cible": "forme=carre",
+      "objet": "carre",
+      "propositions": [
+        "carré",
+        "triangle"
+      ],
+      "reponse_attendue": "carré",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "carré",
+          "correcte": true,
+          "temps_ms": 116
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 116,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-2a7d7bda-b954-4120-9bbe-99a5596d6613",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:07.767Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D5",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M03-D5-01",
+      "version_contenu": 1,
+      "notion_principale": "for.recognize",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi la pierre en forme de rond."
+      },
+      "cible": "forme=rond",
+      "objet": "rond",
+      "propositions": [
+        "rond",
+        "triangle"
+      ],
+      "reponse_attendue": "rond",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "triangle",
+          "correcte": false,
+          "temps_ms": 110
+        },
+        {
+          "numero": 2,
+          "reponse": "rond",
+          "correcte": true,
+          "temps_ms": 111
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 2,
+      "resultat_final": "reussi",
+      "statut": "reussite_plusieurs_tentatives",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": true
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 110,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-b4980794-f084-456d-92ae-6864f2b3b764",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:07.919Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D5",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M03-D5-03",
+      "version_contenu": 1,
+      "notion_principale": "for.recognize",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi la pierre en forme de triangle."
+      },
+      "cible": "forme=triangle",
+      "objet": "triangle",
+      "propositions": [
+        "triangle",
+        "rond"
+      ],
+      "reponse_attendue": "triangle",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "triangle",
+          "correcte": true,
+          "temps_ms": 97
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 97,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-158f6212-8364-43c6-8a0c-94be7f5045b6",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:08.053Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D6",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M03-D6-DEMO-01",
+      "version_contenu": 1,
+      "notion_principale": "tem.after",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "DEMO",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": true,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Après avoir rangé le jouet, comment est la boîte ?"
+      },
+      "cible": "two_states",
+      "objet": "boite",
+      "propositions": [
+        "après",
+        "avant"
+      ],
+      "reponse_attendue": "après",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "après",
+          "correcte": true,
+          "temps_ms": 94
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "demonstration",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 94,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-92b65706-eddd-4e29-883e-6c466cff5045",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:08.390Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D6",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M03-D6-04",
+      "version_contenu": 1,
+      "notion_principale": "tem.after",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Pour emballer le cadeau, montre-moi comment il est après."
+      },
+      "cible": "two_states",
+      "objet": "cadeau",
+      "propositions": [
+        "après",
+        "avant"
+      ],
+      "reponse_attendue": "après",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "avant",
+          "correcte": false,
+          "temps_ms": 111
+        },
+        {
+          "numero": 2,
+          "reponse": "après",
+          "correcte": true,
+          "temps_ms": 128
+        }
+      ],
+      "reussite_premier_essai": false,
+      "nombre_tentatives": 2,
+      "resultat_final": "reussi",
+      "statut": "reussite_plusieurs_tentatives",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": true
+      },
+      "correction_montree": true,
+      "validation": "automatique",
+      "temps_reponse_ms": 111,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-f9d22788-f71b-4cbd-a8fb-1cd718f34f17",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:08.569Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D6",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M03-D6-05",
+      "version_contenu": 1,
+      "notion_principale": "tem.before",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Avant de mettre les bougies sur le gâteau, comment est-il ?"
+      },
+      "cible": "two_states",
+      "objet": "gateau",
+      "propositions": [
+        "avant",
+        "après"
+      ],
+      "reponse_attendue": "avant",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "avant",
+          "correcte": true,
+          "temps_ms": 127
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 127,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-def40925-a901-4e54-9ff0-b4897008c762",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:08.758Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D6",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M03-D6-02",
+      "version_contenu": 1,
+      "notion_principale": "tem.after",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Pour gonfler le ballon, montre-moi comment il est après."
+      },
+      "cible": "two_states",
+      "objet": "ballon",
+      "propositions": [
+        "avant",
+        "après"
+      ],
+      "reponse_attendue": "après",
+      "tentatives": [
+        {
+          "numero": 1,
+          "reponse": "après",
+          "correcte": true,
+          "temps_ms": 110
+        }
+      ],
+      "reussite_premier_essai": true,
+      "nombre_tentatives": 1,
+      "resultat_final": "reussi",
+      "statut": "reussite_autonome",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": 110,
+      "interruptions": 0,
+      "indisponible": [],
+      "observations": []
+    },
+    {
+      "essai_id": "run-0a234ea5-3af4-48ff-a48f-3ec2b6384c24",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:09.050Z",
+      "session_id": "s-mxxs3m6f-kn5k1u",
+      "mission_id": "mila-m01",
+      "defi_id": "D1",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M01-D1-N1-02",
+      "version_contenu": 1,
+      "notion_principale": "gra.size.recognize",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "N1",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": false,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Montre-moi le petit ballon."
+      },
+      "cible": "size=small",
+      "objet": "ballon",
+      "propositions": [
+        "petit",
+        "grand"
+      ],
+      "reponse_attendue": "petit",
+      "tentatives": [],
+      "reussite_premier_essai": null,
+      "nombre_tentatives": 0,
+      "resultat_final": null,
+      "statut": "interrompu",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": null,
+      "interruptions": 0,
+      "description_issue_de_la_banque": "Consigne, propositions et réponse attendue lues dans la fiche de même version ; elles n’avaient pas été enregistrées avec la tentative.",
+      "indisponible": [
+        "temps_reponse_ms"
+      ],
+      "motif_interruption": "exercice_quitte",
+      "pris_en_compte_dans_la_maitrise": false,
+      "observations": []
+    },
+    {
+      "essai_id": "run-408172a7-155f-4217-8407-f786b166cd16",
+      "profil": "wonder-mila",
+      "date": "2026-12-21T21:20:09.216Z",
+      "session_id": "s-mxxs3md8-edb59t",
+      "mission_id": "mila-m02",
+      "defi_id": "D1",
+      "version_du_defi": "actuelle",
+      "type_mini_jeu": "select_one",
+      "item_id": "M02-D1-DEMO-01",
+      "version_contenu": 1,
+      "notion_principale": "esp.front",
+      "notions_secondaires": [],
+      "modalite": "recognition",
+      "difficulte": {
+        "niveau": 1,
+        "code": "DEMO",
+        "repli": false,
+        "nombre_propositions": 2,
+        "guide_par_le_parcours": true,
+        "motif_de_selection": null
+      },
+      "consigne": {
+        "enfant": null,
+        "adulte": "Regarde : ici, le lapin est devant le chien, du côté de sa tête. Là, il est derrière le chien, du côté de sa queue. À toi : montre-moi l’image où le lapin est devant le chien."
+      },
+      "cible": "recognize",
+      "objet": "lapin",
+      "propositions": [
+        "devant",
+        "derrière"
+      ],
+      "reponse_attendue": "devant",
+      "tentatives": [],
+      "reussite_premier_essai": null,
+      "nombre_tentatives": 0,
+      "resultat_final": null,
+      "statut": "interrompu",
+      "details_selection": null,
+      "sequence_assemblee": null,
+      "aides": {
+        "aide_parent_signalee": false,
+        "aide_du_parcours": false,
+        "modele_recent": null,
+        "correction_montree_avant_reessai": false
+      },
+      "correction_montree": false,
+      "validation": "automatique",
+      "temps_reponse_ms": null,
+      "interruptions": 0,
+      "description_issue_de_la_banque": "Consigne, propositions et réponse attendue lues dans la fiche de même version ; elles n’avaient pas été enregistrées avec la tentative.",
+      "indisponible": [
+        "temps_reponse_ms"
+      ],
+      "motif_interruption": "page_fermee",
+      "pris_en_compte_dans_la_maitrise": false,
+      "observations": []
+    }
+  ],
+  "observations_parentales": [
+    {
+      "observation_id": "obs-4a2f4a2c-6b78-4aed-905c-9ed3689cdda1",
+      "date": "2026-12-21T21:19:54.933Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D1",
+      "item_id": "M01-D1-N1-01",
+      "essai_id": "run-95a0e4d9-8ead-4793-92f2-448d0d4310ef",
+      "moment": "avant_reponse",
+      "motifs": [
+        {
+          "id": "parent_help",
+          "libelle": "Aide du parent"
+        }
+      ],
+      "aide_signalee": true,
+      "commentaire": "[prénom] a montré avec moi (exemple fictif)."
+    },
+    {
+      "observation_id": "obs-7ac67b5f-8b87-4eb6-8c45-e37277b9abd8",
+      "date": "2026-12-21T21:19:55.433Z",
+      "session_id": "s-mxxs3asf-dbsyg4",
+      "mission_id": "mila-m01",
+      "defi_id": "D2",
+      "item_id": "M01-D2-N1-03",
+      "essai_id": "run-5ad9e3dc-003a-4aed-9285-10d8973e33a9",
+      "moment": "avant_reponse",
+      "motifs": [
+        {
+          "id": "enjoyed",
+          "libelle": "Exercice particulièrement apprécié"
+        }
+      ],
+      "aide_signalee": false,
+      "commentaire": null
+    },
+    {
+      "observation_id": "obs-361bbc97-a225-40e5-ad6a-5e54db9c2597",
+      "date": "2026-12-21T21:19:59.118Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D1",
+      "item_id": "M02-D1-06",
+      "essai_id": "run-d642e318-ca05-4818-a4b7-1fdcc0f8ca1e",
+      "moment": "avant_reponse",
+      "motifs": [
+        {
+          "id": "parent_help",
+          "libelle": "Aide du parent"
+        }
+      ],
+      "aide_signalee": true,
+      "commentaire": "[prénom] a montré avec moi (exemple fictif)."
+    },
+    {
+      "observation_id": "obs-6783ae8d-8154-4886-a2b5-ab2d0a997cac",
+      "date": "2026-12-21T21:19:59.655Z",
+      "session_id": "s-mxxs3e2g-pw3ajl",
+      "mission_id": "mila-m02",
+      "defi_id": "D2",
+      "item_id": "M02-D2-06",
+      "essai_id": "run-a6de3d42-eec6-456e-912f-cfb09fcb150b",
+      "moment": "avant_reponse",
+      "motifs": [
+        {
+          "id": "enjoyed",
+          "libelle": "Exercice particulièrement apprécié"
+        }
+      ],
+      "aide_signalee": false,
+      "commentaire": null
+    },
+    {
+      "observation_id": "obs-950ab3b9-5be1-49e7-807c-5cd1510f7fed",
+      "date": "2026-12-21T21:20:03.733Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D1",
+      "item_id": "M03-D1-04",
+      "essai_id": "run-6281dbc1-3814-456f-a12e-1056aa1bfcdd",
+      "moment": "avant_reponse",
+      "motifs": [
+        {
+          "id": "parent_help",
+          "libelle": "Aide du parent"
+        }
+      ],
+      "aide_signalee": true,
+      "commentaire": "[prénom] a montré avec moi (exemple fictif)."
+    },
+    {
+      "observation_id": "obs-ee0559d5-2c3e-4535-824e-0fbda3691f89",
+      "date": "2026-12-21T21:20:04.502Z",
+      "session_id": "s-mxxs3hnn-9gkee9",
+      "mission_id": "mila-m03",
+      "defi_id": "D2",
+      "item_id": "M03-D2-03",
+      "essai_id": "run-40a779a0-7155-4042-99f3-60c8b8317054",
+      "moment": "avant_reponse",
+      "motifs": [
+        {
+          "id": "enjoyed",
+          "libelle": "Exercice particulièrement apprécié"
+        }
+      ],
+      "aide_signalee": false,
+      "commentaire": null
+    }
+  ],
+  "couverture_notions": {
+    "notions": [
+      {
+        "notion": "gra.size.recognize",
+        "libelle": "Reconnaître grand / petit",
+        "domaine": "Grandeurs",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 3
+      },
+      {
+        "notion": "gra.size.order",
+        "libelle": "gra.size.order",
+        "domaine": "Grandeurs",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "gra.height",
+        "libelle": "gra.height",
+        "domaine": "Grandeurs",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "gra.length",
+        "libelle": "gra.length",
+        "domaine": "Grandeurs",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "esp.on",
+        "libelle": "Dessus (sur)",
+        "domaine": "Espace",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 4
+      },
+      {
+        "notion": "esp.under",
+        "libelle": "Dessous (sous)",
+        "domaine": "Espace",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 5
+      },
+      {
+        "notion": "esp.above",
+        "libelle": "esp.above",
+        "domaine": "Espace",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "esp.below",
+        "libelle": "esp.below",
+        "domaine": "Espace",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "esp.front",
+        "libelle": "Devant",
+        "domaine": "Espace",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 2
+      },
+      {
+        "notion": "esp.behind",
+        "libelle": "Derrière",
+        "domaine": "Espace",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 3
+      },
+      {
+        "notion": "esp.inside",
+        "libelle": "Dedans (à l’intérieur)",
+        "domaine": "Espace",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 2
+      },
+      {
+        "notion": "esp.outside",
+        "libelle": "Dehors (à l’extérieur)",
+        "domaine": "Espace",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 3
+      },
+      {
+        "notion": "esp.next_to",
+        "libelle": "esp.next_to",
+        "domaine": "Espace",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "esp.between",
+        "libelle": "esp.between",
+        "domaine": "Espace",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "num.recite",
+        "libelle": "num.recite",
+        "domaine": "Quantités",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "num.instant",
+        "libelle": "num.instant",
+        "domaine": "Quantités",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "num.count",
+        "libelle": "Reconnaître ou dénombrer une quantité",
+        "domaine": "Quantités",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 9
+      },
+      {
+        "notion": "num.make",
+        "libelle": "Constituer une quantité",
+        "domaine": "Quantités",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 3
+      },
+      {
+        "notion": "num.one_to_one",
+        "libelle": "Donner un objet à chacun",
+        "domaine": "Quantités",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 3
+      },
+      {
+        "notion": "num.compare.more",
+        "libelle": "Comparer : le plus",
+        "domaine": "Quantités",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 1
+      },
+      {
+        "notion": "num.compare.less",
+        "libelle": "Comparer : le moins",
+        "domaine": "Quantités",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 1
+      },
+      {
+        "notion": "num.compare.equal",
+        "libelle": "Comparer : autant",
+        "domaine": "Quantités",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 1
+      },
+      {
+        "notion": "num.digit.recognize",
+        "libelle": "num.digit.recognize",
+        "domaine": "Quantités",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "num.digit.quantity",
+        "libelle": "num.digit.quantity",
+        "domaine": "Quantités",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "num.add",
+        "libelle": "num.add",
+        "domaine": "Quantités",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "num.remove",
+        "libelle": "num.remove",
+        "domaine": "Quantités",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "col.recognize",
+        "libelle": "col.recognize",
+        "domaine": "Couleurs",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "col.name",
+        "libelle": "col.name",
+        "domaine": "Couleurs",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "for.recognize",
+        "libelle": "Reconnaître une forme",
+        "domaine": "Formes",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 3
+      },
+      {
+        "notion": "for.name",
+        "libelle": "for.name",
+        "domaine": "Formes",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "for.match",
+        "libelle": "for.match",
+        "domaine": "Formes",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "for.compose",
+        "libelle": "for.compose",
+        "domaine": "Formes",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "tri.color",
+        "libelle": "Trier par couleur",
+        "domaine": "Tri",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 3
+      },
+      {
+        "notion": "tri.shape",
+        "libelle": "tri.shape",
+        "domaine": "Tri",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "tri.size",
+        "libelle": "tri.size",
+        "domaine": "Tri",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "tri.category",
+        "libelle": "tri.category",
+        "domaine": "Tri",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "tri.two_criteria",
+        "libelle": "tri.two_criteria",
+        "domaine": "Tri",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "log.match_identical",
+        "libelle": "Retrouver l’objet identique",
+        "domaine": "Logique",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 3
+      },
+      {
+        "notion": "log.different",
+        "libelle": "log.different",
+        "domaine": "Logique",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "log.match_function",
+        "libelle": "log.match_function",
+        "domaine": "Logique",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "log.intruder",
+        "libelle": "log.intruder",
+        "domaine": "Logique",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "log.missing_detail",
+        "libelle": "log.missing_detail",
+        "domaine": "Logique",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "mot.copy",
+        "libelle": "mot.copy",
+        "domaine": "Motifs",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "mot.continue",
+        "libelle": "Continuer une suite",
+        "domaine": "Motifs",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 3
+      },
+      {
+        "notion": "mot.complete_gap",
+        "libelle": "mot.complete_gap",
+        "domaine": "Motifs",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "tem.before",
+        "libelle": "Avant",
+        "domaine": "Chronologie",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 1
+      },
+      {
+        "notion": "tem.after",
+        "libelle": "Après",
+        "domaine": "Chronologie",
+        "travaillee_dans_une_mission": true,
+        "items_evalues": 2
+      },
+      {
+        "notion": "tem.order",
+        "libelle": "tem.order",
+        "domaine": "Chronologie",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "tem.day",
+        "libelle": "tem.day",
+        "domaine": "Chronologie",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "lan.object",
+        "libelle": "lan.object",
+        "domaine": "Langage",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "lan.action",
+        "libelle": "lan.action",
+        "domaine": "Langage",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "lan.body",
+        "libelle": "lan.body",
+        "domaine": "Langage",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "lan.opposites",
+        "libelle": "lan.opposites",
+        "domaine": "Langage",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "lan.instruction.one",
+        "libelle": "lan.instruction.one",
+        "domaine": "Langage",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "lan.instruction.two",
+        "libelle": "lan.instruction.two",
+        "domaine": "Langage",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "lan.expression",
+        "libelle": "lan.expression",
+        "domaine": "Langage",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "ecr.name.match",
+        "libelle": "ecr.name.match",
+        "domaine": "Éveil à l’écrit",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "ecr.name.recognize",
+        "libelle": "ecr.name.recognize",
+        "domaine": "Éveil à l’écrit",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "ecr.letter.match",
+        "libelle": "ecr.letter.match",
+        "domaine": "Éveil à l’écrit",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "ecr.letter.recognize",
+        "libelle": "ecr.letter.recognize",
+        "domaine": "Éveil à l’écrit",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "ecr.letter.name",
+        "libelle": "ecr.letter.name",
+        "domaine": "Éveil à l’écrit",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "ecr.syllable.segment",
+        "libelle": "ecr.syllable.segment",
+        "domaine": "Éveil à l’écrit",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      },
+      {
+        "notion": "ecr.sound.similar",
+        "libelle": "ecr.sound.similar",
+        "domaine": "Éveil à l’écrit",
+        "travaillee_dans_une_mission": false,
+        "items_evalues": 0
+      }
+    ]
+  }
+}

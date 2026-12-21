@@ -6,6 +6,9 @@
 // Aucune lettre à lire pour l'enfant : pas de bouton A/a ni de police Lecture Milo.
 // Le rendu propre à chaque mission (cartes, scènes, zones) vient de `mission.view`.
 import { startMissionSession, ensureCurrent, answerCurrent, retryCurrent, completeCurrent, findItem, answerOf, itemsFor } from './mila-mission-session.mjs';
+import { createItemClock, milaInterruption } from '../feedback/item-trace.mjs';
+import { addInterruption, addObservation, newId, PARENT_HELP } from '../feedback/observations.mjs';
+import { mountObservationButton } from '../feedback/observation-ui.mjs';
 import { awardMilaPiece, missionRewards, isMissionComplete, MILA_GADGETS } from './mila-rewards.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -17,11 +20,16 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
   const per = () => ({ perChallenge: mission.itemsPerChallenge });
   const itemsNow = () => itemsFor(mission.challenges[state.challengeIndex], mission.itemsPerChallenge);
 
+  const clock = createItemClock();
+
   const resetUi = () => { ui.justAwarded = false; };
 
   /* Quitter une mission l'abandonne : la prochaine partie repart du début. */
   function drop() {
     const profile = getProfile();
+    clock.stop();
+    const interruption = state?.current && milaInterruption(state, findItem(mission, state.current.itemId), 'quit');
+    if (interruption) { addInterruption(profile, interruption); save(); }
     if (mission && profile.progress?.[mission.id]) { delete profile.progress[mission.id]; save(); }
     state = null;
   }
@@ -127,10 +135,31 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     return `<main class="mila-play mila-complete mila-theme"><div class="m01-complete-grid"><div class="m01-complete-mila">${milaFigure('m01-mila-figure')}</div><section><h1>Mission terminée !</h1><p class="mila-adult-text"><b>À lire à l’enfant :</b> ${esc(mission.text.end)}</p><p class="m01-pieces">🧩 ${r.pieces.length}/${total} pièces</p>${gadget ? `<div class="m01-gadget-won">${gadget.art}<span>Nouveau gadget : <b>${esc(gadget.name)}</b> ! Il t’attend dans le repaire.</span></div>` : ''}<div class="mila-intro-actions">${ready ? `<button class="primary huge" data-m01-puzzle>${r.puzzleCompleted ? 'Revoir le puzzle' : 'Faire le puzzle'}</button>` : ''}<button class="quiet-btn" data-mila-home>Retour aux missions</button><button class="quiet-btn" data-m01-replay>Rejouer la mission</button></div><details class="m01-real"><summary>Pour prolonger à la maison (parent)</summary><ul>${mission.text.realLife.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details></section></div></main>`;
   }
 
+  /* ---------- Suivi de l'exercice affiché et observations du parent ---------- */
+  const clockKey = () => `${state.current.runId}:${state.current.phase}`;
+  function track() {
+    const cur = state.current;
+    if (!cur.runId) { cur.runId = newId('run'); cur.shownAt = new Date().toISOString(); save(); }
+    if (['first', 'retry'].includes(cur.phase)) clock.start(clockKey());
+    const challenge = mission.challenges[state.challengeIndex];
+    mountObservationButton({ clock, save: observe, label: `Défi ${state.challengeIndex + 1} : ${challenge.title}${cur.demo ? ' (démonstration)' : ''}` });
+  }
+  /* L'essai n'est enregistré qu'à « Continuer » : l'aide signalée avant est donc
+     toujours prise en compte, sans changer la réponse ni l'adaptation en cours. */
+  function observe(input) {
+    const cur = state.current;
+    const observation = addObservation(getProfile(), { sessionId: state.sessionId, missionId: mission.id, challengeId: state.challenge.id, itemId: cur.itemId, runId: cur.runId, phase: cur.answers.length ? 'after_answer' : 'before_answer' }, input);
+    if (!observation) return null;
+    if (observation.reasons.includes(PARENT_HELP)) cur.parentHelp = true;
+    save();
+    return observation;
+  }
+
   /* ---------- Actions ---------- */
   function answer(value) {
-    const res = answerCurrent(state, mission, value);
+    const res = answerCurrent(state, mission, value, { ms: clock.elapsed(clockKey()) });
     if (res.ignored) return;
+    clock.stop();
     awardIfChallengeDone(state.current);
     save(); rerender();
   }
@@ -249,7 +278,8 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
       on('[data-m01-replay]', () => { ui.newGadget = null; begin(); });
       return;
     }
-    if (screen !== 'mila-game' || !state) return;
+    if (screen !== 'mila-game' || !state || state.finished) return;
+    track();
     on('[data-m01-leave]', () => { drop(); show('mila-home'); });
     on('[data-m01-parent]', () => { drop(); show('mila-parent'); });
     on('[data-m01-retry]', () => retry());

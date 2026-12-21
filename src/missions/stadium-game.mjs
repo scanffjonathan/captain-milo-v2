@@ -22,11 +22,14 @@ export function stadiumImageArt(name){
 
 // Les activités et leur historique sont raccordés à la session persistante.
 export function createStadiumGame(hooks){
- const {getProfile,save,record,setDiscovery,setScreen,rerender,caseToggle,caseClass,toggleCase,getCase,openPuzzle,miloPose}=hooks;
+ const {getProfile,save,record,setDiscovery,setScreen,rerender,caseToggle,caseClass,toggleCase,getCase,openPuzzle,miloPose,tracker,mountObservation}=hooks;
  let session=null;
  const persist=()=>{getProfile().m05Progress=session;save(getProfile());};
  const show=screen=>{setScreen(screen);rerender();};
  const current=()=>session.questions[session.itemIndex];
+ // Contexte de l'exercice affiché, pour le suivi et les observations du parent.
+ const itemContext=()=>{const item=current();return {sessionId:session.id,missionId:MISSION_05.id,challengeId:MISSION_05.challenges[session.challengeIndex].id,itemId:item?.id||null,position:`${session.challengeIndex}.${session.itemIndex}`,miniGame:item?.mechanic||null,primaryObjective:item?.objective||null,target:item?.target||null};};
+ const leave=()=>{if(session&&!session.completed)tracker?.leave(session);};
  const choiceClass=(item,value)=>{
   if(!session.feedback)return session.selected.includes(value)?'selected':'';
   const expected=item.type==='comprehension'?item.answer:item.expected;
@@ -41,7 +44,8 @@ export function createStadiumGame(hooks){
   const nearModel=!!item.guided || !!(session.novelty && session.presented && session.previousTargets.length===1 && item.target.toLowerCase().includes(session.novelty));
   const syllable=!item.isWord && /^SYL_(READ|ENC)\./.test(item.objective)?[`syl.${item.target.toLowerCase()}.${item.objective.startsWith('SYL_READ')?'read':'encode'}`]:[];
   const prefixResults=item.type==='prefix'?{omissions:item.expected.filter(value=>!response.includes(value)),falsePositives:response.filter(value=>!item.expected.includes(value))}:{};
-  record(getProfile(),{sessionId:session.id,missionId:MISSION_05.id,challengeId:MISSION_05.challenges[session.challengeIndex].id,itemId:item.id,miniGame:item.mechanic,primaryObjective:item.objective,secondaryNotions:syllable,target:item.target,expected:item.expected??null,response,options:item.choices||item.tiles||item.images||[],correct,firstCorrect:correct,interpretable,help:!!item.guided,nearModel,mode:item.mode,validation:item.type==='read'?'parent':'automatic',displayCase:getCase(),correctionShown:true,solutionRevealedBeforeResponse:!!item.guided,readingEvidence:evidence?{kind:evidence,word:item.target}:null,...prefixResults});
+  const entry=record(getProfile(),{sessionId:session.id,missionId:MISSION_05.id,challengeId:MISSION_05.challenges[session.challengeIndex].id,itemId:item.id,miniGame:item.mechanic,primaryObjective:item.objective,secondaryNotions:syllable,target:item.target,expected:item.expected??null,response,options:item.choices||item.tiles||item.images||[],correct,firstCorrect:correct,interpretable,help:!!item.guided,nearModel,mode:item.mode,validation:item.type==='read'?'parent':'automatic',displayCase:getCase(),correctionShown:true,solutionRevealedBeforeResponse:!!item.guided,readingEvidence:evidence?{kind:evidence,word:item.target}:null,...prefixResults,...tracker?.answered(session,itemContext())});
+  tracker?.recorded(session,entry);
   persist();rerender();
  };
  const next=()=>{if(!continueM05(getProfile(),session))return;session.selected=[];session.tileIds=[];persist();show(session.completed?'m5complete':'m5game');};
@@ -67,8 +71,12 @@ export function createStadiumGame(hooks){
  }
  function bind(){
   const on=(selector,fn)=>document.querySelector(selector)?.addEventListener('click',fn);
-  on('[data-stadium-home]',()=>show('home'));
-  on('[data-stadium-parent]',()=>show('dashboard'));
+  on('[data-stadium-home]',()=>{leave();show('home');});
+  on('[data-stadium-parent]',()=>{leave();show('dashboard');});
+  if(tracker&&session&&!session.completed){
+   if(!session.feedback&&!session.needsIntro&&!session.deferred&&current())tracker.show(session,itemContext());
+   mountObservation?.({clock:tracker.clock,label:`Défi ${session.challengeIndex+1} : ${MISSION_05.challenges[session.challengeIndex].title}`,save:input=>tracker.observe(session,itemContext(),input)});
+  }
   on('[data-stadium-puzzle]',()=>openPuzzle());
   on('[data-stadium-next]',next);
   on('[data-stadium-present]',()=>{if(presentM05(getProfile(),session)){setDiscovery(getProfile(),`gp.${session.novelty}.${session.novelty}`);persist();rerender();}});

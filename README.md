@@ -55,6 +55,10 @@ Les fiches des missions 3 et 4 sont conservées comme références historiques. 
 - Les proportions 50/30/20, la consolidation à J+7 et la progression vers les graphèmes complexes restent des objectifs à compléter ; le planificateur actuel ne garantit pas ces proportions et ne crée pas automatiquement de textes.
 - Au stade, les défis sont recalculés selon les prérequis ; une activité sans contenu admissible est reportée sans pièce. Les codes tournent entre les sessions, avec priorité aux difficultés récentes et aux révisions échues. Les structures VC/CVC/CCV de l'extension et les mots nécessitant une confirmation préalable de vocabulaire restent différés ; les livraisons illustrées LAMA, PUMA, LAVABO, TUBA, SALAMI et MILO tournent selon les prérequis. BUS, FIL et MUR exigent une preuve préalable de lecture CVC entière ; l’extension qui permet de l’obtenir dans un nouveau profil reste à réaliser.
 
+## Retour pédagogique
+
+Chaque réponse est enregistrée avec son contexte. Pendant un exercice, le petit crayon de l'en-tête permet au parent de noter une observation facultative. L'espace parent de chaque univers propose un « Export pédagogique » (JSON détaillé et rapport Markdown), téléchargé localement. Structure, règles et limites : `docs/RETOUR_PEDAGOGIQUE.md`.
+
 ## Ajouter une mission
 
 Chaque mission peut utiliser l’écran narratif partagé : ajouter son titre, ses paragraphes, son invitation et le chemin de son illustration dans `MISSION_INTROS` de `src/main.js`. L’illustration d’introduction est distincte de celle du puzzle. Les cinq missions possèdent chacune leur illustration narrative et leur puzzle.

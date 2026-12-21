@@ -1,5 +1,6 @@
 import { STATUS } from './data.js';
 import { applyDefaultSounds } from './default-sounds.mjs';
+import { notionStatusFromEvidence } from './notion-status.mjs';
 const KEY = 'captain-milo-profile-v1';
 export const freshProfile = () => { const profile={ version: 1, parentDeclarations: { visualAlphabet: true }, notions: {}, history: [], sessions: [], rewards: { lights: 0, puzzle: 0 } }; applyDefaultSounds(profile); return profile; };
 export function load() { let profile; try { profile=JSON.parse(localStorage.getItem(KEY)) || freshProfile(); } catch { return freshProfile(); } if(applyDefaultSounds(profile)){try{save(profile);}catch{/* Conserver le profil chargé même si la sauvegarde échoue. */}} return profile; }
@@ -11,9 +12,7 @@ export function record(profile, record) {
   profile.history.push(entry);
   if (entry.primaryObjective && entry.mode !== 'discovery' && entry.interpretable) {
     const n = notion(profile, entry.primaryObjective); n.evidence.push({ correct: entry.correct, sessionId: entry.sessionId, itemId: entry.itemId, timestamp, autonomous: !entry.help && !entry.nearModel, nearModel: !!entry.nearModel });
-    const recent = n.evidence.slice(-10); const distinct = new Set(n.evidence.map(x => x.itemId)).size; const sessions = new Set(n.evidence.map(x => x.sessionId)).size; const success = recent.filter(x => x.correct && x.autonomous).length / recent.length;
-    n.status = n.evidence.length ? STATUS.LEARNING : STATUS.UNSEEN;
-    if (n.evidence.length >= 5 && distinct >= 3 && sessions >= 2 && success >= .8) n.status = STATUS.ACQUIRED;
+    n.status = notionStatusFromEvidence(n.evidence);
     if (n.status === STATUS.ACQUIRED) n.nextReview = new Date(Date.now() + 86400000).toISOString();
     profile.notions[entry.primaryObjective] = n;
   }

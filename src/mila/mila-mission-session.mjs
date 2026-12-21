@@ -125,6 +125,7 @@ function freshChallenge(profile, mission, index) {
 export function startMissionSession(profile, mission, { now = new Date() } = {}) {
   const p = normalizeMilaProfile(profile);
   const state = { version: SESSION_VERSION, missionId: mission.id, contentVersion: mission.contentVersion, sessionId: startMilaSession(p, now), startedAt: now.toISOString(), challengeIndex: 0, finished: false, played: [], prevCorrectIndex: null, lastObject: null, completedChallenges: [], challenge: null, current: null };
+  Object.assign(p.history.sessions.at(-1), { missionId: mission.id });
   state.challenge = freshChallenge(p, mission, 0);
   p.progress[mission.id] = state;
   return state;
@@ -236,13 +237,13 @@ export function ensureCurrent(state, mission, options = {}) {
 }
 
 /* Phases : first → success | correction → retry → success | final. */
-export function answerCurrent(state, mission, answer) {
+export function answerCurrent(state, mission, answer, { ms = null } = {}) {
   const cur = state.current;
   if (!cur || !['first', 'retry'].includes(cur.phase)) return { ignored: true };
   const item = findItem(mission, cur.itemId);
   const result = evaluateAnswer(item, answer);
   if (!result.evaluable) return { ignored: true };
-  cur.answers.push({ answer, ...result });
+  cur.answers.push({ answer, ...result, ms });
   if (result.correct) cur.phase = 'success';
   else cur.phase = cur.phase === 'first' ? 'correction' : 'final';
   return { ...result, phase: cur.phase };
@@ -260,7 +261,22 @@ export function retryCurrent(state) {
 function attemptFor(state, mission, outcome, now) {
   const cur = state.current, item = findItem(mission, cur.itemId);
   const run = { item, context: { sessionId: state.sessionId, missionId: mission.id, challengeId: state.challenge.id, levelCode: item.level_code, profileId: null }, optionOrder: cur.optionOrder, answers: cur.answers, revealingHelp: cur.revealingHelp, revealingHelpBeforeFirst: cur.revealingHelpBeforeFirst };
-  return { item, attempt: finishItemRun(run, { outcome, now }) };
+  return { item, attempt: { ...finishItemRun(run, { outcome, now }), ...traceOf(cur, item) } };
+}
+
+/* Détails conservés pour l'export pédagogique : consigne montrée, éléments
+   proposés, réponse attendue et temps. Sans effet sur l'adaptation ; une aide
+   signalée par le parent retire seulement la preuve autonome (computeNotionStates). */
+function traceOf(cur, item) {
+  if (!cur.runId) return cur.parentHelp ? { parent_help: true } : {};
+  return {
+    run_id: cur.runId, shown_at: cur.shownAt || null, instruction: { child: null, adult: item.parent_instruction },
+    response_ms: cur.answers.filter(a => a.evaluable).map(a => a.ms ?? null),
+    presented: item.options || item.zones || (item.destinations ? { destinations: item.destinations, reserve: item.reserve } : null),
+    expected: item.expected || item.accepted_answers || null,
+    secondary: item.secondary_notions || [],
+    ...(cur.parentHelp ? { parent_help: true } : {})
+  };
 }
 
 function advanceChallenge(state, profile, mission) {
@@ -318,6 +334,7 @@ export function completeCurrent(state, profile, mission, { now = new Date(), per
   ch.okStreak = targetState.ok; ch.errStreak = targetState.errors;
   if (ch.evaluated.length >= itemsFor(challenge, perChallenge)) {
     advanceChallenge(state, p, mission);
+    if (state.finished) { const session = p.history.sessions.find(s => s.id === state.sessionId); if (session) session.finishedAt = now.toISOString(); }
     return { challengeDone: true, challengeId, missionDone: state.finished };
   }
   return { challengeDone: false, challengeId, missionDone: false };

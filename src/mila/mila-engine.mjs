@@ -206,7 +206,8 @@ export function computeNotionStates(attempts, thresholds = {}) {
     s.attempts++;
     /* Une réussite en repli (fallback) encourage mais ne crédite pas le niveau
        initial (référentiel §4) : elle compte comme une preuve guidée. */
-    if (a.status !== 'autonomous' || a.fallback) { s.guided++; if (s.state === 'non_evalue') s.state = 'decouverte'; continue; }
+    /* Aide signalée par le parent : même règle, l'essai n'est pas autonome. */
+    if (a.status !== 'autonomous' || a.fallback || a.parent_help) { s.guided++; if (s.state === 'non_evalue') s.state = 'decouverte'; continue; }
     const ok = a.first_correct === true;
     s.autonomous++; if (ok) s.autonomousSuccess++;
     s.items.add(a.item_id); if (a.session_id) s.sessions.add(a.session_id);
