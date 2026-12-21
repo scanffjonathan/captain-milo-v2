@@ -51,7 +51,7 @@ const D1_BANK = [
   d1('R', 16, 'coeur', [1, 2], 1), d1('R', 17, 'fleur', [1, 2], 2)
 ];
 const D1_DEMO = [{ ...d1('N1', 0, 'coeur', [1, 2], 2), item_id: 'M03-D1-DEMO-01', mode: 'discovery', level_code: 'DEMO', demo_notions: ['num.count'],
-  parent_instruction: 'Regarde, je montre chaque cœur : un, deux. Il y a deux cœurs. À toi : montre-moi le groupe où il y a deux cœurs.' }];
+  parent_instruction: 'Un, deux : il y a deux cœurs. Montre-moi le groupe où il y a deux cœurs.' }];
 
 /* ---------- Mécanique distribute (D2 collection, D3 un-à-un) ----------
    `expected` : nombre attendu par destination. La réserve contient toujours
@@ -75,7 +75,7 @@ const D2_BANK = [
   d2('R', 14, 'biscuit', 3, 1), d2('R', 15, 'fraise', 3, 2)
 ];
 const D2_DEMO = [{ ...d2('N1', 0, 'etoile', 3, 2), item_id: 'M03-D2-DEMO-01', mode: 'discovery', level_code: 'DEMO', demo_notions: ['num.make'],
-  parent_instruction: 'Regarde : je mets une étoile, deux étoiles dans le panier. Quand j’ai fini, je touche la coche. À toi : mets deux étoiles dans le panier, puis touche la coche.' }];
+  parent_instruction: 'Mets deux étoiles dans le panier, puis touche la coche.' }];
 
 /* D3 — Un gâteau pour chaque licorne (num.one_to_one, manipulation). */
 const GIVE = { cupcake: 'un petit gâteau', fraise: 'une fraise', biscuit: 'un biscuit', etoile: 'une étoile' };
@@ -95,7 +95,7 @@ const D3_BANK = [
   d3('R', 7, 1, 'cupcake', 2), d3('R', 8, 1, 'biscuit', 2), d3('R', 9, 2, 'cupcake', 3)
 ];
 const D3_DEMO = [{ ...d3('N1', 0, 2, 'etoile', 3, 'lapin'), item_id: 'M03-D3-DEMO-01', mode: 'discovery', level_code: 'DEMO', demo_notions: ['num.one_to_one'],
-  parent_instruction: 'Regarde : une étoile pour ce lapin, une étoile pour celui-ci. Chaque lapin a une étoile, celle qui reste ne bouge pas. Puis je touche la coche. À toi : donne une étoile à chaque lapin.' }];
+  parent_instruction: 'Donne une étoile à chaque lapin, puis touche la coche.' }];
 
 /* ---------- D4 — Compare les réserves du château (select_one) ---------- */
 const REL_NOTION = { plus: 'num.compare.more', moins: 'num.compare.less', autant: 'num.compare.equal' };
@@ -129,9 +129,9 @@ const D4_BANK = [
    autant seulement si le troisième item peut viser l'égalité (gate). */
 const D4_DEMO = [
   { ...d4('N1', 0, 'plus', 'cupcake', null, [1, 3], 3), item_id: 'M03-D4-DEMO-01', mode: 'discovery', level_code: 'DEMO', demo_notions: ['num.compare.more', 'num.compare.less'], before_index: 0,
-    parent_instruction: 'Regarde : je mets les petits gâteaux deux par deux, avec le doigt. Ici, il en reste : il y en a plus. Là, il y en a moins. À toi : montre-moi le groupe où il y a le plus de petits gâteaux.' },
+    parent_instruction: 'Montre-moi le groupe où il y a le plus de petits gâteaux.' },
   { ...d4('N1', 0, 'autant', 'cupcake', 2, [2, 1], 2), item_id: 'M03-D4-DEMO-02', mode: 'discovery', level_code: 'DEMO', demo_notions: ['num.compare.equal'], before_index: 2, gate: true,
-    parent_instruction: 'Regarde : chaque petit gâteau du modèle a un ami dans ce groupe, il n’en reste aucun. Il y en a autant. À toi : montre-moi le groupe où il y a autant de petits gâteaux que dans le modèle.' }
+    parent_instruction: 'Montre-moi le groupe où il y a autant de petits gâteaux que dans le modèle.' }
 ];
 
 /* ---------- D5 — Les pierres de la couronne (select_one, for.recognize) ---------- */
@@ -159,7 +159,7 @@ const D5_BANK = [
   d5('R', 13, ['rond', 'triangle'], 'rond'), d5('R', 14, ['carre', 'rond'], 'carre')
 ];
 const D5_DEMO = [{ ...d5('N1', 0, ['rond', 'carre', 'triangle'], 'triangle'), item_id: 'M03-D5-DEMO-01', mode: 'discovery', level_code: 'DEMO', demo_notions: ['for.recognize'], grey: true,
-  parent_instruction: 'Regarde, je suis le bord de chaque pierre avec le doigt : un rond, un carré, un triangle. À toi : montre-moi la pierre en forme de triangle.' }];
+  parent_instruction: 'Montre-moi la pierre en forme de triangle.' }];
 
 /* ---------- D6 — Prépare la fête dans le bon ordre (select_one, tem.before / tem.after) ---------- */
 const COUPLES = {
@@ -192,7 +192,7 @@ const D6_BANK = [
   d6('R', 9, 'ballon', 'tem.before', GONFLER_AV), d6('R', 10, 'gateau', 'tem.after', BOUGIES_AP)
 ];
 const D6_DEMO = [{ ...d6('N1', 0, 'boite', 'tem.after', 'Après avoir rangé le jouet, comment est la boîte ?'), item_id: 'M03-D6-DEMO-01', mode: 'discovery', level_code: 'DEMO', demo_notions: ['tem.before', 'tem.after'],
-  parent_instruction: 'Regarde : avant de ranger le jouet, la boîte est vide. Après, le jouet est dedans. À toi : montre-moi la boîte après avoir rangé le jouet.' }];
+  parent_instruction: 'Après avoir rangé le jouet, comment est la boîte ?' }];
 
 /* Défis dans l'ordre fixe D1 → D6, 3 items évalués chacun (18 au total).
    `declaredStart: false` : départ N1 sauf preuve observée (fiche §3).

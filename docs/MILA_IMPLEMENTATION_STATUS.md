@@ -80,6 +80,7 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_03_L_anniversaire_enchante_v1_
 - Extensions E4/E5 (`extensionLevel`) : seulement si 1, 2 et 3 sont fonctionnels dans la modalité (réussite autonome, sans révision signalée) ; E5 si 4 l'est aussi. Au plus un item, toujours le troisième, jamais après une erreur dans le défi.
 - D4 : plus et moins d'abord ; « autant » (et sa démonstration) seulement si une comparaison autonome est réussie dans le défi ou avant, sinon troisième item de révision plus/moins. Correction par appariement en deux rangées, excédent entouré.
 - D5 : couronne neutre, la pierre s'y pose après une bonne réponse ; rectangle allongé (N2) jamais proposé tant que sa cible n'est pas en N2, faute de démonstration dédiée. D6 : images remises dans l'ordre avant → après en correction.
+- Retour du créateur (2026-12-21) : D4 jugé incompréhensible. Les démonstrations M03 n'ont plus de script dans l'encadré adulte (phrase à dire seulement) ; celle de D4 affiche l'appariement un à un avant la réponse.
 - Reporté : bonus de découverte des chiffres (§9), faute de bonus facultatif dans l'interface (la fiche l'autorise).
 - Vérifié : 160 tests (dont 9 M03), build ; parcours complets avec erreurs à 1024 × 768 et 1280 × 800, sans défilement des écrans de jeu ; glisser-déposer, retrait et sur-quantité joués en navigateur. La liste des missions Mila défile désormais verticalement (trois missions). Pas d'essai sur tablette réelle.
 

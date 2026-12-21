@@ -58,7 +58,9 @@ export const M03_VIEW = {
       const size = groupSize(Math.max(...item.options.map(o => o.count), item.model || 0));
       const card = o => groupSvg(item.object, o.count, { layout: o.spacing || item.layout || 'line', size });
       if (item.model) top += `<div class="m03-model" aria-label="Le modèle">${groupSvg(item.object, item.model, { size })}</div>`;
-      if (challengeId === 'D4' && correcting(cur)) {
+      // D4 : l'appariement un à un est montré dans la démonstration (avant la
+      // réponse, c'est la démonstration elle-même) et en correction.
+      if (challengeId === 'D4' && (correcting(cur) || item.mode === 'discovery')) {
         const right = item.options.find(o => item.accepted_answers.includes(o.id)).count;
         const [a, b] = item.model ? [item.model, right] : [options[0].count, options[1].count];
         top = `<div class="m03-pairing">${pairingSvg(item.object, a, b)}</div>`;

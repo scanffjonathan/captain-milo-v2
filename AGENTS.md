@@ -56,6 +56,8 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 
 ## Dernière intervention
 
+- 2026-12-21 — Claude : Mila M03, retour du créateur (D4 incompréhensible) : les démonstrations n'affichent plus de script dans l'encadré adulte, seulement la phrase à dire ; la démonstration de D4 montre à l'écran l'appariement un à un (deux rangées reliées, excédent entouré) au-dessus des deux groupes. Fichiers Mila et docs seulement. Build et 166 tests réussis ; parcours complets à 1024 × 768 et 1280 × 800 sans défilement ; pas de tablette physique.
+
 - 2026-12-21 — Codex : reprise d'un défi M05 reporté sans question recalculée après changement du profil, sans remplacer de question déjà présentée ni créer de récompense ; 166 tests et build réussis. La livraison reste bloquée sans cible admissible, un repli pédagogique reste à définir ; pas de test tablette, moteur uniquement.
 
 - 2026-12-21 — Claude : Mila, un gadget gagné n'est plus porté automatiquement ; l'enfant l'équipe dans le repaire (règles Mila v1.6). Gadgets déjà portés inchangés, Captain Milo intact (il fonctionnait déjà ainsi). Build et 164 tests réussis ; M01 terminée avec profil fictif sur la version construite à 1024 × 768 et 1280 × 800, gadget non porté en fin de mission puis équipé au repaire et conservé après rechargement ; pas de tablette physique.
