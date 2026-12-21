@@ -1,7 +1,7 @@
 // Moteur minimal Wonder Mila : contrat des items, validation des banques,
 // mécanique select_one, voie de validation parentale orale, enregistrement
 // des tentatives et suivi des notions (référentiel Mila §4, cahier §4–5).
-// Mécaniques implémentées : select_one, place (M01) et la voie parent_oral.
+// Mécaniques implémentées : select_one, place (M01), distribute (M03) et la voie parent_oral.
 // Aucun item de production n'est défini ici : les banques viennent des fiches.
 import { MILA_TRACK, isMilaNotion, canonicalNotion } from './mila-notions.mjs';
 import { normalizeMilaProfile } from './mila-profile.mjs';
@@ -11,10 +11,10 @@ export const MODALITIES = ['recognition', 'manipulation', 'oral', 'reproduction'
 /* Les huit moteurs du cahier §3. Seuls ceux de IMPLEMENTED_MECHANICS sont
    acceptés ; les autres attendent la fiche de mission qui les requiert. */
 export const PLANNED_MECHANICS = ['select_one', 'select_many', 'sort', 'match', 'place', 'distribute', 'order', 'complete'];
-export const IMPLEMENTED_MECHANICS = ['select_one', 'place', 'parent_oral'];
+export const IMPLEMENTED_MECHANICS = ['select_one', 'place', 'distribute', 'parent_oral'];
 export const PARENT_VERDICTS = ['correct', 'to_review', 'not_evaluable'];
 export const OUTCOMES = ['completed', 'abandoned', 'not_evaluable'];
-const DEFAULT_MODALITY = { select_one: 'recognition', place: 'manipulation', parent_oral: 'oral' };
+const DEFAULT_MODALITY = { select_one: 'recognition', place: 'manipulation', distribute: 'manipulation', parent_oral: 'oral' };
 
 /* Repères du référentiel §4, paramétrables et indépendants de Captain Milo. */
 export const MILA_MASTERY_DEFAULTS = Object.freeze({ minDistinctItems: 5, minSessions: 2, window: 10, minWindow: 5, successRate: 0.8, consolidationDelayDays: 7, consolidationSuccesses: 2, reviewWindow: 3, reviewErrors: 2 });
@@ -64,6 +64,19 @@ export function validateItem(item) {
     if (accepted.some(a => !ids.includes(a))) err('zone acceptée absente des zones');
     if (accepted.length >= zones.length && zones.length) err('toutes les zones sont acceptées : rien à distinguer');
   }
+  if (item.mechanic_id === 'distribute') {
+    /* Réserve d'objets identiques répartis dans une ou plusieurs destinations
+       (fiche M03 §5) : la réserve dépasse toujours le total attendu. */
+    if (item.mode === 'parent_oral') err('distribute est validé automatiquement, pas par le parent');
+    if (!nonEmpty(item.object)) err('objet à répartir manquant');
+    const dests = Array.isArray(item.destinations) ? item.destinations : [];
+    const ids = dests.map(d => d?.id);
+    if (!dests.length) err('au moins une destination');
+    if (ids.some(id => !nonEmpty(id)) || new Set(ids).size !== ids.length) err('identifiants de destinations manquants ou en double');
+    const expected = item.expected && typeof item.expected === 'object' ? item.expected : null;
+    if (!expected || Object.keys(expected).length !== ids.length || ids.some(id => !Number.isInteger(expected[id]) || expected[id] < 0)) err('quantité attendue manquante pour une destination');
+    else if (!Number.isInteger(item.reserve) || item.reserve <= Object.values(expected).reduce((a, b) => a + b, 0)) err('la réserve doit contenir plus d’objets que le total attendu');
+  }
   return errors;
 }
 
@@ -104,6 +117,26 @@ export function evaluatePlace(item, zoneId) {
   return { evaluable: true, correct: item.accepted_answers.includes(zoneId) };
 }
 
+/* Répartition validée par la coche : { destination: nombre }. Une réponse
+   impossible (destination inconnue, plus d'objets que la réserve) n'est pas
+   évaluable. Une destination absente compte zéro. Réponse juste seulement si
+   chaque destination a exactement le nombre attendu. */
+export function evaluateDistribute(item, answer) {
+  if (!answer || typeof answer !== 'object') return { evaluable: false, correct: null };
+  const ids = item.destinations.map(d => d.id);
+  const entries = Object.entries(answer);
+  if (entries.some(([id, n]) => !ids.includes(id) || !Number.isInteger(n) || n < 0)) return { evaluable: false, correct: null };
+  if (entries.reduce((a, [, n]) => a + n, 0) > item.reserve) return { evaluable: false, correct: null };
+  return { evaluable: true, correct: ids.every(id => (answer[id] || 0) === item.expected[id]) };
+}
+
+export function evaluateAnswer(item, answer) {
+  if (item.mechanic_id === 'parent_oral') return evaluateParentVerdict(answer);
+  if (item.mechanic_id === 'place') return evaluatePlace(item, answer);
+  if (item.mechanic_id === 'distribute') return evaluateDistribute(item, answer);
+  return evaluateSelectOne(item, answer);
+}
+
 export function evaluateParentVerdict(verdict) {
   if (!PARENT_VERDICTS.includes(verdict) || verdict === 'not_evaluable') return { evaluable: false, correct: null };
   return { evaluable: true, correct: verdict === 'correct' };
@@ -120,8 +153,7 @@ export function markRevealingHelp(run) {
 }
 
 export function answerItemRun(run, answer) {
-  const m = run.item.mechanic_id;
-  const result = m === 'parent_oral' ? evaluateParentVerdict(answer) : m === 'place' ? evaluatePlace(run.item, answer) : evaluateSelectOne(run.item, answer);
+  const result = evaluateAnswer(run.item, answer);
   run.answers.push({ answer, ...result });
   return result;
 }

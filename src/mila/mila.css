@@ -164,3 +164,58 @@
 .m02-place .m01-draggable{background:#f7fbef}
 /* D6 : la couleur du fanion essayé reste exacte (pas de transparence sur fond violet). */
 .m02-d6 .m01-option.is-tried{opacity:1;transform:scale(.9);box-shadow:0 0 0 4px #ffffff66}
+
+/* ---------- Mission 03 « L'anniversaire enchanté » ---------- */
+/* Groupes (D1, D4) : cartes blanches, objets de taille constante. */
+.m03-groups .m01-option{width:min(30vw,330px);aspect-ratio:300/120;padding:6px}
+.m03-groups.count-3 .m01-option{width:min(21vw,250px)}
+.m03-card-art{display:block;width:100%;height:100%;background:#fff8ee;border-radius:16px}
+.m03-card-art svg{display:block;width:100%;height:100%}
+.m03-model{width:min(24vw,240px);aspect-ratio:300/120;background:#fff8ee;border:4px dashed #ffffffcc;border-radius:18px;padding:4px;margin-bottom:4px}
+.m03-model svg{display:block;width:100%;height:100%}
+.m03-pairing{width:min(44vw,400px);background:#fff8ee;border-radius:18px;padding:6px;margin-bottom:4px}
+.m03-pairing svg{display:block;width:100%;height:auto;max-height:22vh}
+.m03-extra{animation:m02-pulse 1.1s ease-in-out 3}
+/* Pierres (D5) : même couleur et même taille apparente ; contour en correction. */
+.m03-crown{position:relative;width:min(20vw,190px);margin-bottom:6px}
+.m03-crown img{display:block;width:100%}
+.m03-gem{position:absolute;left:39%;top:48%;width:22%;animation:m01-drop .7s ease-out}
+.m03-gem img{width:100%}
+.m03-shapes .m01-option{width:min(18vw,180px);aspect-ratio:1;padding:20px;display:grid;place-items:center}
+.m03-shape{display:block;width:100%;height:100%}
+.m03-shape img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.m03-shape.grey img{filter:grayscale(1)}
+.m03-shapes .is-correct-shown .m03-shape img{filter:drop-shadow(0 0 3px #ff4fa8) drop-shadow(0 0 3px #ff4fa8)}
+/* Avant / après (D6) : deux images, remises dans l'ordre en correction. */
+.m03-states{align-items:center}
+.m03-states .m01-option{width:min(25vw,250px);aspect-ratio:1;padding:18px;display:grid;place-items:center}
+.m03-states .m01-option img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.m03-then{font-size:3rem;color:#fff;text-shadow:0 2px 8px #0005}
+/* Répartition (D2, D3) : nappe de réserve, panier ou assiettes, coche neutre.
+   Aucune case ni repère de quantité ; le contenant accepte tout le stock. */
+.m03-dist{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.m03-reserve{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;min-height:86px;min-width:min(56vw,540px);padding:8px 16px;border-radius:22px;background:#fff8ee;border:4px dashed #f2b8dc;box-sizing:border-box}
+.m03-obj{width:62px;height:62px;padding:0;margin:0;background:none;border:0;touch-action:none;cursor:grab;flex:none;transition:transform .15s}
+.m03-obj img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.m03-obj.selected{transform:translateY(-8px) scale(1.12);filter:drop-shadow(0 0 6px #ff4fa8) drop-shadow(0 0 6px #fff)}
+.m03-obj.dragging{opacity:.3}
+.m03-ghost{position:fixed;z-index:50;width:70px;height:70px;transform:translate(-50%,-50%);pointer-events:none}
+.m03-dests{display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,3vw,34px)}
+.m03-dest{display:flex;flex-direction:column;align-items:center;cursor:pointer;border-radius:20px;padding:4px}
+.m03-guest img{display:block;height:min(15vh,112px);pointer-events:none}
+.m03-holder{position:relative}
+.m03-holder-img{display:block;width:100%;pointer-events:none}
+.m03-dest-panier .m03-holder{width:min(38vw,360px);margin-top:110px}
+.m03-dest-assiette .m03-holder{width:min(17vw,172px)}
+.m03-placed{position:absolute;left:4%;right:4%;display:flex;flex-wrap:wrap-reverse;justify-content:center;align-content:flex-start;gap:2px}
+.m03-dest-panier .m03-placed{bottom:42%}
+.m03-dest-panier .m03-obj{width:58px;height:58px}
+.m03-dest-assiette .m03-placed{bottom:26%}
+.m03-dest-assiette .m03-obj{width:52px;height:52px}
+.m03-dest-assiette .m03-placed.n-3 .m03-obj,.m03-dest-assiette .m03-placed.n-4 .m03-obj{width:42px;height:42px}
+.m03-dest-assiette .m03-placed.n-5 .m03-obj{width:36px;height:36px}
+.m03-check{width:84px;height:84px;flex:none;border-radius:50%;border:0;background:#fff;color:#2e9e5b;font-size:2.6rem;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #d9b4d4,0 12px 20px #0003;align-self:center;margin-left:8px}
+.m03-added{animation:m02-pulse 1.1s ease-in-out 3;filter:drop-shadow(0 0 5px #ff4fa8) drop-shadow(0 0 5px #fff)}
+.m03-removed{opacity:.28;filter:grayscale(1)}
+.m03-dist.is-done .m03-holder{animation:m01-hop .6s ease-in-out 2}
+.m03-dist>.m01-star{top:0;right:8%}

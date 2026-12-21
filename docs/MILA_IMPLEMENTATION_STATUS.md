@@ -70,6 +70,19 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_02_Les_animaux_caches_v1_0.md`
 - Le moteur commun accepte désormais un nombre d'items par défi (`items`) et des rendus propres à chaque mission (`mission.view`) ; M01 garde exactement son affichage (`m01-view.mjs`).
 - Vérifié : 151 tests (dont 9 M02), build ; parcours complets avec erreurs à 1024 × 768 et sans erreur à 1280 × 800, sans défilement ; toutes les configurations de cartes et de scènes contrôlées sur planche de captures ; M01 rejouée sans régression. Pas d'essai sur tablette réelle.
 
+## Étape 5 — Mission 03 « L'anniversaire enchanté » (2026-12-21, Claude)
+Référence : `docs/pedagogie/Wonder_Mila_Mission_03_L_anniversaire_enchante_v1_0.md` (v1.0 du 21 décembre 2026, fournie par le créateur).
+- Données : `src/mila/missions/m03-data.mjs` recopie les banques D1–D6 (79 items, identifiants `M03-Dx-nn`) et 7 démonstrations ; rendu `m03-view.mjs`, images `m03-art.mjs`, déclaration `m03.mjs`. Gadget : cape des étoiles (`starCape`). Le créateur a confirmé que la baguette reste le gadget de M02.
+- Illustrations fournies : introduction (1672 × 941), puzzle recadré de 1448 × 1086 en 1448 × 804 (haut des tours et ballons coupés), cinq planches découpées en 25 images à fond transparent (étoile, cœur, fleur, ballon, couronne, quatre formes, petit gâteau, fraise, biscuit, panier, assiette, licorne, et les deux états du ballon, du cadeau, du gâteau, du coffre et de la boîte). Le lapin de la démonstration D3 vient de M02.
+- Mécanique `distribute` (moteur) : réserve d'objets identiques, une ou plusieurs destinations sans limite ni case, réponse = nombre par destination validé par la coche (même à vide). Juste seulement si chaque destination a exactement le nombre attendu (même total mal réparti = erreur). Une réponse impossible n'est pas évaluable. Une seule tentative par validation.
+- Interface : une destination → toucher un objet le dépose ; plusieurs → objet puis assiette, ou glisser. Toucher un objet placé le rend à la réserve ; dépôt hors zone annulé sans erreur. Correction : bonne répartition montrée sur la réponse de l'enfant (objets à ajouter en halo, à retirer estompés), phrase d'après la réponse réelle, puis nouvel essai depuis la réserve pleine.
+- Départ N1 pour tous les défis (`declaredStart: false`) : une déclaration parentale ne fait plus partir en N2 ; M01/M02 inchangées.
+- Extensions E4/E5 (`extensionLevel`) : seulement si 1, 2 et 3 sont fonctionnels dans la modalité (réussite autonome, sans révision signalée) ; E5 si 4 l'est aussi. Au plus un item, toujours le troisième, jamais après une erreur dans le défi.
+- D4 : plus et moins d'abord ; « autant » (et sa démonstration) seulement si une comparaison autonome est réussie dans le défi ou avant, sinon troisième item de révision plus/moins. Correction par appariement en deux rangées, excédent entouré.
+- D5 : couronne neutre, la pierre s'y pose après une bonne réponse ; rectangle allongé (N2) jamais proposé tant que sa cible n'est pas en N2, faute de démonstration dédiée. D6 : images remises dans l'ordre avant → après en correction.
+- Reporté : bonus de découverte des chiffres (§9), faute de bonus facultatif dans l'interface (la fiche l'autorise).
+- Vérifié : 160 tests (dont 9 M03), build ; parcours complets avec erreurs à 1024 × 768 et 1280 × 800, sans défilement des écrans de jeu ; glisser-déposer, retrait et sur-quantité joués en navigateur. La liste des missions Mila défile désormais verticalement (trois missions). Pas d'essai sur tablette réelle.
+
 ## Choix techniques à faire valider
 - Correspondance libellés déclarés → identifiants (ex. « Formes simples » → `for.recognize` seulement ; « Lettres » → `ecr.letter.recognize` et `ecr.letter.name`).
 - Alias : `col.sort` → `tri.color`, `for.sort` → `tri.shape`.

@@ -12,6 +12,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 
 export function createMissionScreens({ getProfile, save, show, rerender, milaFigure, openPuzzle }) {
   let mission = null, state = null, ui = { justAwarded: false, newGadget: null };
+  /* Répartition en cours (distribute) : rien n'est enregistré avant la coche. */
+  let work = { itemId: null, counts: {}, selected: null };
   const per = () => ({ perChallenge: mission.itemsPerChallenge });
   const itemsNow = () => itemsFor(mission.challenges[state.challengeIndex], mission.itemsPerChallenge);
 
@@ -31,6 +33,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
 
   function begin() {
     state = startMissionSession(getProfile(), mission);
+    work.itemId = null;
     ensureCurrent(state, mission, per());
     save(); resetUi();
     show('mila-game');
@@ -64,13 +67,22 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     return mission.view.place(item, cur, ctx({ reserve, shownZone, last }));
   }
 
+  /* distribute (M03) : l'état de travail suit l'item et repart de la réserve
+     pleine à chaque essai. */
+  function freshWork(item) { work = { itemId: item.item_id, counts: Object.fromEntries(item.destinations.map(d => [d.id, 0])), selected: null }; }
+  function distributeView(item, cur) {
+    if (work.itemId !== item.item_id) freshWork(item);
+    return mission.view.distribute(item, cur, ctx({ work }));
+  }
+
   const parentNote = html => `<details class="parent-note" open><summary>👨‍👩‍👧 Pour l’adulte</summary>${html}</details>`;
 
   function feedback(item, cur) {
+    const said = mission.view.correctionText?.(item, cur) || item.correction;
     const fly = ui.justAwarded ? '<span class="puzzle-fly" aria-hidden="true">🧩</span>' : '';
     if (cur.phase === 'success') return `${fly}<div class="feedback-message success"><p>Bravo !</p></div><button class="primary" data-m01-next>Continuer ➜</button>`;
-    if (cur.phase === 'correction') return `<div class="feedback-message try"><p>Regardons ensemble.</p><p class="m01-parent-say">« ${esc(item.correction)} »</p></div><button class="primary" data-m01-retry>On réessaie</button>`;
-    if (cur.phase === 'final') return `${fly}<div class="feedback-message try"><p>Regardons ensemble.</p><p class="m01-parent-say">« ${esc(item.correction)} »</p></div><button class="primary" data-m01-next>Continuer ➜</button>`;
+    if (cur.phase === 'correction') return `<div class="feedback-message try"><p>Regardons ensemble.</p><p class="m01-parent-say">« ${esc(said)} »</p></div><button class="primary" data-m01-retry>On réessaie</button>`;
+    if (cur.phase === 'final') return `${fly}<div class="feedback-message try"><p>Regardons ensemble.</p><p class="m01-parent-say">« ${esc(said)} »</p></div><button class="primary" data-m01-next>Continuer ➜</button>`;
     return '';
   }
 
@@ -103,7 +115,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     const mood = cur.phase === 'success' ? 'success' : ['correction', 'final'].includes(cur.phase) ? 'try' : 'neutral';
     /* Pour l'adulte : seulement la phrase à dire, repli compris (choix du créateur, 2026-12-21). */
     const notes = `<p>« ${esc(item.parent_instruction)} »</p>`;
-    const body = item.mechanic_id === 'place' ? placeView(item, cur) : selectOneView(item, cur);
+    const body = item.mechanic_id === 'place' ? placeView(item, cur) : item.mechanic_id === 'distribute' ? distributeView(item, cur) : selectOneView(item, cur);
     return `<main class="game-shell m2-shell zoo-shell island-shell mila-shell ${esc(mission.id)}">${header()}<aside class="exercise-milo exercise-mila ${mood}">${milaFigure('m01-side-mila', mood === 'neutral' ? 'standing' : mood)}</aside><section class="challenge zoo-challenge mila-challenge"><h2 class="zoo-title">${esc(challenge.title)}</h2>${parentNote(notes)}<div class="m01-stage-wrap">${body}</div><div class="m01-feedback">${feedback(item, cur)}</div></section></main>`;
   }
 
@@ -124,6 +136,8 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
 
   function retry() {
     retryCurrent(state);
+    const item = findItem(mission, state.current.itemId);
+    if (item.mechanic_id === 'distribute') freshWork(item);
     save(); rerender();
   }
 
@@ -131,6 +145,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     const result = completeCurrent(state, getProfile(), mission, per());
     if (!result) return;
     resetUi();
+    work.itemId = null;
     if (state.finished) { delete getProfile().progress[mission.id]; save(); show('mila-complete'); return; }
     ensureCurrent(state, mission, per());
     save(); rerender();
@@ -163,6 +178,68 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     });
   }
 
+  /* ---------- distribute : toucher, glisser, retirer, valider ---------- */
+  function moveObject(from, to) {
+    const item = findItem(mission, state.current.itemId);
+    work.selected = null;
+    if (from === to) return;
+    const used = Object.values(work.counts).reduce((a, b) => a + b, 0);
+    if (from === 'reserve' ? used >= item.reserve : !work.counts[from]) return;
+    if (from !== 'reserve') work.counts[from]--;
+    if (to !== 'reserve') work.counts[to]++;
+  }
+  /* Une seule destination : toucher un objet de la réserve le dépose. Plusieurs :
+     objet puis destination. Toucher un objet placé le rend à la réserve. */
+  function tapObject(from) {
+    const item = findItem(mission, state.current.itemId);
+    if (from !== 'reserve') moveObject(from, 'reserve');
+    else if (item.destinations.length === 1) moveObject('reserve', item.destinations[0].id);
+    else work.selected = work.selected === 'reserve' ? null : 'reserve';
+    rerender();
+  }
+  function bindDistribute() {
+    if (!document.querySelector('[data-m03-check]')) return;
+    let suppressUntil = 0;
+    const blocked = () => Date.now() < suppressUntil;
+    document.querySelectorAll('[data-m03-obj]').forEach(obj => {
+      obj.addEventListener('click', e => { e.stopPropagation(); if (!blocked()) tapObject(obj.dataset.m03Obj); });
+      obj.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        const startX = e.clientX, startY = e.clientY;
+        let ghost = null;
+        const move = ev => {
+          if (!ghost && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 8) {
+            ghost = obj.cloneNode(true); ghost.classList.add('m03-ghost'); document.body.appendChild(ghost);
+            obj.classList.add('dragging');
+          }
+          if (ghost) { ghost.style.left = `${ev.clientX}px`; ghost.style.top = `${ev.clientY}px`; }
+        };
+        const up = ev => {
+          window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+          if (!ghost) return;
+          ghost.remove(); obj.classList.remove('dragging');
+          suppressUntil = Date.now() + 350;
+          const under = document.elementFromPoint(ev.clientX, ev.clientY);
+          const dest = under?.closest('[data-m03-dest]'), reserve = under?.closest('[data-m03-reserve]');
+          // Dépôt hors zone : le geste est annulé, sans erreur.
+          if (dest) moveObject(obj.dataset.m03Obj, dest.dataset.m03Dest);
+          else if (reserve) moveObject(obj.dataset.m03Obj, 'reserve');
+          rerender();
+        };
+        window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+      });
+    });
+    document.querySelectorAll('[data-m03-dest]').forEach(dest => dest.addEventListener('click', () => {
+      if (blocked() || work.selected !== 'reserve') return;
+      moveObject('reserve', dest.dataset.m03Dest); rerender();
+    }));
+    document.querySelector('[data-m03-check]').addEventListener('click', e => {
+      e.stopPropagation();
+      if (blocked()) return;
+      answer({ ...work.counts });
+    });
+  }
+
   function bind(screen) {
     const on = (sel, fn) => document.querySelectorAll(sel).forEach(el => el.addEventListener('click', e => fn(el, e)));
     if (screen === 'mila-intro' || (screen === 'mila-game' && !state)) { on('[data-m01-begin]', () => begin()); return; }
@@ -182,6 +259,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     });
     on('[data-m01-zone]', el => { if (state.current && !locked(state.current)) answer(el.dataset.m01Zone); });
     bindDrag();
+    bindDistribute();
   }
 
   /* Un écran de jeu sans partie (rechargement de page) renvoie à l'introduction. */

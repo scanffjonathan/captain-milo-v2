@@ -1,9 +1,10 @@
 // Espace Wonder Mila : données séparées du profil de Captain Milo.
-// Missions déclarées dans MILA_MISSIONS (M01 depuis le 2026-12-20, M02 le 2026-12-21). Une pièce
+// Missions déclarées dans MILA_MISSIONS (M01 depuis le 2026-12-20, M02 et M03 le 2026-12-21). Une pièce
 // par défi terminé (choix créateur fiche M01 §9.2), sans doublon ; gadget par cumul.
 
 import { MILA_M01 } from './missions/m01.mjs';
 import { MILA_M02 } from './missions/m02.mjs';
+import { MILA_M03 } from './missions/m03.mjs';
 import { MILA_STORAGE_KEY, freshMilaProfile, normalizeMilaProfile, loadMilaProfile as loadStoredProfile, saveMilaProfile } from './mila-profile.mjs';
 
 // Ré-export pour les modules existants : le profil vit dans mila-profile.mjs.
@@ -21,7 +22,7 @@ export const MILA_GADGETS = {
    { id, number, title, summary, challenges: [{ id, title }], puzzleImage,
      puzzleAlt, gadget: 'tiara' | 'wand' | 'starCape' | … }
    Le nombre de pièces du puzzle est toujours égal au nombre de défis. */
-export const MILA_MISSIONS = [MILA_M01, MILA_M02];
+export const MILA_MISSIONS = [MILA_M01, MILA_M02, MILA_M03];
 
 export function missionRewards(profile, missionId) {
   const missions = normalizeMilaProfile(profile).rewards.missions;
