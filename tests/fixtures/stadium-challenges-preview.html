@@ -1,0 +1,15 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/src/style.css"><title>Contrôle visuel M05 — profil fictif</title></head><body><div id="app"></div><script type="module">
+import {createStadiumGame,STADIUM_DELIVERY_IMAGES} from '/src/missions/stadium-game.mjs';
+import {m05BalloonChoices,m05PrefixOptions,m05LockerOptions} from '/src/missions/mission-05-plan.mjs';
+import {createM05Session,prepareM05Challenge} from '/src/missions/mission-05-session.mjs';
+import {renderMiloPose} from '/src/milo-pose.mjs';
+const params=new URL(location.href).searchParams, step=Number(params.get('step')||0), count=Number(params.get('count')||6);
+const p={parentDeclarations:Object.fromEntries([...'lmptszrdfjvbnauio'].map(x=>[x,'known'])),parentSyllableFamilies:Object.fromEntries([...'lmptszrdfjvbn'].map(x=>[x,true])),history:[],rewards:{missions:{m05:{pieces:[]}},equipment:{},equipped:{}},sessions:[]};
+let item=step===0?m05BalloonChoices(p,'PA'):step===1?m05PrefixOptions(p,'PA'):step===3?m05LockerOptions(p,'PAPI'):{id:'fixture.PAPI',type:'read',mechanic:'parent_read',objective:'WORD_READ.2syl',target:'PAPI',mode:'parent_oral',isWord:true};
+if(step===1&&params.has('long')){item.choices=['BICYCLETTE','DINOSAURE','PAPILLON','FAMILLE','PANIER','PAPI'];item.expected=['PANIER','PAPI'];}
+if(item.choices&&count===2){item.choices=step===1?['PAPA','PISTE']:step===3?['PAPI','PAPA']:['PA','MI'];if(step===1)item.expected=['PAPA'];}
+const state=createM05Session('fiction');state.challengeIndex=step;state.presented=true;state.previousTargets=[];state.images=STADIUM_DELIVERY_IMAGES;state.selected=[];state.tileIds=[];prepareM05Challenge(state,[item]);p.m05Progress=state;
+const root=document.querySelector('#app');let letterCase='origine';const render=()=>{root.innerHTML=game.view();game.bind();};
+const game=createStadiumGame({getProfile:()=>p,save:()=>{},record:(_,entry)=>p.history.push(entry),setDiscovery:()=>{},setScreen:()=>{},rerender:render,caseToggle:()=>'<div class="case-toggle"><button data-case="upper">A</button><button data-case="lower">a</button></div>',caseClass:()=>letterCase==='origine'?'':` case-${letterCase}`,toggleCase:x=>{letterCase=x;render()},getCase:()=>letterCase,openPuzzle:()=>{},miloPose:(pose,opts)=>renderMiloPose(p.rewards,pose,opts)});
+game.start();
+</script></body></html>

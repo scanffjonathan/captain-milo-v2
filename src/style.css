@@ -275,3 +275,25 @@
 .stadium-extra-first{background-image:url('/mission-05/livraison-objets-1.png')}
 .stadium-extra-second{background-image:url('/mission-05/livraison-objets-2.png')}
 @media(max-width:1100px){.stadium-extra-art{width:68px;height:68px}}
+
+/* M05 : objets lisibles et placés dans le décor aux formats tablette. */
+.game-shell.island-shell .stadium-scene[data-stadium-step="1"]{background-image:linear-gradient(#ffffff73,#ffffff73),url('/mission-05/tunnel-stade.png')}
+.stadium-scene:is([data-stadium-step="0"],[data-stadium-step="1"]) .zoo-choice-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;align-items:end;gap:4px 12px!important;width:min(100%,520px);margin:clamp(28px,6vh,60px) auto 4px!important}
+.stadium-scene:is([data-stadium-step="0"],[data-stadium-step="1"]) .zoo-choice-row:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,360px)}
+.stadium-scene[data-stadium-step="0"] .zoo-choice-row{margin-top:clamp(110px,20vh,155px)!important}
+.stadium-scene[data-stadium-step="0"] .code-btn{width:clamp(110px,15vh,130px)!important;height:clamp(110px,15vh,130px)!important;font-size:clamp(2.2rem,4.7vh,2.7rem)!important;padding:0!important;background-size:240% 100%!important}
+.stadium-scene[data-stadium-step="1"] .zoo-choice-row{margin-top:clamp(12px,3vh,28px)!important}
+.stadium-scene[data-stadium-step="1"] .code-btn{width:clamp(125px,17vh,160px)!important;height:clamp(125px,17vh,160px)!important;padding:0!important}
+.stadium-scene[data-stadium-step="1"] .stadium-label{top:34%;font-size:clamp(1rem,calc(2.7vh * var(--label-scale,1)),1.5rem);max-width:90%;padding:1px 3px}
+.stadium-scene[data-stadium-step="1"] .child-copy{background:#fffaf0e8;border-radius:12px;padding:3px 8px;max-width:95%}
+.stadium-scene[data-stadium-step="3"] .zoo-choice-row{display:flex!important;justify-content:center;align-items:end;flex-wrap:wrap;width:100%;max-width:100%;gap:4px!important;margin:clamp(180px,27vh,220px) auto 4px!important}
+.stadium-scene[data-stadium-step="3"] .code-btn{width:clamp(88px,8.5vw,110px)!important;height:clamp(138px,13.3vw,173px)!important;flex:0 0 auto;background-size:475% 100%!important;background-position:10% center!important;padding:0!important}
+.stadium-scene[data-stadium-step="3"] .stadium-label{top:10%;font-size:clamp(1rem,2.15vh,1.35rem);max-width:82%;padding:1px 3px}
+.stadium-scene[data-stadium-step="3"].stadium-success .code-btn.good{background-size:410% 100%!important;background-position:49% center!important}
+.stadium-scene[data-stadium-step="3"] .zoo-choice-row:not(:has(> :nth-child(5))){margin-top:calc(clamp(180px,27vh,220px) - 70px)!important;gap:12px!important}
+.stadium-scene[data-stadium-step="3"] .zoo-choice-row:not(:has(> :nth-child(5))) .code-btn{width:clamp(112px,13vw,135px)!important;height:clamp(176px,20.4vw,212px)!important}
+.stadium-scene[data-stadium-step="3"] .zoo-choice-row:not(:has(> :nth-child(5))) .stadium-label{font-size:clamp(1.2rem,2.4vh,1.4rem)}
+.stadium-scene[data-stadium-step="4"] .hero-letter{margin-top:clamp(45px,8vh,80px);margin-bottom:10px;color:#12346d;text-shadow:0 2px 0 #fff,0 5px 12px #fff}
+@media(max-height:820px){.stadium-scene:is([data-stadium-step="0"],[data-stadium-step="1"]) .zoo-choice-row{row-gap:0!important}}
+@media(min-width:1101px){.stadium-scene[data-stadium-step="1"] .zoo-choice-row{margin-top:clamp(45px,7vh,60px)!important}}
+.stadium-scene:is([data-stadium-step="0"],[data-stadium-step="1"]) .zoo-choice-row:has(> :nth-child(4):last-child)> :nth-child(4){grid-column:2}
