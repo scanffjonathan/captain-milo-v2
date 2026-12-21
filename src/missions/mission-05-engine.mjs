@@ -18,7 +18,11 @@ export function startM05(profile, makeId, images) {
   if (profile.m05Progress && !profile.m05Progress.completed) {
     repairM05PrefixLabels(profile.m05Progress);
     if (images) profile.m05Progress.images=images;
-    refreshM05Pending(profile,profile.m05Progress);
+    const pending=profile.m05Progress;
+    // Un défi sans question peut devenir admissible après une mise à jour
+    // du profil. Ne jamais remplacer une question déjà présentée.
+    if(pending.deferred && !pending.needsIntro && !pending.feedback && !pending.hadAnswer && !(pending.questions||[]).length) prepareNextM05(profile,pending);
+    else refreshM05Pending(profile,pending);
     return profile.m05Progress;
   }
   if (!profile.m05Novelty) profile.m05Novelty=selectM05Novelty(profile);

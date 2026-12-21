@@ -1,5 +1,9 @@
 # Mission 05 — suivi d'implémentation
 
+## Reprise d'une livraison reportée (21 décembre 2026)
+
+Un défi reporté sans question est recalculé à la reprise si le profil a changé ; aucune réponse ou récompense n'est créée et une question déjà présentée n'est pas remplacée. La bibliothèque parentale recense les mots entiers réussis mais ne rend pas directement disponibles les cibles de la livraison : PAPA et PAPI ne figurent pas dans sa banque illustrée. Si aucune cible de cette banque ne satisfait ses prérequis, le défi reste reporté et sa pièce ne peut pas être obtenue. Il reste à définir un repli pédagogique écrit pour éviter ce blocage sans attribuer une réussite fictive.
+
 ## Corrections visuelles et libellé MOT (21 décembre 2026)
 
 Le décor du premier défi utilise le but fourni ; les portiques sélectionnés portent une coche bien visible et le bon casier révèle un ballon après réussite. La mention « jamais MOTO imposé » était un commentaire de la fiche incorporé par erreur à la chaîne MOT : elle ne fait plus partie de la banque affichée. Les questions et sélections déjà sauvegardées contenant cette chaîne sont corrigées à la reprise sans changer les identifiants, les réponses enregistrées ou les récompenses.

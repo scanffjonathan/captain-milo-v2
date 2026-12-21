@@ -56,6 +56,8 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 
 ## Dernière intervention
 
+- 2026-12-21 — Codex : reprise d'un défi M05 reporté sans question recalculée après changement du profil, sans remplacer de question déjà présentée ni créer de récompense ; 166 tests et build réussis. La livraison reste bloquée sans cible admissible, un repli pédagogique reste à définir ; pas de test tablette, moteur uniquement.
+
 - 2026-12-21 — Claude : Mila, un gadget gagné n'est plus porté automatiquement ; l'enfant l'équipe dans le repaire (règles Mila v1.6). Gadgets déjà portés inchangés, Captain Milo intact (il fonctionnait déjà ainsi). Build et 164 tests réussis ; M01 terminée avec profil fictif sur la version construite à 1024 × 768 et 1280 × 800, gadget non porté en fin de mission puis équipé au repaire et conservé après rechargement ; pas de tablette physique.
 
 - 2026-12-21 — Codex : bouton plein écran au choix des héros, message si indisponible ; mission 5, décor du but fourni, coche sur les portes sélectionnées, ballon dans le bon casier, annotation pédagogique MOT retirée et parties en cours corrigées sans perte. 164 tests et build réussis ; contrôles visuels aux formats 1024 × 768 et 1280 × 800, sélection et réussite ; le navigateur intégré refuse son propre passage en plein écran, repli vérifié et transitions testées par simulation, pas de test sur tablette physique. Les barres système peuvent réapparaître par geste.

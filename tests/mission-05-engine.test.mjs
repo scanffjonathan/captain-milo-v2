@@ -118,3 +118,28 @@ test('la reprise corrige l’ancienne étiquette sans perdre sélection, répons
  assert.deepEqual(resumed.questions[0].choices,['MOT','LOT']);assert.deepEqual(resumed.questions[0].expected,['MOT']);assert.deepEqual(resumed.selected,['MOT']);
  assert.equal(resumed.questions[0].id,'identifiant-historique');assert.equal(JSON.stringify(p.rewards),before);assert.equal(resumed.deferred,false);
 });
+
+test('la reprise réévalue un défi reporté sans question après modification du profil', async()=>{
+ const {prepareNextM05}=await import('../src/missions/mission-05-engine.mjs');
+ const p=profile('aml');p.parentSyllableFamilies={};
+ const images=['lama','lapin','lion','loup','limace'];
+ const session=startM05(p,()=> 'one',images);
+ session.needsIntro=false;session.presented=true;session.challengeIndex=5;session.previousTargets=[];
+ session.chaseWins={'M05.D01':true};prepareNextM05(p,session);
+ assert.equal(session.deferred,true);assert.equal(session.questions.length,0);
+ const rewards=JSON.stringify(p.rewards);const priorHistory=JSON.stringify(p.history);
+ p.parentSyllableFamilies={l:true,m:true};
+ const resumed=startM05(p,()=> 'two',images);
+ assert.equal(resumed.id,'one');assert.equal(resumed.deferred,false);
+ assert.deepEqual(resumed.questions.map(x=>x.target),['LAMA']);
+ assert.deepEqual(resumed.chaseWins,{'M05.D01':true});assert.equal(JSON.stringify(p.rewards),rewards);
+ assert.equal(JSON.stringify(p.history),priorHistory);assert.equal(p.sessions.length,1);
+});
+
+test('une question déjà montrée et devenue inadmissible ne change pas à la reprise',()=>{
+ const p=profile('amilptf');const session=startM05(p,()=> 'one');
+ const ids=session.questions.map(x=>x.id);const removed=session.questions[0].target[0].toLowerCase();
+ p.parentDeclarations[removed]='unknown';startM05(p,()=> 'two');assert.equal(session.deferred,true);
+ p.parentDeclarations[removed]='known';const resumed=startM05(p,()=> 'three');
+ assert.equal(resumed.deferred,true);assert.deepEqual(resumed.questions.map(x=>x.id),ids);
+});
