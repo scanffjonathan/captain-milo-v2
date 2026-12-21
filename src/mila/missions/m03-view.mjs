@@ -1,8 +1,8 @@
 // Rendu des items de la mission 03 « L'anniversaire enchanté ».
 // Aucun indice avant la réponse : pas de chiffre, pas de case révélant la
-// quantité, pas de marquage au toucher ; l'appariement (D4), le contour (D5)
-// et l'ordre avant → après (D6) ne sont montrés qu'en correction.
-import { M03_ASSET_FILES, groupSvg, groupSize, pairingSvg, imgTag } from './m03-art.mjs';
+// quantité, pas de marquage au toucher ; le contour (D5) et l'ordre
+// avant → après (D6) ne sont montrés qu'en correction.
+import { M03_ASSET_FILES, groupSvg, groupSize, imgTag } from './m03-art.mjs';
 import { OBJECTS, quantity, numberWord } from './m03-data.mjs';
 
 const correcting = cur => ['correction', 'final'].includes(cur.phase);
@@ -58,13 +58,7 @@ export const M03_VIEW = {
       const size = groupSize(Math.max(...item.options.map(o => o.count), item.model || 0));
       const card = o => groupSvg(item.object, o.count, { layout: o.spacing || item.layout || 'line', size });
       if (item.model) top += `<div class="m03-model" aria-label="Le modèle">${groupSvg(item.object, item.model, { size })}</div>`;
-      // D4 : l'appariement un à un est montré dans la démonstration (avant la
-      // réponse, c'est la démonstration elle-même) et en correction.
-      if (challengeId === 'D4' && (correcting(cur) || item.mode === 'discovery')) {
-        const right = item.options.find(o => item.accepted_answers.includes(o.id)).count;
-        const [a, b] = item.model ? [item.model, right] : [options[0].count, options[1].count];
-        top = `<div class="m03-pairing">${pairingSvg(item.object, a, b)}</div>`;
-      }
+      // D4 : aucun dessin d'appariement, ni en démonstration ni en correction (choix du créateur, 2026-12-21).
       return `${top}<div class="m01-options m03-options m03-groups count-${options.length}">${options.map(o => `<button class="m01-option m03-option ${phaseClass(cur, o.id, item)}" data-m01-option="${esc(o.id)}" aria-label="Groupe" ${locked(cur) ? 'aria-disabled="true"' : ''}><span class="m03-card-art">${card(o)}</span>${phaseClass(cur, o.id, item) === 'is-success' ? star : ''}</button>`).join('')}</div>`;
     }
     if (challengeId === 'D5') {

@@ -46,18 +46,3 @@ export function groupSvg(obj, count, { layout = 'line', size = groupSize(count) 
   const pos = groupPositions(count, layout, size);
   return `<svg viewBox="0 0 ${GROUP_CARD.width} ${GROUP_CARD.height}" aria-hidden="true">${pos.map(([x, y]) => cell(obj, x, y, size)).join('')}</svg>`;
 }
-
-/* Correction D4 : deux rangées alignées objet par objet ; les objets sans
-   partenaire sont entourés (excédent), ou chaque objet a son ami (autant). */
-export function pairingSvg(obj, top, bottom) {
-  const n = Math.max(top, bottom), size = Math.min(60, 360 / Math.max(n, 3)), gap = size * 1.25;
-  const W = 400, H = size * 2 + 50, start = W / 2 - (gap * (n - 1)) / 2;
-  const row = (count, y) => Array.from({ length: count }, (_, i) => cell(obj, start + i * gap, y, size)).join('');
-  const y1 = 8 + size / 2, y2 = H - 8 - size / 2;
-  const links = Array.from({ length: Math.min(top, bottom) }, (_, i) => `<line x1="${start + i * gap}" y1="${y1 + size / 2}" x2="${start + i * gap}" y2="${y2 - size / 2}" stroke="#7b2471" stroke-width="3" stroke-dasharray="6 5"/>`).join('');
-  const extra = Array.from({ length: Math.abs(top - bottom) }, (_, k) => {
-    const i = Math.min(top, bottom) + k, y = top > bottom ? y1 : y2;
-    return `<circle class="m03-extra" cx="${start + i * gap}" cy="${y}" r="${size * 0.62}" fill="none" stroke="#ff4fa8" stroke-width="5" stroke-dasharray="9 6"/>`;
-  }).join('');
-  return `<svg viewBox="0 0 ${W} ${H.toFixed(0)}" aria-hidden="true">${links}${row(top, y1)}${row(bottom, y2)}${extra}</svg>`;
-}
