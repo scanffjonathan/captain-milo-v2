@@ -57,7 +57,24 @@ export function m05WordAvailable(profile, word, {novelty=null,presented=false}={
 // Les trois mots CVC illustrés ne deviennent admissibles qu'après preuve de
 // lecture de ce mot/syllabe entier ; une famille CV déclarée ne suffit pas.
 export function m05DeliveryWordAvailable(profile, word, options={}) {
-  if (!['BUS','FIL','MUR'].includes(word)) return m05WordAvailable(profile, word, options);
+  if (!['BUS','FIL','MUR'].includes(word)) {
+    const blocks=WORD_BLOCKS[word];
+    if (!blocks) return false;
+    const allowed=graph=>ready(profile,graph) || (graph===options.novelty && options.presented && graphWasTaught(profile,graph));
+    if (![...word.toLowerCase()].every(allowed)) return false;
+    return blocks.every(block=>{
+      if (block.length===1) return true;
+      const code=block.toLowerCase();
+      // Une difficulté récente en lecture prime sur une ancienne réussite
+      // de reconnaissance : le premier essai doit rester accessible.
+      const recentReads=(profile.history||[]).filter(entry=>entry.interpretable!==false && !entry.help && !entry.nearModel && entry.primaryObjective?.startsWith('SYL_READ') && (entry.secondaryNotions||[]).includes(`syl.${code}.read`) && (entry.validation==='parent' || ['parent_oral','oral_parent'].includes(entry.mode))).slice(-2);
+      if (recentReads.length===2 && recentReads.every(entry=>!entry.correct)) return false;
+      // Autoriser un essai de compréhension ne crée pas une preuve de lecture
+      // orale ; les observations de chaque modalité restent séparées.
+      const independentEncoding=(profile.history||[]).some(entry=>entry.correct===true && entry.firstCorrect!==false && entry.interpretable!==false && !entry.help && !entry.nearModel && entry.primaryObjective==='SYL_ENC.CV' && (entry.secondaryNotions||[]).includes(`syl.${code}.encode`) && entry.validation!=='parent' && !['parent_oral','oral_parent'].includes(entry.mode));
+      return syllableReadiness(profile,code,'read') || (independentEncoding && syllableReadiness(profile,code,'encode'));
+    });
+  }
   const allowed=graph=>ready(profile,graph) || (graph===options.novelty && options.presented && graphWasTaught(profile,graph));
   if (![...word.toLowerCase()].every(allowed)) return false;
   const notion=profile.notions?.[`syl.${word.toLowerCase()}.read`];

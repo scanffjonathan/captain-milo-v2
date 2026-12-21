@@ -136,6 +136,21 @@ test('la reprise réévalue un défi reporté sans question après modification 
  assert.equal(JSON.stringify(p.history),priorHistory);assert.equal(p.sessions.length,1);
 });
 
+test('les syllabes reconnues débloquent la reprise et la pièce après livraison réussie',async()=>{
+ const {prepareNextM05}=await import('../src/missions/mission-05-engine.mjs');
+ const p=profile('aml');const images=['lama','lapin','lion','loup','limace'];
+ const session=startM05(p,()=> 'one',images);
+ session.needsIntro=false;session.presented=true;session.challengeIndex=5;
+ prepareNextM05(p,session);assert.equal(session.deferred,true);
+ p.history=['la','ma'].map(code=>({primaryObjective:'SYL_ENC.CV',secondaryNotions:[`syl.${code}.encode`],correct:true,mode:'automatic'}));
+ const resumed=startM05(p,()=> 'unused',images);
+ assert.equal(resumed.deferred,false);assert.equal(resumed.questions[0].target,'LAMA');
+ assert.equal(p.rewards.missions.m05,undefined);
+ assert.ok(answerM05(p,resumed,true));
+ assert.deepEqual(p.rewards.missions.m05.pieces,['M05.D06']);
+ assert.equal(p.history.length,2);
+});
+
 test('une question déjà montrée et devenue inadmissible ne change pas à la reprise',()=>{
  const p=profile('amilptf');const session=startM05(p,()=> 'one');
  const ids=session.questions.map(x=>x.id);const removed=session.questions[0].target[0].toLowerCase();

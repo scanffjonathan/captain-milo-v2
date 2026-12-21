@@ -56,6 +56,8 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 
 ## Dernière intervention
 
+- 2026-12-21 — Codex : M05 livraison, les syllabes CV reconnues ou construites sans aide au premier essai permettent un essai de compréhension si leurs sons sont disponibles, sans créer de lecture orale ; difficultés récentes respectées et pièce seulement après réussite. Tests et build vérifiés ; navigateur local inaccessible, pas de test tablette.
+
 - 2026-12-21 — Claude : Mila M03, retour du créateur (D4 incompréhensible) : les démonstrations n'affichent plus de script dans l'encadré adulte, seulement la phrase à dire ; la démonstration de D4 montre à l'écran l'appariement un à un (deux rangées reliées, excédent entouré) au-dessus des deux groupes. Fichiers Mila et docs seulement. Build et 166 tests réussis ; parcours complets à 1024 × 768 et 1280 × 800 sans défilement ; pas de tablette physique.
 
 - 2026-12-21 — Codex : reprise d'un défi M05 reporté sans question recalculée après changement du profil, sans remplacer de question déjà présentée ni créer de récompense ; 166 tests et build réussis. La livraison reste bloquée sans cible admissible, un repli pédagogique reste à définir ; pas de test tablette, moteur uniquement.

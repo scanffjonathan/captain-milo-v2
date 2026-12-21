@@ -108,6 +108,37 @@ test('la livraison reporte une série si une de ses images manque', async()=>{
  assert.deepEqual(m05DeliveryItems(p,[...images,'puma']).map(item=>item.target),['LAMA','PUMA']);
 });
 
+test('LA et MA reconnus sans aide rendent LAMA essayable en livraison sans créer de lecture', async()=>{
+ const {m05DeliveryItems,m05WordsForProfile,m05ItemAvailable}=await import('../src/missions/mission-05-plan.mjs');
+ const p=profile('aml');
+ const choice=code=>({primaryObjective:'SYL_ENC.CV',secondaryNotions:[`syl.${code}.encode`],target:code.toUpperCase(),correct:true,firstCorrect:true,nearModel:false,mode:'automatic'});
+ p.history=[choice('la'),choice('ma')];
+ const before=JSON.stringify(p);
+ const images=['lama','lapin','lion','loup','limace'];
+ const items=m05DeliveryItems(p,images);
+ assert.deepEqual(items.map(item=>item.target),['LAMA']);
+ assert.equal(items[0].mode,'auto_silent_target');
+ assert.equal(m05ItemAvailable(p,items[0],{availableImages:images}),true);
+ assert.deepEqual(m05WordsForProfile(p),[]);
+ assert.equal(JSON.stringify(p),before);
+ assert.deepEqual(m05DeliveryItems(p,images.filter(x=>x!=='lapin')),[]);
+ p.parentDeclarations.l='unknown';assert.deepEqual(m05DeliveryItems(p,images),[]);
+ p.parentDeclarations.l='known';
+ p.history.push(...[1,2].map(()=>({primaryObjective:'SYL_READ.CV',secondaryNotions:['syl.la.read'],validation:'parent',correct:false})));
+ assert.deepEqual(m05DeliveryItems(p,images),[]);
+});
+
+test('une réussite de syllabe aidée ou après correction ne rend pas la livraison admissible',async()=>{
+ const {m05DeliveryItems}=await import('../src/missions/mission-05-plan.mjs');
+ const p=profile('aml');
+ const entry=code=>({primaryObjective:'SYL_ENC.CV',secondaryNotions:[`syl.${code}.encode`],correct:true,mode:'automatic'});
+ const images=['lama','lapin','lion','loup','limace'];
+ for(const assisted of [{help:true},{nearModel:true},{firstCorrect:false}]){
+  p.history=[{...entry('la'),...assisted},entry('ma')];
+  assert.deepEqual(m05DeliveryItems(p,images),[]);
+ }
+});
+
 test('la planification reporte les défis sans inventer des prérequis', async()=>{
  const {planM05Challenge}=await import('../src/missions/mission-05-plan.mjs');
  const minimal=profile('am');

@@ -1,5 +1,9 @@
 # Mission 05 — suivi d'implémentation
 
+## Livraison et syllabes reconnues (21 décembre 2026)
+
+Les mots CV de la banque de livraison deviennent essayables lorsque leurs correspondances sont disponibles et que chaque syllabe a été lue ou reconnue/construite sans aide au premier essai, sans déclaration de famille artificielle. Deux échecs récents en lecture d'un bloc empêchent sa proposition ; les prérequis CVC restent inchangés. Une reconnaissance de syllabe ne devient pas une lecture orale, et la pièce reste conditionnée à la réussite du défi. Le plan différé sans question est recalculé à la reprise. La capture parentale ne permet pas de vérifier les sons disponibles ni d'éventuelles difficultés récentes du profil réel.
+
 ## Reprise d'une livraison reportée (21 décembre 2026)
 
 Un défi reporté sans question est recalculé à la reprise si le profil a changé ; aucune réponse ou récompense n'est créée et une question déjà présentée n'est pas remplacée. La bibliothèque parentale recense les mots entiers réussis mais ne rend pas directement disponibles les cibles de la livraison : PAPA et PAPI ne figurent pas dans sa banque illustrée. Si aucune cible de cette banque ne satisfait ses prérequis, le défi reste reporté et sa pièce ne peut pas être obtenue. Il reste à définir un repli pédagogique écrit pour éviter ce blocage sans attribuer une réussite fictive.
