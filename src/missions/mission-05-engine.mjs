@@ -3,8 +3,9 @@ import { createM05Session, prepareM05Challenge, advanceM05Session, recordM05Resu
 import { unlockStadiumBootsIfComplete } from './stadium-reward.mjs';
 
 // Le choix reste associé à la mission, même après une partie terminée.
-export function startM05(profile, makeId, images=[]) {
+export function startM05(profile, makeId, images) {
   if (profile.m05Progress && !profile.m05Progress.completed) {
+    if (images) profile.m05Progress.images=images;
     refreshM05Pending(profile,profile.m05Progress);
     return profile.m05Progress;
   }
@@ -14,7 +15,7 @@ export function startM05(profile, makeId, images=[]) {
   session.needsIntro=!!session.novelty && !profile.m05Presented;
   session.presented=!!profile.m05Presented;
   session.previousTargets=[];
-  session.images=images;
+  session.images=images||[];
   profile.m05Progress=session;
   profile.sessions ||= [];
   profile.sessions.push({id:session.id,mission:'m05',missionId:session.missionId,startedAt:session.startedAt,chaseWins:{}});

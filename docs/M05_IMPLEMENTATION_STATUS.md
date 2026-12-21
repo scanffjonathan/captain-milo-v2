@@ -1,12 +1,21 @@
 # Mission 05 — suivi d'implémentation
 
+## Illustrations des livraisons (21 décembre 2026)
+
+Les deux planches fournies couvrent les objets attendus. Le micro existait déjà dans l’imagier M02, le vélo et le piano dans celui de M04 : ces trois images et celles déjà présentes du zoo et du stade sont réutilisées ; les autres nouveaux objets viennent des deux planches fournies. Les séries C1 à C9 sont raccordées, les séries admissibles tournent entre les visites et une partie en cours garde ses questions et ses récompenses en actualisant le catalogue d'images. LAVABO, TUBA et SALAMI peuvent désormais être proposés si leurs graphèmes et syllabes sont admissibles.
+
+BUS, FIL et MUR exigent en outre une preuve autonome préalable de lecture CVC du mot entier (ou le statut acquis correspondant). La présente application ne propose pas encore l'extension d'enseignement et d'évaluation VC/CVC qui permettrait de produire ces preuves dans un nouveau profil : ces trois séries resteront donc indisponibles pour un tel profil jusqu'à cette extension. Cette limitation pédagogique n'est pas un manque d'illustrations. Les activités CCV et le vocabulaire à confirmer restent aussi différés.
+
+Contrôles en profil fictif distinct : affichage de LAVABO à 1024 × 768 et des séries SALAMI, TUBA, BUS, MUR et FIL à 1280 × 800 ; renouvellement avec maintien du piège LAPIN, erreur et correction légendée, réussite, et sélection retirée impossible à valider. Aucun test sur tablette physique. Les tests de planification couvrent les prérequis, toutes les séries, la rotation et la reprise ; build vérifié.
+
+
 ## Intégration de la mission (20 décembre 2026)
 
 La mission est reliée à l'accueil et propose ses six défis, l'introduction, la reprise, l'historique, les pièces cumulées, les crampons éclair équipables et le puzzle à six pièces. Les questions déjà présentées sont conservées à la reprise ; si une déclaration parentale rend les questions restantes indisponibles, le défi est différé sans pièce. Les sons et mots disponibles tournent entre les sessions ; une difficulté récente réduit les choix. Les portiques utilisent une seule ligne de contrastes autorisée et le son cible est donné par l'adulte.
 
 Contrôles : parcours complet avec profil fictif, six pièces, puzzle, rejeu et équipement vérifiés dans l'aperçu à 1024 × 768 ; correction d'une erreur et écrans de lecture et livraison contrôlés à 1280 × 800. Carte, introduction et premier défi ont été ouverts dans le build de production local ; introductions M01–M04 et accueil Mila vérifiés après fusion. Les interactions ont été simulées en navigateur, sans matériel tactile réel.
 
-Limites : les structures VC/CVC/CCV de l'extension facultative et les mots nécessitant une confirmation préalable de vocabulaire sont reportés. Les livraisons utilisent les séries complètes LAMA, PUMA et MILO ; les autres restent différées tant que toutes leurs illustrations ne sont pas raccordées. Les retours visuels sont courts, sans simulation physique du ballon. La proportion 50/30/20 reste un objectif général du projet.
+Limites : les structures VC/CVC/CCV de l'extension facultative et les mots nécessitant une confirmation préalable de vocabulaire sont reportés. À cette date, seules les séries LAMA, PUMA et MILO étaient raccordées ; voir la mise à jour des illustrations ci-dessus. Les retours visuels sont courts, sans simulation physique du ballon. La proportion 50/30/20 reste un objectif général du projet.
 
 ## Aperçu de partie — partiel (20 décembre 2026)
 

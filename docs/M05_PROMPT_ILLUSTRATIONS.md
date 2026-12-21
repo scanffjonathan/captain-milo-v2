@@ -1,5 +1,7 @@
 # Captain Milo — prompt des images manquantes pour les livraisons M05
 
+> Les deux planches ont été fournies le 21 décembre 2026 ; après vérification, micro, vélo et piano existaient déjà et ont été réutilisés. Les autres objets ont été intégrés à partir des planches. Ce prompt est conservé comme référence. Voir `docs/M05_IMPLEMENTATION_STATUS.md` pour les limites pédagogiques restantes.
+
 Les séries LAVABO, TUBA, SALAMI, BUS, FIL et MUR restent désactivées tant que tous leurs visuels ne sont pas raccordés. Les images du zoo et la planche M05 fournissent déjà lavabo, lit, lapin, tuba, salami, avocat, bus, bateau, fil, ballon, mur et lampe. Les onze objets ci-dessous utilisent encore des émojis provisoires et ne sont pas activés pour les livraisons.
 
 ## Prompt à copier

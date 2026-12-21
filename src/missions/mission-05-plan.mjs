@@ -54,6 +54,18 @@ export function m05WordAvailable(profile, word, {novelty=null,presented=false}={
   return blocks.every(block=>block.length===1 || syllableReadiness(profile,block.toLowerCase(),'read'));
 }
 
+// Les trois mots CVC illustrés ne deviennent admissibles qu'après preuve de
+// lecture de ce mot/syllabe entier ; une famille CV déclarée ne suffit pas.
+export function m05DeliveryWordAvailable(profile, word, options={}) {
+  if (!['BUS','FIL','MUR'].includes(word)) return m05WordAvailable(profile, word, options);
+  const allowed=graph=>ready(profile,graph) || (graph===options.novelty && options.presented && graphWasTaught(profile,graph));
+  if (![...word.toLowerCase()].every(allowed)) return false;
+  const notion=profile.notions?.[`syl.${word.toLowerCase()}.read`];
+  const evidence=(profile.history||[]).filter(entry=>String(entry.target||'').toUpperCase()===word && entry.interpretable!==false && !entry.help && !entry.nearModel && (entry.primaryObjective==='SYL_READ.CVC' || entry.primaryObjective==='WORD_READ.1syl') && (entry.validation==='parent' || entry.mode==='parent_oral')).slice(-2);
+  if(evidence.length===2 && evidence.every(entry=>entry.correct===false))return false;
+  return evidence.some(entry=>entry.correct===true && entry.firstCorrect!==false) || ['acquise','consolidée'].includes(notion?.status);
+}
+
 export function m05PrefixOptions(profile, target, {novelty=null,presented=false}={}) {
   const permitted=code=>[...code.toLowerCase()].every(graph=>ready(profile,graph) || (graph===novelty && presented && graphWasTaught(profile,graph)));
   if (!permitted(target)) return null;
@@ -83,7 +95,7 @@ export function m05ItemAvailable(profile,item,{novelty=null,presented=false,avai
   const allowed=graph=>ready(profile,graph) || (graph===novelty && presented && graphWasTaught(profile,graph));
   const allowedCode=code=>[...code.toLowerCase()].every(allowed);
   const options={novelty,presented};
-  if(item.isWord && !m05WordAvailable(profile,item.target,options))return false;
+  if(item.isWord && !(item.type==='comprehension'?m05DeliveryWordAvailable(profile,item.target,options):m05WordAvailable(profile,item.target,options)))return false;
   if(!item.isWord && !allowedCode(item.target))return false;
   if(item.type==='choice')return item.choices.every(allowedCode);
   if(item.type==='prefix')return item.choices.every(word=>allowedCode(word.slice(0,2)));
@@ -129,7 +141,7 @@ const DELIVERY_ITEMS=[
 ];
 export function m05DeliveryItems(profile, availableImages, options={}) {
   const available=new Set(availableImages);
-  return DELIVERY_ITEMS.filter(item=>m05WordAvailable(profile,item.word,options) && item.images.every(image=>available.has(image))).map(item=>({
+  return DELIVERY_ITEMS.filter(item=>m05DeliveryWordAvailable(profile,item.word,options) && item.images.every(image=>available.has(image))).map(item=>({
     id:`M05.D06.${item.id}`,type:'comprehension',mechanic:'word_image_match',objective:item.objective,
     target:item.word,expected:item.word,images:[...item.images],answer:item.images[0],mode:'auto_silent_target',isWord:true
   }));
@@ -183,7 +195,9 @@ export function planM05Challenge(profile, index, {novelty=null,presented=false,p
     items=words.slice(0,3).map(word=>({id:`M05.D05.${word}.read`,type:'read',mechanic:'parent_read',objective:['LAVABO','SALAMI'].includes(word)?'WORD_READ.3plus':'WORD_READ.2syl',target:word,mode:'parent_oral',isWord:true}));
     if(!items.length)items=prioritize(eligibleCodes).slice(0,3).map(code=>({id:`M05.D05.${code}.sylread`,type:'read',mechanic:'parent_read',objective:'SYL_READ.CV',target:code,mode:'parent_oral',isWord:false}));
   } else if(index===5){
-    items=m05DeliveryItems(profile,availableImages,options).slice(0,3);
+    const deliveries=m05DeliveryItems(profile,availableImages,options);
+    const offset=deliveries.length?(Math.max(0,visit)*3)%deliveries.length:0;
+    items=[...deliveries.slice(offset),...deliveries.slice(0,offset)].slice(0,3);
   } else throw new RangeError('Défi M05 inconnu');
   return {challenge:M05_CHALLENGES[index],items, deferred:items.length===0};
 }

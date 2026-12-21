@@ -129,3 +129,33 @@ test('les activités ont des identifiants distincts et évitent les mots indispo
    for(const item of plan.items)assert.notEqual(item.target,'PUMA');
  }
 });
+
+test('les images fournies activent les séries accessibles et tournent entre visites', async()=>{
+ const {STADIUM_DELIVERY_IMAGES,stadiumImageArt}=await import('../src/missions/stadium-game.mjs');
+ const {m05DeliveryItems,planM05Challenge}=await import('../src/missions/mission-05-plan.mjs');
+ const p=profile('lmptszrdfjvbnauio');p.parentSyllableFamilies=Object.fromEntries([...'lmptszrdfjvbn'].map(letter=>[letter,true]));
+ const deliveries=m05DeliveryItems(p,STADIUM_DELIVERY_IMAGES);
+ assert.deepEqual(deliveries.map(item=>item.target),['LAMA','PUMA','LAVABO','TUBA','SALAMI','MILO']);
+ const seen=new Set();for(let visit=0;visit<6;visit++)for(const item of planM05Challenge(p,5,{availableImages:STADIUM_DELIVERY_IMAGES,visit}).items)seen.add(item.target);
+ assert.deepEqual(seen,new Set(deliveries.map(item=>item.target)));
+ for(const name of STADIUM_DELIVERY_IMAGES)assert.doesNotMatch(stadiumImageArt(name),/❔|zoo-emoji/);
+ for(const item of deliveries)for(const name of item.images)assert.ok(STADIUM_DELIVERY_IMAGES.includes(name),name);
+});
+
+test('les livraisons BUS FIL MUR exigent une preuve de lecture CVC entière et autonome',async()=>{
+ const {m05DeliveryItems,m05ItemAvailable}=await import('../src/missions/mission-05-plan.mjs');
+ const {STADIUM_DELIVERY_IMAGES}=await import('../src/missions/stadium-game.mjs');
+ const p=profile('lmptszrdfjvbnauio');p.parentSyllableFamilies=Object.fromEntries([...'lmptszrdfjvbn'].map(letter=>[letter,true]));
+ const targets=()=>m05DeliveryItems(p,STADIUM_DELIVERY_IMAGES).map(item=>item.target);
+ for(const word of ['BUS','FIL','MUR'])assert.ok(!targets().includes(word));
+ p.history.push({target:'FIL',primaryObjective:'SYL_READ.CVC',correct:true,validation:'parent',help:true});
+ assert.ok(!targets().includes('FIL'));
+ p.history.push({target:'FIL',primaryObjective:'SYL_READ.CVC',correct:true,validation:'parent'});
+ assert.ok(targets().includes('FIL'));
+ const fil=m05DeliveryItems(p,STADIUM_DELIVERY_IMAGES).find(item=>item.target==='FIL');
+ assert.ok(m05ItemAvailable(p,fil,{availableImages:STADIUM_DELIVERY_IMAGES}));
+ assert.ok(!m05ItemAvailable(p,fil,{availableImages:STADIUM_DELIVERY_IMAGES.filter(x=>x!=='micro')}));
+ assert.ok(!targets().includes('BUS'));assert.ok(!targets().includes('MUR'));
+ p.history.push({target:'FIL',primaryObjective:'SYL_READ.CVC',correct:false,validation:'parent'},{target:'FIL',primaryObjective:'SYL_READ.CVC',correct:false,validation:'parent'});
+ assert.ok(!targets().includes('FIL'));
+});

@@ -269,3 +269,9 @@
 .chase>.milo-pose.chase-milo{position:absolute;transition:left .5s ease;filter:drop-shadow(0 3px 2px #001542)}
 .milo-choreo .milo-pose{position:absolute;opacity:0;filter:drop-shadow(0 5px 4px #001542)}
 .complete>.milo-pose{width:190px;height:245px;margin:12px auto}
+
+/* Planches de livraison : cases carrées, échelle constante et fond transparent. */
+.stadium-extra-art{display:block;width:80px;height:80px;margin:auto;background-size:300% 200%;background-repeat:no-repeat}
+.stadium-extra-first{background-image:url('/mission-05/livraison-objets-1.png')}
+.stadium-extra-second{background-image:url('/mission-05/livraison-objets-2.png')}
+@media(max-width:1100px){.stadium-extra-art{width:68px;height:68px}}

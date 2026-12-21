@@ -3,17 +3,21 @@ import { startM05, presentM05, answerM05, continueM05 } from './mission-05-engin
 import { R17_SOUNDS } from './r17-content.mjs';
 
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// Ne proposer que des séries dont tous les objets disposent d'une illustration.
-const images=['lama','lapin','lion','loup','limace','puma','captain_milo','docteur_panne','pirate','robot'];
+// Ne proposer que des objets réellement dessinés et disponibles.
 const zoo={lama:[0,0],lapin:[1,0],limace:[2,0],lit:[3,0],lion:[1,1],loup:[2,1],lampe:[0,2],avocat:[1,2],lavabo:[2,2]};
 const stadium={puma:[0,0],tuba:[1,0],salami:[2,0],bus:[0,1],fil:[1,1],mur:[2,1],bateau:[0,2],ballon:[1,2]};
-const emoji={marteau:'🔨',micro:'🎤',piano:'🎹',vélo:'🚲',moto:'🏍️',ananas:'🍍',melon:'🍈',riz:'🍚',avion:'✈️',maison:'🏠',arbre:'🌳'};
-function art(name){
+const extra1={marteau:[0,0],moto:[1,1],ananas:[2,1]};
+const extra2={melon:[0,0],riz:[1,0],avion:[2,0],maison:[0,1],arbre:[1,1]};
+export const STADIUM_DELIVERY_IMAGES=Object.freeze([...Object.keys(zoo),...Object.keys(stadium),...Object.keys(extra1),...Object.keys(extra2),'micro','piano','vélo','captain_milo','docteur_panne','pirate','robot']);
+export function stadiumImageArt(name){
  if(name==='captain_milo'||name==='docteur_panne'||name==='robot')return `<img class="stadium-character" src="${name==='captain_milo'?'./captain-milo-standing.png':name==='docteur_panne'?'./docteur-panne-running.png':'./robot-objectif.svg'}" alt=""/>`;
- if(name==='pirate')return '<span class="zoo-art m2-art pirate" aria-hidden="true"></span>';
+ if(name==='pirate'||name==='micro')return `<span class="zoo-art m2-art ${name}" aria-hidden="true"></span>`;
+ if(name==='vélo'||name==='piano')return `<span class="zoo-art island-art" style="background-position:${name==='vélo'?'0 0':'100% 0'}" aria-hidden="true"></span>`;
  if(zoo[name]){const [x,y]=zoo[name];return `<span class="zoo-art zoo-new" style="background-position:${x*100/3}% ${y*50}%" aria-hidden="true"></span>`;}
  if(stadium[name]){const [x,y]=stadium[name];return `<span class="stadium-art" style="background-position:${x*50}% ${y*50}%" aria-hidden="true"></span>`;}
- return `<span class="zoo-emoji" aria-hidden="true">${emoji[name]||'❔'}</span>`;
+ const group=extra1[name]?'first':extra2[name]?'second':null;
+ if(group){const [x,y]=(group==='first'?extra1:extra2)[name];return `<span class="stadium-extra-art stadium-extra-${group}" style="background-position:${x*50}% ${y*100}%" aria-hidden="true"></span>`;}
+ return '<span class="zoo-emoji" aria-hidden="true">❔</span>';
 }
 
 // Les activités et leur historique sont raccordés à la session persistante.
@@ -29,7 +33,7 @@ export function createStadiumGame(hooks){
   const correct=Array.isArray(expected)?expected.includes(value):expected===value;
   return correct?'good':session.selected.includes(value)?'wrong':'';
  };
- const start=()=>{session=startM05(getProfile(),()=>crypto.randomUUID(),images);session.selected ||= [];session.tileIds ||= [];persist();show('m5game');};
+ const start=()=>{session=startM05(getProfile(),()=>crypto.randomUUID(),STADIUM_DELIVERY_IMAGES);session.selected ||= [];session.tileIds ||= [];persist();show('m5game');};
  const answer=(correct,response,interpretable=true)=>{
   const item=current();
   if(!answerM05(getProfile(),session,correct,{interpretable}))return;
@@ -53,7 +57,7 @@ export function createStadiumGame(hooks){
   else if(item.type==='prefix')content=`<p class="child-copy">Ouvre tous les portiques dont le mot commence par le son entendu.</p><details class="parent-note" open><summary>Pour l’adulte</summary><p>Dites : « Ouvre toutes les portes où le mot commence par ${esc(item.target.toLowerCase())}. Tu n’as pas besoin de lire le reste. » Ne lisez pas les mots.</p></details><div class="letter-row zoo-choice-row">${item.choices.map(value=>`<button class="code-btn ${choiceClass(item,value)}" data-stadium-choice="${esc(value)}" ${locked||done?'disabled':''}><span class="stadium-label">${esc(value)}</span></button>`).join('')}</div>`;
   else if(item.type==='build')content=`<p class="child-copy">${session.challengeIndex===0?'Fabrique la syllabe sur le ballon.':item.isWord?'Répare le nom avec les lettres.':'Fabrique la syllabe pour réparer le maillot.'}</p><details class="parent-note" open><summary>Pour l’adulte</summary><p>Dites : « Fabrique ${esc(item.target.toLowerCase())}. » ${item.guided?'Montrez comment assembler les sons.':''}</p></details><div class="zoo-build"><div class="slots zoo-slots">${Array.from({length:item.expected.length},(_,i)=>`<button class="slot" data-stadium-slot="${i}">${esc(item.tiles.find(tile=>tile.id===session.tileIds[i])?.value||'?')}</button>`).join('')}</div><div class="letter-row zoo-tiles">${item.tiles.map(tile=>`<button class="letter-btn tile ${session.tileIds.includes(tile.id)?'selected':''}" data-stadium-tile="${esc(tile.id)}" ${locked||done?'disabled':''}>${esc(tile.value)}</button>`).join('')}</div></div>`;
   else if(item.type==='read')content=`<div class="hero-letter case-text">${esc(item.target)}</div><p class="child-copy">Lis ce qui est écrit pour allumer le panneau.</p><details class="parent-note" open><summary>Pour l’adulte</summary><p>Demandez à l’enfant de lire sans prononcer la réponse.</p></details>${done?'':`<div class="parent-validation"><button data-stadium-oral="true" ${locked?'disabled':''}>✓ Correct</button><button data-stadium-oral="false" ${locked?'disabled':''}>↻ À revoir</button><button data-stadium-skip ${locked?'disabled':''}>Pas interprétable</button></div>`}`;
-  else if(item.type==='comprehension')content=`<div class="target-letter syllable-target case-text">${esc(item.target)}</div><p class="child-copy">Lis le bon puis choisis l’objet à livrer.</p><details class="parent-note" open><summary>Pour l’adulte</summary><p>Ne prononcez pas le mot. Vous pouvez nommer toutes les images sans désigner la réponse.</p></details>${!done?'<button class="refresh-images" data-stadium-refresh>↻ Changer les images</button>':''}<div class="zoo-grid">${item.images.map(name=>`<button class="word-card zoo-card ${choiceClass(item,name)}" data-stadium-choice="${esc(name)}" ${locked||done?'disabled':''} aria-label="${esc(name==='captain_milo'?'Milo':name==='docteur_panne'?'Docteur Panne':name)}">${art(name)}${done?`<b class="shown-word case-text">${esc(name==='captain_milo'?'MILO':name==='docteur_panne'?'DOCTEUR PANNE':name)}</b>`:''}</button>`).join('')}</div>`;
+  else if(item.type==='comprehension')content=`<div class="target-letter syllable-target case-text">${esc(item.target)}</div><p class="child-copy">Lis le bon puis choisis l’objet à livrer.</p><details class="parent-note" open><summary>Pour l’adulte</summary><p>Ne prononcez pas le mot. Vous pouvez nommer toutes les images sans désigner la réponse.</p></details>${!done?'<button class="refresh-images" data-stadium-refresh>↻ Changer les images</button>':''}<div class="zoo-grid">${item.images.map(name=>`<button class="word-card zoo-card ${choiceClass(item,name)}" data-stadium-choice="${esc(name)}" ${locked||done?'disabled':''} aria-label="${esc(name==='captain_milo'?'Milo':name==='docteur_panne'?'Docteur Panne':name)}">${stadiumImageArt(name)}${done?`<b class="shown-word case-text">${esc(name==='captain_milo'?'MILO':name==='docteur_panne'?'DOCTEUR PANNE':name)}</b>`:''}</button>`).join('')}</div>`;
   const canCheck=item&&!done&&!locked&&item.type!=='read'&&(item.type==='build'?session.tileIds.length===item.expected.length:session.selected.length>0);
   const action=['Envoyer au but ⚽','Ouvrir les portiques','Accrocher le maillot','Ouvrir le casier','','Livrer sur le chariot'][session.challengeIndex];
   if(!session.deferred&&item&&!done&&item.type!=='read')content+=`<button class="primary visual-validate stadium-action" data-stadium-check ${canCheck?'':'disabled'}>${esc(action)}</button>`;

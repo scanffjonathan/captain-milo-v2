@@ -97,3 +97,14 @@ test('une déclaration retirée pendant la pause diffère la question devenue in
  assert.equal(continueM05(p,resumed),true);
  assert.equal(resumed.challengeIndex,1);
 });
+
+test('la reprise conserve les questions et actualise les illustrations disponibles sans toucher aux récompenses',()=>{
+ const p=profile('amilp');const session=startM05(p,()=> 'one',['lama']);
+ const before=JSON.stringify(session.questions), rewards=JSON.stringify(p.rewards);
+ const restored=JSON.parse(JSON.stringify(p));
+ const resumed=startM05(restored,()=> 'two',['lama','lapin','micro']);
+ assert.equal(resumed.id,'one');assert.deepEqual(resumed.images,['lama','lapin','micro']);
+ assert.equal(JSON.stringify(resumed.questions),before);assert.equal(JSON.stringify(restored.rewards),rewards);
+ assert.equal(restored.sessions.length,1);
+ assert.deepEqual(startM05(restored,()=> 'three').images,['lama','lapin','micro']);
+});

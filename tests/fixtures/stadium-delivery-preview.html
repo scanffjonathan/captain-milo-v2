@@ -1,0 +1,13 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/src/style.css"><title>Contrôle des livraisons — profil fictif</title></head><body><div id="app"></div><script type="module">
+import {createStadiumGame,STADIUM_DELIVERY_IMAGES} from '/src/missions/stadium-game.mjs';
+import {m05DeliveryItems} from '/src/missions/mission-05-plan.mjs';
+import {createM05Session,prepareM05Challenge} from '/src/missions/mission-05-session.mjs';
+import {renderMiloPose} from '/src/milo-pose.mjs';
+const word=new URL(location.href).searchParams.get('word')||'LAVABO';
+const profile={parentDeclarations:Object.fromEntries([...'lmptszrdfjvbnauio'].map(x=>[x,'known'])),parentSyllableFamilies:Object.fromEntries([...'lmptszrdfjvbn'].map(x=>[x,true])),history:['BUS','FIL','MUR'].map(target=>({target,primaryObjective:'SYL_READ.CVC',correct:true,validation:'parent'})),rewards:{missions:{m05:{pieces:[]}},equipment:{},equipped:{}},sessions:[]};
+const item=m05DeliveryItems(profile,STADIUM_DELIVERY_IMAGES).find(x=>x.target===word);if(!item)throw Error('Mot indisponible');
+const session=createM05Session('fiction');session.challengeIndex=5;session.presented=true;session.previousTargets=[];session.images=STADIUM_DELIVERY_IMAGES;session.selected=[];session.tileIds=[];prepareM05Challenge(session,[{...item,images:[...item.images].reverse()}]);profile.m05Progress=session;
+const root=document.querySelector('#app');let screen;const render=()=>{root.innerHTML=game.view();game.bind();};
+const game=createStadiumGame({getProfile:()=>profile,save:()=>{},record:(_,entry)=>profile.history.push(entry),setDiscovery:()=>{},setScreen:s=>screen=s,rerender:render,caseToggle:()=>'',caseClass:()=>'',toggleCase:()=>{},getCase:()=> 'origine',openPuzzle:()=>{},miloPose:(pose,opts)=>renderMiloPose(profile.rewards,pose,opts)});
+game.start();
+</script></body></html>
