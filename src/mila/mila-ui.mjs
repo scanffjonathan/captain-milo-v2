@@ -3,6 +3,7 @@ import { setMilaFirstName, setMilaDeclaration, MILA_FIRST_NAME_MAX, freshMilaPro
 import { DECLARATION_STATUSES, DECLARATION_LABELS, declaredStatus, notionDomain, MILA_DOMAINS } from './mila-notions.mjs';
 import { computeNotionStates } from './mila-engine.mjs';
 import { createMissionScreens } from './mila-mission-ui.mjs';
+import { bindPuzzlePieces } from '../puzzle-drag.mjs';
 import './mila.css';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -82,10 +83,12 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
 
   function puzzleView() {
     const { mission } = puzzle, total = pieceCount(mission), shapes = puzzleShapes(total), img = esc(mission.puzzleImage);
+    // Adresse absolue : dans une variable CSS, une adresse relative serait cherchée à côté de la feuille de style publiée.
+    const boardImg = esc(new URL(mission.puzzleImage, document.baseURI).href);
     if (missionRewards(profile, mission.id).puzzleCompleted && !puzzle.replay) return `<main class="puzzle-screen mila-theme"><button class="quiet-btn" data-mila-home>← Missions</button><h1>Le puzzle de ${esc(mission.title)}</h1><p>Histoire retrouvée !</p><figure class="completed-puzzle"><img src="${img}" alt="${esc(mission.puzzleAlt || mission.title)}"/></figure><button class="primary" data-mila-replay>Refaire le puzzle</button></main>`;
-    const piece = s => `<button draggable="true" class="m2-puzzle-piece ${String(puzzle.selected) === String(s.id) ? 'selected' : ''}" data-mila-piece="${s.id}" aria-label="Pièce de puzzle"><svg viewBox="${s.box}" aria-hidden="true"><defs><clipPath id="mila-piece-${s.id}"><path d="${s.path}"/></clipPath></defs><image href="${img}" width="720" height="400" preserveAspectRatio="xMidYMid slice" clip-path="url(#mila-piece-${s.id})"/></svg></button>`;
+    const piece = s => `<button class="m2-puzzle-piece ${String(puzzle.selected) === String(s.id) ? 'selected' : ''}" data-mila-piece="${s.id}" aria-label="Pièce de puzzle"><svg viewBox="${s.box}" aria-hidden="true"><defs><clipPath id="mila-piece-${s.id}"><path d="${s.path}"/></clipPath></defs><image href="${img}" width="720" height="400" preserveAspectRatio="xMidYMid slice" clip-path="url(#mila-piece-${s.id})"/></svg></button>`;
     const half = Math.ceil(puzzle.order.length / 2);
-    return `<main class="puzzle-screen mila-theme"><button class="quiet-btn" data-mila-home>← Missions</button><h1>Le puzzle de ${esc(mission.title)}</h1><p>Replace les pièces pour retrouver l’histoire.</p><div class="puzzle-layout"><div class="puzzle-pieces puzzle-side">${puzzle.order.slice(0, half).map(i => piece(shapes[i])).join('')}</div><div class="puzzle-board mila-puzzle-board" style="--mila-puzzle:url('${img}')"><svg class="puzzle-outlines" viewBox="0 0 720 400" aria-hidden="true">${shapes.map(s => `<path d="${s.path}"/>`).join('')}</svg>${shapes.map(s => `<div class="m2-puzzle-slot ${puzzle.placed.includes(s.id) ? 'filled' : ''}" data-mila-slot="${s.id}" style="--piece-clip:${s.clip}"></div>`).join('')}</div><div class="puzzle-pieces puzzle-side">${puzzle.order.slice(half).map(i => piece(shapes[i])).join('')}</div></div><p class="small">Glisse une pièce, ou touche-la puis touche son contour.</p></main>`;
+    return `<main class="puzzle-screen mila-theme"><button class="quiet-btn" data-mila-home>← Missions</button><h1>Le puzzle de ${esc(mission.title)}</h1><p>Replace les pièces pour retrouver l’histoire.</p><div class="puzzle-layout"><div class="puzzle-pieces puzzle-side">${puzzle.order.slice(0, half).map(i => piece(shapes[i])).join('')}</div><div class="puzzle-board mila-puzzle-board" style="--mila-puzzle:url('${boardImg}')"><svg class="puzzle-outlines" viewBox="0 0 720 400" aria-hidden="true">${shapes.map(s => `<path d="${s.path}"/>`).join('')}</svg>${shapes.map(s => `<div class="m2-puzzle-slot ${puzzle.placed.includes(s.id) ? 'filled' : ''}" data-mila-slot="${s.id}" style="--piece-clip:${s.clip}"></div>`).join('')}</div><div class="puzzle-pieces puzzle-side">${puzzle.order.slice(half).map(i => piece(shapes[i])).join('')}</div></div><p class="small">Glisse une pièce, ou touche-la puis touche son contour.</p></main>`;
   }
 
   const handles = screen => screen === 'portal' || screen.startsWith('mila-');
@@ -123,15 +126,7 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
       if (puzzle.placed.length === pieceCount(puzzle.mission)) { completeMilaPuzzle(profile, puzzle.mission); save(); puzzle.replay = false; }
       rerender();
     };
-    document.querySelectorAll('[data-mila-piece]').forEach(el => {
-      el.addEventListener('click', () => { puzzle.selected = el.dataset.milaPiece; document.querySelectorAll('[data-mila-piece]').forEach(x => x.classList.toggle('selected', x === el)); });
-      el.addEventListener('dragstart', e => e.dataTransfer.setData('piece', el.dataset.milaPiece));
-    });
-    document.querySelectorAll('[data-mila-slot]').forEach(el => {
-      el.addEventListener('click', () => { if (puzzle.selected !== null) place(puzzle.selected, el); });
-      el.addEventListener('dragover', e => e.preventDefault());
-      el.addEventListener('drop', e => { e.preventDefault(); place(e.dataTransfer.getData('piece'), el); });
-    });
+    bindPuzzlePieces({pieceSelector:'[data-mila-piece]',slotSelector:'[data-mila-slot]',pieceKey:'milaPiece',getSelected:()=>puzzle.selected,setSelected:id=>{puzzle.selected=id;},place});
   }
 
   return { handles, view, bind, milaFigure, getProfile: () => profile, save, reload: () => { profile = loadMilaProfile(); } };

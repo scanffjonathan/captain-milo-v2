@@ -1,3 +1,4 @@
+import { bindPuzzlePieces } from '../puzzle-drag.mjs';
 import { MISSION_05 } from './mission-05.mjs';
 
 // Introduction et puzzle partagés avec le contrôleur de partie M05.
@@ -11,7 +12,7 @@ export function createStadiumShell({getProfile, save, setScreen, rerender, puzzl
     puzzle = { replay, order: MISSION_05.challenges.map((_, i) => i).sort(() => Math.random() - .5), placed: [], selected: null };
     show('m5puzzle');
   };
-  const piece = s => `<button draggable="true" class="m2-puzzle-piece" data-stadium-piece="${s.id}" aria-label="Pièce de puzzle"><svg viewBox="${s.box}" aria-hidden="true"><defs><clipPath id="stadium-piece-${s.id}"><path d="${s.path}"/></clipPath></defs><image href="${MISSION_05.puzzleImage}" width="720" height="400" preserveAspectRatio="xMidYMid slice" clip-path="url(#stadium-piece-${s.id})"/></svg></button>`;
+  const piece = s => `<button class="m2-puzzle-piece" data-stadium-piece="${s.id}" aria-label="Pièce de puzzle"><svg viewBox="${s.box}" aria-hidden="true"><defs><clipPath id="stadium-piece-${s.id}"><path d="${s.path}"/></clipPath></defs><image href="${MISSION_05.puzzleImage}" width="720" height="400" preserveAspectRatio="xMidYMid slice" clip-path="url(#stadium-piece-${s.id})"/></svg></button>`;
   function view(screen) {
     if (screen === 'm5intro') return introView();
     if (screen === 'm5pending') return `<main class="setup"><button class="quiet-btn" data-stadium-home>← Missions</button><div class="setup-card"><h1>Mission en préparation</h1><p>Les défis du stade ne sont pas encore disponibles.</p>${unlocked()?'<button class="primary" data-stadium-puzzle>Ouvrir le puzzle</button>':''}</div></main>`;
@@ -33,15 +34,7 @@ export function createStadiumShell({getProfile, save, setScreen, rerender, puzzl
       if (puzzle.placed.length === MISSION_05.challenges.length) { rewards().puzzleCompleted = true; save(getProfile()); puzzle.replay = false; }
       rerender();
     };
-    document.querySelectorAll('[data-stadium-piece]').forEach(el => {
-      el.addEventListener('click', () => { puzzle.selected = el.dataset.stadiumPiece; document.querySelectorAll('[data-stadium-piece]').forEach(x=>x.classList.toggle('selected', x === el)); });
-      el.addEventListener('dragstart', e => e.dataTransfer.setData('stadium-piece', el.dataset.stadiumPiece));
-    });
-    document.querySelectorAll('[data-stadium-slot]').forEach(el => {
-      el.addEventListener('click', () => { if (puzzle.selected !== null) place(puzzle.selected, el); });
-      el.addEventListener('dragover', e => e.preventDefault());
-      el.addEventListener('drop', e => { e.preventDefault(); place(e.dataTransfer.getData('stadium-piece'), el); });
-    });
+    bindPuzzlePieces({pieceSelector:'[data-stadium-piece]',slotSelector:'[data-stadium-slot]',pieceKey:'stadiumPiece',getSelected:()=>puzzle.selected,setSelected:id=>{puzzle.selected=id;},place});
   }
   return { view, bind, openPuzzle };
 }
