@@ -58,6 +58,18 @@ Introduction et puzzle définitifs fournis par le créateur le 2026-12-21 : `pub
 - Équilibre D5 « 3 jouets différents » : interprété comme 3 types d'objets différents quand la banque le permet.
 - Pas de filtre par domaine ni de dates de révision dans le tableau parent (le tableau est groupé par domaine) ; sélection 50/30/20 sans objet pour une mission à ordre fixe.
 
+## Étape 4 — Mission 02 « Les animaux cachés » (2026-12-21, Claude)
+Référence : `docs/pedagogie/Wonder_Mila_Mission_02_Les_animaux_caches_v1_0.md` (v1.0 du 21 décembre 2026, fournie par le créateur).
+- Données : `src/mila/missions/m02-data.mjs` recopie les banques D1–D6 (72 items, identifiants `M02-Dx-nn` de la fiche) et 6 démonstrations ; rendu `m02-view.mjs`, géométrie `m02-art.mjs`, déclaration `m02.mjs`. Gadget : baguette d'étoiles (`wand`, libre jusqu'ici).
+- Illustrations fournies : introduction (`public/mila/m02/introduction.png`), puzzle recadré de 1448 × 1086 en 1448 × 804 pour le plateau 720 × 400 sans déformation (le haut des fanions et du ciel est coupé), et deux planches découpées en 11 images à fond transparent (chien, poney, canard, lapin, caneton, chat, banc, table, enclos rond et rectangulaire, panier). Le fanion est redessiné en SVG à la même forme pour être recoloré.
+- Animaux tous dessinés tête à droite : l'orientation G est obtenue en retournant l'image (aucun texte ni symbole). Pour « dans », l'avant de l'enclos ou du panier est redessiné par-dessus l'animal.
+- D4 : 4 items en deux sous-séries (règle d'équilibre `plan` : devant/derrière puis dedans/dehors, une relation par item). Les autres défis : 3 items, chaque relation au moins une fois (D1, D2, D5), quantités 1, 2 et 3 (D3).
+- Démonstrations (`demoPolicy: 'notion'`) : montrées seulement si chaque relation de la démonstration n'a encore aucune réussite autonome observée dans sa modalité ; jamais pour la mécanique seule. La seconde démonstration de D4 (dedans/dehors) arrive juste avant sa sous-série (`before_index`).
+- D3 « T » (disposition triangle/diagonale) : proposé avec les items N2 d'une quantité devenue fonctionnelle (niveau N2 de cette cible), jamais avec trois choix.
+- D1 : préférence pour un sens du repère différent de l'item précédent (`varyBy`), sans règle imposée ; correction = tête ou queue entourée sur la bonne carte. D2 : limite de l'enclos entourée en correction. D6 : paires encadrées puis fanion inséré.
+- Le moteur commun accepte désormais un nombre d'items par défi (`items`) et des rendus propres à chaque mission (`mission.view`) ; M01 garde exactement son affichage (`m01-view.mjs`).
+- Vérifié : 151 tests (dont 9 M02), build ; parcours complets avec erreurs à 1024 × 768 et sans erreur à 1280 × 800, sans défilement ; toutes les configurations de cartes et de scènes contrôlées sur planche de captures ; M01 rejouée sans régression. Pas d'essai sur tablette réelle.
+
 ## Choix techniques à faire valider
 - Correspondance libellés déclarés → identifiants (ex. « Formes simples » → `for.recognize` seulement ; « Lettres » → `ecr.letter.recognize` et `ecr.letter.name`).
 - Alias : `col.sort` → `tri.color`, `for.sort` → `tri.shape`.

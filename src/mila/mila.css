@@ -143,3 +143,24 @@
 @keyframes mila-act-tuck{0%,19%{left:32%;top:24%;opacity:0;transform:rotate(0) scale(.88)}21%{left:35%;top:14%;opacity:1;transform:rotate(30deg) scale(.86)}30%{left:46%;top:-4%;opacity:1;transform:rotate(200deg) scale(.8)}39%{left:58%;top:4%;opacity:1;transform:rotate(380deg) scale(.84)}45%{left:66%;top:22%;opacity:1;transform:rotate(540deg) scale(.88)}47%,100%{left:66%;top:22%;opacity:0;transform:rotate(540deg) scale(.88)}}
 @keyframes mila-act-fly{0%,45%{left:64%;top:16%;opacity:0;transform:rotate(-90deg) scale(.9)}48%{left:62%;top:12%;opacity:1;transform:rotate(-90deg) scale(.9)}58%{left:42%;top:0%;opacity:1;transform:rotate(-84deg) scale(.9)}68%{left:30%;top:14%;opacity:1;transform:rotate(-96deg) scale(.9)}72%{left:30%;top:24%;opacity:1;transform:rotate(-40deg) scale(.95)}74%,100%{left:30%;top:28%;opacity:0;transform:rotate(0) scale(1)}}
 @media (prefers-reduced-motion:reduce){.milo-choreo.mila-choreo .mila-act,.milo-choreo.mila-choreo .mila-act .mila-figure{animation:none!important}.milo-choreo.mila-choreo .mila-act-run{opacity:1;left:40%}}
+
+/* ---------- Mission 02 « Les animaux cachés » ---------- */
+.m02-card-art{display:block;width:100%;height:100%;background:#f7fbef;border-radius:16px}
+.m02-card-art svg{display:block;width:100%;height:100%}
+.m02-d1 .m01-option{width:min(33vw,410px);aspect-ratio:400/190;padding:6px}
+.m02-d2 .m01-option{width:min(33vw,420px);aspect-ratio:400/180;padding:6px}
+.m02-d3 .m01-option{width:min(30vw,360px);aspect-ratio:300/130;padding:6px}
+.m02-d3.count-3 .m01-option{width:min(21vw,270px)}
+.m02-d6{gap:clamp(18px,4vw,56px)}
+.m02-d6 .m01-option{width:min(11vw,110px);aspect-ratio:80/110;padding:6px}
+.m02-d6 .m02-card-art{background:#fff}
+.m02-garland{width:min(56vw,640px);margin-bottom:6px}
+.m02-garland svg{display:block;width:100%;height:auto;max-height:24vh}
+.m02-flag-in{animation:m01-drop .7s ease-out}
+.m02-part-mark,.m02-pair{animation:m02-pulse 1.1s ease-in-out 2}
+@keyframes m02-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.m01-stage.m02-stage{width:min(54vw,640px);aspect-ratio:480/220;background:#f7fbef}
+.m02-stage.shown .placed-object,.m02-stage.shown .placed-object-wrap{animation:m01-drop .7s ease-out}
+.m02-place .m01-draggable{background:#f7fbef}
+/* D6 : la couleur du fanion essayé reste exacte (pas de transparence sur fond violet). */
+.m02-d6 .m01-option.is-tried{opacity:1;transform:scale(.9);box-shadow:0 0 0 4px #ffffff66}

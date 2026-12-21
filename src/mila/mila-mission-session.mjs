@@ -56,10 +56,28 @@ function initializeLevels(profile, challenge) {
   return levels;
 }
 
+/* Relation « fonctionnelle » pour la démonstration (fiche M02 §3) : au moins
+   une réussite autonome observée pour chaque notion de la démonstration, dans
+   sa modalité. Les déclarations ne comptent pas. */
+const FUNCTIONAL = ['en_acquisition', 'acquise', 'consolidee'];
+export function demoNeeded(profile, demo) {
+  const states = Object.values(computeNotionStates(normalizeMilaProfile(profile).history.attempts));
+  const modality = itemModality(demo);
+  return (demo.demo_notions || [demo.primary_objective]).some(n => !states.some(s => s.notion === canonicalNotion(n) && s.modality === modality && FUNCTIONAL.includes(s.state)));
+}
+
+/* Nombre d'items évalués d'un défi (M02 D4 : 4), sinon la valeur commune. */
+export const itemsFor = (challenge, fallback = 3) => challenge?.items || fallback;
+
 function freshChallenge(profile, mission, index) {
   const challenge = mission.challenges[index];
   const level = startLevel(profile, challenge);
-  const demos = challenge.demo && !mechanicSeen(profile, challenge.mechanic) ? challenge.demo.map(i => i.item_id) : [];
+  // M01 : démonstration à la première rencontre de la mécanique. M02 et
+  // suivantes (demoPolicy 'notion') : seulement pour une relation nouvelle ou
+  // non fonctionnelle, la mécanique étant déjà connue.
+  const demos = !challenge.demo ? [] : challenge.demoPolicy === 'notion'
+    ? challenge.demo.filter(d => demoNeeded(profile, d)).map(i => i.item_id)
+    : !mechanicSeen(profile, challenge.mechanic) ? challenge.demo.map(i => i.item_id) : [];
   return { id: challenge.id, startLevel: level, level, levels: initializeLevels(profile, challenge), lastKey: null, fallbackKey: null, okStreak: 0, errStreak: 0, evaluated: [], demoQueue: demos };
 }
 
@@ -81,8 +99,10 @@ export function resumeOrStart(profile, mission, options) {
 
 function satisfiesBalance(balance, chosen, candidate) {
   if (!balance) return true;
-  const val = i => (balance.key === 'answer' ? answerOf(i) : i.target);
+  const val = i => (balance.key === 'answer' ? answerOf(i) : balance.key === 'notion' ? canonicalNotion(i.primary_objective) : i.target);
   const vals = [...chosen.map(val), val(candidate)];
+  // « plan » : relations permises à chaque rang (sous-séries), sans répétition.
+  if (balance.type === 'plan') return (balance.plan[chosen.length] || []).includes(val(candidate)) && !chosen.map(val).includes(val(candidate));
   if (balance.type === 'all') return balance.values.every(v => vals.includes(v));
   if (balance.type === 'notAll') return vals.some(v => v !== balance.value);
   if (balance.type === 'distinct') return new Set(vals).size >= balance.count;
@@ -96,14 +116,20 @@ function satisfiesBalance(balance, chosen, candidate) {
 export function pickItem(state, mission, { rng = Math.random, perChallenge = 3 } = {}) {
   const challenge = mission.challenges[state.challengeIndex];
   const ch = state.challenge;
+  perChallenge = itemsFor(challenge, perChallenge);
   // Anciennes sessions : reconstruire prudemment les niveaux sans effacer la partie.
   ch.levels ||= Object.fromEntries(challenge.bank.map(i => [itemKey(i), { level: ch.level || 'N1', ok: 0, errors: 0 }]));
   let eligible = challenge.bank.filter(i => {
     const stateForTarget = ch.levels[itemKey(i)];
     const desired = stateForTarget?.level || 'N1';
-    return i.level_code === desired;
+    // T (M02 D3) : disposition de transfert réservée aux quantités devenues
+    // fonctionnelles, proposée avec les items N2 de la même cible.
+    return i.level_code === desired || (desired === 'N2' && i.level_code === 'T');
   });
-  if (ch.fallbackKey) {
+  const chosen = ch.evaluated.map(id => findItem(mission, id)).filter(Boolean);
+  // Un repli attend la prochaine occurrence permise par le plan des sous-séries.
+  const planned = challenge.balance?.type === 'plan' ? challenge.balance.plan[chosen.length] || [] : null;
+  if (ch.fallbackKey && (!planned || planned.includes(JSON.parse(ch.fallbackKey)[0]))) {
     const [notion, , modality] = JSON.parse(ch.fallbackKey);
     const candidates = challenge.bank.filter(i => i.level_code === 'R' && canonicalNotion(i.primary_objective) === notion && itemModality(i) === modality);
     const exact = candidates.filter(i => itemKey(i) === ch.fallbackKey);
@@ -117,9 +143,8 @@ export function pickItem(state, mission, { rng = Math.random, perChallenge = 3 }
     const lastIndex = id => state.played.lastIndexOf(id);
     pool = [...eligible].sort((a, b) => lastIndex(a.item_id) - lastIndex(b.item_id)).slice(0, 1);
   }
-  const chosen = ch.evaluated.map(id => findItem(mission, id)).filter(Boolean);
-  // « vary » : à chaque item, préférer une cible pas encore travaillée dans le défi.
-  if (challenge.balance?.type === 'vary' || (chosen.length === perChallenge - 1 && challenge.balance)) {
+  // « vary » / « plan » : à chaque item ; sinon, équilibre imposé au dernier item.
+  if (['vary', 'plan'].includes(challenge.balance?.type) || (chosen.length === perChallenge - 1 && challenge.balance)) {
     const balanced = pool.filter(i => satisfiesBalance(challenge.balance, chosen, i));
     if (balanced.length) pool = balanced;
   }
@@ -128,6 +153,12 @@ export function pickItem(state, mission, { rng = Math.random, perChallenge = 3 }
   if (fresh.length) pool = fresh;
   const notLast = pool.filter(i => objectOf(i) !== state.lastObject);
   if (notLast.length) pool = notLast;
+  // Varier une caractéristique non ciblée (M02 D1 : sens du repère), sans l'imposer.
+  const previous = chosen[chosen.length - 1];
+  if (challenge.varyBy && previous) {
+    const varied = pool.filter(i => i[challenge.varyBy] !== previous[challenge.varyBy]);
+    if (varied.length) pool = varied;
+  }
   return pool[Math.floor(rng() * pool.length)];
 }
 
@@ -143,7 +174,7 @@ export function ensureCurrent(state, mission, options = {}) {
   if (state.finished) return null;
   if (state.current) return state.current;
   const ch = state.challenge;
-  const demoId = ch.demoQueue[0];
+  const demoId = ch.demoQueue.find(id => (findItem(mission, id)?.before_index || 0) <= ch.evaluated.length);
   if (demoId) return beginItem(state, findItem(mission, demoId), options.rng || Math.random);
   const item = pickItem(state, mission, options);
   return beginItem(state, item, options.rng || Math.random);
@@ -228,7 +259,7 @@ export function completeCurrent(state, profile, mission, { now = new Date(), per
   }
   ch.level = ch.fallbackKey ? 'R' : targetState.level;
   ch.okStreak = targetState.ok; ch.errStreak = targetState.errors;
-  if (ch.evaluated.length >= perChallenge) {
+  if (ch.evaluated.length >= itemsFor(challenge, perChallenge)) {
     advanceChallenge(state, p, mission);
     return { challengeDone: true, challengeId, missionDone: state.finished };
   }

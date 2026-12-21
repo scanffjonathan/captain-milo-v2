@@ -9,9 +9,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const shuffle = list => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* Libellés parent des notions suivies (référentiel Mila §2). */
-const NOTION_LABELS = { 'gra.size.recognize': 'Reconnaître grand / petit', 'esp.on': 'Dessus (sur)', 'esp.under': 'Dessous (sous)', 'num.count': 'Dénombrer 1 à 3 objets', 'tri.color': 'Trier par couleur', 'log.match_identical': 'Retrouver l’objet identique' };
+const NOTION_LABELS = { 'gra.size.recognize': 'Reconnaître grand / petit', 'esp.on': 'Dessus (sur)', 'esp.under': 'Dessous (sous)', 'esp.front': 'Devant', 'esp.behind': 'Derrière', 'esp.inside': 'Dedans (à l’intérieur)', 'esp.outside': 'Dehors (à l’extérieur)', 'mot.continue': 'Continuer une suite', 'num.count': 'Dénombrer 1 à 3 objets', 'tri.color': 'Trier par couleur', 'log.match_identical': 'Retrouver l’objet identique' };
 const STATE_LABELS = { non_evalue: 'Non évalué', decouverte: 'Découverte', en_acquisition: 'En acquisition', acquise: 'Acquise', consolidee: 'Consolidée' };
-const targetLabel = t => !t ? '—' : t === 'recognize' ? 'reconnaître' : t === 'placement' ? 'placer' : t.replace(/^size=big$/, 'grand').replace(/^size=small$/, 'petit').replace(/^n=/, 'quantité ').replace(/^colors=/, 'coffres ').replace(/^attribute=/, '').replace(/,/g, ', ').replace('+', ' + ');
+const targetLabel = t => !t ? '—' : t === 'recognize' ? 'reconnaître' : t === 'placement' ? 'placer' : t.replace(/^size=big$/, 'grand').replace(/^size=small$/, 'petit').replace(/^n=/, 'quantité ').replace(/^colors=/, 'coffres ').replace(/^attribute=/, '').replace(/^pattern=AB$/, 'suite AB').replace(/,/g, ', ').replace('+', ' + ');
 const MODALITY_LABELS = { recognition: 'reconnaissance', manipulation: 'manipulation', oral: 'oral', reproduction: 'reproduction' };
 
 /* Écrans : 'portal' (choix du héros), 'mila-home', 'mila-lair', 'mila-puzzle', 'mila-parent',
