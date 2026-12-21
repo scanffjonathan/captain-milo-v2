@@ -6,7 +6,6 @@
 .mila-name-form div{display:flex;gap:10px;flex-wrap:wrap}
 .mila-name-form input{flex:1;min-width:180px;font:inherit;font-size:1.2rem;padding:10px 14px;border-radius:14px;border:3px solid #7b2471}
 .choice.mila-declaration{grid-template-columns:1fr auto auto auto;margin:8px 0;padding:10px 13px}
-.mila-parent-link{margin-left:auto}
 @media(max-width:650px){.choice.mila-declaration{grid-template-columns:1fr 1fr 1fr}.choice.mila-declaration b{grid-column:span 3}}
 
 /* ---------- Observations parent ---------- */
