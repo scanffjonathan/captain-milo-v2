@@ -21,6 +21,8 @@ test('le gadget se débloque quand tous les défis sont cumulés, sur plusieurs 
   awardMilaPiece(p, mission, 'C');
   assert.equal(p.rewards.equipment.tiara, true);
   assert.equal(completeMilaPuzzle(p, mission), true);
+  // Gagné mais pas porté : l'équipement se fait seulement dans le repaire.
+  assert.deepEqual(p.rewards.equipped, {});
 });
 
 test('seul un gadget gagné peut être équipé ou retiré', () => {

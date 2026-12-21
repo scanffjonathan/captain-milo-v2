@@ -95,7 +95,8 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     const before = { ...profile.rewards.equipment };
     ui.justAwarded = awardMilaPiece(profile, mission, state.challenge.id);
     const gained = Object.keys(profile.rewards.equipment).find(id => profile.rewards.equipment[id] && !before[id]);
-    if (gained) { ui.newGadget = gained; profile.rewards.equipped[gained] = true; }
+    // Gagné mais pas porté : l'enfant l'équipe elle-même dans le repaire (choix du créateur).
+    if (gained) ui.newGadget = gained;
   }
 
   function header() {

@@ -1,5 +1,5 @@
 # Wonder Mila — Règles permanentes de conception
-Version 1.5 — 21 décembre 2026
+Version 1.6 — 21 décembre 2026
 
 ## 1. Périmètre et priorité
 Ce document s'applique exclusivement à Wonder Mila, parcours indépendant dans le même site que Captain Milo. Enfant initialement âgée de 3 ans et demi, en petite section. Objectif : développer les premières notions mathématiques, le repérage spatial et temporel, le raisonnement, le langage et l'éveil à l'écrit, en jouant avec un parent.
@@ -43,7 +43,7 @@ Adaptation (v1.5) : lorsqu’une fiche prévoit une montée après deux réussit
 
 ## 6. Contrat de conception et livrables
 ChatGPT prépare la pédagogie, les banques exactes, consignes, bonnes réponses, distracteurs, variantes, replis, objectifs de suivi et prompts visuels. Codex implémente avec les composants génériques existants ou de nouveaux composants réutilisables ; il signale les incohérences, ne crée pas de nouveaux items évalués ou décisions pédagogiques au hasard. Le créateur et Codex définissent les animations et récompenses ; pas de système punitif.
-Récompenses (décision du créateur, v1.2, 20 décembre 2026, appliquée dès M01) : une pièce de puzzle par défi **terminé**, c'est-à-dire chaque item évalué résolu, même après erreur et correction, sans doublon entre tentatives ; le gadget de la mission est débloqué quand tous ses défis ont été terminés, même sur plusieurs parties. Contrairement à Captain Milo, une erreur n'empêche pas la pièce : le progrès ludique reste indépendant de la maîtrise, qui est suivie à part.
+Récompenses (décision du créateur, v1.2, 20 décembre 2026, appliquée dès M01) : une pièce de puzzle par défi **terminé**, c'est-à-dire chaque item évalué résolu, même après erreur et correction, sans doublon entre tentatives ; le gadget de la mission est débloqué quand tous ses défis ont été terminés, même sur plusieurs parties. Contrairement à Captain Milo, une erreur n'empêche pas la pièce : le progrès ludique reste indépendant de la maîtrise, qui est suivie à part. Un gadget gagné n'est pas porté automatiquement : l'enfant l'équipe elle-même dans le repaire de Mila (décision du créateur, v1.6, 21 décembre 2026).
 Interface de jeu (décision du créateur, v1.3, 20 décembre 2026) : même gabarit que Captain Milo (compteur de défi, compteur de pièces, course de l'héroïne vers l'objectif, Wonder Mila à gauche qui réagit à la réussite ou à l'essai). Pas de bouton « Répéter la consigne » (le parent la répète oralement), pas de bouton « Non évaluable » ni de pause. Le moteur garde la possibilité d'enregistrer un item non évaluable, sans l'exposer. L'espace parent propose une réinitialisation du profil Mila, séparée de celle de Milo.
 Précisions (décision du créateur, v1.4, 20 décembre 2026) : Wonder Mila change de pose et de visage comme Milo (réussite : elle saute et lève un bras ; erreur : regard vers le bas, bouche gênée, bras tombants). L'encadré « Pour l'adulte » contient seulement la phrase à dire, sans indication de mise en œuvre. Pas de marquage des objets au toucher dans les exercices de quantité (seule la collection choisie est une réponse).
 Pour chaque nouvelle mission, fournir séparément :
