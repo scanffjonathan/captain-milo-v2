@@ -2,9 +2,21 @@ import { selectM05Novelty, planM05Challenge, m05ItemAvailable, M05_CHALLENGES } 
 import { createM05Session, prepareM05Challenge, advanceM05Session, recordM05Result, creditM05Challenge } from './mission-05-session.mjs';
 import { unlockStadiumBootsIfComplete } from './stadium-reward.mjs';
 
+// Corrige uniquement l'annotation pédagogique affichée par erreur dans les
+// questions ou sélections en cours, sans modifier identifiants ni historique.
+export function repairM05PrefixLabels(session) {
+  const clean=value=>value==='MOT (jamais MOTO imposé)'?'MOT':value;
+  for(const item of session.questions||[]) if(item.type==='prefix') {
+    if(Array.isArray(item.choices))item.choices=item.choices.map(clean);
+    if(Array.isArray(item.expected))item.expected=item.expected.map(clean);
+  }
+  if(Array.isArray(session.selected))session.selected=session.selected.map(clean);
+}
+
 // Le choix reste associé à la mission, même après une partie terminée.
 export function startM05(profile, makeId, images) {
   if (profile.m05Progress && !profile.m05Progress.completed) {
+    repairM05PrefixLabels(profile.m05Progress);
     if (images) profile.m05Progress.images=images;
     refreshM05Pending(profile,profile.m05Progress);
     return profile.m05Progress;

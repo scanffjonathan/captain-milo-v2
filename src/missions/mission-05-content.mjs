@@ -716,7 +716,7 @@ export const M05_PREFIX_GROUPS = Object.freeze([
   {
     "code": "MO",
     "words": [
-      "MOT (jamais MOTO imposé)"
+      "MOT"
     ]
   },
   {

@@ -300,3 +300,15 @@
 /* Pièces de puzzle déplaçables au doigt comme à la souris (src/puzzle-drag.mjs). */
 .puzzle-piece,.m2-puzzle-piece{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}.puzzle-piece.dragging,.m2-puzzle-piece.dragging{opacity:.25}
 .puzzle-ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 8px 6px #0008)}.puzzle-ghost svg{display:block;width:100%;height:100%;overflow:visible}
+
+/* Plein écran accessible depuis le choix du héros, sans recouvrir les jeux. */
+.fullscreen-controls{position:fixed;z-index:200;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px}
+.fullscreen-controls[hidden]{display:none}
+#fullscreen-toggle{border:2px solid #fff;background:#123d68;color:#fff;border-radius:14px;padding:10px 16px;font:700 1rem 'Baloo 2',sans-serif;box-shadow:0 3px 8px #0007;cursor:pointer;white-space:nowrap;min-height:44px}
+#fullscreen-toggle:disabled{opacity:.65;cursor:not-allowed}
+#fullscreen-status:not(:empty){max-width:250px;padding:6px;border-radius:8px;background:#fff;color:#12346d;font:600 .85rem 'Baloo 2',sans-serif}
+/* Le nouvel arrière-plan montre le but ; la coche reste visible dès la sélection. */
+.game-shell.island-shell .stadium-scene[data-stadium-step="0"]{background-image:linear-gradient(#ffffffba,#ffffffba),url('/mission-05/but-stade.png')}
+.stadium-scene[data-stadium-step="1"] .code-btn.selected{filter:drop-shadow(0 0 6px #003e2b) drop-shadow(0 0 5px #00d975)}
+.stadium-scene[data-stadium-step="1"] .code-btn.selected::after{content:'✓';position:absolute;right:0;top:3%;z-index:2;display:grid;place-items:center;width:34px;height:34px;border:3px solid white;border-radius:50%;background:#00874b;color:white;box-shadow:0 2px 6px #001d3f;font:900 1.4rem/1 sans-serif}
+.stadium-scene[data-stadium-step="3"].stadium-success .code-btn.good::after{content:'';position:absolute;z-index:2;left:57%;top:61%;transform:translate(-50%,-50%);width:36%;height:auto;aspect-ratio:1;border-radius:50%;background:url('/mission-05/Imagier coloré des objets et animaux.png') 50% 100%/300% 300% no-repeat;pointer-events:none}

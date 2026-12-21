@@ -159,3 +159,14 @@ test('les livraisons BUS FIL MUR exigent une preuve de lecture CVC entière et a
  p.history.push({target:'FIL',primaryObjective:'SYL_READ.CVC',correct:false,validation:'parent'},{target:'FIL',primaryObjective:'SYL_READ.CVC',correct:false,validation:'parent'});
  assert.ok(!targets().includes('FIL'));
 });
+
+test('le commentaire MOT reste pédagogique et ne devient jamais une étiquette de porte', async()=>{
+ const {m05PrefixOptions}=await import('../src/missions/mission-05-plan.mjs');
+ const p=profile('lmptszrdfjvbnauio');
+ for(const prefix of ['MO','PO','LO']){
+  const item=m05PrefixOptions(p,prefix);assert.ok(item);
+  assert.ok(item.choices.every(word=>!/[()]/.test(word)));
+ }
+ assert.ok(m05PrefixOptions(p,'MO').choices.includes('MOT'));
+ assert.ok(!m05PrefixOptions(p,'MO').choices.includes('MOTO'));
+});

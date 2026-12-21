@@ -108,3 +108,13 @@ test('la reprise conserve les questions et actualise les illustrations disponibl
  assert.equal(restored.sessions.length,1);
  assert.deepEqual(startM05(restored,()=> 'three').images,['lama','lapin','micro']);
 });
+
+test('la reprise corrige l’ancienne étiquette sans perdre sélection, réponses ou récompenses',()=>{
+ const p=profile('amilopt');const session=startM05(p,()=> 'one');
+ session.needsIntro=false;session.deferred=false;session.challengeIndex=1;session.itemIndex=0;
+ session.questions=[{id:'identifiant-historique',type:'prefix',target:'MO',expected:['MOT (jamais MOTO imposé)'],choices:['MOT (jamais MOTO imposé)','LOT']}];
+ session.selected=['MOT (jamais MOTO imposé)'];session.answeredItems=[];session.feedback=null;
+ const before=JSON.stringify(p.rewards);const resumed=startM05(p,()=> 'two');
+ assert.deepEqual(resumed.questions[0].choices,['MOT','LOT']);assert.deepEqual(resumed.questions[0].expected,['MOT']);assert.deepEqual(resumed.selected,['MOT']);
+ assert.equal(resumed.questions[0].id,'identifiant-historique');assert.equal(JSON.stringify(p.rewards),before);assert.equal(resumed.deferred,false);
+});

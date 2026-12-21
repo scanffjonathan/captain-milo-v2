@@ -1,5 +1,10 @@
 # Mission 05 — suivi d'implémentation
 
+## Corrections visuelles et libellé MOT (21 décembre 2026)
+
+Le décor du premier défi utilise le but fourni ; les portiques sélectionnés portent une coche bien visible et le bon casier révèle un ballon après réussite. La mention « jamais MOTO imposé » était un commentaire de la fiche incorporé par erreur à la chaîne MOT : elle ne fait plus partie de la banque affichée. Les questions et sélections déjà sauvegardées contenant cette chaîne sont corrigées à la reprise sans changer les identifiants, les réponses enregistrées ou les récompenses.
+
+
 ## Illustrations des livraisons (21 décembre 2026)
 
 Les deux planches fournies couvrent les objets attendus. Le micro existait déjà dans l’imagier M02, le vélo et le piano dans celui de M04 : ces trois images et celles déjà présentes du zoo et du stade sont réutilisées ; les autres nouveaux objets viennent des deux planches fournies. Les séries C1 à C9 sont raccordées, les séries admissibles tournent entre les visites et une partie en cours garde ses questions et ses récompenses en actualisant le catalogue d'images. LAVABO, TUBA et SALAMI peuvent désormais être proposés si leurs graphèmes et syllabes sont admissibles.

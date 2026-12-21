@@ -17,6 +17,8 @@ Ouvrir l'adresse affichée (habituellement `http://localhost:5173`). Pour vérif
 npm run build
 ```
 
+Sur l’écran de choix du héros, le bouton « Plein écran » demande au navigateur de masquer ses barres lorsque l’appareil le permet ; revenir au choix du héros pour le désactiver. Les gestes système peuvent les faire réapparaître temporairement. Si le navigateur refuse ou ne prend pas en charge le plein écran, un message l’indique.
+
 Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fermer ou actualiser la page ne les efface pas. Le bouton de réinitialisation de l'espace parent permet de repartir d'un profil de test vierge.
 
 ## Documents pédagogiques
