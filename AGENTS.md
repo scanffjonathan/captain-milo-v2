@@ -56,6 +56,8 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 
 ## Dernière intervention
 
+- 2026-12-21 — Codex : M05, chariot illustré visible et objet livré animé après bonne réponse ; crampons redessinés et replacés sur Milo au repaire, à l'accueil et dans ses poses. 171 tests et build réussis ; réussite, erreur et pièce vérifiées avec profil fictif ; livraison et repaire contrôlés en navigateur à 1024 × 768 et 1280 × 800, sans tablette physique.
+
 - 2026-12-21 — Claude : Mila M03 D4, à la demande du créateur, le dessin d'appariement (deux rangées reliées) est retiré partout, démonstration et correction. La correction montre la bonne carte en surbrillance, la carte choisie estompée et la phrase à dire. Fichiers Mila et docs seulement. Build et tests réussis ; D4 vérifié à 1024 × 768 et 1280 × 800 ; pas de tablette physique.
 
 - 2026-12-21 — Codex : M05 livraison, les syllabes CV reconnues ou construites sans aide au premier essai permettent un essai de compréhension si leurs sons sont disponibles, sans créer de lecture orale ; difficultés récentes respectées et pièce seulement après réussite. Tests et build vérifiés ; navigateur local inaccessible, pas de test tablette.

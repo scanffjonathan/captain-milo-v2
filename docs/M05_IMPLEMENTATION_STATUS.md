@@ -1,5 +1,9 @@
 # Mission 05 — suivi d'implémentation
 
+## Chariot et crampons (21 décembre 2026)
+
+La livraison montre le chariot fourni ; après une réponse correcte, l'objet demandé descend sur son plateau. Le chariot reste vide en cas d'erreur, les légendes de correction et les règles de récompense sont conservées. Les crampons sont redessinés en paire symétrique et replacés aux pieds de Milo au repaire, à l'accueil et sur ses poses de jeu. Contrôles sur profil fictif : bonne et mauvaise livraison, attribution de la pièce et écrans du repaire et de la livraison à 1024 × 768 et 1280 × 800 ; pas de tablette physique.
+
 ## Livraison et syllabes reconnues (21 décembre 2026)
 
 Les mots CV de la banque de livraison deviennent essayables lorsque leurs correspondances sont disponibles et que chaque syllabe a été lue ou reconnue/construite sans aide au premier essai, sans déclaration de famille artificielle. Deux échecs récents en lecture d'un bloc empêchent sa proposition ; les prérequis CVC restent inchangés. Une reconnaissance de syllabe ne devient pas une lecture orale, et la pièce reste conditionnée à la réussite du défi. Le plan différé sans question est recalculé à la reprise. La capture parentale ne permet pas de vérifier les sons disponibles ni d'éventuelles difficultés récentes du profil réel.

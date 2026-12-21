@@ -9,4 +9,6 @@ export function unlockStadiumBootsIfComplete(rewards){
  return true;
 }
 
-export const STADIUM_BOOTS='<svg viewBox="0 0 180 110" aria-hidden="true"><path d="M22 12h42l5 46 27 16q9 5 8 20H13q-4-10 4-24zM107 12h42l5 46 21 16q7 6 5 20h-82q-4-10 4-24z" fill="#1677bf" stroke="#102e50" stroke-width="6" stroke-linejoin="round"/><path d="M44 21l-9 22h12l-5 20 24-29H53l8-13zM129 21l-9 22h12l-5 20 24-29h-13l8-13z" fill="#ffdf43"/><path d="M16 95h88m-4 0h77" stroke="#102e50" stroke-width="7"/></svg>';
+const BOOT_SHAPE='<path d="M25 9 H67 L70 49 Q90 52 94 68 Q98 88 84 90 H18 Q7 88 9 75 L15 56 L18 9 Z" fill="#1677bf" stroke="#102e50" stroke-width="6" stroke-linejoin="round"/><path d="M42 20 L31 42 H43 L39 58 L59 34 H49 L56 20 Z" fill="#ffdf43"/><path d="M14 82 Q50 87 90 82" fill="none" stroke="#102e50" stroke-width="5" stroke-linecap="round"/>';
+export const STADIUM_BOOT=`<svg viewBox="0 0 104 100" aria-hidden="true">${BOOT_SHAPE}</svg>`;
+export const STADIUM_BOOTS=`<svg viewBox="0 0 208 100" aria-hidden="true"><g transform="translate(104 0) scale(-1 1)">${BOOT_SHAPE}</g><g transform="translate(104 0)">${BOOT_SHAPE}</g></svg>`;
