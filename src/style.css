@@ -113,7 +113,7 @@
 .m2-shell .m2-tile{touch-action:none;user-select:none;cursor:grab}.m2-drag-ghost{position:fixed!important;z-index:1000;pointer-events:none;transform:translate(-50%,-50%);opacity:.88;box-shadow:0 10px 24px #0008!important}.challenge-m2build .replace-slot{border-color:#ffdf55;box-shadow:0 0 0 3px #ffdf55}
 /* Repaire : les accessoires restent alignés sur la silhouette de Milo. */
 .milo-figure{height:100%;aspect-ratio:1100/1400;position:relative;margin:auto}.milo-figure .equipment-milo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;z-index:1}.worn-cape{position:absolute;inset:0;width:100%;height:100%}.worn-shield{position:absolute;z-index:2;left:62%;top:51%;width:26%;filter:drop-shadow(0 3px 2px #00133888)}.worn-shield svg{display:block;width:100%}.closet-gadget{height:83px;width:108px;margin:0 6px;padding:5px;background:#ffe19a}.closet-gadget svg{display:block;width:49px;height:49px;margin:auto}.closet-gadget span{font-size:.68rem}.closet-shelf:last-child{height:94px}
-.worn-island-helmet{position:absolute;z-index:3;left:32%;top:8%;width:36%;filter:drop-shadow(0 3px 2px #00133888)}.worn-island-helmet svg{display:block;width:100%}.island-helmet-unlock svg{width:55px;height:55px;display:block}
+.worn-island-helmet{position:absolute;z-index:3;inset:0;filter:drop-shadow(0 3px 2px #00133888)}.worn-island-helmet svg{display:block;width:100%;height:100%}.island-helmet-unlock svg{width:55px;height:55px;display:block}
 /* Les fragments entourent le plateau et gardent leur propre contour. */
 .puzzle-layout{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,600px) minmax(150px,1fr);align-items:center;gap:12px;max-width:1450px;margin:10px auto}.puzzle-layout .puzzle-board{width:100%!important;margin:0!important}.puzzle-layout .puzzle-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;margin:0!important;align-content:center}.puzzle-layout .puzzle-piece,.puzzle-layout .m2-puzzle-piece{width:100%!important;height:auto!important;aspect-ratio:1.2;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}.puzzle-layout .puzzle-piece svg,.puzzle-layout .m2-puzzle-piece svg{width:100%;height:100%;filter:drop-shadow(0 4px 3px #00133899)}.puzzle-layout .puzzle-piece svg path{stroke:none}.puzzle-layout .puzzle-piece.selected,.puzzle-layout .m2-puzzle-piece.selected{outline:none;filter:drop-shadow(0 0 8px #fff);transform:scale(1.05)}.puzzle-slot.filled,.m2-puzzle-slot.filled{background-size:cover!important}
 @media(max-width:700px){.puzzle-layout{grid-template-columns:1fr 1fr}.puzzle-layout .puzzle-board{grid-column:1/-1;grid-row:1}.puzzle-layout .puzzle-side{grid-template-columns:repeat(4,1fr)}}
@@ -258,13 +258,13 @@
 .milo-pose .milo-pose-image,.milo-choreo .milo-pose-image,.complete .milo-pose-image{position:absolute;inset:0;width:100%!important;height:100%!important;margin:0!important;object-fit:contain;opacity:1;animation:none!important;z-index:1;filter:none}
 .milo-accessory{position:absolute;z-index:3;display:block;filter:drop-shadow(0 2px 2px #00133888)}
 .milo-accessory svg{display:block;width:100%;height:auto}
-.accessory-cape{z-index:0;left:25%;top:34%;width:50%}.accessory-shield{left:58%;top:53%;width:22%}.accessory-helmet{left:33%;top:9%;width:34%}.accessory-binoculars{left:22%;top:58%;width:22%}
+.accessory-cape{z-index:0;left:25%;top:34%;width:50%}.accessory-shield{left:58%;top:53%;width:22%}.accessory-binoculars{left:22%;top:58%;width:22%}
 .accessory-boot-left{left:34%;top:80%;width:15%}.accessory-boot-right{left:50%;top:80%;width:15%}
-.pose-success .accessory-shield{left:68%;top:24%;width:20%}.pose-success .accessory-binoculars{left:18%;top:29%;width:22%}.pose-success .accessory-helmet{top:8%}
-.pose-try .accessory-helmet{left:30%;top:8%;transform:rotate(-12deg)}.pose-try .accessory-shield{left:59%;top:57%}.pose-try .accessory-binoculars{left:25%;top:60%}
-.pose-run .accessory-cape{left:18%;top:36%;width:37%;transform:rotate(28deg)}.pose-run .accessory-helmet{left:44%;top:13%;width:29%;transform:rotate(8deg)}.pose-run .accessory-shield{left:71%;top:39%;width:19%}.pose-run .accessory-binoculars{left:23%;top:47%;width:20%}.pose-run .accessory-boot-left{left:16%;top:75%;width:14%;transform:rotate(-25deg)}.pose-run .accessory-boot-right{left:53%;top:69%;width:15%;transform:rotate(15deg)}
-.pose-tuck .accessory-cape{left:21%;top:35%;width:34%;transform:rotate(-35deg)}.pose-tuck .accessory-helmet{left:39%;top:12%;width:31%;transform:rotate(23deg)}.pose-tuck .accessory-shield{left:60%;top:49%;width:18%}.pose-tuck .accessory-binoculars{left:35%;top:47%;width:19%}.pose-tuck .accessory-boot-left{left:43%;top:67%;width:15%;transform:rotate(-28deg)}.pose-tuck .accessory-boot-right{left:55%;top:66%;width:15%;transform:rotate(-20deg)}
-.pose-fly .accessory-cape{left:27%;top:29%;width:31%;transform:rotate(72deg)}.pose-fly .accessory-helmet{left:52%;top:2%;width:23%;transform:rotate(8deg)}.pose-fly .accessory-shield{left:77%;top:37%;width:15%}.pose-fly .accessory-binoculars{left:50%;top:52%;width:16%}.pose-fly .accessory-boot-left{left:9%;top:60%;width:12%;transform:rotate(-70deg)}.pose-fly .accessory-boot-right{left:13%;top:70%;width:12%;transform:rotate(-70deg)}
+.pose-success .accessory-shield{left:68%;top:24%;width:20%}.pose-success .accessory-binoculars{left:18%;top:29%;width:22%}
+.pose-try .accessory-shield{left:59%;top:57%}.pose-try .accessory-binoculars{left:25%;top:60%}
+.pose-run .accessory-cape{left:18%;top:36%;width:37%;transform:rotate(28deg)}.pose-run .accessory-shield{left:71%;top:39%;width:19%}.pose-run .accessory-binoculars{left:23%;top:47%;width:20%}.pose-run .accessory-boot-left{left:16%;top:75%;width:14%;transform:rotate(-25deg)}.pose-run .accessory-boot-right{left:53%;top:69%;width:15%;transform:rotate(15deg)}
+.pose-tuck .accessory-cape{left:21%;top:35%;width:34%;transform:rotate(-35deg)}.pose-tuck .accessory-shield{left:60%;top:49%;width:18%}.pose-tuck .accessory-binoculars{left:35%;top:47%;width:19%}.pose-tuck .accessory-boot-left{left:43%;top:67%;width:15%;transform:rotate(-28deg)}.pose-tuck .accessory-boot-right{left:55%;top:66%;width:15%;transform:rotate(-20deg)}
+.pose-fly .accessory-cape{left:27%;top:29%;width:31%;transform:rotate(72deg)}.pose-fly .accessory-shield{left:77%;top:37%;width:15%}.pose-fly .accessory-binoculars{left:50%;top:52%;width:16%}.pose-fly .accessory-boot-left{left:9%;top:60%;width:12%;transform:rotate(-70deg)}.pose-fly .accessory-boot-right{left:13%;top:70%;width:12%;transform:rotate(-70deg)}
 .exercise-milo .milo-pose{height:100%;width:100%}.exercise-milo.success .milo-pose-image,.exercise-milo.try .milo-pose-image{animation:none!important}.exercise-milo.success .milo-pose{animation:hero-proud .55s ease-out}.exercise-milo.try .milo-pose{animation:hero-try .45s ease-out}
 .chase>.milo-pose.chase-milo{position:absolute;transition:left .5s ease;filter:drop-shadow(0 3px 2px #001542)}
 .milo-choreo .milo-pose{position:absolute;opacity:0;filter:drop-shadow(0 5px 4px #001542)}
@@ -350,14 +350,9 @@ body:has(.game-shell .game-top) .compact #fullscreen-toggle svg{padding:4px;widt
 .milo-closet .closet-shelf,.milo-closet .closet-shelf:last-child{min-height:100px;height:auto;gap:8px;padding:8px 0;flex-wrap:wrap}
 .milo-closet .closet-gadget{flex:0 0 108px;margin:0}
 
-/* Le casque porté est une coiffe ouverte : le masque et le visage restent visibles. */
-.worn-island-helmet{left:32%;top:9.5%;width:36%}
-.pose-neutral .accessory-helmet{left:33%;top:9.5%;width:34%}
-.pose-success .accessory-helmet{left:34%;top:9.5%;width:32%}
-.pose-try .accessory-helmet{left:31%;top:9.5%;width:34%;transform:rotate(-12deg)}
-.pose-run .accessory-helmet{left:44%;top:18%;width:29%;transform:rotate(8deg)}
-.pose-tuck .accessory-helmet{left:39%;top:12.5%;width:31%;transform:rotate(23deg)}
-.pose-fly .accessory-helmet{left:52%;top:2.5%;width:23%;transform:rotate(8deg)}
+/* Le casque porté est dessiné dans le repère de l'image de chaque pose : il la recouvre exactement. */
+.milo-pose .accessory-helmet{inset:0;width:auto}
+.milo-pose .accessory-helmet svg{width:100%;height:100%}
 
 /* Accueils de Milo et de Mila : missions en grille de cartes (src/mission-card.mjs). */
 .mission-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.2vw,20px)}

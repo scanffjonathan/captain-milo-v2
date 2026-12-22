@@ -1,7 +1,7 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/src/style.css"><title>Aperçu des gadgets de Milo</title></head><body><main class="equipment"><h1>Le repaire de Milo</h1><p>Touche un gadget gagné pour équiper Milo.</p><div class="lair-layout"><div class="milo-display"><div class="milo-figure"><img class="equipment-milo" src="/captain-milo-standing.png" alt="Captain Milo équipé"><div class="worn-island-helmet" id="worn"></div></div></div><div class="secret-closet milo-closet"><h2>Armoire secrète</h2><div class="closet-shelf" data-shelf="head"></div><div class="closet-shelf" data-shelf="body"></div><div class="closet-shelf" data-shelf="feet"></div></div></div></main><script type="module">
 import {ISLAND_HELMET,ISLAND_HELMET_WORN} from '/src/missions/island-reward.mjs';import {STADIUM_BOOTS} from '/src/missions/stadium-reward.mjs';import {MILO_SHIELD,MILO_BINOCULARS} from '/src/milo-pose.mjs';
 const button=(art,label)=>`<button class="closet-gadget equipped">${art}<span>${label}</span></button>`;
-document.querySelector('#worn').innerHTML=ISLAND_HELMET_WORN;
+document.querySelector('#worn').innerHTML=ISLAND_HELMET_WORN.neutral;
 document.querySelector('[data-shelf=head]').innerHTML=button(ISLAND_HELMET,'Casque d’explorateur');
 document.querySelector('[data-shelf=body]').innerHTML=button('🦸','Cape éclair')+button(MILO_SHIELD,'Bouclier robot')+button(MILO_BINOCULARS,'Jumelles');
 document.querySelector('[data-shelf=feet]').innerHTML=button(STADIUM_BOOTS,'Crampons éclair');

@@ -16,3 +16,13 @@ test('chaque pose ne montre que les gadgets gagnés et équipés',()=>{
  assert.match(html,/accessory-helmet/);
  assert.throws(()=>renderMiloPose(rewards,'inconnue'),RangeError);
 });
+
+test('le casque porté est tracé dans le repère de l’image de chaque pose',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const rewards={equipment:{islandHelmet:true},equipped:{islandHelmet:true}};
+ for(const pose of ['neutral','success','try','run','tuck','fly']){
+  const html=renderMiloPose(rewards,pose);
+  const png=readFileSync(new URL(`../public/${html.match(/captain-milo-\w+\.png/)[0]}`,import.meta.url));
+  assert.match(html,new RegExp(`accessory-helmet"[^>]*><svg viewBox="0 0 ${png.readUInt32BE(16)} ${png.readUInt32BE(20)}"`),pose);
+ }
+});
