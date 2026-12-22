@@ -19,7 +19,7 @@ Pour Wonder Mila, les documents de référence sont distincts et rangés dans le
 - Tablette en paysage : exercices, réponses et action principale visibles sans défilement, Milo dégagé ; tester 1280 × 800 et 1024 × 768 pour les changements concernés.
 - Progression : une avancée par défi entièrement réussi dans la session ; une erreur ne fait pas avancer Milo.
 - Récompenses : une pièce par défi réussi, sans doublon ; le gadget est débloqué quand tous les défis ont été réussis, même sur plusieurs tentatives.
-- Repaire : un seul gadget par mission terminée ; les gadgets gagnés restent sélectionnables et visibles sur Milo, y compris sur l'accueil (colonne gauche pleine hauteur, Milo équipé, qui ouvre le repaire). Chaque mission présente son propre objectif sur la jauge.
+- Repaire : un seul gadget par mission terminée ; les gadgets gagnés restent sélectionnables et visibles sur Milo, y compris sur l'accueil (colonne gauche pleine hauteur, Milo équipé, qui ouvre le repaire). Chaque mission présente son propre objectif sur la jauge. L'armoire est rangée par famille, de haut en bas comme sur le corps : tête, corps, pieds pour Milo ; tête, cou et corps, mains pour Mila (`shelf` de chaque gadget, `MILA_SHELVES`). Tout nouveau gadget indique son étagère.
 - Puzzle : nombre de pièces égal au nombre de défis, image découpée sans déformation ; les puzzles terminés restent consultables et rejouables.
 - Images : permettre de changer le groupe avant réponse sans enregistrer d'erreur ni changer la compétence visée ; vérifier que la mécanique concernée le prend réellement en charge.
 - Correction des exercices avec images : afficher sous chaque image le mot écrit après validation, pour les missions existantes et futures ; ne pas le dévoiler avant la réponse quand il donne un indice.
@@ -59,6 +59,8 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 - À partir de M05, privilégier les mots réels et déchiffrables reliés aux syllabes ainsi que les objets interactifs intégrés au décor ; respecter les prérequis, la lisibilité et les replis accessibles définis dans les règles permanentes V1.4. Ne pas modifier automatiquement les missions 1 à 4.
 
 ## Dernière intervention
+
+- 2026-12-22 — Claude : armoire de Mila rangée par famille, à la demande du créateur : diadème en haut, cape et collier au milieu, baguette et bracelet en bas. Gadgets gagnés ou portés et données inchangés, Captain Milo intact. Build et 212 tests réussis ; repaire vérifié avec zéro, un et cinq gadgets (profils fictifs), retrait et remise du diadème, à 1024 × 768 et 1280 × 800 sans défilement ; pas de tablette physique.
 
 - 2026-12-22 — Claude : Mila M05, illustrations du créateur intégrées (introduction, puzzle recadré 1672 × 929, 25 images découpées) à la place des dessins provisoires ; repères du récif et coffre ouvert recalés sur les nouvelles proportions, liseré clair autour des objets dans le coffre. Collier de perles étoilé confirmé. Contenu pédagogique et données inchangés, Captain Milo intact. Build et 211 tests réussis ; mission rejouée en entier à 1024 × 768, 1280 × 800 et 1882 × 845 sans défilement d'exercice, puzzle compris ; pas de tablette physique.
 

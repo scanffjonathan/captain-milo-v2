@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { freshMilaProfile, awardMilaPiece, toggleMilaGadget, completeMilaPuzzle, loadMilaProfile, saveMilaProfile, MILA_STORAGE_KEY, MILA_GADGETS, MILA_MISSIONS } from '../src/mila/mila-rewards.mjs';
+import { freshMilaProfile, awardMilaPiece, toggleMilaGadget, completeMilaPuzzle, loadMilaProfile, saveMilaProfile, MILA_STORAGE_KEY, MILA_GADGETS, MILA_SHELVES, MILA_MISSIONS } from '../src/mila/mila-rewards.mjs';
 
 const mission = { id: 'mila.test', challenges: [{ id: 'A' }, { id: 'B' }, { id: 'C' }], gadget: 'tiara' };
 const memory = () => { const data = {}; return { getItem: k => data[k] ?? null, setItem: (k, v) => { data[k] = v; }, data }; };
@@ -49,4 +49,10 @@ test('les missions déclarées utilisent des gadgets connus et des défis unique
     assert.ok(MILA_GADGETS[m.gadget], m.id);
     assert.equal(new Set(m.challenges.map(c => c.id)).size, m.challenges.length);
   }
+});
+
+test('chaque gadget a sa place dans l’armoire, la tête en haut', () => {
+  assert.equal(MILA_SHELVES[0], 'head');
+  for (const [id, gadget] of Object.entries(MILA_GADGETS)) assert.ok(MILA_SHELVES.includes(gadget.shelf), id);
+  assert.equal(MILA_GADGETS.tiara.shelf, 'head');
 });

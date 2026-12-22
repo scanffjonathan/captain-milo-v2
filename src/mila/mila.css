@@ -301,3 +301,6 @@
 .m05-card.dragging{opacity:.3}
 .m05-card.m04-moved{animation:m02-pulse 1.1s ease-in-out 3;box-shadow:0 0 0 5px #ff6ec7}
 .m05-order.is-done .m05-slots{animation:m01-hop .6s ease-in-out 2}
+
+/* Armoire de Mila : le liseré des gadgets portés ne touche pas le voisin. */
+.mila-theme .milo-closet .closet-shelf{gap:18px}
