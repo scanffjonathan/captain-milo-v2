@@ -75,7 +75,7 @@ Pour alimenter la bibliothèque, enregistrer avec `record` une preuve explicite 
 
 ## Espace Wonder Mila
 
-L'accueil (`portal`) propose Captain Milo et Wonder Mila. L'espace de Mila est dans `src/mila/` : `mila-profile.mjs` (profil séparé `wonder-mila-profile-v1`), `mila-rewards.mjs` (gadgets, pièces, puzzles, liste `MILA_MISSIONS`), `mila-engine.mjs` (items, mécaniques `select_one` et `place`, suivi des notions), `mila-mission-session.mjs` (déroulé adaptatif par notion, cible et modalité), `mila-mission-ui.mjs` (écrans de mission) et `mila-ui.mjs` (accueil, repaire, puzzle, espace parent). Une mission est déclarée dans `src/mila/missions/` (données, visuels) puis ajoutée à `MILA_MISSIONS`. Une pièce est gagnée par défi terminé, même avec erreurs corrigées. Les poses de Mila (course, salto, vol) sont pour l'instant animées à partir d'une seule illustration.
+L'accueil (`portal`) propose Captain Milo et Wonder Mila. L'espace de Mila est dans `src/mila/` : `mila-profile.mjs` (profil séparé `wonder-mila-profile-v1`), `mila-rewards.mjs` (gadgets, pièces, puzzles, liste `MILA_MISSIONS`), `mila-engine.mjs` (items, mécaniques `select_one`, `place`, `distribute` et `place_two`, suivi des notions), `mila-mission-session.mjs` (déroulé adaptatif par notion, cible et modalité), `mila-ladder.mjs` (progression par paliers, à partir de M04), `mila-mission-ui.mjs` (écrans de mission) et `mila-ui.mjs` (accueil, repaire, puzzle, espace parent). Une mission est déclarée dans `src/mila/missions/` (données, visuels) puis ajoutée à `MILA_MISSIONS`. Une pièce est gagnée par défi terminé, même avec erreurs corrigées. Les poses de Mila (course, salto, vol) sont pour l'instant animées à partir d'une seule illustration.
 
 ## Contrat obligatoire — puzzle et tablette
 

@@ -5,6 +5,7 @@
 import { arrangeOptions, correctIndex, itemModality, evaluateAnswer, finishItemRun, recordAttempt, computeNotionStates } from './mila-engine.mjs';
 import { declaredStatus, canonicalNotion } from './mila-notions.mjs';
 import { normalizeMilaProfile, startMilaSession } from './mila-profile.mjs';
+import { freshLadder, nextLadderItem, updateLadder } from './mila-ladder.mjs';
 
 export const SESSION_VERSION = 1;
 const RANK = { R: 0, N1: 1, N2: 2 };
@@ -111,6 +112,8 @@ export const itemsFor = (challenge, fallback = 3) => challenge?.items || fallbac
 
 function freshChallenge(profile, mission, index) {
   const challenge = mission.challenges[index];
+  // M04 et suivantes : paliers relus dans l'historique (mila-ladder.mjs).
+  if (challenge.skills) return { id: challenge.id, evaluated: [], demoQueue: [], hadError: false, ladder: freshLadder(profile, mission, challenge) };
   const level = startLevel(profile, challenge);
   // M01 : démonstration à la première rencontre de la mécanique. M02 et
   // suivantes (demoPolicy 'notion') : seulement pour une relation nouvelle ou
@@ -232,7 +235,7 @@ export function ensureCurrent(state, mission, options = {}) {
   ch.demoQueue = ch.demoQueue.filter(id => { const d = findItem(mission, id); return !d?.gate || (d.before_index || 0) > ch.evaluated.length || gateOpen(challenge, ch); });
   const demoId = ch.demoQueue.find(id => (findItem(mission, id)?.before_index || 0) <= ch.evaluated.length);
   if (demoId) return beginItem(state, findItem(mission, demoId), options.rng || Math.random);
-  const item = pickItem(state, mission, options);
+  const item = challenge.skills ? nextLadderItem(state, mission, options) : pickItem(state, mission, options);
   return beginItem(state, item, options.rng || Math.random);
 }
 
@@ -273,7 +276,8 @@ function traceOf(cur, item) {
     run_id: cur.runId, shown_at: cur.shownAt || null, instruction: { child: null, adult: item.parent_instruction },
     response_ms: cur.answers.filter(a => a.evaluable).map(a => a.ms ?? null),
     presented: item.options || item.zones || (item.destinations ? { destinations: item.destinations, reserve: item.reserve } : null),
-    expected: item.expected || item.accepted_answers || null,
+    expected: item.expected || item.accepted_answers || item.relations || null,
+    ...(item.facing ? { facing: item.facing } : {}),
     secondary: item.secondary_notions || [],
     ...(cur.parentHelp ? { parent_help: true } : {})
   };
@@ -304,6 +308,10 @@ export function completeCurrent(state, profile, mission, { now = new Date(), per
   state.played.push(item.item_id);
   ch.evaluated.push(item.item_id);
   const challenge = mission.challenges[state.challengeIndex];
+  if (challenge.skills) {
+    updateLadder(state, p, mission, item, attempt);
+    return closeItem(state, p, mission, challengeId, perChallenge, now);
+  }
   const firstOk = attempt.first_correct === true && attempt.status === 'autonomous';
   const key = itemKey(item);
   ch.levels ||= initializeLevels(p, challenge);
@@ -332,7 +340,12 @@ export function completeCurrent(state, profile, mission, { now = new Date(), per
   }
   ch.level = ch.fallbackKey ? 'R' : targetState.level;
   ch.okStreak = targetState.ok; ch.errStreak = targetState.errors;
-  if (ch.evaluated.length >= itemsFor(challenge, perChallenge)) {
+  return closeItem(state, p, mission, challengeId, perChallenge, now);
+}
+
+/* Fin de l'item : défi suivant ou fin de mission quand le défi est complet. */
+function closeItem(state, p, mission, challengeId, perChallenge, now) {
+  if (state.challenge.evaluated.length >= itemsFor(mission.challenges[state.challengeIndex], perChallenge)) {
     advanceChallenge(state, p, mission);
     if (state.finished) { const session = p.history.sessions.find(s => s.id === state.sessionId); if (session) session.finishedAt = now.toISOString(); }
     return { challengeDone: true, challengeId, missionDone: state.finished };

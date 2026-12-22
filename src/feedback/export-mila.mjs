@@ -4,17 +4,17 @@ import { computeNotionStates, itemModality } from '../mila/mila-engine.mjs';
 import { MILA_DOMAINS, notionDomain, canonicalNotion } from '../mila/mila-notions.mjs';
 import { statusOf, missingFields, exportObservations, isEvaluated } from './export-common.mjs';
 
-export const MILA_NOTION_LABELS = { 'gra.size.recognize': 'Reconnaître grand / petit', 'esp.on': 'Dessus (sur)', 'esp.under': 'Dessous (sous)', 'esp.front': 'Devant', 'esp.behind': 'Derrière', 'esp.inside': 'Dedans (à l’intérieur)', 'esp.outside': 'Dehors (à l’extérieur)', 'mot.continue': 'Continuer une suite', 'num.count': 'Reconnaître ou dénombrer une quantité', 'num.make': 'Constituer une quantité', 'num.one_to_one': 'Donner un objet à chacun', 'num.compare.more': 'Comparer : le plus', 'num.compare.less': 'Comparer : le moins', 'num.compare.equal': 'Comparer : autant', 'for.recognize': 'Reconnaître une forme', 'tem.before': 'Avant', 'tem.after': 'Après', 'tri.color': 'Trier par couleur', 'log.match_identical': 'Retrouver l’objet identique' };
+export const MILA_NOTION_LABELS = { 'gra.size.recognize': 'Reconnaître grand / petit', 'esp.on': 'Dessus (sur)', 'esp.under': 'Dessous (sous)', 'esp.front': 'Devant', 'esp.behind': 'Derrière', 'esp.inside': 'Dedans (à l’intérieur)', 'esp.outside': 'Dehors (à l’extérieur)', 'mot.continue': 'Continuer une suite', 'num.count': 'Reconnaître ou dénombrer une quantité', 'num.make': 'Constituer une quantité', 'num.one_to_one': 'Donner un objet à chacun', 'num.compare.more': 'Comparer : le plus', 'num.compare.less': 'Comparer : le moins', 'num.compare.equal': 'Comparer : autant', 'for.recognize': 'Reconnaître une forme', 'tem.before': 'Avant', 'tem.after': 'Après', 'tri.color': 'Trier par couleur', 'log.match_identical': 'Retrouver l’objet identique', 'tri.two_criteria': 'Choisir selon la forme et la couleur', 'log.intruder': 'Trouver l’intrus', 'esp.next_to': 'À côté', 'lan.instruction.two': 'Suivre une consigne double', 'gra.size.order': 'Reconnaître un ordre de tailles' };
 export const milaNotionLabel = id => MILA_NOTION_LABELS[id] || id || 'Notion non enregistrée';
 
-const WORDS = { front: 'devant', behind: 'derrière', on: 'sur', under: 'sous', next: 'à côté', inside: 'dedans', outside: 'dehors', avant: 'avant', apres: 'après', G: 'tête à gauche', D: 'tête à droite' };
+const WORDS = { front: 'devant', behind: 'derrière', on: 'sur', under: 'sous', next: 'à côté', rug: 'sur le tapis', over: 'sur le lapin', left: 'à gauche', right: 'à droite', inside: 'dedans', outside: 'dehors', avant: 'avant', apres: 'après', G: 'tête à gauche', D: 'tête à droite' };
 const GENERIC = new Set(['image', 'groupe', 'boîte', 'fanion', 'chaussette']);
 export function describeOption(option) {
   if (!option || typeof option !== 'object') return option ?? null;
   if (Number.isInteger(option.count)) return `quantité ${option.count}`;
   const relation = option.relation || option.where || option.state;
   if (relation) return `${WORDS[relation] || relation}${option.facing && option.mobileSide && option.id.startsWith('card') ? ` (${WORDS[option.facing]})` : ''}`;
-  if (option.label && !GENERIC.has(option.label)) return option.label;
+  if (option.label && !GENERIC.has(option.label)) return option.note ? `${option.label} (${option.note})` : option.label;
   return [option.color, option.pattern].filter(Boolean).join(', ') || option.chest || option.id;
 }
 
@@ -48,7 +48,7 @@ export function milaItem(attempt, bank, interruptions = []) {
     reussite_premier_essai: interpretable ? attempt.first_correct : null, nombre_tentatives: answers.length,
     resultat_final: !interpretable ? null : attempt.final_correct ? 'reussi' : 'echec',
     statut: statusOf({ demo, interrupted: attempt.outcome === 'abandoned', interpretable, finalCorrect: attempt.final_correct, firstCorrect: attempt.first_correct, helped, attempts: answers.length }),
-    details_selection: null, sequence_assemblee: null,
+    details_selection: attempt.first_relations ? { relations_premier_essai: attempt.first_relations.map(({ object, relation, ref, correct }) => ({ objet: object, relation: WORDS[relation] || relation, repere: ref, correcte: correct })) } : null, sequence_assemblee: null,
     aides: { aide_parent_signalee: parentHelp, aide_du_parcours: !!attempt.revealing_help_before_first, modele_recent: null, correction_montree_avant_reessai: answers.length > 1 ? !!attempt.revealing_help : false },
     correction_montree: attempt.first_correct === false, validation: oral ? 'parentale' : 'automatique',
     ...(oral ? { note_reponse: 'Réponse orale non enregistrée : seul le jugement du parent est connu.' } : {}),

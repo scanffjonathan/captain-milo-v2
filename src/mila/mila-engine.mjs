@@ -1,7 +1,7 @@
 // Moteur minimal Wonder Mila : contrat des items, validation des banques,
 // mécanique select_one, voie de validation parentale orale, enregistrement
 // des tentatives et suivi des notions (référentiel Mila §4, cahier §4–5).
-// Mécaniques implémentées : select_one, place (M01), distribute (M03) et la voie parent_oral.
+// Mécaniques implémentées : select_one, place (M01), distribute (M03), place_two (M04) et la voie parent_oral.
 // Aucun item de production n'est défini ici : les banques viennent des fiches.
 import { MILA_TRACK, isMilaNotion, canonicalNotion } from './mila-notions.mjs';
 import { normalizeMilaProfile } from './mila-profile.mjs';
@@ -10,11 +10,11 @@ export const ITEM_MODES = ['discovery', 'independent_action', 'parent_oral'];
 export const MODALITIES = ['recognition', 'manipulation', 'oral', 'reproduction'];
 /* Les huit moteurs du cahier §3. Seuls ceux de IMPLEMENTED_MECHANICS sont
    acceptés ; les autres attendent la fiche de mission qui les requiert. */
-export const PLANNED_MECHANICS = ['select_one', 'select_many', 'sort', 'match', 'place', 'distribute', 'order', 'complete'];
-export const IMPLEMENTED_MECHANICS = ['select_one', 'place', 'distribute', 'parent_oral'];
+export const PLANNED_MECHANICS = ['select_one', 'select_many', 'sort', 'match', 'place', 'place_two', 'distribute', 'order', 'complete'];
+export const IMPLEMENTED_MECHANICS = ['select_one', 'place', 'place_two', 'distribute', 'parent_oral'];
 export const PARENT_VERDICTS = ['correct', 'to_review', 'not_evaluable'];
 export const OUTCOMES = ['completed', 'abandoned', 'not_evaluable'];
-const DEFAULT_MODALITY = { select_one: 'recognition', place: 'manipulation', distribute: 'manipulation', parent_oral: 'oral' };
+const DEFAULT_MODALITY = { select_one: 'recognition', place: 'manipulation', place_two: 'manipulation', distribute: 'manipulation', parent_oral: 'oral' };
 
 /* Repères du référentiel §4, paramétrables et indépendants de Captain Milo. */
 export const MILA_MASTERY_DEFAULTS = Object.freeze({ minDistinctItems: 5, minSessions: 2, window: 10, minWindow: 5, successRate: 0.8, consolidationDelayDays: 7, consolidationSuccesses: 2, reviewWindow: 3, reviewErrors: 2 });
@@ -63,6 +63,19 @@ export function validateItem(item) {
     if (!accepted.length) err('aucune zone acceptée');
     if (accepted.some(a => !ids.includes(a))) err('zone acceptée absente des zones');
     if (accepted.length >= zones.length && zones.length) err('toutes les zones sont acceptées : rien à distinguer');
+  }
+  if (item.mechanic_id === 'place_two') {
+    /* Deux objets mobiles, une consigne double, validation globale (fiche M04 §8). */
+    if (item.mode === 'parent_oral') err('place_two est validé automatiquement, pas par le parent');
+    const objects = Array.isArray(item.objects) ? item.objects : [];
+    if (objects.length !== 2 || objects.some(o => !nonEmpty(o)) || objects[0] === objects[1]) err('deux objets mobiles distincts attendus');
+    const zones = Array.isArray(item.zones) ? item.zones : [];
+    const ids = zones.map(z => z?.id);
+    if (zones.length < 3 || ids.some(id => !nonEmpty(id)) || new Set(ids).size !== ids.length) err('identifiants de zones manquants ou en double');
+    if (zones.some(z => !PLACE_SURFACES.includes(z?.surface) || !Number.isFinite(z?.x))) err('surface ou position de zone invalide');
+    const relations = Array.isArray(item.relations) ? item.relations : [];
+    if (relations.length !== 2 || relations.some(r => !objects.includes(r?.object) || !PLACE_RELATIONS.includes(r?.relation))) err('deux relations connues attendues');
+    if (relations.some(r => ['front', 'behind'].includes(r?.relation) && (!objects.includes(r.ref) || r.ref === r.object || !['G', 'D'].includes(item.facing?.[r.ref])))) err('repère orienté manquant pour devant/derrière');
   }
   if (item.mechanic_id === 'distribute') {
     /* Réserve d'objets identiques répartis dans une ou plusieurs destinations
@@ -130,10 +143,34 @@ export function evaluateDistribute(item, answer) {
   return { evaluable: true, correct: ids.every(id => (answer[id] || 0) === item.expected[id]) };
 }
 
+/* Consigne double (M04) : { objet: zone | null }, état final complet ou non,
+   validé par la coche. Chaque relation est recalculée depuis les positions
+   finales et l'orientation du repère, même s'il a bougé après l'autre objet.
+   correct: null = relation non interprétable (objet ou repère non placé). */
+export const PLACE_SURFACES = ['on', 'under', 'floor', 'rug'];
+export const PLACE_RELATIONS = ['on', 'under', 'next', 'rug', 'front', 'behind'];
+export function evaluatePlaceTwo(item, answer) {
+  if (!answer || typeof answer !== 'object') return { evaluable: false, correct: null };
+  const zone = id => item.zones.find(z => z.id === id) || null;
+  if (Object.entries(answer).some(([o, z]) => !item.objects.includes(o) || (z !== null && !zone(z)))) return { evaluable: false, correct: null };
+  const relations = item.relations.map(r => {
+    const at = zone(answer[r.object]);
+    let correct = null;
+    if (at && ['front', 'behind'].includes(r.relation)) {
+      const ref = zone(answer[r.ref]);
+      const ahead = ref && (at.x - ref.x) * (item.facing[r.ref] === 'D' ? 1 : -1);
+      correct = !ref ? null : r.relation === 'front' ? ahead > 0 : ahead < 0;
+    } else if (at) correct = at.surface === (r.relation === 'next' ? 'floor' : r.relation);
+    return { ...r, correct };
+  });
+  return { evaluable: true, correct: relations.every(r => r.correct === true), relations };
+}
+
 export function evaluateAnswer(item, answer) {
   if (item.mechanic_id === 'parent_oral') return evaluateParentVerdict(answer);
   if (item.mechanic_id === 'place') return evaluatePlace(item, answer);
   if (item.mechanic_id === 'distribute') return evaluateDistribute(item, answer);
+  if (item.mechanic_id === 'place_two') return evaluatePlaceTwo(item, answer);
   return evaluateSelectOne(item, answer);
 }
 
@@ -173,6 +210,7 @@ export function finishItemRun(run, { outcome = 'completed', now = new Date() } =
     notion: canonicalNotion(item.primary_objective), target: item.target || '', level: item.level, modality: itemModality(item),
     at: now.toISOString(),
     first_answer: first ? first.answer : null, first_correct: first ? first.correct : null,
+    ...(first?.relations ? { first_relations: first.relations } : {}),
     revealing_help: run.revealingHelp, revealing_help_before_first: run.revealingHelpBeforeFirst,
     status: item.mode !== 'discovery' && !run.revealingHelpBeforeFirst && finalOutcome === 'completed' ? 'autonomous' : 'guided',
     final_correct: evaluable.length ? evaluable[evaluable.length - 1].correct : null,

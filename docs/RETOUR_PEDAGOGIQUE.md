@@ -16,7 +16,7 @@ Les interruptions sont hors de l'historique, car celui-ci sert à l'adaptation. 
 
 ## Aide du parent
 
-Une aide signalée rend l'essai non autonome, avec la règle déjà appliquée aux essais guidés. La réponse, la pièce et les seuils ne changent pas. Chez Mila, la série de montée ou de repli de la partie en cours n'est pas modifiée. Les autres motifs n'ont aucun effet.
+Une aide signalée rend l'essai non autonome, avec la règle déjà appliquée aux essais guidés. La réponse, la pièce et les seuils ne changent pas. Chez Mila, la série de montée ou de repli de la partie en cours n'est pas modifiée (M01 à M03) ; à partir de M04, une réussite aidée ne fait pas monter de palier. Les autres motifs n'ont aucun effet.
 
 ## Code
 

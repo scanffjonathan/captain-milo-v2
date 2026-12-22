@@ -205,7 +205,7 @@ test('mission complète avec erreurs : 6 pièces sans doublon, cape des étoiles
 });
 
 test('M01 et M02 restent déclarées et inchangées', () => {
-  assert.deepEqual(MILA_MISSIONS.map(m => m.id), ['mila-m01', 'mila-m02', 'mila-m03']);
+  assert.deepEqual(MILA_MISSIONS.slice(0, 3).map(m => m.id), ['mila-m01', 'mila-m02', 'mila-m03']);
   assert.equal(MILA_M01.gadget, 'tiara');
   assert.equal(MILA_M02.challenges.length, 6);
 });

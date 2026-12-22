@@ -84,6 +84,20 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_03_L_anniversaire_enchante_v1_
 - Reporté : bonus de découverte des chiffres (§9), faute de bonus facultatif dans l'interface (la fiche l'autorise).
 - Vérifié : 160 tests (dont 9 M03), build ; parcours complets avec erreurs à 1024 × 768 et 1280 × 800, sans défilement des écrans de jeu ; glisser-déposer, retrait et sur-quantité joués en navigateur. La liste des missions Mila défile désormais verticalement (trois missions). Pas d'essai sur tablette réelle.
 
+## Étape 6 — Mission 04 « L'atelier des fées » (2026-12-22, Claude)
+Référence : `docs/pedagogie/Wonder_Mila_Mission_04_L_atelier_des_fees_v1_0.md` (v1.0, fournie par le créateur) et règles permanentes v1.7.
+- Données : `m04-data.mjs` recopie les 117 items (identifiants `M04-Dx-nn`) ; `tests/mila-m04.test.mjs` relit les tableaux de la fiche et compare ordre, niveaux, choix, réponses et consignes. Démonstrations hors score : celles de la fiche ; les deux démonstrations de motifs en formes et celles de D5 suivent le principe donné, avec des exemples absents de la banque.
+- Réutilisé : `select_one`, `place`, écrans, puzzle, récompenses, observations du parent, export. Ajouté : `place_two` (moteur et écran), `mila-ladder.mjs`, gadget `fairyBracelet`.
+- Notions : D1 `for.recognize` et `tri.two_criteria` ; D2 `mot.continue` (cible = motif + support) ; D3 `log.intruder` (cible = catégorie ou fonction) ; D4 `num.count` en reconnaissance (cible n, complexité Q dans `level_code`) ; D5 `esp.*` puis `lan.instruction.two` (cible = relations + repère fixe ou mobile) ; D6 `gra.size.recognize` et `gra.size.order` en reconnaissance.
+- Paliers (`mila-ladder.mjs`) : chaque niveau d'une cible est un palier. Il s'ouvre après deux premiers essais autonomes réussis de suite sur ses prérequis, se ferme après deux erreurs de suite (repli de la fiche) et se rouvre après une réussite au repli. Tout est relu dans l'historique : la progression continue d'une partie à l'autre. Après une erreur, l'item suivant vise le même palier. Le premier item d'un défi est une révision quand un palier est déjà réussi. Une aide signalée par le parent empêche la montée.
+- Essais d'autres missions acceptés comme preuve, à cible et modalité identiques : formes (M03), suite AB de couleurs (M02), petit/grand (M01), placements sur, sous, devant, derrière (M01, M02). Pas pour les niveaux Q de D4, suivis par quantité et niveau.
+- L'item D2-01 est identique à la démonstration AB de la fiche : il n'est pas évalué dans une partie où elle est montrée.
+- D5 : table et lapin fixe ont une ligne de sol commune. E4 : cinq places sur une même ligne (trois sur le tapis, une de chaque côté) ; devant/derrière est recalculé depuis les positions finales et le sens du repère. Pas de place « au fond » en E4 : placer l'animal plus loin dans la profondeur pourrait se comprendre comme « derrière ». Pour le lapin fixe, la position non alignée est « posé dessus ».
+- D3 : après deux erreurs en N1, la démonstration est remontrée puis un N1 inédit est proposé si possible (la fiche ne donne pas d'item R).
+- Illustrations : introduction, puzzle recadré 1448 × 1086 → 1448 × 804, 34 images découpées (12 pierres, 16 objets, 4 animaux, table, tapis). Aucun asset manquant ; le bracelet est dessiné en SVG.
+- À valider par le créateur : bracelet comme gadget.
+- Vérifié : 199 tests (dont 12 M04), build, toutes les cartes et scènes sur planche, parcours complets à 1024 × 768 et 1280 × 800 à plusieurs niveaux de progression. Pas d'essai sur tablette réelle.
+
 ## Choix techniques à faire valider
 - Correspondance libellés déclarés → identifiants (ex. « Formes simples » → `for.recognize` seulement ; « Lettres » → `ecr.letter.recognize` et `ecr.letter.name`).
 - Alias : `col.sort` → `tri.color`, `for.sort` → `tri.shape`.

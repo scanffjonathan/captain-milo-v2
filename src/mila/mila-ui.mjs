@@ -4,6 +4,7 @@ import { DECLARATION_STATUSES, DECLARATION_LABELS, declaredStatus, notionDomain,
 import { computeNotionStates } from './mila-engine.mjs';
 import { createMissionScreens } from './mila-mission-ui.mjs';
 import { findItem } from './mila-mission-session.mjs';
+import { MILA_NOTION_LABELS } from '../feedback/export-mila.mjs';
 import { recoverMilaInterruptions } from '../feedback/item-trace.mjs';
 import { bindPuzzlePieces } from '../puzzle-drag.mjs';
 import { missionCard } from '../mission-card.mjs';
@@ -13,9 +14,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const shuffle = list => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* Libellés parent des notions suivies (référentiel Mila §2). */
-const NOTION_LABELS = { 'gra.size.recognize': 'Reconnaître grand / petit', 'esp.on': 'Dessus (sur)', 'esp.under': 'Dessous (sous)', 'esp.front': 'Devant', 'esp.behind': 'Derrière', 'esp.inside': 'Dedans (à l’intérieur)', 'esp.outside': 'Dehors (à l’extérieur)', 'mot.continue': 'Continuer une suite', 'num.count': 'Dénombrer 1 à 3 objets', 'tri.color': 'Trier par couleur', 'log.match_identical': 'Retrouver l’objet identique' };
+const NOTION_LABELS = { ...MILA_NOTION_LABELS, 'num.count': 'Dénombrer 1 à 3 objets' };
 const STATE_LABELS = { non_evalue: 'Non évalué', decouverte: 'Découverte', en_acquisition: 'En acquisition', acquise: 'Acquise', consolidee: 'Consolidée' };
-const targetLabel = t => !t ? '—' : t === 'recognize' ? 'reconnaître' : t === 'placement' ? 'placer' : t.replace(/^size=big$/, 'grand').replace(/^size=small$/, 'petit').replace(/^n=/, 'quantité ').replace(/^colors=/, 'coffres ').replace(/^attribute=/, '').replace(/^pattern=AB$/, 'suite AB').replace(/,/g, ', ').replace('+', ' + ');
+const targetLabel = t => !t ? '—' : t === 'recognize' ? 'reconnaître' : t === 'placement' ? 'placer' : t.replace(/^size=big$/, 'grand').replace(/^size=small$/, 'petit').replace(/^size=medium$/, 'moyen').replace(/^ordre=decroissant$/, 'du grand au petit').replace(/^ordre=croissant$/, 'du petit au grand').replace(/^forme=carre/, 'carré').replace(/^forme=/, '').replace(/^categorie=vetement$/, 'vêtement').replace(/^categorie=/, '').replace(/^fonction=/, 'pour ').replace(/^pattern=(\w+),support=(\w)\w*$/, (_, p, s) => `suite ${p} (${s === 'c' ? 'couleurs' : 'formes'})`).replace(/^n=/, 'quantité ').replace(/^colors=/, 'coffres ').replace(/^attribute=/, '').replace(/^pattern=AB$/, 'suite AB').replace(/,/g, ', ').replace('+', ' + ');
 const MODALITY_LABELS = { recognition: 'reconnaissance', manipulation: 'manipulation', oral: 'oral', reproduction: 'reproduction' };
 
 /* Écrans : 'portal' (choix du héros), 'mila-home', 'mila-lair', 'mila-puzzle', 'mila-parent',
