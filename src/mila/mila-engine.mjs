@@ -1,7 +1,7 @@
 // Moteur minimal Wonder Mila : contrat des items, validation des banques,
 // mécanique select_one, voie de validation parentale orale, enregistrement
 // des tentatives et suivi des notions (référentiel Mila §4, cahier §4–5).
-// Mécaniques implémentées : select_one, place (M01), distribute (M03), place_two (M04) et la voie parent_oral.
+// Mécaniques implémentées : select_one, place (M01), distribute (M03), place_two (M04), order (M05) et la voie parent_oral.
 // Aucun item de production n'est défini ici : les banques viennent des fiches.
 import { MILA_TRACK, isMilaNotion, canonicalNotion } from './mila-notions.mjs';
 import { normalizeMilaProfile } from './mila-profile.mjs';
@@ -11,10 +11,10 @@ export const MODALITIES = ['recognition', 'manipulation', 'oral', 'reproduction'
 /* Les huit moteurs du cahier §3. Seuls ceux de IMPLEMENTED_MECHANICS sont
    acceptés ; les autres attendent la fiche de mission qui les requiert. */
 export const PLANNED_MECHANICS = ['select_one', 'select_many', 'sort', 'match', 'place', 'place_two', 'distribute', 'order', 'complete'];
-export const IMPLEMENTED_MECHANICS = ['select_one', 'place', 'place_two', 'distribute', 'parent_oral'];
+export const IMPLEMENTED_MECHANICS = ['select_one', 'place', 'place_two', 'distribute', 'order', 'parent_oral'];
 export const PARENT_VERDICTS = ['correct', 'to_review', 'not_evaluable'];
 export const OUTCOMES = ['completed', 'abandoned', 'not_evaluable'];
-const DEFAULT_MODALITY = { select_one: 'recognition', place: 'manipulation', place_two: 'manipulation', distribute: 'manipulation', parent_oral: 'oral' };
+const DEFAULT_MODALITY = { select_one: 'recognition', place: 'manipulation', place_two: 'manipulation', distribute: 'manipulation', order: 'manipulation', parent_oral: 'oral' };
 
 /* Repères du référentiel §4, paramétrables et indépendants de Captain Milo. */
 export const MILA_MASTERY_DEFAULTS = Object.freeze({ minDistinctItems: 5, minSessions: 2, window: 10, minWindow: 5, successRate: 0.8, consolidationDelayDays: 7, consolidationSuccesses: 2, reviewWindow: 3, reviewErrors: 2 });
@@ -75,6 +75,7 @@ export function validateItem(item) {
     if (zones.some(z => !PLACE_SURFACES.includes(z?.surface) || !Number.isFinite(z?.x))) err('surface ou position de zone invalide');
     const relations = Array.isArray(item.relations) ? item.relations : [];
     if (relations.length !== 2 || relations.some(r => !objects.includes(r?.object) || !PLACE_RELATIONS.includes(r?.relation))) err('deux relations connues attendues');
+    if (relations.some(r => (r?.relation === 'between' || r?.zones) && !(Array.isArray(r.zones) && r.zones.length && r.zones.every(z => ids.includes(z))))) err('zones justes manquantes pour une relation');
     if (relations.some(r => ['front', 'behind'].includes(r?.relation) && (!objects.includes(r.ref) || r.ref === r.object || !['G', 'D'].includes(item.facing?.[r.ref])))) err('repère orienté manquant pour devant/derrière');
   }
   if (item.mechanic_id === 'distribute') {
@@ -89,6 +90,22 @@ export function validateItem(item) {
     const expected = item.expected && typeof item.expected === 'object' ? item.expected : null;
     if (!expected || Object.keys(expected).length !== ids.length || ids.some(id => !Number.isInteger(expected[id]) || expected[id] < 0)) err('quantité attendue manquante pour une destination');
     else if (!Number.isInteger(item.reserve) || item.reserve <= Object.values(expected).reduce((a, b) => a + b, 0)) err('la réserve doit contenir plus d’objets que le total attendu');
+    // M05 : objets déjà en place au départ, compris dans `reserve`.
+    if (item.initial) {
+      const start = Object.entries(item.initial);
+      if (start.some(([id, n]) => !ids.includes(id) || !Number.isInteger(n) || n < 0) || start.reduce((a, [, n]) => a + n, 0) > item.reserve) err('quantité de départ invalide');
+      else if (expected && ids.every(id => (item.initial[id] || 0) === expected[id])) err('la quantité de départ est déjà la réponse');
+    }
+  }
+  if (item.mechanic_id === 'order') {
+    /* Trois objets à ranger sur autant de places (fiche M05 §6 et §9) ; le
+       premier peut être déjà posé (`fixed`), pour donner le sens. */
+    if (item.mode === 'parent_oral') err('order est validé automatiquement, pas par le parent');
+    const cards = Array.isArray(item.cards) ? item.cards.map(c => c?.id) : [];
+    const expected = Array.isArray(item.expected) ? item.expected : [];
+    if (cards.length < 3 || cards.some(id => !nonEmpty(id)) || new Set(cards).size !== cards.length) err('au moins trois objets distincts à ranger');
+    if (expected.length !== cards.length || cards.some(id => !expected.includes(id))) err('ordre attendu incomplet');
+    if (item.fixed !== undefined && item.fixed !== expected[0]) err('seul le premier objet de l’ordre attendu peut être déjà posé');
   }
   return errors;
 }
@@ -140,7 +157,25 @@ export function evaluateDistribute(item, answer) {
   const entries = Object.entries(answer);
   if (entries.some(([id, n]) => !ids.includes(id) || !Number.isInteger(n) || n < 0)) return { evaluable: false, correct: null };
   if (entries.reduce((a, [, n]) => a + n, 0) > item.reserve) return { evaluable: false, correct: null };
+  // Collection de départ inchangée (M05) : rien n'a été fait, ce n'est pas une réponse.
+  if (item.initial && ids.every(id => (answer[id] || 0) === (item.initial[id] || 0))) return { evaluable: false, correct: null };
   return { evaluable: true, correct: ids.every(id => (answer[id] || 0) === item.expected[id]) };
+}
+
+/* Rangement (M05) : la liste des objets, place par place. Incomplet, ou premier
+   objet déplacé : pas une réponse. */
+export function evaluateOrder(item, answer) {
+  const ids = item.cards.map(c => c.id);
+  if (!Array.isArray(answer) || answer.length !== ids.length || ids.some(id => !answer.includes(id)) || (item.fixed && answer[0] !== item.fixed)) return { evaluable: false, correct: null };
+  return { evaluable: true, correct: item.expected.every((id, i) => answer[i] === id) };
+}
+/* Ordre de présentation dans la réserve : jamais la solution quand tout est à placer. */
+export function arrangeCards(item, { rng = Math.random } = {}) {
+  const free = item.expected.filter(id => id !== item.fixed);
+  for (;;) {
+    const order = arrangeOptions({ options: free.map(id => ({ id })) }, { rng });
+    if (item.fixed || order.some((id, i) => id !== free[i])) return order;
+  }
 }
 
 /* Consigne double (M04) : { objet: zone | null }, état final complet ou non,
@@ -148,7 +183,7 @@ export function evaluateDistribute(item, answer) {
    finales et l'orientation du repère, même s'il a bougé après l'autre objet.
    correct: null = relation non interprétable (objet ou repère non placé). */
 export const PLACE_SURFACES = ['on', 'under', 'floor', 'rug'];
-export const PLACE_RELATIONS = ['on', 'under', 'next', 'rug', 'front', 'behind'];
+export const PLACE_RELATIONS = ['on', 'under', 'next', 'rug', 'front', 'behind', 'between'];
 export function evaluatePlaceTwo(item, answer) {
   if (!answer || typeof answer !== 'object') return { evaluable: false, correct: null };
   const zone = id => item.zones.find(z => z.id === id) || null;
@@ -156,7 +191,9 @@ export function evaluatePlaceTwo(item, answer) {
   const relations = item.relations.map(r => {
     const at = zone(answer[r.object]);
     let correct = null;
-    if (at && ['front', 'behind'].includes(r.relation)) {
+    // `zones` (M05) : zones justes données par la fiche, pour un repère parmi plusieurs.
+    if (at && r.zones) correct = r.zones.includes(at.id);
+    else if (at && ['front', 'behind'].includes(r.relation)) {
       const ref = zone(answer[r.ref]);
       const ahead = ref && (at.x - ref.x) * (item.facing[r.ref] === 'D' ? 1 : -1);
       correct = !ref ? null : r.relation === 'front' ? ahead > 0 : ahead < 0;
@@ -171,6 +208,7 @@ export function evaluateAnswer(item, answer) {
   if (item.mechanic_id === 'place') return evaluatePlace(item, answer);
   if (item.mechanic_id === 'distribute') return evaluateDistribute(item, answer);
   if (item.mechanic_id === 'place_two') return evaluatePlaceTwo(item, answer);
+  if (item.mechanic_id === 'order') return evaluateOrder(item, answer);
   return evaluateSelectOne(item, answer);
 }
 

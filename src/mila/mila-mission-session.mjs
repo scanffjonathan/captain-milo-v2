@@ -2,7 +2,7 @@
 // montée, repli, items « non évaluables » remplacés, équilibre des cibles,
 // démonstrations non créditées, reprise au défi et à l'item en cours.
 // État sérialisable, sauvegardé dans profile.progress[missionId].
-import { arrangeOptions, correctIndex, itemModality, evaluateAnswer, finishItemRun, recordAttempt, computeNotionStates } from './mila-engine.mjs';
+import { arrangeOptions, arrangeCards, correctIndex, itemModality, evaluateAnswer, finishItemRun, recordAttempt, computeNotionStates } from './mila-engine.mjs';
 import { declaredStatus, canonicalNotion } from './mila-notions.mjs';
 import { normalizeMilaProfile, startMilaSession } from './mila-profile.mjs';
 import { freshLadder, nextLadderItem, updateLadder } from './mila-ladder.mjs';
@@ -220,7 +220,7 @@ export function pickItem(state, mission, { rng = Math.random, perChallenge = 3 }
 
 function beginItem(state, item, rng) {
   const optionOrder = item.mechanic_id === 'select_one' ? arrangeOptions(item, { rng, previousCorrectIndex: state.prevCorrectIndex }) : null;
-  state.current = { itemId: item.item_id, demo: item.mode === 'discovery', optionOrder, answers: [], revealingHelp: false, revealingHelpBeforeFirst: false, phase: 'first' };
+  state.current = { itemId: item.item_id, demo: item.mode === 'discovery', optionOrder, ...(item.mechanic_id === 'order' ? { cardOrder: arrangeCards(item, { rng }) } : {}), answers: [], revealingHelp: false, revealingHelpBeforeFirst: false, phase: 'first' };
   return state.current;
 }
 
@@ -263,7 +263,7 @@ export function retryCurrent(state) {
 
 function attemptFor(state, mission, outcome, now) {
   const cur = state.current, item = findItem(mission, cur.itemId);
-  const run = { item, context: { sessionId: state.sessionId, missionId: mission.id, challengeId: state.challenge.id, levelCode: item.level_code, profileId: null }, optionOrder: cur.optionOrder, answers: cur.answers, revealingHelp: cur.revealingHelp, revealingHelpBeforeFirst: cur.revealingHelpBeforeFirst };
+  const run = { item, context: { sessionId: state.sessionId, missionId: mission.id, challengeId: state.challenge.id, levelCode: item.level_code, profileId: null }, optionOrder: cur.optionOrder || cur.cardOrder || null, answers: cur.answers, revealingHelp: cur.revealingHelp, revealingHelpBeforeFirst: cur.revealingHelpBeforeFirst };
   return { item, attempt: { ...finishItemRun(run, { outcome, now }), ...traceOf(cur, item) } };
 }
 
@@ -275,9 +275,10 @@ function traceOf(cur, item) {
   return {
     run_id: cur.runId, shown_at: cur.shownAt || null, instruction: { child: null, adult: item.parent_instruction },
     response_ms: cur.answers.filter(a => a.evaluable).map(a => a.ms ?? null),
-    presented: item.options || item.zones || (item.destinations ? { destinations: item.destinations, reserve: item.reserve } : null),
+    presented: item.options || item.cards || item.zones || (item.destinations ? { destinations: item.destinations, reserve: item.reserve, ...(item.initial ? { initial: item.initial } : {}) } : null),
     expected: item.expected || item.accepted_answers || item.relations || null,
     ...(item.facing ? { facing: item.facing } : {}),
+    ...(item.fixed ? { fixed: item.fixed } : {}),
     secondary: item.secondary_notions || [],
     ...(cur.parentHelp ? { parent_help: true } : {})
   };

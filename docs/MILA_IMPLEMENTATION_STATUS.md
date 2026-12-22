@@ -99,6 +99,16 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_04_L_atelier_des_fees_v1_0.md`
 - Retours du créateur (2026-12-22) : l'animal glissé en consigne simple s'affichait à la taille du fichier image ; la copie déplacée prend maintenant les dimensions de l'objet d'origine dans toutes les missions Mila (`dragGhost`). Tailles de D6 portées à 0,40 / 0,65 / 1,00.
 - Vérifié : 199 tests (dont 12 M04), build, toutes les cartes et scènes sur planche, parcours complets à 1024 × 768 et 1280 × 800 à plusieurs niveaux de progression. Pas d'essai sur tablette réelle.
 
+## Étape 7 — Mission 05 « Le collier de la sirène » (2026-12-22, Claude)
+Référence : `docs/pedagogie/Wonder_Mila_Mission_05_Le_collier_de_la_sirene_v1_0.md` (v1.0, conçue par Claude à la demande du créateur, à relire).
+- Données : `m05-data.mjs`, 126 items (`M05-Dx-nn`) comparés à la fiche par `tests/mila-m05.test.mjs`. Paliers `mila-ladder.mjs`, comme M04 ; un palier peut accepter plusieurs preuves venues d'autres missions.
+- Mécanique `order` : trois cartes à ranger dans trois places, première carte parfois fixée ; la coche ne s'active que lorsque tout est rangé ; jamais présentées déjà dans le bon ordre. Correction : bon ordre montré, cartes mal placées entourées.
+- `distribute` accepte `initial` (objets déjà dans le coffre) : validation impossible tant que rien n'a changé. `place_two` accepte des zones justes données par la fiche et la relation « entre ».
+- Notions ajoutées au suivi et à l'export : longueur, hauteur, ajouter, enlever, entre, suite avec trou, ordre d'une histoire.
+- Gadget `pearlNecklace` (collier de perles étoilé), dessiné en SVG : à confirmer par le créateur.
+- Dessins provisoires dans `public/mila/m05/`. Pour les remplacer : `docs/M05_MILA_PROMPTS_ILLUSTRATIONS.md`, puis `EXT`, `SPRITES`, `M05_ASSET_FILES` et `M05_PROVISIONAL` dans `m05-art.mjs`.
+- Vérifié : 211 tests (dont 12 M05), build, parcours complets à 1024 × 768, 1280 × 800 et 1882 × 845, M01 à M04 rejouées. Pas d'essai sur tablette réelle.
+
 ## Choix techniques à faire valider
 - Correspondance libellés déclarés → identifiants (ex. « Formes simples » → `for.recognize` seulement ; « Lettres » → `ecr.letter.recognize` et `ecr.letter.name`).
 - Alias : `col.sort` → `tri.color`, `for.sort` → `tri.shape`.

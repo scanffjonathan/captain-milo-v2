@@ -17,7 +17,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
   let mission = null, state = null, ui = { justAwarded: false, newGadget: null };
   /* Répartition en cours (distribute) : rien n'est enregistré avant la coche. */
   let work = { itemId: null, counts: {}, selected: null };
-  /* Consigne double en cours (place_two) : idem, positions modifiables à volonté. */
+  /* Consigne double (place_two) ou rangement (order) en cours : idem, positions modifiables à volonté. */
   let pair = { itemId: null, placements: {}, selected: null };
   const per = () => ({ perChallenge: mission.itemsPerChallenge });
   const itemsNow = () => itemsFor(mission.challenges[state.challengeIndex], mission.itemsPerChallenge);
@@ -79,7 +79,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
 
   /* distribute (M03) : l'état de travail suit l'item et repart de la réserve
      pleine à chaque essai. */
-  function freshWork(item) { work = { itemId: item.item_id, counts: Object.fromEntries(item.destinations.map(d => [d.id, 0])), selected: null }; }
+  function freshWork(item) { work = { itemId: item.item_id, counts: Object.fromEntries(item.destinations.map(d => [d.id, item.initial?.[d.id] || 0])), selected: null }; }
   function distributeView(item, cur) {
     if (work.itemId !== item.item_id) freshWork(item);
     return mission.view.distribute(item, cur, ctx({ work }));
@@ -89,6 +89,16 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
   function placeTwoView(item, cur) {
     if (pair.itemId !== item.item_id) freshPair(item);
     return mission.view.placeTwo(item, cur, ctx({ work: pair }));
+  }
+
+  /* order (M05) : mêmes gestes que place_two, une place par objet ; un objet
+     `fixed` occupe la première place et ne bouge pas. */
+  const slotId = i => `s${i}`;
+  function freshOrder(item) { pair = { itemId: item.item_id, placements: Object.fromEntries(item.cards.map(c => [c.id, c.id === item.fixed ? slotId(0) : null])), selected: null }; }
+  const orderAnswer = item => item.cards.map((_, i) => item.cards.find(c => pair.placements[c.id] === slotId(i))?.id ?? null);
+  function orderView(item, cur) {
+    if (pair.itemId !== item.item_id) freshOrder(item);
+    return mission.view.order(item, cur, ctx({ work: pair, row: orderAnswer(item), slotId }));
   }
 
   const parentNote = html => `<details class="parent-note" open><summary>👨‍👩‍👧 Pour l’adulte</summary>${html}</details>`;
@@ -132,7 +142,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     const mood = cur.phase === 'success' ? 'success' : ['correction', 'final'].includes(cur.phase) ? 'try' : 'neutral';
     /* Pour l'adulte : seulement la phrase à dire, repli compris (choix du créateur, 2026-12-21). */
     const notes = `<p>« ${esc(item.parent_instruction)} »</p>`;
-    const body = item.mechanic_id === 'place' ? placeView(item, cur) : item.mechanic_id === 'distribute' ? distributeView(item, cur) : item.mechanic_id === 'place_two' ? placeTwoView(item, cur) : selectOneView(item, cur);
+    const body = item.mechanic_id === 'place' ? placeView(item, cur) : item.mechanic_id === 'distribute' ? distributeView(item, cur) : item.mechanic_id === 'place_two' ? placeTwoView(item, cur) : item.mechanic_id === 'order' ? orderView(item, cur) : selectOneView(item, cur);
     return `<main class="game-shell m2-shell zoo-shell island-shell mila-shell ${esc(mission.id)}">${header()}<aside class="exercise-milo exercise-mila ${mood}">${milaFigure('m01-side-mila', mood === 'neutral' ? 'standing' : mood)}</aside><section class="challenge zoo-challenge mila-challenge"><h2 class="zoo-title">${esc(challenge.title)}</h2>${parentNote(notes)}<div class="m01-stage-wrap">${body}</div><div class="m01-feedback">${feedback(item, cur)}</div></section></main>`;
   }
 
@@ -177,6 +187,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     const item = findItem(mission, state.current.itemId);
     if (item.mechanic_id === 'distribute') freshWork(item);
     if (item.mechanic_id === 'place_two') freshPair(item);
+    if (item.mechanic_id === 'order') freshOrder(item);
     save(); rerender();
   }
 
@@ -287,14 +298,14 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     });
   }
 
-  /* ---------- place_two : deux animaux, repositionnables jusqu'à la coche ---------- */
+  /* ---------- place_two et order : objets repositionnables jusqu'à la coche ---------- */
   function moveAnimal(object, zone) {
     const item = findItem(mission, state.current.itemId), from = pair.placements[object];
     pair.selected = null;
-    if (from === zone) return;
-    const inside = zone ? item.objects.filter(o => o !== object && pair.placements[o] === zone) : [];
+    if (from === zone || (item.fixed && (object === item.fixed || zone === slotId(0)))) return;
+    const inside = zone ? Object.keys(pair.placements).filter(o => o !== object && pair.placements[o] === zone) : [];
     // Place prise : les deux animaux échangent (ou l'occupant retourne en réserve).
-    if (inside.length >= item.capacity) pair.placements[inside[0]] = from;
+    if (inside.length >= (item.capacity || 1)) pair.placements[inside[0]] = from;
     pair.placements[object] = zone;
   }
   function bindPlaceTwo() {
@@ -332,7 +343,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     const drop = zone => { if (blocked() || !pair.selected) return; moveAnimal(pair.selected, zone); rerender(); };
     document.querySelectorAll('[data-m04-zone]').forEach(el => el.addEventListener('click', () => drop(el.dataset.m04Zone)));
     document.querySelector('[data-m04-reserve]').addEventListener('click', () => drop(null));
-    document.querySelector('[data-m04-check]').addEventListener('click', () => { if (!blocked()) answer({ ...pair.placements }); });
+    document.querySelector('[data-m04-check]').addEventListener('click', () => { if (blocked()) return; const item = findItem(mission, state.current.itemId); answer(item.mechanic_id === 'order' ? orderAnswer(item) : { ...pair.placements }); });
   }
 
   function bind(screen) {

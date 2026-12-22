@@ -257,3 +257,43 @@
 .m01-ghost:has(img){background:none;box-shadow:none}
 .m04-ghost{background:none;position:fixed!important;z-index:50;transform:translate(-50%,-50%);pointer-events:none;box-shadow:none!important}
 .m04-check{margin-left:0;width:76px;height:76px}
+
+/* Collier de perles : autour du cou, même place dans les trois poses. */
+.worn-mila-necklace{position:absolute;inset:0;z-index:2}
+.worn-mila-necklace svg{display:block;width:100%;height:100%}
+
+/* ---------- Mission 05 « Le collier de la sirène » ---------- */
+/* Longueurs : cartes empilées, même départ à gauche. Hauteurs : même sol. */
+.m01-options.m05-lengths{flex-direction:column;align-items:center;gap:14px}
+.m05-lengths .m01-option{width:min(46vw,560px,calc((100vh - 370px) * 1.6));aspect-ratio:420/84;padding:8px}
+.m05-lengths.count-2 .m01-option{width:min(46vw,560px)}
+.m05-heights .m01-option{width:min(17vw,190px,calc((100vh - 330px) * .6));aspect-ratio:130/220;padding:8px}
+.m05-d3 .m01-option{width:min(20vw,220px);aspect-ratio:1;padding:8px}
+.m05-d5{gap:clamp(18px,4vw,56px)}
+.m05-d5 .m01-option{width:min(12vw,118px);aspect-ratio:1;padding:14px}
+.m05-d6 .m01-option{width:min(24vw,240px);aspect-ratio:1;padding:12px}
+/* Coffre ouvert : les objets restent entièrement visibles au-dessus du bord. */
+.m05-dest .m03-holder{width:min(38vw,370px);margin-top:70px}
+.m05-dest .m03-placed{bottom:47%}
+.m03-check:disabled{opacity:.35;cursor:default}
+/* Récif : une colonne par zone. */
+.m01-stage.m05-stage{width:min(56vw,700px);aspect-ratio:644/240;background:#dff4fb;overflow:visible}
+.m05-stage>svg{border-radius:24px}
+.m05-place{gap:clamp(10px,1.6vw,26px)}
+.m05-place .m04-slot{width:min(9vw,90px)}
+/* Rangement : réserve au-dessus, trois places égales, flèche de lecture. */
+.m05-order{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;--card:min(14vw,150px,calc((100vh - 370px) / 2.4))}
+.m05-shelf{display:flex;gap:12px;justify-content:center;padding:8px 14px;border-radius:24px;border:4px dashed #ffffff88;background:#ffffff1a;min-height:var(--card)}
+.m05-shelf.is-empty{visibility:hidden}
+.m05-seat,.m05-slot{width:var(--card);height:var(--card)}
+.m05-row{display:flex;align-items:center;gap:20px}
+.m05-slots{display:flex;gap:12px}
+.m05-slot{border-radius:20px;background:#ffffff26;box-shadow:inset 0 0 0 4px #ffffff99;cursor:pointer}
+.m05-arrow{display:block;width:100%;height:20px;margin-top:6px;opacity:.8}
+.m05-card{display:block;box-sizing:border-box;width:100%;height:100%;padding:8px;background:#fff;border:0;border-radius:20px;touch-action:none;cursor:grab}
+.m05-card.fixed{cursor:default;box-shadow:inset 0 0 0 5px #ffd23f}
+.m05-card img,.m05-card svg{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.m05-card.selected{box-shadow:0 0 0 5px #ff6ec7,0 0 18px #fff}
+.m05-card.dragging{opacity:.3}
+.m05-card.m04-moved{animation:m02-pulse 1.1s ease-in-out 3;box-shadow:0 0 0 5px #ff6ec7}
+.m05-order.is-done .m05-slots{animation:m01-hop .6s ease-in-out 2}

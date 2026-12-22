@@ -9,7 +9,7 @@
 //    repli rouvre le palier. Une erreur isolée ne change rien ;
 //  - reserve : palier de repli seulement, jamais proposé d'emblée ;
 //  - last : extension facultative, au plus une, en dernier, sans erreur avant ;
-//  - evidence : essais d'autres missions qui prouvent la même chose ;
+//  - evidence : essais d'autres missions qui prouvent la même chose (un ou plusieurs) ;
 //  - demo : démonstration avant la première réussite (redemo : aussi après blocage).
 // Ces paliers règlent la difficulté ; la maîtrise reste calculée par computeNotionStates.
 import { canonicalNotion } from './mila-notions.mjs';
@@ -18,7 +18,7 @@ import { normalizeMilaProfile } from './mila-profile.mjs';
 export const CLIMB_AFTER = 2;
 export const FALL_AFTER = 2;
 
-const matches = (a, e) => canonicalNotion(a.notion) === canonicalNotion(e.notion) && a.modality === e.modality && (!e.target || a.target === e.target);
+const proves = (a, evidence) => [].concat(evidence || []).some(e => canonicalNotion(a.notion) === canonicalNotion(e.notion) && a.modality === e.modality && (!e.target || a.target === e.target));
 const fresh = () => ({ ok: 0, errors: 0, successes: 0, seen: 0, functional: false, blocked: false, open: false });
 
 /* État de chaque palier d'un défi, rejoué depuis l'historique (sérialisable). */
@@ -46,9 +46,9 @@ export function computeSkills(profile, mission, challenge) {
     if (own && skillOf[a.item_id]) plays[a.item_id] = (plays[a.item_id] || 0) + 1;
     // Une réussite aidée n'est pas une preuve ; une erreur reste une difficulté.
     if (a.first_correct && (a.status !== 'autonomous' || a.parent_help || (!own && a.fallback))) continue;
-    if (a.first_correct) for (const d of challenge.demo || []) if (d.evidence && matches(a, d.evidence)) demoProof[d.item_id] = true;
+    if (a.first_correct) for (const d of challenge.demo || []) if (proves(a, d.evidence)) demoProof[d.item_id] = true;
     if (own) { if (skillOf[a.item_id]) apply(skillOf[a.item_id], a.first_correct); }
-    else for (const id of ids) if (defs[id].evidence && matches(a, defs[id].evidence)) apply(id, a.first_correct);
+    else for (const id of ids) if (proves(a, defs[id].evidence)) apply(id, a.first_correct);
   }
   for (const id of ids) skills[id].open = !defs[id].reserve && (defs[id].requires || []).every(r => skills[r].functional) && (!defs[id].gate || defs[id].gate(p));
   /* Démonstration due : aucune réussite sur les paliers qui la partagent. */
