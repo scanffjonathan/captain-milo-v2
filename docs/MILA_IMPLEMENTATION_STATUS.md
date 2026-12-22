@@ -105,8 +105,8 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_05_Le_collier_de_la_sirene_v1_
 - Mécanique `order` : trois cartes à ranger dans trois places, première carte parfois fixée ; la coche ne s'active que lorsque tout est rangé ; jamais présentées déjà dans le bon ordre. Correction : bon ordre montré, cartes mal placées entourées.
 - `distribute` accepte `initial` (objets déjà dans le coffre) : validation impossible tant que rien n'a changé. `place_two` accepte des zones justes données par la fiche et la relation « entre ».
 - Notions ajoutées au suivi et à l'export : longueur, hauteur, ajouter, enlever, entre, suite avec trou, ordre d'une histoire.
-- Gadget `pearlNecklace` (collier de perles étoilé), dessiné en SVG : à confirmer par le créateur.
-- Dessins provisoires dans `public/mila/m05/`. Pour les remplacer : `docs/M05_MILA_PROMPTS_ILLUSTRATIONS.md`, puis `EXT`, `SPRITES`, `M05_ASSET_FILES` et `M05_PROVISIONAL` dans `m05-art.mjs`.
+- Gadget `pearlNecklace` (collier de perles étoilé), dessiné en SVG : confirmé par le créateur (2026-12-22).
+- Illustrations fournies le 2026-12-22 : introduction, puzzle recadré 1672 × 941 → 1672 × 929, trois planches découpées en 25 images. Chaque série d'histoire garde une échelle et un sol communs. Dans le récif, les colonnes des repères sont un peu plus larges que les places libres. Rubans, tours, algues et mâts restent dessinés par le jeu.
 - Vérifié : 211 tests (dont 12 M05), build, parcours complets à 1024 × 768, 1280 × 800 et 1882 × 845, M01 à M04 rejouées. Pas d'essai sur tablette réelle.
 
 ## Choix techniques à faire valider

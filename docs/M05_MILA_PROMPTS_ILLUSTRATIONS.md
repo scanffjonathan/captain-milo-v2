@@ -1,6 +1,6 @@
 # Wonder Mila M05 « Le collier de la sirène » — prompts d'illustration
 
-La mission fonctionne sans ces images : des dessins provisoires les remplacent. Les deux premières (introduction et puzzle) sont les plus utiles. Générer une image par prompt.
+Images reçues et intégrées le 2026-12-22 ; prompts conservés pour mémoire. Générer une image par prompt.
 
 À joindre à chaque fois : `public/wonder-mila-standing.png` et `public/mila/m04/introduction.png` (référence de style).
 

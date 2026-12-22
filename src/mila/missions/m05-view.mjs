@@ -1,7 +1,7 @@
 // Rendu des items de la mission 05 « Le collier de la sirène ».
 // Aucun indice avant la réponse : cartes et zones identiques, aucun chiffre,
 // aucun retour avant la coche.
-import { M05_ASSET_FILES, M05_PROVISIONAL, imgTag, beadTag, lengthSvg, heightSvg, sizeSvg, zoneStyle, animalStyle, placedSvg, reefSvg, necklaceSvg } from './m05-art.mjs';
+import { M05_ASSET_FILES, imgTag, beadTag, lengthSvg, heightSvg, sizeSvg, zoneStyle, animalStyle, placedSvg, reefSvg, necklaceSvg } from './m05-art.mjs';
 import { treasures, relationSaid } from './m05-data.mjs';
 
 const correcting = cur => ['correction', 'final'].includes(cur.phase);
@@ -25,7 +25,6 @@ export function m05Correction(item, answered) {
 export const M05_VIEW = {
   goal: { emoji: '🧜‍♀️', label: 'La princesse sirène' },
   introArt: esc => `<img class="m01-intro-art" src="${esc(M05_ASSET_FILES.introduction)}" alt="Wonder Mila plonge au fond de l’océan pour aider la princesse sirène, qui a perdu son collier"/>`,
-  introProvisional: () => M05_PROVISIONAL,
   correctionText: (item, cur) => m05Correction(item, last(cur)),
 
   selectOne(item, cur, { challengeId, esc, phaseClass, locked, star }) {

@@ -1,25 +1,24 @@
-// Visuels de la mission 05 de Wonder Mila. Dessins provisoires (public/mila/m05/),
-// à remplacer par les planches du créateur : garder les noms, mettre à jour
-// l'extension (`EXT`) et les dimensions (`SPRITES`). Prompts : docs/M05_MILA_PROMPTS_ILLUSTRATIONS.md.
+// Visuels de la mission 05 de Wonder Mila : illustrations du créateur découpées
+// dans public/mila/m05/ (dimensions réelles dans SPRITES).
 // Rubans, cordes, anguilles, tours, algues et mâts restent dessinés ici : leur
 // longueur varie, une image serait déformée.
 
 export const M05_ASSET_FILES = {
-  introduction: './mila/m05/introduction.png', // provisoire, 1600 × 900
-  puzzle: './mila/m05/puzzle.png'              // provisoire, 1440 × 800
+  introduction: './mila/m05/introduction.png', // 1672 × 941
+  puzzle: './mila/m05/puzzle.png'              // 1672 × 929, au format du plateau
 };
-export const M05_PROVISIONAL = true;
-const BASE = './mila/m05/', EXT = '.svg';
+const BASE = './mila/m05/';
 
 /* Dimensions des images. */
 export const SPRITES = {
-  poisson: [300, 200], crabe: [300, 210], tortue: [300, 190], etoile: [240, 230], coquillage: [240, 220], perle: [200, 200],
-  rocher: [260, 210], coffre: [260, 210], corail: [260, 210], 'coffre-ouvert': [420, 250],
-  ...Object.fromEntries(['chateau', 'tortue', 'pomme', 'fleur', 'jus'].flatMap(s => [1, 2, 3].map(i => [`${s}-${i}`, [240, 240]]))),
+  poisson: [320, 254], crabe: [320, 219], tortue: [320, 191], etoile: [320, 304], coquillage: [320, 256], perle: [311, 320],
+  rocher: [380, 214], coffre: [380, 252], corail: [380, 247], 'coffre-ouvert': [507, 476],
+  // Histoires : images carrées, même échelle et même sol dans une série.
+  ...Object.fromEntries(Object.entries({ chateau: 311, tortue: 320, pomme: 251, fleur: 277, jus: 248 }).flatMap(([n, c]) => [1, 2, 3].map(i => [`${n}-${i}`, [c, c]]))),
   coeur: [245, 211], lapin: [297, 360]
 };
 /* Cœur et lapin des démonstrations : images de M04. */
-export const src = name => (['coeur', 'lapin'].includes(name) ? `./mila/m04/${name}.png` : `${BASE}${name}${EXT}`);
+export const src = name => (['coeur', 'lapin'].includes(name) ? `./mila/m04/${name}.png` : `${BASE}${name}.png`);
 export const imgTag = (name, cls = '') => `<img class="${cls}" src="${src(name)}" alt="" draggable="false"/>`;
 const beadSrc = b => (b.thing ? src(b.thing) : `./mila/m04/rond-${b.color}.png`);
 export const beadTag = b => `<img src="${beadSrc(b)}" alt="" draggable="false"/>`;
@@ -69,27 +68,31 @@ export function sizeSvg(name, size) {
 export const SCENE = { width: 644, height: 240 };
 // Animal posé presque aussi grand que dans la réserve, sans déborder de sa colonne.
 const GROUND = 222, ANIMAL_BOX = 100;
+/* Colonnes des repères un peu plus larges que les places libres. */
+const MARK_COL = 1.2;
 function layout(item) {
-  const n = item.marks.length, cols = n * 2 + 1, w = SCENE.width / cols, markW = Math.min(w * 0.98, 112), markH = markW * 210 / 260;
-  return { w, markW, top: GROUND - markH, center: col => (col + 0.5) * w };
+  const n = item.marks.length, gap = SCENE.width / (n * MARK_COL + n + 1), mark = gap * MARK_COL, markW = mark * 0.98;
+  const isMark = col => col % 2 === 1, width = col => (isMark(col) ? mark : gap);
+  const heightOf = i => markW * SPRITES[item.marks[i]][1] / SPRITES[item.marks[i]][0];
+  return { gap, width, heightOf, topOf: col => GROUND - heightOf((col - 1) / 2), center: col => Math.floor(col / 2) * (gap + mark) + (isMark(col) ? gap + mark / 2 : gap / 2) };
 }
 /* Colonne d'une zone : bout, repère 1, intervalle 1, repère 2… */
 const column = (item, id) => (id === 'left' ? 0 : id === 'right' ? item.marks.length * 2 : (+id.at(-1) - 1) * 2 + (id.startsWith('on') ? 1 : 2));
 const pct = (v, total) => `${((v / total) * 100).toFixed(2)}%`;
 const box = (x, y, w, h) => `left:${pct(x, SCENE.width)};top:${pct(y, SCENE.height)};width:${pct(w, SCENE.width)};height:${pct(h, SCENE.height)}`;
 export function zoneStyle(item, id) {
-  const { w, top, center } = layout(item), x = center(column(item, id)) - w / 2 + 4;
-  return id.startsWith('on') ? box(x, top - 86, w - 8, 92) : box(x, GROUND - 104, w - 8, 116);
+  const { width, topOf, center } = layout(item), col = column(item, id), w = width(col), x = center(col) - w / 2 + 4;
+  return id.startsWith('on') ? box(x, topOf(col) - 86, w - 8, 92) : box(x, GROUND - 104, w - 8, 116);
 }
 function spot(item, id, animal) {
-  const { w, top, center } = layout(item), [w0, h0] = SPRITES[animal], k = Math.min(ANIMAL_BOX, w - 6) / Math.max(w0, h0);
-  return { x: center(column(item, id)), feet: id.startsWith('on') ? top + 5 : GROUND + 4, w: w0 * k, h: h0 * k };
+  const { gap, topOf, center } = layout(item), col = column(item, id), [w0, h0] = SPRITES[animal], k = Math.min(ANIMAL_BOX, gap - 6) / Math.max(w0, h0);
+  return { x: center(col), feet: id.startsWith('on') ? topOf(col) + 9 : GROUND + 4, w: w0 * k, h: h0 * k };
 }
 export function animalStyle(item, id, animal) { const s = spot(item, id, animal); return box(s.x - s.w / 2, s.feet - s.h, s.w, s.h); }
 export const placedSvg = (item, id, animal) => { const s = spot(item, id, animal); return standing(animal, s.x, s.feet, s.h, 'placed-object'); };
 export function reefSvg(item, extra = '') {
-  const { markW, center } = layout(item);
-  return `<svg viewBox="0 0 ${SCENE.width} ${SCENE.height}" aria-hidden="true"><path d="M0 214 Q160 204 322 212 T644 212 V240 H0 Z" fill="#ffe6ae"/>${item.marks.map((m, i) => standing(m, center(i * 2 + 1), GROUND, markW * 210 / 260)).join('')}${extra}</svg>`;
+  const { heightOf, center } = layout(item);
+  return `<svg viewBox="0 0 ${SCENE.width} ${SCENE.height}" aria-hidden="true"><path d="M0 214 Q160 204 322 212 T644 212 V240 H0 Z" fill="#ffe6ae"/>${item.marks.map((m, i) => standing(m, center(i * 2 + 1), GROUND, heightOf(i))).join('')}${extra}</svg>`;
 }
 
 /* ---------- D5 : collier en léger arc, une seule place vide ---------- */

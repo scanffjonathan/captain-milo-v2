@@ -273,8 +273,12 @@
 .m05-d5 .m01-option{width:min(12vw,118px);aspect-ratio:1;padding:14px}
 .m05-d6 .m01-option{width:min(24vw,240px);aspect-ratio:1;padding:12px}
 /* Coffre ouvert : les objets restent entièrement visibles au-dessus du bord. */
-.m05-dest .m03-holder{width:min(38vw,370px);margin-top:70px}
-.m05-dest .m03-placed{bottom:47%}
+.m05-dest .m03-holder{width:min(34vw,330px,calc((100vh - 440px) * 1.02));margin-top:10px}
+.m05-dest .m03-placed{bottom:42%;flex-wrap:nowrap}
+.m05-dest .m03-obj{flex:0 1 auto;min-width:0}
+.m05-dest .m03-removed{opacity:.5}
+/* Liseré clair : un coquillage violet reste visible dans le coffre violet. */
+.m05-dest .m03-obj img{object-position:bottom;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)}
 .m03-check:disabled{opacity:.35;cursor:default}
 /* Récif : une colonne par zone. */
 .m01-stage.m05-stage{width:min(56vw,700px);aspect-ratio:644/240;background:#dff4fb;overflow:visible}
