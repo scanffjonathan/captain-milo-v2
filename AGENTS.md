@@ -60,6 +60,8 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 
 ## Dernière intervention
 
+- 2026-12-22 — Claude : retours du créateur sur Mila M04. L'animal glissé (consigne simple) n'est plus agrandi : la copie déplacée garde la taille de l'objet d'origine dans les quatre missions Mila (`dragGhost`). Défi 6 : tailles petit, moyen, grand plus écartées (0,40 / 0,65 / 1,00, fiche mise à jour). Bracelet validé. Captain Milo intact. Build et 199 tests réussis ; quatre missions Mila jouées en glissant à la souris à 1024 × 768, 1280 × 800, 1505 × 676 et 1882 × 845 ; pas de tablette physique.
+
 - 2026-12-22 — Claude : Wonder Mila M04 « L'atelier des fées » intégrée selon la fiche v1.0 fournie : six défis de 3 items, 117 items identiques aux tableaux de la fiche (vérifié par test), progression par paliers conservée d'une partie à l'autre, consigne double avec deux animaux, illustrations fournies découpées (34 images), puzzle recadré 1448 × 804, bracelet étoilé dessiné en SVG (choix par défaut, à confirmer par le créateur). Libellés des notions M03 complétés dans l'espace parent Mila. Captain Milo intact. Build et 199 tests réussis ; parcours complets avec erreurs, au toucher simulé et en glissé, à 1024 × 768 et 1280 × 800 sans défilement d'exercice, M01 à M03 rejouées ; pas de tablette physique.
 
 - 2026-12-22 — Claude : règles permanentes Wonder Mila remplacées par la V1.7 fournie par le créateur (esthétique sobre maintenue après M05 jusqu'à demande explicite ; trois propositions et niveaux Q1 à Q3 pour les quantités ; consignes spatiales E1 à E4). Comparaison faite avec la V1.6 du dépôt : aucune règle perdue, équipement manuel des gadgets conservé. Documentation seule ; pas de test tablette nécessaire.

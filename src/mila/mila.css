@@ -88,7 +88,7 @@
 .m01-draggable{width:80%;aspect-ratio:1;background:#fff;border-radius:20px;padding:8px;touch-action:none;box-shadow:0 0 0 5px #fff,0 0 20px #ff9bd2;animation:m01-wiggle 2.4s ease-in-out infinite}
 .m01-draggable svg{width:100%;height:100%;pointer-events:none}
 .m01-draggable.dragging{opacity:.3;animation:none}
-.m01-ghost{position:fixed;z-index:50;width:110px;height:110px;transform:translate(-50%,-50%);pointer-events:none;animation:none;opacity:.95}
+.m01-ghost{position:fixed;z-index:50;transform:translate(-50%,-50%);pointer-events:none;animation:none;opacity:.95}
 @keyframes m01-wiggle{0%,100%{transform:rotate(0)}10%{transform:rotate(-4deg)}20%{transform:rotate(4deg)}30%{transform:rotate(0)}}
 .m01-stage{position:relative;width:min(52vw,620px);aspect-ratio:420/220;background:#fff8ee;border-radius:24px;box-shadow:0 12px 26px #0004}
 .m01-stage>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -195,7 +195,7 @@
 .m03-obj img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .m03-obj.selected{transform:translateY(-8px) scale(1.12);filter:drop-shadow(0 0 6px #ff4fa8) drop-shadow(0 0 6px #fff)}
 .m03-obj.dragging{opacity:.3}
-.m03-ghost{position:fixed;z-index:50;width:70px;height:70px;transform:translate(-50%,-50%);pointer-events:none}
+.m03-ghost{position:fixed;z-index:50;transform:translate(-50%,-50%);pointer-events:none}
 .m03-dests{display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,3vw,34px)}
 .m03-dest{display:flex;flex-direction:column;align-items:center;cursor:pointer;border-radius:20px;padding:4px}
 .m03-guest img{display:block;height:min(15vh,112px);pointer-events:none}
@@ -242,7 +242,7 @@
 /* La couleur de la carte essayée reste exacte. */
 .m04-option.is-tried{opacity:1;transform:scale(.9);box-shadow:0 0 0 4px #ffffff66}
 .m01-stage.m04-stage{width:min(54vw,640px);aspect-ratio:560/240;background:#f7fbef}
-.m04-place .m01-draggable img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.m01-draggable img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .m04-side{display:flex;flex-direction:column;align-items:center;gap:12px;flex:none}
 .m04-reserve{display:grid;gap:6px;padding:8px;border-radius:24px;border:4px dashed #ffffff88;background:#ffffff1a}
 .m04-slot{width:min(10vw,96px);aspect-ratio:1;display:grid;place-items:center}
@@ -253,5 +253,7 @@
 .m04-animal.dragging{opacity:.3}
 .m04-animal.m04-moved{animation:m02-pulse 1.1s ease-in-out 3;filter:drop-shadow(0 0 5px #ff4fa8) drop-shadow(0 0 5px #ff4fa8)}
 .m04-flip{transform:scaleX(-1)}
-.m04-ghost{position:fixed!important;z-index:50;transform:translate(-50%,-50%);pointer-events:none;box-shadow:none!important}
+/* Animal seul sous le doigt, sans sa carte : la place visée reste visible. */
+.m01-ghost:has(img){background:none;box-shadow:none}
+.m04-ghost{background:none;position:fixed!important;z-index:50;transform:translate(-50%,-50%);pointer-events:none;box-shadow:none!important}
 .m04-check{margin-left:0;width:76px;height:76px}

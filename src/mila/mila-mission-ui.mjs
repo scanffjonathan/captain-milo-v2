@@ -190,6 +190,16 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     save(); rerender();
   }
 
+  /* Copie déplacée sous le doigt : toujours aux dimensions de l'objet d'origine,
+     car elle est sortie de son cadre et perd les styles qui en dépendent. */
+  function dragGhost(obj, className) {
+    const ghost = obj.cloneNode(true);
+    ghost.classList.add(className);
+    ghost.style.width = `${obj.offsetWidth}px`; ghost.style.height = `${obj.offsetHeight}px`;
+    document.body.appendChild(ghost); obj.classList.add('dragging');
+    return ghost;
+  }
+
   /* Glisser-déposer au doigt ou à la souris (pointer events) ; un toucher
      simple garde l'objet sélectionné, puis toucher une zone suffit. */
   function bindDrag() {
@@ -201,8 +211,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
       let ghost = null;
       const move = ev => {
         if (!ghost && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 8) {
-          ghost = obj.cloneNode(true); ghost.classList.add('m01-ghost'); document.body.appendChild(ghost);
-          obj.classList.add('dragging');
+          ghost = dragGhost(obj, 'm01-ghost');
         }
         if (ghost) { ghost.style.left = `${ev.clientX}px`; ghost.style.top = `${ev.clientY}px`; }
       };
@@ -248,8 +257,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
         let ghost = null;
         const move = ev => {
           if (!ghost && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 8) {
-            ghost = obj.cloneNode(true); ghost.classList.add('m03-ghost'); document.body.appendChild(ghost);
-            obj.classList.add('dragging');
+            ghost = dragGhost(obj, 'm03-ghost');
           }
           if (ghost) { ghost.style.left = `${ev.clientX}px`; ghost.style.top = `${ev.clientY}px`; }
         };
@@ -302,9 +310,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
         let ghost = null;
         const move = ev => {
           if (!ghost && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 8) {
-            const box = obj.getBoundingClientRect();
-            ghost = obj.cloneNode(true); ghost.classList.add('m04-ghost'); ghost.style.width = `${box.width}px`; ghost.style.height = `${box.height}px`;
-            document.body.appendChild(ghost); obj.classList.add('dragging');
+            ghost = dragGhost(obj, 'm04-ghost');
           }
           if (ghost) { ghost.style.left = `${ev.clientX}px`; ghost.style.top = `${ev.clientY}px`; }
         };

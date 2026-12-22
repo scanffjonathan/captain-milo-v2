@@ -95,7 +95,8 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_04_L_atelier_des_fees_v1_0.md`
 - D5 : table et lapin fixe ont une ligne de sol commune. E4 : cinq places sur une même ligne (trois sur le tapis, une de chaque côté) ; devant/derrière est recalculé depuis les positions finales et le sens du repère. Pas de place « au fond » en E4 : placer l'animal plus loin dans la profondeur pourrait se comprendre comme « derrière ». Pour le lapin fixe, la position non alignée est « posé dessus ».
 - D3 : après deux erreurs en N1, la démonstration est remontrée puis un N1 inédit est proposé si possible (la fiche ne donne pas d'item R).
 - Illustrations : introduction, puzzle recadré 1448 × 1086 → 1448 × 804, 34 images découpées (12 pierres, 16 objets, 4 animaux, table, tapis). Aucun asset manquant ; le bracelet est dessiné en SVG.
-- À valider par le créateur : bracelet comme gadget.
+- Bracelet validé par le créateur (2026-12-22).
+- Retours du créateur (2026-12-22) : l'animal glissé en consigne simple s'affichait à la taille du fichier image ; la copie déplacée prend maintenant les dimensions de l'objet d'origine dans toutes les missions Mila (`dragGhost`). Tailles de D6 portées à 0,40 / 0,65 / 1,00.
 - Vérifié : 199 tests (dont 12 M04), build, toutes les cartes et scènes sur planche, parcours complets à 1024 × 768 et 1280 × 800 à plusieurs niveaux de progression. Pas d'essai sur tablette réelle.
 
 ## Choix techniques à faire valider

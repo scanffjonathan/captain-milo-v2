@@ -55,13 +55,14 @@ export function groupSvg(groups, key) {
 }
 
 /* ---------- D6 : même dessin à trois échelles, posé sur une base commune ---------- */
-export const SCALES = { P: 0.6, M: 0.8, G: 1 };
+// Écarts creusés à la demande du créateur (2026-12-22) : moyen et grand se confondaient.
+export const SCALES = { P: 0.4, M: 0.65, G: 1 };
 const fit = (name, box) => box * SPRITES[name][1] / Math.max(...SPRITES[name]);
 export const sizeSvg = (name, size) => `<svg viewBox="0 0 170 170" aria-hidden="true">${standing(name, 85, 162, fit(name, 154) * SCALES[size])}</svg>`;
 /* Rangée de trois, avec la même flèche de lecture sur toutes les cartes. */
 export function rowSvg(name, row) {
   const ratio = SPRITES[name][0] / Math.max(...SPRITES[name]);
-  const h = fit(name, Math.min(108, 228 / 2.4 / ratio)), w = s => h * SCALES[s] * SPRITES[name][0] / SPRITES[name][1];
+  const h = fit(name, Math.min(108, 228 / (SCALES.P + SCALES.M + SCALES.G) / ratio)), w = s => h * SCALES[s] * SPRITES[name][0] / SPRITES[name][1];
   const gap = 10, total = row.reduce((a, s) => a + w(s), 0) + gap * 2;
   let x = 130 - total / 2;
   const items = row.map(s => { const at = x + w(s) / 2; x += w(s) + gap; return standing(name, at, 112, h * SCALES[s]); }).join('');
