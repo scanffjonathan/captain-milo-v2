@@ -59,6 +59,8 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les quatre missi
 
 ## Dernière intervention
 
+- 2026-12-21 — Codex : codes à deux syllabes agrandis et gardés dans leurs boutons ; armoire Milo rangée par tête, corps et pieds ; casque porté ajusté pour dégager le visage, y compris sur les poses. 184 tests et build réussis ; codes, casse et réponse, cinq gadgets et sauvegarde des équipements vérifiés en navigateur avec profils fictifs aux formats 1024 × 768 et 1280 × 800, sans tablette physique. La fiche historique M02 n'a pas été trouvée dans le dépôt ; le cadrage prioritaire et les trois documents pédagogiques communs ont été consultés.
+
 - 2026-12-21 — Claude : accueils des missions de Milo et de Mila refaits en grille de cartes selon la maquette du créateur (`src/mission-card.mjs`, partagé) ; colonne du héros réduite à 27 %, image du puzzle pour la carte M05. Récompenses et données inchangées. Build et 184 tests réussis ; huit missions, cinq puzzles Milo et deux puzzles Mila ouverts depuis les cartes avec profils fictifs, sans défilement à 1024 × 768 et 1280 × 800 ; pas de tablette physique.
 
 - 2026-12-21 — Claude : retour pédagogique dans les huit missions : détail des items (consigne, temps, interruptions), bouton d'observation du parent, export JSON et Markdown dans les deux espaces parents, exemples fictifs dans `docs/exemples-export/`. Fichiers Milo touchés à la demande du créateur : `main.js`, `store.js` (calcul du statut extrait sans changement), `island-ui.mjs`, `stadium-game.mjs`. Build et 184 tests réussis ; huit missions jouées avec erreurs, observations, départs et rechargements, exports téléchargés, à 1024 × 768 et 1280 × 800 sans défilement d'exercice ; pas de tablette physique.

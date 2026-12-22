@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/src/style.css"><title>Contrôle des codes M02</title></head><body><div id="app"></div><script type="module">
+import {createIslandController} from '/src/missions/island-ui.mjs';
+import {renderMiloPose} from '/src/milo-pose.mjs';
+const params=new URLSearchParams(location.search),count=params.has('many')?6:2;
+const item={id:'fixture.sequence',type:'choice',mechanic:'spoken_sequence_choice',objective:'SYL_SEQ.two_CV',target:'PI–PA',expected:'PI–PA',choices:['PA–PI','PI–PA','PA–PA','PI–PI','PA–MI','MI–PA'].slice(0,count),mode:'automatic'};
+const session={id:'fixture',mission:'m02',chaseWins:{}};
+const p={parentDeclarations:{p:'known',a:'known',i:'known',m:'known'},parentSyllableFamilies:{p:true,m:true},notions:{},history:[],sessions:[session],rewards:{missions:{m02:{pieces:[0,1,2],puzzleCompleted:false}},equipment:{},equipped:{}}};
+p.m02Progress={session,visit:0,step:3,novelty:null,needsIntro:false,presented:false,previousActivities:[],seenCodes:[],completed:false,engineVersion:2,questions:[item],questionIndex:0,feedback:null,selected:[],tiles:[],challengeCorrect:true,hadAnswer:false};
+const mission={id:'mission.02.robots',challenges:Array.from({length:7},(_,i)=>({id:`fixture.${i}`,title:i===3?'Ouvrir l’atelier':'Défi'}))};
+let screen='r2game',letterCase='origine';const root=document.querySelector('#app');
+const render=()=>{root.innerHTML=game.view(screen);game.bind(screen);};
+const game=createIslandController({getProfile:()=>p,save:()=>{},record:(_,entry)=>{p.history.push(entry);return entry},setDiscovery:()=>{},setScreen:s=>screen=s,rerender:render,puzzleShapes:()=>[],introView:()=>'',caseToggle:()=>'<div class="case-toggle"><button data-case="upper">A</button><button data-case="lower">a</button></div>',caseClass:()=>letterCase==='origine'?'':` case-${letterCase}`,toggleCase:x=>{letterCase=x;render()},getCase:()=>letterCase,miloPose:(pose,opts)=>renderMiloPose(p.rewards,pose,opts)},{key:'m02',prefix:'r2',missionIndex:1,mission,equipment:'shield'});
+game.start();
+</script></body></html>
