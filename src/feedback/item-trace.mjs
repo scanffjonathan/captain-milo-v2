@@ -84,7 +84,8 @@ export function createMiloTracker({ getProfile, save, clock = createItemClock(),
     const shown = matches(holder, ctx) ? holder.shown : null;
     const observation = addObservation(getProfile(), { ...ctx, runId: shown?.runId || null, phase: ctx.phase || (shown ? (shown.done ? 'after_answer' : 'before_answer') : 'presentation') }, input);
     if (!observation) return null;
-    if (shown && observation.reasons.includes(PARENT_HELP)) {
+    /* Au nouvel essai, la première réponse est déjà jugée : l'aide ne la change pas. */
+    if (shown && ctx.phase !== 'retry' && observation.reasons.includes(PARENT_HELP)) {
       if (shown.done) markMiloParentHelp(getProfile(), shown.entryId);
       else shown.parentHelp = true;
     }

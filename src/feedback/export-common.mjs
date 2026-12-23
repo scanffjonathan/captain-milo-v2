@@ -54,7 +54,7 @@ export function matchesFilter(filter, { date, mission_id }) {
 export const movesLastExport = filter => ['tout', 'depuis_dernier_export'].includes(filter.type);
 
 export function exportObservations(profile, scrub = text => text) {
-  return (profile.observations || []).map(o => ({ observation_id: o.id, date: o.at, session_id: o.sessionId, mission_id: o.missionId, defi_id: o.challengeId, item_id: o.itemId, essai_id: o.runId, moment: { before_answer: 'avant_reponse', after_answer: 'apres_reponse', presentation: 'presentation' }[o.phase] || null, motifs: o.reasons.map(id => ({ id, libelle: reasonLabel(id) })), aide_signalee: o.reasons.includes(PARENT_HELP), commentaire: scrub(o.comment) || null }));
+  return (profile.observations || []).map(o => ({ observation_id: o.id, date: o.at, session_id: o.sessionId, mission_id: o.missionId, defi_id: o.challengeId, item_id: o.itemId, essai_id: o.runId, moment: { before_answer: 'avant_reponse', after_answer: 'apres_reponse', presentation: 'presentation', retry: 'nouvel_essai' }[o.phase] || null, motifs: o.reasons.map(id => ({ id, libelle: reasonLabel(id) })), aide_signalee: o.reasons.includes(PARENT_HELP), commentaire: scrub(o.comment) || null }));
 }
 
 const ratio = (count, total) => ({ reussites: count, items: total, pourcentage: total ? Math.round(count / total * 100) : null });

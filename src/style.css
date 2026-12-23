@@ -370,3 +370,20 @@ body:has(.game-shell .game-top) .compact #fullscreen-toggle svg{padding:4px;widt
 @media(max-width:760px){.mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.mission-grid{grid-template-columns:1fr}}
 @media(min-width:761px) and (max-width:1100px){.home-split .milo-choreo .milo-pose{scale:.8;translate:0 -14px}}
+/* Erreur expliquée et défis manqués (missions de Milo). */
+.error-compare{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:4px auto}
+.error-chip{display:grid;justify-items:center;padding:4px 16px 6px;border-radius:14px;background:#fff;color:#12346d;border:3px solid #5ce1b5}
+.error-chip.given{border-color:#ff8a8a}
+.error-chip small{font:800 .8rem/1.2 Nunito,sans-serif}
+.error-chip b{font:700 1.8rem/1.15 'Lecture Milo','Baloo 2',sans-serif}
+.error-chip u{text-decoration-thickness:4px;text-underline-offset:5px}
+.error-chip i{margin:0 .18em;color:#7a8bab;font-style:normal}
+.feedback-row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 26px}
+.feedback-row .feedback-message{margin:4px 0}
+.feedback-row .feedback-message p{margin:3px 0}
+:is(.feedback-row,.feedback-actions) .primary{margin:6px 0!important}
+.feedback-later{font-size:.95rem}
+.feedback-actions{display:flex;justify-content:center;align-items:center;gap:14px}
+.stadium-scene .feedback-actions .quiet-btn{color:#102d53;background:#fff;border-color:#102d53}
+.complete [data-island-replay-missed],.complete [data-stadium-replay-missed]{display:block;margin:0 auto 14px}
+.intro-replay{margin-left:14px}

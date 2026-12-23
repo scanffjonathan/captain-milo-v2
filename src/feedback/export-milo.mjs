@@ -26,7 +26,8 @@ const TRACKED = ['SYL_ENC.CV', 'SYL_READ.CV', 'SYL_MAN.replace_vowel', 'SYL_MAN.
    entrée des missions 1 à 4 vient de l'ancienne version de ces défis. */
 const generationOf = entry => entry.missionId === 'mission.05.stadium' || 'selectionReason' in entry ? 'actuelle' : 'ancienne_version';
 
-/* Un nouvel essai ancien était une entrée séparée : il rejoint le premier. */
+/* Un nouvel essai ancien était une entrée séparée : il rejoint le premier.
+   Depuis le 23 décembre 2026, il est rangé dans `retry` de la première réponse. */
 function groupAttempts(history) {
   const groups = [];
   for (const entry of history) {
@@ -34,7 +35,7 @@ function groupAttempts(history) {
     if (Number(entry.attempts) > 1 && previous && previous.sessionId === entry.sessionId && previous.challengeId === entry.challengeId && previous.itemId === entry.itemId && Number(entry.attempts) === (Number(previous.attempts) || 1) + 1) last.push(entry);
     else groups.push([entry]);
   }
-  return groups;
+  return groups.map(group => group.at(-1).retry ? [...group, group.at(-1).retry] : group);
 }
 
 function selectionDetails(entry) {

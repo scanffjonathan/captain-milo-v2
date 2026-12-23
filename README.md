@@ -23,7 +23,7 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 
 ## Documents pédagogiques
 
-Les documents de référence fournis par le créateur sont conservés dans `docs/pedagogie/` : les règles permanentes V1.5, le cahier des charges pédagogique V2.1 et le référentiel pédagogique V2.1. Les consulter avec la fiche de mission avant chaque conception ou modification ; toute nouvelle décision pédagogique durable est à reporter dans les règles permanentes. Les fiches et documents pédagogiques décrivent aussi des objectifs futurs : leur présence ne signifie pas que tout est déjà implémenté.
+Les documents de référence fournis par le créateur sont conservés dans `docs/pedagogie/` : les règles permanentes V1.6, le cahier des charges pédagogique V2.1 et le référentiel pédagogique V2.1. Les consulter avec la fiche de mission avant chaque conception ou modification ; toute nouvelle décision pédagogique durable est à reporter dans les règles permanentes. Les fiches et documents pédagogiques décrivent aussi des objectifs futurs : leur présence ne signifie pas que tout est déjà implémenté.
 
 Les fiches des missions 3 et 4 sont conservées comme références historiques. Leur contenu pédagogique a été migré à la demande du créateur ; les scénarios, illustrations, récompenses et puzzles sont conservés.
 
@@ -33,6 +33,7 @@ Les fiches des missions 3 et 4 sont conservées comme références historiques. 
 - Chaque mission présente au maximum une correspondance simple non fonctionnelle lorsqu'une combinaison admissible existe, puis propose des activités écrites et des révisions. Si les 17 sont disponibles ou si aucun prérequis n'est accessible, la nouveauté est reportée ; les sons complexes ne sont pas introduits automatiquement.
 - Le zoo et les autres missions proposent des recherches sur images avec cible écrite lorsqu'un groupe compatible existe. Les mots sont révélés à la correction.
 - Une pièce est gagnée par défi entièrement réussi, sans doublon ; le gadget est débloqué une fois tous les défis réussis, même sur plusieurs parties. Les cinq puzzles restent consultables après déblocage.
+- Après une erreur, l’application montre l’écart, puis propose un seul nouvel essai (`src/missions/error-help.mjs`). Cet essai ne rend pas la pièce. Les défis sans pièce se rejouent à part, en fin de mission ou depuis l’introduction ; une mission entière en cours n’est jamais remplacée. « Pas interprétable » n’est pas une erreur.
 - Les parties migrées reprennent au même défi. Une réponse ancienne non validée peut être à refaire ; les réponses déjà enregistrées, erreurs, pièces et récompenses sont conservées.
 
 ## Architecture
