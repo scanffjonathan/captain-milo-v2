@@ -1,11 +1,11 @@
 # Captain Milo — Règles permanentes de conception pédagogique
 
-Version 1.6 — 23 décembre 2026  
+Version 1.7 — 23 décembre 2026  
 Document de référence commun à ChatGPT (conception pédagogique) et Codex (implémentation). À conserver dans les sources du projet « appli lecture » et dans la documentation du dépôt de l'application.
 
 ## 0. Statut et priorité des documents
 
-Ce document consolide les décisions prises après le cahier des charges et les missions 1 à 3, notamment les retours du parent après essai. La v1.1 précise la bibliothèque simple de mots réussis et la priorité du bouton A/a. La v1.2 supprime les défis dédiés à la découverte d’une lettre isolée à compter de M04. La v1.3 introduit le réservoir initial de 17 correspondances simples et distingue éligibilité pédagogique, déclaration parentale et maîtrise observée. La v1.4 donne à partir de M05 la priorité aux mots réels et aux interactions graphiques intégrées au décor. La v1.5 garantit, dans les missions 1 à 5 et les suivantes, une lecture de syllabe utile tant que des mots restent fermés. La v1.6 fixe le traitement de l’erreur dans les missions 1 à 5 et les suivantes (section 7.1). Le nom du fichier reste stable pour les sources du projet.
+Ce document consolide les décisions prises après le cahier des charges et les missions 1 à 3, notamment les retours du parent après essai. La v1.1 précise la bibliothèque simple de mots réussis et la priorité du bouton A/a. La v1.2 supprime les défis dédiés à la découverte d’une lettre isolée à compter de M04. La v1.3 introduit le réservoir initial de 17 correspondances simples et distingue éligibilité pédagogique, déclaration parentale et maîtrise observée. La v1.4 donne à partir de M05 la priorité aux mots réels et aux interactions graphiques intégrées au décor. La v1.5 garantit, dans les missions 1 à 5 et les suivantes, une lecture de syllabe utile tant que des mots restent fermés. La v1.6 fixe le traitement de l’erreur dans les missions 1 à 5 et les suivantes (section 7.1). La v1.7 laisse la consigne de l’adulte toujours ouverte et fait former de vrais mots par les suites de syllabes. Le nom du fichier reste stable pour les sources du projet.
 
 Ces documents forment un ensemble : le cahier des charges V2.1 décrit le moteur et ses exigences fonctionnelles ; le référentiel V2.1 fixe le code, les prérequis et le suivi ; les règles permanentes (fichier de nom stable `Captain_Milo_Regles_permanentes_v1.md`, version interne 1.4 ou ultérieure) fixent les règles de conception les plus récentes ; les fiches de mission donnent les activités et banques concrètes. En cas de contradiction pédagogique, les règles permanentes les plus récentes puis les consignes explicites de la nouvelle mission priment, sans recalculer arbitrairement les seuils validés ni réécrire les anciennes missions. M01 v1.0 et M02 v1.1 sont des références historiques : ne pas appliquer rétroactivement leurs variantes devenues interdites à M03 ou aux suivantes. M03 v1.2 remplace les versions précédentes de sa fiche. Les décisions déjà implémentées restent en place, sauf correction ou migration expressément demandée par le créateur. Les révisions V2.1/V1.4 définissent le nouveau cadre ; elles n’autorisent pas à elles seules la réécriture des missions 1 à 4. Lors d’une migration expressément demandée, ce cadre prime sur les répertoires fermés et les anciens défis élémentaires des fiches ; préserver leurs scénarios, visuels, récompenses et historique.
 
@@ -40,7 +40,7 @@ L'écrit est au centre du parcours. Les exercices de préparation à la lecture 
 3. Rechercher un mot entendu parmi plusieurs mots écrits, sans image permettant d'éviter l'écrit.
 4. Associer un mot écrit à une image ou à une action, sans que le parent prononce le mot à lire.
 5. Sélectionner des mots écrits selon leur début sonore, lorsque celui-ci est régulièrement déchiffrable.
-6. Assembler des lettres ou syllabes pour construire un mot réel.
+6. Assembler des lettres ou syllabes pour construire un mot réel. Quand des syllabes sont enchaînées, elles forment de préférence un vrai mot, dévoilé et relu à la fin : l'enfant voit ainsi à quoi sert d'assembler (v1.7, demande du créateur).
 7. Lire des groupes de mots, des phrases puis des consignes et petits textes, avec vérification de la compréhension.
 8. Associer une lettre/syllabe affichée à des images ou à des mots ; le parent ne prononce pas la cible écrite lorsqu'on veut évaluer son décodage.
 9. Introduire oralement la nouvelle correspondance avec le parent, puis la mobiliser directement dans une activité écrite (syllabes, construction, transformation ou lecture). En cas de difficulté réellement observée, une vérification ponctuelle du son isolé peut être proposée sans créer un défi systématique.
@@ -146,6 +146,7 @@ Conserver les scores et états déjà actés avec Codex : couverture d'évaluati
 ## 7. Validation, consignes et correction
 
 - Parent lit l'histoire et les consignes, nomme les images si nécessaire, prononce les cibles orales des exercices d'encodage/recherche. Il ne prononce pas le mot ou la syllabe que l'enfant est censé déchiffrer. Dans un item mixte, il ne lit pas les cartes texte seules.
+- **Consigne de l'adulte toujours ouverte (v1.7)** : dans tous les défis, l'encadré reste déplié, y compris quand il contient la réponse à dicter. L'adulte le cache si l'enfant le recopie.
 - Validation automatique des actions de l'enfant : clic, glisser-déposer, assemblage, transformation, choix de porte, mot→image, etc.
 - Validation parentale seulement si une production effectivement orale doit être jugée, en particulier la lecture d'un élément écrit affiché. La présence de commandes parentales ne remplace jamais le support écrit à lire. Pas de reconnaissance vocale nécessaire.
 - Dans les exercices imagés, afficher le mot entier après réponse, en vert si correct et en rouge si incorrect, avec mise en évidence de la lettre/syllabe correcte lorsque linguistiquement pertinente. Pour les cartes texte, conserver le texte et montrer la bonne réponse. Les couleurs complètent l'explication.

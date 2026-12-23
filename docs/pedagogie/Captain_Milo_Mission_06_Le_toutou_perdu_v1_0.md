@@ -1,5 +1,5 @@
 # Captain Milo — Mission 06 : Le toutou perdu
-Version 1.1 — 23 décembre 2026 — conçue par Claude avec le créateur, qui a validé l'histoire, les six défis et les premières phrases. Banques détaillées à relire. Programmée le 23 décembre 2026 ; banques inchangées, précisions de la version 1.1 au §12.
+Version 1.2 — 23 décembre 2026 — conçue par Claude avec le créateur, qui a validé l'histoire, les six défis et les premières phrases. Banques détaillées à relire. Programmée le 23 décembre 2026 ; précisions de la version 1.1 au §12. Version 1.2, après le premier essai du créateur : les chemins de D1 forment de vrais mots, la consigne de l'adulte reste toujours ouverte, « élimine » remplace « ferme » dans D3 (§13).
 
 ## 0. Références et périmètre
 Captain Milo uniquement. Règles permanentes v1.6, référentiel et cahier des charges v2.1, fiche M05. Ne modifie ni Wonder Mila, ni les missions, données ou récompenses antérieures. Conçue sans export de résultats : la difficulté réelle est à observer.
@@ -41,7 +41,7 @@ Six défis × 3 questions = 18 questions, sauf reprises. Environ 10 minutes, en 
 
 | Défi | Action | Compétence principale |
 |---|---|---|
-| D1 Traverser le trou | passer de pierre en pierre selon un chemin dicté | SYL_ENC.CV |
+| D1 Traverser le trou | passer de pierre en pierre selon un chemin dicté et découvrir le mot formé | SYL_ENC.CV |
 | D2 Dérégler la machine | changer ou ajouter une pièce d'un mot | SYL_MAN.replace_vowel, .replace_consonant, .add |
 | D3 Les caisses à indices | écarter des caisses en analysant leurs mots | WORD_CLUES (nouvelle, hors pourcentages) |
 | D4 Le sac de secours | lire une liste et prendre les bons objets | WORD_COMP.distinct_images, puis .functional_list |
@@ -77,50 +77,54 @@ Six défis × 3 questions = 18 questions, sauf reprises. Environ 10 minutes, en 
 - Une question n'est admissible que si tous les sons écrits qu'elle affiche sont disponibles, sauf en S guidé. Les noms des images ne comptent pas.
 
 ## 4. D1 — Traverser le trou
+But : comprendre que des syllabes mises à la suite forment un mot (demande du créateur). Tous les chemins donnent un mot, ou un petit groupe de deux mots en N3 et pour LA MOTO et MA TATA.
+
 Scène : le parc et un grand trou. Des pierres plates portent des syllabes, une rangée par étape. Milo saute sur la pierre touchée quand le chemin entier est validé.
 
-Phrase pour l'adulte, S et N1 : « Va sur la pierre… [première syllabe] », puis la suivante après chaque choix. N2 et N3 : « Traverse en suivant ce chemin : [toutes les syllabes] ». Le chemin dicté n'est visible que dans l'encadré de l'adulte, replié pendant la réponse.
+Phrase pour l'adulte, S et N1 : « Va sur la pierre… [première syllabe] », puis la suivante après chaque choix. N2 et N3 : « Traverse en suivant ce chemin : [toutes les syllabes] ». L'adulte dit les syllabes séparées et n'annonce pas le mot.
 
-Une rangée est affichée en colonne : le chemin se lit de gauche à droite. Un choix par rangée, modifiable jusqu'à la coche. Chaque rangée est enregistrée séparément : une erreur d'ordre (syllabes justes, mal placées) est distinguée d'une confusion de sons. Dans chaque rangée, un piège change la voyelle et un autre la consonne ; au niveau S, un seul des deux.
+Après une réussite, ou après le second essai : « TI + PI ➜ TIPI » s'affiche. L'adulte demande : « Quel mot as-tu fabriqué ? », laisse l'enfant relire les pierres, puis confirme le mot avec une courte explication s'il est peu courant. Cette lecture n'est pas notée : les syllabes viennent d'être dictées. Le mot n'entre pas dans la bibliothèque, et le relire plus tard dans la même partie n'y entre pas non plus.
+
+Une rangée est affichée en colonne : le chemin se lit de gauche à droite. Un choix par rangée, modifiable jusqu'à la coche. Chaque rangée est enregistrée séparément : une erreur d'ordre (syllabes justes, mal placées) est distinguée d'une confusion de sons. Dans chaque rangée, un piège change la voyelle et un autre la consonne ; au niveau S, un seul des deux. S : 2 syllabes, 2 pierres par rangée ; N1 : 2 syllabes, 4 pierres ; N2 : 3 syllabes, 3 pierres ; N3 : 4 syllabes, 4 pierres. Les identifiants D1-01 à D1-34 désignaient les chemins sans signification de la version 1.1 et ne sont pas réemployés.
 
 Correct : Milo traverse. Erreur : la pierre choisie s'enfonce doucement, sans chute. Adulte : « Tu as choisi [réponse]. Écoute : [cible]. Quelle lettre change ? »
 
-| ID | Niveau | Chemin dicté | Pierres de chaque rangée |
-|---|---|---|---|
-| D1-01 | S | MA, MI | MA NA ; MI MU |
-| D1-02 | S | LI, LA | LO LI ; LA LU |
-| D1-03 | S | PA, PI | PA PO ; PI PA |
-| D1-04 | S | MI, MU | MA MI ; MU LU |
-| D1-05 | S | LU, LA | RU LU ; RA LA |
-| D1-06 | S | TA, TI | TA TO ; TI DI |
-| D1-07 | N1 | LA, MI, PU | MA LA LI ; NI MI MO ; PU PO TU |
-| D1-08 | N1 | MI, LO, TA | MU NI MI ; LA MO LO ; TA TU DA |
-| D1-09 | N1 | PI, MA, LU | BI PO PI ; NA MU MA ; LA LU MU |
-| D1-10 | N1 | TU, PA, LI | TU TA PU ; PA PO TA ; RI LI LO |
-| D1-11 | N1 | SA, RI, MO | SA ZA SU ; RU RI VI ; MO MA LO |
-| D1-12 | N1 | DI, FU, LA | DI DA BI ; FO VU FU ; LI LA RA |
-| D1-13 | N1 | BO, NA, TI | BO BU PO ; NI NA LA ; DI TU TI |
-| D1-14 | N1 | VA, JU, MI | VA VI FA ; JU JA VU ; MI MU LI |
-| D1-15 | N1 | RU, PI, SO | RO RU VU ; PU TI PI ; SU SO ZO |
-| D1-16 | N1 | NO, DA, BI | NO NI MO ; DO BA DA ; BI DI BA |
-| D1-17 | N2 | MA, LI, PU | MA LA MU ; LO LI MI ; PU PO BU |
-| D1-18 | N2 | LU, TA, MI | RU LU LO ; TU PA TA ; NI MA MI |
-| D1-19 | N2 | PI, MO, LA | PO PI TI ; MU NO MO ; LU LA MA |
-| D1-20 | N2 | TI, SA, LU | TA TI PI ; FA SI SA ; LU MU LA |
-| D1-21 | N2 | RA, MU, PO | RA RI LA ; MU MI LU ; TO PA PO |
-| D1-22 | N2 | FI, DO, NA | FO VI FI ; DO BO DU ; LA NA NU |
-| D1-23 | N2 | BU, VI, TA | BU PU BI ; VI VO FI ; TA PA TI |
-| D1-24 | N2 | JO, RI, PA | JA JO VO ; RU LI RI ; TA PU PA |
-| D1-25 | N2 | NU, FA, DI | NU NO LU ; FA FU VA ; BI DI DU |
-| D1-26 | N2 | ZA, TO, MI | SA ZI ZA ; TO TI PO ; MI NI MA |
-| D1-27 | N3 | LI, MA, PU, TA | RI LA LI TU ; LA MA PU MO ; PU PO LA BU ; TI MI DA TA |
-| D1-28 | N3 | MO, TI, LA, PI | MO NO MA LU ; MA TA TI DI ; MA LA TO LU ; PO PI TA BI |
-| D1-29 | N3 | SA, RU, MI, LO | SA PI ZA SO ; VU RI LA RU ; LI MU TU MI ; LO RO MA LU |
-| D1-30 | N3 | PA, DI, NU, FO | PA MI PU BA ; DI DA PO TI ; LU NU NI PO ; SO MA FA FO |
-| D1-31 | N3 | VI, BA, TO, LU | TA VO VI JI ; TU BA DA BU ; TO DO LI TU ; LA LU MU TI |
-| D1-32 | N3 | JU, NA, PI, RO | JA VU JU TO ; LA NI MO NA ; MU PA TI PI ; RO LO RU TA |
-| D1-33 | N3 | FA, MU, DO, TI | FU TI SA FA ; MU MO LU PI ; DO TO DI PA ; MU TU TI DI |
-| D1-34 | N3 | ZO, LI, BU, SA | ZU JO SA ZO ; MO LU LI RI ; BI BU LA DU ; LO SA ZA SU |
+| ID | Niveau | Chemin dicté | Mot formé | Pierres de chaque rangée |
+|---|---|---|---|---|
+| D1-35 | S | PA, PI | PAPI | PA PO ; PI TI |
+| D1-36 | S | LA, MA | LAMA | LA LU ; MA NA |
+| D1-37 | S | MI, LO | MILO | MI NI ; LO LU |
+| D1-38 | S | DO, DO | DODO | DO DA ; DO BO |
+| D1-39 | S | TU, TU | TUTU | TU TI ; TU LU |
+| D1-40 | S | PA, PA | PAPA | PA TA ; PA PU |
+| D1-41 | N1 | TI, PI | TIPI | TI TA DI LU ; PI PU BI MO |
+| D1-42 | N1 | TU, BA | TUBA | TU TO PU LI ; BA BO DA MI |
+| D1-43 | N1 | PU, MA | PUMA | PU PI BU LO ; MA MU NA TI |
+| D1-44 | N1 | JU, DO | JUDO | JU JA VU MI ; DO DI BO LA |
+| D1-45 | N1 | MO, TO | MOTO | MO MI NO LU ; TO TA DO PI |
+| D1-46 | N1 | LO, TO | LOTO | LO LI RO PA ; TO TU PO MA |
+| D1-47 | N1 | FI, NI | FINI | FI FA VI RU ; NI NO MI TA |
+| D1-48 | N1 | SA, LI | SALI | SA SO FA TU ; LI LU RI BO |
+| D1-49 | N1 | JO, LI | JOLI | JO JI VO TA ; LI LA NI PU |
+| D1-50 | N1 | RA, VI | RAVI | RA RU NA TO ; VI VO FI LU |
+| D1-51 | N1 | MI, DI | MIDI | MI MU LI SA ; DI DA TI RO |
+| D1-52 | N1 | BO, BO | BOBO | BO BA PO LI ; BO BI DO NU |
+| D1-53 | N2 | TA, TA, MI | TATAMI | TA TU DA ; TA TI PA ; MI MO NI |
+| D1-54 | N2 | SA, LA, MI | SALAMI | SA SU FA ; LA LO NA ; MI MU LI |
+| D1-55 | N2 | SA, FA, RI | SAFARI | SA SI ZA ; FA FO VA ; RI RO LI |
+| D1-56 | N2 | LA, VA, BO | LAVABO | LA LI RA ; VA VU FA ; BO BI DO |
+| D1-57 | N2 | DO, MI, NO | DOMINO | DO DU BO ; MI MA NI ; NO NA MO |
+| D1-58 | N2 | BO, NO, BO | BONOBO | BO BI PO ; NO NU LO ; BO BA DO |
+| D1-59 | N2 | LA, MO, TO | LA MOTO | LA LU MA ; MO MI NO ; TO TI PO |
+| D1-60 | N2 | MA, TA, TA | MA TATA | MA MO NA ; TA TI DA ; TA TO PA |
+| D1-61 | N3 | JO, LI, TU, TU | JOLI TUTU | JO JA VO MI ; LI LO RI PA ; TU TA PU NO ; TU TI DU LA |
+| D1-62 | N3 | MI, NI, MO, TO | MINI MOTO | MI MA LI PU ; NI NU MI RO ; MO MU NO TA ; TO TI DO LA |
+| D1-63 | N3 | LA, MA, DO, DU | LAMA DODU | LA LO RA TI ; MA MO NA PI ; DO DI BO SA ; DU DA TU NI |
+| D1-64 | N3 | PU, MA, RA, VI | PUMA RAVI | PU PO BU LI ; MA MI NA TO ; RA RO LA DU ; VI VA FI MO |
+| D1-65 | N3 | PA, PI, RI, RA | PAPI RIRA | PA PU TA LO ; PI PO BI MU ; RI RU LI NA ; RA RO LA TI |
+| D1-66 | N3 | MI, LO, LI, RA | MILO LIRA | MI MU NI TA ; LO LA RO PI ; LI LU RI BO ; RA RI NA DU |
+| D1-67 | N3 | JO, LI, TI, PI | JOLI TIPI | JO JU VO NA ; LI LA NI MU ; TI TO DI RA ; PI PA BI LO |
+| D1-68 | N3 | MI, NI, LA, MA | MINI LAMA | MI MO LI TU ; NI NA MI PO ; LA LI RA BU ; MA MU NA DI |
 
 ## 5. D2 — Dérégler la machine
 Scène : la machine du Docteur Panne affiche un mot sur son panneau, une lettre par emplacement. Changer le mot l'arrête peu à peu.
@@ -175,7 +179,7 @@ FI, MU, TI, VI, MA sont des syllabes de départ, pas des mots.
 ## 6. D3 — Les caisses à indices
 Scène : le bord du tunnel et des caisses identiques, chacune avec une étiquette. Une seule cache la corde qui servira à descendre.
 
-Phrase pour l'adulte : « La corde est dans une caisse. Écoute l'indice et ferme les caisses impossibles. » Donner un indice, laisser l'enfant agir, puis donner le suivant. Les sons sont prononcés, jamais le nom des lettres.
+Phrase pour l'adulte : « La corde est dans une caisse. Écoute l'indice et élimine les caisses impossibles. » Donner un indice, laisser l'enfant agir, puis donner le suivant. Les sons sont prononcés, jamais le nom des lettres.
 
 Toucher une caisse l'écarte ou la remet. Coche active quand il en reste une seule et que tous les indices ont été donnés. Aucun retour pendant les indices. L'étape où la bonne caisse a été écartée est enregistrée.
 
@@ -347,6 +351,11 @@ Le petit chien n'a pas de collier avant la fin : Milo le lui donne. Les images d
 
 ## 12. Précisions de la version 1.1 (programmation)
 - « Échecs récents » sur un mot : les deux dernières réponses autonomes sur ce mot, si elles datent des trois dernières parties. Un mot n'est donc jamais écarté pour toujours.
-- L'encadré de l'adulte des défis 1 et 2 est replié : il contient la réponse. Il s'ouvre d'un toucher et se referme au geste suivant de l'enfant. En secours guidé, il reste ouvert.
 - Dans un défi, pas deux fois la même cible ni une transformation et son inverse ; en D6, les types de phrases sont mélangés dans la même partie.
 - D5 : le mot ou la phrase découpés apparaissent après « À revoir » ; la lampe s'allume si le nouvel essai réussit, sans rendre la pièce.
+
+## 13. Version 1.2 (retours du créateur après essai)
+- L'encadré de l'adulte est ouvert dans les six défis, à tout moment. Dans D1 et D2, il contient la réponse écrite en petit : l'adulte cache le texte si l'enfant commence à le recopier.
+- D1 : 34 chemins remplacés par de vrais mots (§4).
+- D3 : « élimine les caisses impossibles ». Les caisses restent fermées jusqu'à la réponse ; seule la dernière s'ouvre.
+- À observer : l'enfant devine-t-il le mot avant la fin du chemin ? C'est souhaitable, mais les pierres suivantes sont alors choisies avec l'aide du sens et non par le seul son.

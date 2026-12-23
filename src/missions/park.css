@@ -8,7 +8,6 @@
 .park-scene .child-copy{background:#fffdf4e0;border-radius:12px;padding:3px 14px;min-height:0!important;margin:2px auto 4px!important}
 .park-scene .parent-note{width:min(100%,660px)}
 .park-scene .parent-note small{display:block;opacity:.8}
-.park-scene .park-dictation:not([open]){cursor:pointer}
 .park-scene .park-check{margin:auto auto 10px!important}
 .park-scene :is(.feedback-row,.feedback-actions,.feedback-message){background:#fffdf4ee;border-radius:18px;padding:2px 14px}
 .park-scene .feedback-row .feedback-message{background:none;padding:0}
@@ -24,7 +23,7 @@
 .park-path{position:relative;display:flex;justify-content:center;gap:clamp(6px,1.2vw,18px);width:100%;margin:auto 0}
 .park-step{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:8px 4px;border-radius:26px;flex:0 1 200px;min-width:0}
 .park-step.current{background:#fff8c9b0;box-shadow:0 0 0 3px #ffd84a}
-.park-stone{position:relative;width:100%;aspect-ratio:330/172;max-height:13.5vh;background:url('/mission-06/pierre.webp') center/contain no-repeat;color:#102d53;font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:700;padding:0}
+.park-stone{position:relative;width:100%;aspect-ratio:330/172;min-height:0!important;max-height:10.6vh;background:url('/mission-06/pierre.webp') center/contain no-repeat;color:#102d53;font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:700;padding:0}
 .park-stone .case-text{display:block;transform:translateY(-14%)}
 .park-stone:disabled{color:#102d53;opacity:.62}
 .park-stone.selected{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #00a590);opacity:1;transform:translateY(-4px)}
@@ -32,11 +31,15 @@
 .park-photo:has(.park-order)::after{display:none!important}
 .park-stone.good{opacity:1;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #038b4d)}
 .park-stone.wrong{opacity:.75;filter:drop-shadow(0 0 5px #c51f31);animation:park-sink .8s ease-out forwards}
+/* Même hauteur que la consigne qu'il remplace, ou presque : les pierres ne bougent pas. */
+.park-found{display:flex;align-items:center;justify-content:center;gap:10px;background:#fffdf4;border:3px solid #038b4d;border-radius:16px;padding:2px 20px;margin:2px auto 4px;color:#102d53;font-size:1.5rem;font-weight:700}
+.park-found i{font-style:normal;font-family:Nunito,sans-serif;color:#038b4d}
+.park-found b{font-size:2.2rem;line-height:1.15}
 @keyframes park-sink{to{transform:translateY(12px)}}
 .park-runner{position:absolute;left:0;top:0;height:96px;width:auto;z-index:6;pointer-events:none}
 
 /* D2 : le bas de la machine est caché pour agrandir l'écran où l'on lit le mot. */
-.park-machine{position:relative;width:min(100%,600px,72vh);aspect-ratio:829/560;overflow:hidden;margin:auto 0 0}
+.park-machine{position:relative;width:min(100%,600px,67vh);aspect-ratio:829/560;overflow:hidden;margin:auto 0 0}
 .park-machine>img{display:block;width:100%}
 .park-machine{-webkit-mask-image:linear-gradient(#000 88%,#0000);mask-image:linear-gradient(#000 88%,#0000)}
 .park-machine.running>img{animation:park-shake .5s linear infinite}
@@ -136,7 +139,7 @@
 .park-answered .park-machine,.park-success .park-machine{width:min(100%,480px,58vh)}
 :is(.park-answered,.park-success) .park-photo img{height:clamp(96px,16.5vh,150px)}
 :is(.park-answered,.park-success) .park-shown img{height:clamp(130px,22vh,200px)}
-:is(.park-answered,.park-success) .park-stone{max-height:11.5vh}
+:is(.park-answered,.park-success) .park-stone{max-height:10vh}
 :is(.park-answered,.park-success) .park-crate{max-height:21vh}
 .park-scene[data-park-step="6"] .error-chip{padding:3px 10px 4px}.park-scene[data-park-step="6"] .error-chip b{font-size:1.2rem}
 .park-answered .park-album{gap:8px 14px}.park-answered .park-album.wide img{height:clamp(86px,13.5vh,130px)}

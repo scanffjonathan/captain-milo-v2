@@ -24,7 +24,7 @@ Tout est dans `docs/pedagogie/`. Avant de concevoir ou modifier une mission, lir
 
 | | Captain Milo | Wonder Mila |
 |---|---|---|
-| Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.6) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.7) |
+| Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.7) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.7) |
 | Référentiel | `Captain_Milo_Referentiel_pedagogique_v2.md` (2.1) | `Wonder_Mila_Referentiel_pedagogique_v1.md` (1.1) |
 | Cahier des charges | `Captain_Milo_Cahier_des_charges_pedagogique_v2.md` (2.1) | `Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` (1.1) |
 | Fiches de mission | `Captain_Milo_Mission_NN_….md` : M03 et M04 (historiques, contenu migré vers R17), M05, M06 (conçue par Claude avec le créateur, publiée) ; pas de fiche M01 ni M02 dans le dépôt | `Wonder_Mila_Mission_NN_….md` : M01 à M06 (M05 et M06 conçues par Claude, à relire par le créateur) |
@@ -58,6 +58,8 @@ Les noms de fichiers des règles sont stables ; seule la version interne change.
 - Écarté : imposer une mission parfaite en une seule fois pour obtenir le gadget, car les réussites se cumulent entre tentatives.
 - Écarté : compter chaque sous-réponse comme une avancée de poursuite, car un seul défi pourrait faire progresser Milo plusieurs fois.
 - Casse : dans toutes les missions, proposer le bouton A/a sur chaque écran d'exercice, y compris si les lettres n'apparaissent qu'en correction. Il modifie uniquement les lettres, syllabes et mots de l'exercice et de sa correction, jamais les consignes ou le reste de la page ; préserver les sélections et réponses, et noter la casse affichée dans l'historique. Masquer le bouton et désactiver son effet si l'activité compare volontairement majuscules et minuscules, même si ce choix était actif auparavant ; les futures mécaniques doivent signaler explicitement cette exception.
+- Consigne de l'adulte : toujours ouverte, dans tous les défis de toutes les missions, même quand elle contient la réponse (demande du créateur). Ne jamais la replier.
+- Suites de syllabes : quand des syllabes sont enchaînées, elles forment de préférence un vrai mot, dévoilé et relu à la fin, pour que l'enfant voie à quoi sert d'assembler (demande du créateur). À reprendre dans les prochaines missions de Milo.
 - Lisibilité : lettres, mots et consignes lus par l'enfant en police « Lecture Milo » (Andika modifiée et renommée selon la licence OFL, sous-ensemble latin dans `src/fonts` ; I à barres, a d'une seule forme, l minuscule à queue intégré par défaut car l'Andika standard affiche un l en simple barre, confondu avec I) ; titres et interface en Baloo 2. Éviter quand même de proposer un l minuscule à côté de I ou i ; tout nouvel élément affichant des lettres à lire doit utiliser cette police.
 - Écarté : dévoiler automatiquement les mots des images avant la réponse aux exercices de sons, car cela change la compétence évaluée.
 - Accueils des missions (Milo et Mila) : grille de cartes à trois colonnes, « MISSION N », image, « x/y pièces » et bouton puzzle, sans titre ni résumé (ils restent sur l'introduction). Toute la carte sauf le bouton puzzle lance la mission ; le puzzle est gris et inactif tant que les pièces manquent. Toute nouvelle mission utilise `src/mission-card.mjs`.
@@ -91,11 +93,11 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les missions 1 �
 
 Les trois plus récentes ; les précédentes sont dans `docs/JOURNAL.md`.
 
+- 2026-12-23 — Claude : retours du créateur sur la mission 6 de Milo. Défi 1 : 34 chemins remplacés par de vrais mots, dévoilés après réussite. Consigne de l'adulte toujours ouverte. Défi 3 : « élimine » au lieu de « ferme ». Pierres et machine un peu réduites pour garder les boutons visibles. Fichiers `park-*.mjs`, `park.css`, `mission-06-data.mjs`, `mission-06-engine.mjs`, fiche v1.2. Build et 296 tests réussis ; défis 1 à 3 affichés à 1024 × 768 et 1280 × 800. Pas de tablette physique.
+
 - 2026-12-23 — Claude : retours du créateur sur la mission 6 de Mila. Pont vu de face, formes posées sur les pierres ; flèches suivies case par case ; correction en deux temps (réponse de l'enfant, puis la bonne) avec l'écart nommé. Les bonnes réponses signalées comme fausses n'ont pas été reproduites (détails : `docs/MILA_IMPLEMENTATION_STATUS.md`, étape 8). `m06-view`, `m06-data`, `m06-art`, `mila-mechanics-m06`, `mila-mission-ui`, `mila.css`, fiche et tests. Récompenses et données inchangées. Build et 279 tests réussis ; mission rejouée en entier à 1024 × 768 et 1880 × 850 ; pas de tablette physique.
 
 - 2026-12-23 — Claude : mission 6 de Milo, « Le toutou perdu », programmée avec les images du créateur. 218 exercices, chien gagné et nommé. Nouveaux `mission-06*.mjs`, `park-*.mjs`, `park.css`, `public/mission-06/`, `tests/mission-06.test.mjs` ; `stadium-shell.mjs` accepte une autre mission, bibliothèque, syllabes et export complétés. Missions 1 à 5, Mila et données existantes inchangées. Build et 294 tests réussis ; les 218 exercices affichés aux deux tailles de tablette, mission jouée en entier avec réussites puis avec échecs répétés. Pas de tablette physique, niveau non essayé par l'enfant. Détails : `docs/M06_IMPLEMENTATION_STATUS.md`.
-
-- 2026-12-23 — Claude : fiche de la mission 6 de Milo, « Le toutou perdu », conçue avec le créateur et sans export. 218 exercices, `docs/pedagogie/Captain_Milo_Mission_06_Le_toutou_perdu_v1_0.md`, et prompt des 9 images dans `docs/archives/M06_PROMPTS_ILLUSTRATIONS.md`. Réponses uniques vérifiées par script à la rédaction. Niveau non essayé par l'enfant.
 
 ## Points fragiles
 

@@ -16,7 +16,8 @@ Au 23 décembre 2026 : publiée. Fiche : `docs/pedagogie/Captain_Milo_Mission_06
 - Défi 4 : `readingEvidence.kind = 'word_list'` fait entrer dans la bibliothèque chaque mot dont l'objet a été choisi, sauf s'il y a un objet en trop. `wordResults` garde le résultat mot par mot.
 - `itemDetails` : détails propres à un défi (pierre manquée, ordre inversé, indice où la bonne caisse a été fermée, personnages inversés), exportés dans `precisions`.
 - Démonstrations faites : `profile.m06Demos`. Partie en cours : `profile.m06Progress`.
-- Les encadrés de l'adulte des défis 1 et 2 sont repliés et se referment à chaque geste : ils contiennent la réponse.
+- L'encadré de l'adulte est toujours ouvert, dans tous les défis (demande du créateur) : ne plus le replier, même s'il contient la réponse.
+- Défi 1 : chaque chemin forme un mot (`word`), montré par `.park-found` une fois la question réussie ou le second essai passé, jamais avant. Ce mot est ajouté à `modelled` : le relire dans la même partie n'entre pas dans la bibliothèque. Les identifiants D1-01 à D1-34 sont retirés ; une partie enregistrée avec eux se termine normalement si le défi est commencé, sinon elle reçoit de nouvelles questions (`resume`).
 
 ## Limites connues
 

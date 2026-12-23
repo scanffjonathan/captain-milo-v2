@@ -2,42 +2,42 @@
 // docs/pedagogie/Captain_Milo_Mission_06_Le_toutou_perdu_v1_0.md (comparés par
 // tests/mission-06.test.mjs). Chaque ligne : numéro, niveau, puis les colonnes.
 
-// D1 : chemin dicté | pierres de chaque étape
+// D1 : chemin dicté | mot formé | pierres de chaque étape
 const D1=`
-01 S | MA MI | MA NA / MI MU
-02 S | LI LA | LO LI / LA LU
-03 S | PA PI | PA PO / PI PA
-04 S | MI MU | MA MI / MU LU
-05 S | LU LA | RU LU / RA LA
-06 S | TA TI | TA TO / TI DI
-07 N1 | LA MI PU | MA LA LI / NI MI MO / PU PO TU
-08 N1 | MI LO TA | MU NI MI / LA MO LO / TA TU DA
-09 N1 | PI MA LU | BI PO PI / NA MU MA / LA LU MU
-10 N1 | TU PA LI | TU TA PU / PA PO TA / RI LI LO
-11 N1 | SA RI MO | SA ZA SU / RU RI VI / MO MA LO
-12 N1 | DI FU LA | DI DA BI / FO VU FU / LI LA RA
-13 N1 | BO NA TI | BO BU PO / NI NA LA / DI TU TI
-14 N1 | VA JU MI | VA VI FA / JU JA VU / MI MU LI
-15 N1 | RU PI SO | RO RU VU / PU TI PI / SU SO ZO
-16 N1 | NO DA BI | NO NI MO / DO BA DA / BI DI BA
-17 N2 | MA LI PU | MA LA MU / LO LI MI / PU PO BU
-18 N2 | LU TA MI | RU LU LO / TU PA TA / NI MA MI
-19 N2 | PI MO LA | PO PI TI / MU NO MO / LU LA MA
-20 N2 | TI SA LU | TA TI PI / FA SI SA / LU MU LA
-21 N2 | RA MU PO | RA RI LA / MU MI LU / TO PA PO
-22 N2 | FI DO NA | FO VI FI / DO BO DU / LA NA NU
-23 N2 | BU VI TA | BU PU BI / VI VO FI / TA PA TI
-24 N2 | JO RI PA | JA JO VO / RU LI RI / TA PU PA
-25 N2 | NU FA DI | NU NO LU / FA FU VA / BI DI DU
-26 N2 | ZA TO MI | SA ZI ZA / TO TI PO / MI NI MA
-27 N3 | LI MA PU TA | RI LA LI TU / LA MA PU MO / PU PO LA BU / TI MI DA TA
-28 N3 | MO TI LA PI | MO NO MA LU / MA TA TI DI / MA LA TO LU / PO PI TA BI
-29 N3 | SA RU MI LO | SA PI ZA SO / VU RI LA RU / LI MU TU MI / LO RO MA LU
-30 N3 | PA DI NU FO | PA MI PU BA / DI DA PO TI / LU NU NI PO / SO MA FA FO
-31 N3 | VI BA TO LU | TA VO VI JI / TU BA DA BU / TO DO LI TU / LA LU MU TI
-32 N3 | JU NA PI RO | JA VU JU TO / LA NI MO NA / MU PA TI PI / RO LO RU TA
-33 N3 | FA MU DO TI | FU TI SA FA / MU MO LU PI / DO TO DI PA / MU TU TI DI
-34 N3 | ZO LI BU SA | ZU JO SA ZO / MO LU LI RI / BI BU LA DU / LO SA ZA SU
+35 S | PA PI | PAPI | PA PO / PI TI
+36 S | LA MA | LAMA | LA LU / MA NA
+37 S | MI LO | MILO | MI NI / LO LU
+38 S | DO DO | DODO | DO DA / DO BO
+39 S | TU TU | TUTU | TU TI / TU LU
+40 S | PA PA | PAPA | PA TA / PA PU
+41 N1 | TI PI | TIPI | TI TA DI LU / PI PU BI MO
+42 N1 | TU BA | TUBA | TU TO PU LI / BA BO DA MI
+43 N1 | PU MA | PUMA | PU PI BU LO / MA MU NA TI
+44 N1 | JU DO | JUDO | JU JA VU MI / DO DI BO LA
+45 N1 | MO TO | MOTO | MO MI NO LU / TO TA DO PI
+46 N1 | LO TO | LOTO | LO LI RO PA / TO TU PO MA
+47 N1 | FI NI | FINI | FI FA VI RU / NI NO MI TA
+48 N1 | SA LI | SALI | SA SO FA TU / LI LU RI BO
+49 N1 | JO LI | JOLI | JO JI VO TA / LI LA NI PU
+50 N1 | RA VI | RAVI | RA RU NA TO / VI VO FI LU
+51 N1 | MI DI | MIDI | MI MU LI SA / DI DA TI RO
+52 N1 | BO BO | BOBO | BO BA PO LI / BO BI DO NU
+53 N2 | TA TA MI | TATAMI | TA TU DA / TA TI PA / MI MO NI
+54 N2 | SA LA MI | SALAMI | SA SU FA / LA LO NA / MI MU LI
+55 N2 | SA FA RI | SAFARI | SA SI ZA / FA FO VA / RI RO LI
+56 N2 | LA VA BO | LAVABO | LA LI RA / VA VU FA / BO BI DO
+57 N2 | DO MI NO | DOMINO | DO DU BO / MI MA NI / NO NA MO
+58 N2 | BO NO BO | BONOBO | BO BI PO / NO NU LO / BO BA DO
+59 N2 | LA MO TO | LA MOTO | LA LU MA / MO MI NO / TO TI PO
+60 N2 | MA TA TA | MA TATA | MA MO NA / TA TI DA / TA TO PA
+61 N3 | JO LI TU TU | JOLI TUTU | JO JA VO MI / LI LO RI PA / TU TA PU NO / TU TI DU LA
+62 N3 | MI NI MO TO | MINI MOTO | MI MA LI PU / NI NU MI RO / MO MU NO TA / TO TI DO LA
+63 N3 | LA MA DO DU | LAMA DODU | LA LO RA TI / MA MO NA PI / DO DI BO SA / DU DA TU NI
+64 N3 | PU MA RA VI | PUMA RAVI | PU PO BU LI / MA MI NA TO / RA RO LA DU / VI VA FI MO
+65 N3 | PA PI RI RA | PAPI RIRA | PA PU TA LO / PI PO BI MU / RI RU LI NA / RA RO LA TI
+66 N3 | MI LO LI RA | MILO LIRA | MI MU NI TA / LO LA RO PI / LI LU RI BO / RA RI NA DU
+67 N3 | JO LI TI PI | JOLI TIPI | JO JU VO NA / LI LA NI MU / TI TO DI RA / PI PA BI LO
+68 N3 | MI NI LA MA | MINI LAMA | MI MO LI TU / NI NA MI PO / LA LI RA BU / MA MU NA DI
 `;
 
 // D2 : mot affiché, mot demandé | pièces proposées
@@ -253,7 +253,7 @@ const rows=(challenge,text,read)=>Object.freeze(text.trim().split('\n').map(line
 const clue=code=>{const [,not,place,letter]=/^(!?)([-+^$])(.)$/.exec(code);return {place:place==='-'||place==='+'?'in':place==='^'?'start':'end',not:!!not||place==='-',letter};};
 
 export const M06_BANK=Object.freeze([
- rows('D1',D1,([path,stones])=>({path:list(path),stones:stones.split(' / ').map(list)})),
+ rows('D1',D1,([path,word,stones])=>({path:list(path),word,stones:stones.split(' / ').map(list)})),
  rows('D2',D2,([words,tiles])=>({from:list(words)[0],target:list(words)[1],tiles:list(tiles)})),
  rows('D3',D3,([words,clues,answer])=>({words:list(words),clues:list(clues).map(clue),answer})),
  rows('D4',D4,([words,images,answers])=>({words:list(words),images:list(images),answers:list(answers)})),

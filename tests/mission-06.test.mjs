@@ -42,7 +42,7 @@ const withSounds = known => { const profile = freshProfile(); for (const sound o
 test('les 218 exercices sont identiques aux tableaux de la fiche', () => {
   const words = text => text.split(', '), rows = Object.fromEntries(lines.map(cells => [`M06-${cells[0]}`, cells.slice(1)]));
   const expected = [
-    i => [i.level, i.path.join(', '), i.stones.map(row => row.join(' ')).join(' ; ')],
+    i => [i.level, i.path.join(', '), i.word, i.stones.map(row => row.join(' ')).join(' ; ')],
     i => [i.level, i.from, i.target, null, i.tiles.join(' ')],
     i => [i.level, i.words.join(', '), i.clues.map(clueText).join(' '), i.answer],
     i => [i.level, i.words.join(', '), i.images.join(', '), i.answers.join(', ')],
@@ -58,6 +58,7 @@ test('les 218 exercices sont identiques aux tableaux de la fiche', () => {
   const all = M06_BANK.flat();
   assert.equal(all.length, 218);
   assert.equal(new Set(all.map(item => item.id)).size, 218);
+  for (const item of M06_BANK[0]) assert.equal(item.path.join(''), item.word.replace(' ', ''), item.id);
   assert.ok(words(rows['M06-D4-07'][2]).length === 4);
 });
 
@@ -167,6 +168,18 @@ test('partie interrompue : même question, même ordre', () => {
   assert.equal(JSON.stringify(startM06(copy, id)), before);
 });
 
+test('question retirée de la banque : une partie à peine ouverte repart avec un vrai mot', () => {
+  const profile = freshProfile(), session = startM06(profile, id);
+  session.questions[0] = { ...session.questions[0], id: 'M06-D1-07' };
+  assert.ok(startM06(profile, id).questions.every(item => item.word && item.id !== 'M06-D1-07'));
+});
+
+test('un mot montré plus tôt dans la partie n’entre pas dans la bibliothèque', () => {
+  const item = M06_BANK[4].find(i => i.text === 'TIPI'), given = { response: null, correct: true, input: emptyInput() };
+  assert.deepEqual(answerDetails(item, 4, { ...given, modelled: ['TIPI'] }), {});
+  assert.equal(answerDetails(item, 4, { ...given, modelled: [] }).readingEvidence.word, 'TIPI');
+});
+
 test('pas interprétable : ni erreur ni perte de la pièce, et la question peut être relue', () => {
   const profile = freshProfile(), session = startM06(profile, id);
   playQuestion(profile, session, true); playQuestion(profile, session, true);
@@ -222,9 +235,9 @@ test('suivi : bibliothèque, syllabes, détails et export', () => {
   assert.deepEqual(getReadWords(profile.history).map(w => w.word), ['fil']);
   assert.deepEqual(profile.history[1].wordResults, { FIL: true });
 
-  const path = M06_BANK[0].find(i => i.path.join() === 'LA,MI,PU');
-  assert.deepEqual(answerDetails(path, 0, { response: ['LA', 'NI', 'PU'], correct: false }).secondaryNotions, ['syl.mi.encode']);
-  assert.equal(answerDetails(path, 0, { response: ['MI', 'LA', 'PU'], correct: false }).itemDetails.erreur, 'ordre');
+  const path = M06_BANK[0].find(i => i.word === 'TATAMI');
+  assert.deepEqual(answerDetails(path, 0, { response: ['TA', 'TA', 'NI'], correct: false }).secondaryNotions, ['syl.mi.encode']);
+  assert.equal(answerDetails(path, 0, { response: ['TA', 'MI', 'TA'], correct: false }).itemDetails.erreur, 'ordre');
   assert.equal(isReversal('milo-papi', 'papi-milo'), true);
 
   const word = M06_BANK[1].find(i => i.target === 'PAPI');

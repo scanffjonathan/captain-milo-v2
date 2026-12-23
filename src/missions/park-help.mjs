@@ -34,22 +34,28 @@ export function sceneCaption(id, nameOnly = false) {
 /* Même action, rôles échangés. */
 export const isReversal = (expected, given) => { const a = parseScene(expected), b = parseScene(given || ''); return !!a.target && a.who === b.target && a.target === b.who; };
 
-/* Consigne de l'adulte avant la réponse. `closed` : elle contient ce que l'enfant doit
-   trouver seul, l'encadré est donc replié et se referme à chaque geste. */
+/* Le mot formé par un chemin, une fois la question terminée. L'enfant le lit d'abord. */
+const MEANINGS = { TATAMI: 'le tapis du judo', SALAMI: 'un gros saucisson', SAFARI: 'un voyage pour voir les animaux sauvages', LAVABO: 'là où on se lave les mains', DOMINO: 'le jeu avec des points', BONOBO: 'un grand singe', TIPI: 'une tente pointue', RAVI: 'très content', 'PUMA RAVI': 'un puma très content', 'LAMA DODU': 'un lama bien rond' };
+export function pathWordNote({ path, word }) {
+  const meaning = MEANINGS[word];
+  return { text: `Demandez : « Quel mot as-tu fabriqué ? » Laissez l’enfant relire les pierres à la suite, puis dites : « ${path.map(lower).join('… ')}… ${lower(word)}${meaning ? `, ${meaning}` : ''}. »` };
+}
+
+/* Consigne de l'adulte avant la réponse. */
 export function adultNote(item, session) {
   const guided = item.guided ? guidedNote(item) : '';
   if (item.stones) {
     const at = Math.min(session.input.path.filter(Boolean).length, item.path.length), oneByOne = ['S', 'N1'].includes(item.level);
     const text = oneByOne && at < item.path.length ? `Dites : « Va sur la pierre… ${lower(item.path[at])}. » Puis donnez la suivante.` : `Dites : « Traverse en suivant ce chemin : ${item.path.map(lower).join(', ')}. »`;
-    return { closed: !item.guided, text: guided + text };
+    return { text: `${guided}${text}${item.word ? ' Ne dites pas encore le mot.' : ''}` };
   }
   if (item.tiles) {
     const verb = item.target.length > item.from.length ? 'Ajoute une pièce' : changes(item).length > 1 ? 'Change deux pièces' : 'Change une pièce';
-    return { closed: !item.guided, text: `${guided}Dites : « Il est écrit ${lower(item.from)}. ${verb} pour écrire ${lower(item.target)}. »` };
+    return { text: `${guided}Dites : « Il est écrit ${lower(item.from)}. ${verb} pour écrire ${lower(item.target)}. »` };
   }
   if (item.clues) {
     const said = item.clues.slice(0, session.input.clue + 1).map(clueText);
-    return { text: `${guided}Dites : « ${session.input.clue ? '' : 'La corde est dans une caisse. Écoute l’indice et ferme les caisses impossibles. '}<b>${esc(said.at(-1))}</b> » Ne lisez pas les étiquettes.${said.length > 1 ? `<small>Déjà dit : ${said.slice(0, -1).map(esc).join(' ')}</small>` : ''}` };
+    return { text: `${guided}Dites : « ${session.input.clue ? '' : 'La corde est dans une caisse. Écoute l’indice et élimine les caisses impossibles. '}<b>${esc(said.at(-1))}</b> » Ne lisez pas les étiquettes.${said.length > 1 ? `<small>Déjà dit : ${said.slice(0, -1).map(esc).join(' ')}</small>` : ''}` };
   }
   if (item.answers && item.images) return { text: guided + (item.level === 'S' ? 'Dites : « Lis ce morceau. Quel objet commence comme cela ? »' : 'Dites : « Lis la liste et mets dans le sac ce qui est écrit. » Vous pouvez nommer toutes les images, sans désigner la réponse.') };
   if (!item.options) return { text: `${guided}Dites : « Lis ce qui est écrit. » Ne prononcez pas la réponse.` };

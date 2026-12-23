@@ -4,7 +4,7 @@ import { startM06, presentM06, answerM06, continueM06, replayM06, m06ReplayOffer
 import { m06Demo, syllablesOf } from './mission-06-plan.mjs';
 import { retryM05Item, recordM05Retry } from './mission-05-session.mjs';
 import { feedbackHtml, replayLabel } from './error-help.mjs';
-import { esc, adultNote, parkHelp, changedPlaces, isReversal } from './park-help.mjs';
+import { esc, adultNote, pathWordNote, parkHelp, changedPlaces, isReversal } from './park-help.mjs';
 import { challengeHtml, demoHtml, readyResponse, isRight, machineLetters } from './park-view.mjs';
 import { victoryHtml } from '../victory.mjs';
 import { playPieceAward } from '../piece-award.mjs';
@@ -34,7 +34,7 @@ export function answerDetails(item, index, { response, correct, input, modelled 
     const steps = item.path.map((expected, i) => ({ expected, response: response[i], correct: response[i] === expected }));
     const wrong = steps.filter(step => !step.correct);
     // Après une erreur, seules les syllabes manquées sont mises en cause.
-    return { secondaryNotions: (correct ? steps : wrong).map(step => syllable(step.expected, 'encode')), itemDetails: { pierres: steps, ...(wrong.length ? { erreur: [...response].sort().join() === [...item.path].sort().join() ? 'ordre' : 'syllabe' } : {}) } };
+    return { secondaryNotions: (correct ? steps : wrong).map(step => syllable(step.expected, 'encode')), itemDetails: { ...(item.word ? { mot_forme: item.word } : {}), pierres: steps, ...(wrong.length ? { erreur: [...response].sort().join() === [...item.path].sort().join() ? 'ordre' : 'syllabe' } : {}) } };
   }
   if (index === 1) {
     const at = item.target.length > item.from.length ? [item.target.length - 1] : changedPlaces(item);
@@ -53,7 +53,7 @@ export function answerDetails(item, index, { response, correct, input, modelled 
   if (index === 4) {
     const objective = itemObjective(item, index);
     if (objective === 'SYL_READ.CV') return { secondaryNotions: [syllable(item.text, 'read')] };
-    return objective.startsWith('WORD_READ') ? { readingEvidence: { kind: 'oral', word: item.text } } : {};
+    return objective.startsWith('WORD_READ') && !modelled.includes(item.text) ? { readingEvidence: { kind: 'oral', word: item.text } } : {};
   }
   return { ...(!correct && item.kind !== 'order' && item.level !== 'S' && item.answers.some((id, i) => isReversal(id, response[i])) ? { itemDetails: { erreur: 'personnages inversés' } } : {}) };
 }
@@ -113,6 +113,8 @@ export function createParkGame(hooks) {
       readingEvidence: null, ...answerDetails(item, index, { response, correct, input: session.input, modelled: session.modelled }), ...traced,
     });
     if (interpretable) session.previousTargets.push(...worked);
+    // Le mot du chemin est montré et lu avec l'enfant : le relire ensuite n'est plus autonome.
+    if (item.word) { const words = item.word.split(' '); session.previousTargets.push(...words); session.modelled.push(...words); }
     if (interpretable && !correct) session.modelled.push(...worked);
     tracker?.recorded(session, entry); session.entryId = entry.id;
     persist(); rerender();
@@ -146,9 +148,8 @@ export function createParkGame(hooks) {
     let content = showing;
     if (!content) {
       const help = done && !feedback.correct && feedback.interpretable !== false ? parkHelp(item, feedback.response) : null;
-      const note = help ? { text: help.adult } : adultNote(item, session);
-      const hide = note.closed && !done;
-      content = `<details class="parent-note ${hide ? 'park-dictation' : ''}" ${hide ? '' : 'open'}><summary>${hide ? 'Pour l’adulte : touchez pour voir la phrase à dire' : 'Pour l’adulte'}</summary><p>${note.text}</p></details>${challengeHtml(item, session, { done, locked: false })}`;
+      const note = help ? { text: help.adult } : done && item.word ? pathWordNote(item) : adultNote(item, session);
+      content = `<details class="parent-note" open><summary>Pour l’adulte</summary><p>${note.text}</p></details>${challengeHtml(item, session, { done, locked: false })}`;
       if (!done && ACTIONS[index]) content += `<button class="primary visual-validate park-check" data-park-check ${readyResponse(item, session.input) ? '' : 'disabled'}>${ACTIONS[index]}</button>`;
       if (done) content += feedbackHtml({ feedback, item, prefix: 'park', helpHtml: help?.html, replayLater: !session.challengeCorrect && session.itemIndex === session.questions.length - 1 && !pieces.includes(M06_CHALLENGES[index].id) });
     }

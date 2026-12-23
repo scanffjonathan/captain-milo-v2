@@ -10,10 +10,13 @@ const ROPE = '<svg class="park-rope" viewBox="0 0 120 70" aria-hidden="true"><g 
 const off = flag => flag ? 'disabled' : '';
 const mark = (expected, chosen, done) => done ? expected ? 'good' : chosen ? 'wrong' : '' : chosen ? 'selected' : '';
 
-function pathView(item, { input }, done, locked) {
+function pathView(item, { input }, done, locked, feedback) {
   const oneByOne = ['S', 'N1'].includes(item.level), next = item.stones.findIndex((_, i) => !input.path[i]), at = next < 0 ? item.stones.length : next;
   const columns = item.stones.map((stones, step) => `<div class="park-step ${!done && step === at ? 'current' : ''}" role="group" aria-label="Pas ${step + 1}">${stones.map(code => `<button class="park-stone ${mark(done && code === item.path[step], input.path[step] === code, done)}" data-park-stone="${step}:${esc(code)}" aria-pressed="${input.path[step] === code}" ${off(done || locked || oneByOne && step > at)}><span class="case-text">${esc(code)}</span></button>`).join('')}</div>`).join('');
-  return `<p class="child-copy">Écoute, puis touche les pierres du chemin.</p><div class="park-path park-steps-${item.stones.length}">${columns}</div>`;
+  // Le mot apparaît quand la question est finie : il donne son sens à la suite de syllabes.
+  const found = done && item.word && (feedback.correct || feedback.retried);
+  const top = found ? `<div class="park-found">${item.path.map(code => `<span class="case-text">${esc(code)}</span>`).join('<i>+</i>')}<i>➜</i><b class="case-text">${esc(item.word)}</b></div>` : `<p class="child-copy">${done ? 'Regarde les pierres du chemin.' : 'Écoute, touche les pierres et découvre le mot caché.'}</p>`;
+  return `${top}<div class="park-path park-steps-${item.stones.length}">${columns}</div>`;
 }
 
 export const machineLetters = (item, input) => {
@@ -33,7 +36,7 @@ function cratesView(item, { input }, done, locked) {
     return `<button class="park-crate ${out && !rope ? 'out' : ''} ${rope ? 'open good' : kept ? 'wrong' : ''}" data-park-crate="${esc(word)}" aria-pressed="${out}" ${off(done || locked)}><img src="${ROOT}${rope ? 'caisse-ouverte' : 'caisse'}.webp" alt=""/>${rope ? ROPE : ''}<span class="park-label case-text">${esc(word)}</span>${out && !rope ? '<i aria-hidden="true">✕</i>' : ''}</button>`;
   }).join('');
   const last = input.clue + 1 >= item.clues.length;
-  return `<p class="child-copy">Écoute l’indice et ferme les caisses impossibles.</p><div class="park-crates park-crates-${item.words.length}">${crates}</div>${done ? '' : `<div class="park-clues"><span>Indice ${input.clue + 1} sur ${item.clues.length}</span>${last ? '' : `<button class="quiet-btn" data-park-clue ${off(locked)}>Indice suivant ➜</button>`}</div>`}`;
+  return `<p class="child-copy">Écoute l’indice et élimine les caisses impossibles.</p><div class="park-crates park-crates-${item.words.length}">${crates}</div>${done ? '' : `<div class="park-clues"><span>Indice ${input.clue + 1} sur ${item.clues.length}</span>${last ? '' : `<button class="quiet-btn" data-park-clue ${off(locked)}>Indice suivant ➜</button>`}</div>`}`;
 }
 
 const listCard = item => `<div class="park-list"><b aria-hidden="true">${item.level === 'S' ? '' : 'Dans le sac'}</b>${item.words.map(word => `<span class="case-text">${esc(word)}</span>`).join('')}</div>`;

@@ -1,5 +1,6 @@
 // Déroulé de la mission 6. L'état d'une partie est dans `profile.m06Progress`.
 import { MISSION_06, M06_CHALLENGES } from './mission-06.mjs';
+import { M06_BANK } from './mission-06-data.mjs';
 import { planM06Challenge, m06Sounds, writtenTexts } from './mission-06-plan.mjs';
 import { recordM05Result } from './mission-05-session.mjs';
 import { graphWasTaught } from './readiness.mjs';
@@ -47,12 +48,14 @@ export function prepareM06(profile, session) {
 }
 
 /* Partie reprise à la même question. Si le parent a décoché un son entre-temps et que
-   rien n'a encore été répondu dans ce défi, choisir d'autres questions. */
+   rien n'a encore été répondu dans ce défi, choisir d'autres questions. Même chose si
+   une question enregistrée n'existe plus dans la banque. */
 function resume(profile) {
   const session = profile.m06Progress;
   const { known } = m06Sounds(profile), sounds = new Set([...known, ...(session.presented && session.novelty ? [session.novelty] : [])]);
   const unreadable = item => !item.guided && writtenTexts(item).some(text => [...text.toLowerCase()].some(letter => !sounds.has(letter)));
-  if (!session.needsIntro && !session.answeredItems.length && !session.feedback && !session.retrying && session.questions.some(unreadable)) prepareM06(profile, session);
+  const removed = item => !M06_BANK[session.challengeIndex].some(({ id }) => id === item.id);
+  if (!session.needsIntro && !session.answeredItems.length && !session.feedback && !session.retrying && session.questions.some(item => removed(item) || unreadable(item))) prepareM06(profile, session);
   return session;
 }
 
