@@ -60,6 +60,10 @@ Les fiches des missions 3 et 4 sont conservées comme références historiques. 
 
 Chaque réponse est enregistrée avec son contexte. Pendant un exercice, le petit crayon de l'en-tête permet au parent de noter une observation facultative. L'espace parent de chaque univers propose un « Export pédagogique » (JSON détaillé et rapport Markdown), téléchargé localement. Structure, règles et limites : `docs/RETOUR_PEDAGOGIQUE.md`.
 
+## Sauvegarde des profils
+
+La section « Sauvegarde » des deux espaces parents crée un fichier unique contenant la progression de Milo et de Mila, et permet de la restaurer sur un autre appareil. Vider les données du navigateur efface la progression : conserver ce fichier hors de la tablette. Détails : `docs/SAUVEGARDE.md`.
+
 ## Ajouter une mission
 
 Chaque mission peut utiliser l’écran narratif partagé : ajouter son titre, ses paragraphes, son invitation et le chemin de son illustration dans `MISSION_INTROS` de `src/main.js`. L’illustration d’introduction est distincte de celle du puzzle. Les cinq missions possèdent chacune leur illustration narrative et leur puzzle.

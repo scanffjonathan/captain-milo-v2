@@ -9,7 +9,7 @@ const FILTERS = [['tout', 'Tout l’historique'], ['mission', 'Une mission'], ['
 
 export const exportFileName = (data, extension) => { const d = new Date(data.date_export), pad = n => String(n).padStart(2, '0'); return `${data.donnees_de_test ? 'DONNEES-DE-TEST-' : ''}export-${data.profil.id}-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.${extension}`; };
 
-function download(name, content, type) {
+export function downloadFile(name, content, type) {
   const url = URL.createObjectURL(new Blob([content], { type }));
   const link = Object.assign(document.createElement('a'), { href: url, download: name });
   document.body.append(link); link.click(); link.remove();
@@ -55,7 +55,7 @@ export function createExportPanel({ sources }) {
     el.querySelector('[data-export-prepare]')?.addEventListener('click', prepare);
     el.querySelectorAll('[data-export-file]').forEach(button => button.addEventListener('click', () => {
       const kind = button.dataset.exportFile;
-      download(exportFileName(prepared.data, kind), prepared[kind], kind === 'json' ? 'application/json' : 'text/markdown;charset=utf-8');
+      downloadFile(exportFileName(prepared.data, kind), prepared[kind], kind === 'json' ? 'application/json' : 'text/markdown;charset=utf-8');
       // Le repère est la date de préparation : une réponse ultérieure sera dans l'export suivant.
       if (movesLastExport(prepared.data.filtre)) { prepared.source.getProfile().lastPedagogicalExportAt = prepared.data.date_export; prepared.source.save(); }
     }));

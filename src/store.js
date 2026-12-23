@@ -1,7 +1,8 @@
 import { STATUS } from './data.js';
 import { applyDefaultSounds } from './default-sounds.mjs';
 import { notionStatusFromEvidence } from './notion-status.mjs';
-const KEY = 'captain-milo-profile-v1';
+export const STORAGE_KEY = 'captain-milo-profile-v1';
+const KEY = STORAGE_KEY;
 export const freshProfile = () => { const profile={ version: 1, parentDeclarations: { visualAlphabet: true }, notions: {}, history: [], sessions: [], rewards: { lights: 0, puzzle: 0 } }; applyDefaultSounds(profile); return profile; };
 export function load() { let profile; try { profile=JSON.parse(localStorage.getItem(KEY)) || freshProfile(); } catch { return freshProfile(); } if(applyDefaultSounds(profile)){try{save(profile);}catch{/* Conserver le profil chargé même si la sauvegarde échoue. */}} return profile; }
 export function save(profile) { localStorage.setItem(KEY, JSON.stringify(profile)); }
