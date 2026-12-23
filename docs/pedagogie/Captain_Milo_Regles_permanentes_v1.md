@@ -1,6 +1,6 @@
 # Captain Milo — Règles permanentes de conception pédagogique
 
-Version 1.7 — 23 décembre 2026  
+Version 1.7 — 24 décembre 2026  
 Document de référence commun à ChatGPT (conception pédagogique) et Codex (implémentation). À conserver dans les sources du projet « appli lecture » et dans la documentation du dépôt de l'application.
 
 ## 0. Statut et priorité des documents
@@ -40,7 +40,7 @@ L'écrit est au centre du parcours. Les exercices de préparation à la lecture 
 3. Rechercher un mot entendu parmi plusieurs mots écrits, sans image permettant d'éviter l'écrit.
 4. Associer un mot écrit à une image ou à une action, sans que le parent prononce le mot à lire.
 5. Sélectionner des mots écrits selon leur début sonore, lorsque celui-ci est régulièrement déchiffrable.
-6. Assembler des lettres ou syllabes pour construire un mot réel. Quand des syllabes sont enchaînées, elles forment de préférence un vrai mot, dévoilé et relu à la fin : l'enfant voit ainsi à quoi sert d'assembler (v1.7, demande du créateur).
+6. Assembler des lettres ou syllabes pour construire un mot réel. Quand des syllabes sont enchaînées, elles forment de préférence un vrai mot, que l'adulte dit en entier (« Écris le mot TUBA ») et que l'enfant relit à la fin : l'enfant voit ainsi à quoi sert d'assembler (v1.7, demande du créateur).
 7. Lire des groupes de mots, des phrases puis des consignes et petits textes, avec vérification de la compréhension.
 8. Associer une lettre/syllabe affichée à des images ou à des mots ; le parent ne prononce pas la cible écrite lorsqu'on veut évaluer son décodage.
 9. Introduire oralement la nouvelle correspondance avec le parent, puis la mobiliser directement dans une activité écrite (syllabes, construction, transformation ou lecture). En cas de difficulté réellement observée, une vérification ponctuelle du son isolé peut être proposée sans créer un défi systématique.

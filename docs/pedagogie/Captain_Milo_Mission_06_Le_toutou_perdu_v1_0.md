@@ -1,5 +1,5 @@
 # Captain Milo — Mission 06 : Le toutou perdu
-Version 1.2 — 23 décembre 2026 — conçue par Claude avec le créateur, qui a validé l'histoire, les six défis et les premières phrases. Banques détaillées à relire. Programmée le 23 décembre 2026 ; précisions de la version 1.1 au §12. Version 1.2, après le premier essai du créateur : les chemins de D1 forment de vrais mots, la consigne de l'adulte reste toujours ouverte, « élimine » remplace « ferme » dans D3 (§13).
+Version 1.3 — 24 décembre 2026 — conçue par Claude avec le créateur, qui a validé l'histoire, les six défis et les premières phrases. Banques détaillées à relire. Programmée le 23 décembre 2026 ; précisions de la version 1.1 au §12. Version 1.2, après le premier essai du créateur : les chemins de D1 forment de vrais mots, la consigne de l'adulte reste toujours ouverte, « élimine » remplace « ferme » dans D3 (§13). Version 1.3 : dans D1, l'adulte dit le mot entier (§14).
 
 ## 0. Références et périmètre
 Captain Milo uniquement. Règles permanentes v1.6, référentiel et cahier des charges v2.1, fiche M05. Ne modifie ni Wonder Mila, ni les missions, données ou récompenses antérieures. Conçue sans export de résultats : la difficulté réelle est à observer.
@@ -41,7 +41,7 @@ Six défis × 3 questions = 18 questions, sauf reprises. Environ 10 minutes, en 
 
 | Défi | Action | Compétence principale |
 |---|---|---|
-| D1 Traverser le trou | passer de pierre en pierre selon un chemin dicté et découvrir le mot formé | SYL_ENC.CV |
+| D1 Traverser le trou | écrire un mot entendu en choisissant ses syllabes, de pierre en pierre | WORD_BUILD (et SYL_ENC par syllabe) |
 | D2 Dérégler la machine | changer ou ajouter une pièce d'un mot | SYL_MAN.replace_vowel, .replace_consonant, .add |
 | D3 Les caisses à indices | écarter des caisses en analysant leurs mots | WORD_CLUES (nouvelle, hors pourcentages) |
 | D4 Le sac de secours | lire une liste et prendre les bons objets | WORD_COMP.distinct_images, puis .functional_list |
@@ -81,15 +81,15 @@ But : comprendre que des syllabes mises à la suite forment un mot (demande du c
 
 Scène : le parc et un grand trou. Des pierres plates portent des syllabes, une rangée par étape. Milo saute sur la pierre touchée quand le chemin entier est validé.
 
-Phrase pour l'adulte, S et N1 : « Va sur la pierre… [première syllabe] », puis la suivante après chaque choix. N2 et N3 : « Traverse en suivant ce chemin : [toutes les syllabes] ». L'adulte dit les syllabes séparées et n'annonce pas le mot.
+Phrase pour l'adulte, à tous les niveaux : « Écris le mot TUBA. » (« Écris les mots LA MOTO. » pour deux mots), avec une courte explication si le mot est peu courant. L'enfant découpe lui-même le mot en syllabes. Au niveau S, l'adulte peut le répéter lentement : « pa… pi ».
 
-Après une réussite, ou après le second essai : « TI + PI ➜ TIPI » s'affiche. L'adulte demande : « Quel mot as-tu fabriqué ? », laisse l'enfant relire les pierres, puis confirme le mot avec une courte explication s'il est peu courant. Cette lecture n'est pas notée : les syllabes viennent d'être dictées. Le mot n'entre pas dans la bibliothèque, et le relire plus tard dans la même partie n'y entre pas non plus.
+Après une réussite, ou après le second essai : « TU + BA ➜ TUBA » s'affiche et l'enfant relit ce qu'il a écrit. C'est une construction de mot (WORD_BUILD) : un mot seul, construit sans erreur ni aide, entre dans la bibliothèque, comme dans les missions 1 à 5. Les groupes de deux mots n'y entrent pas. Relire le mot plus tard dans la même partie ne compte pas.
 
 Une rangée est affichée en colonne : le chemin se lit de gauche à droite. Un choix par rangée, modifiable jusqu'à la coche. Chaque rangée est enregistrée séparément : une erreur d'ordre (syllabes justes, mal placées) est distinguée d'une confusion de sons. Dans chaque rangée, un piège change la voyelle et un autre la consonne ; au niveau S, un seul des deux. S : 2 syllabes, 2 pierres par rangée ; N1 : 2 syllabes, 4 pierres ; N2 : 3 syllabes, 3 pierres ; N3 : 4 syllabes, 4 pierres. Les identifiants D1-01 à D1-34 désignaient les chemins sans signification de la version 1.1 et ne sont pas réemployés.
 
-Correct : Milo traverse. Erreur : la pierre choisie s'enfonce doucement, sans chute. Adulte : « Tu as choisi [réponse]. Écoute : [cible]. Quelle lettre change ? »
+Correct : Milo traverse. Erreur : la pierre choisie s'enfonce doucement, sans chute. Adulte : « On veut écrire tuba : tu… ba. Tu as choisi [réponse]. Écoute : [cible]. Quelle lettre change ? »
 
-| ID | Niveau | Chemin dicté | Mot formé | Pierres de chaque rangée |
+| ID | Niveau | Chemin | Mot dicté | Pierres de chaque rangée |
 |---|---|---|---|---|
 | D1-35 | S | PA, PI | PAPI | PA PO ; PI TI |
 | D1-36 | S | LA, MA | LAMA | LA LU ; MA NA |
@@ -347,7 +347,7 @@ Le petit chien n'a pas de collier avant la fin : Milo le lui donne. Les images d
 - D3 : réponse unique et indices tous nécessaires. D4 : une seule liste possible. D6 : une seule scène juste.
 - Écrans sans défilement à 1024 × 768 et 1280 × 800, en particulier D1 en N3 (16 pierres), D3 en N3 (6 caisses), D4 en N3 (8 objets) et D6 en N3.
 - Erreur, nouvel essai, reprise des défis manqués, export et observations conformes aux règles v1.6.
-- À observer lors des premières parties : mémoire des chemins dictés en N2 et N3, longueur des indices de D3, sens de TIPI et TATAMI, compréhension de IL.
+- À observer lors des premières parties : découpage des mots en N2 et N3, longueur des indices de D3, sens de TIPI et TATAMI, compréhension de IL.
 
 ## 12. Précisions de la version 1.1 (programmation)
 - « Échecs récents » sur un mot : les deux dernières réponses autonomes sur ce mot, si elles datent des trois dernières parties. Un mot n'est donc jamais écarté pour toujours.
@@ -358,4 +358,6 @@ Le petit chien n'a pas de collier avant la fin : Milo le lui donne. Les images d
 - L'encadré de l'adulte est ouvert dans les six défis, à tout moment. Dans D1 et D2, il contient la réponse écrite en petit : l'adulte cache le texte si l'enfant commence à le recopier.
 - D1 : 34 chemins remplacés par de vrais mots (§4).
 - D3 : « élimine les caisses impossibles ». Les caisses restent fermées jusqu'à la réponse ; seule la dernière s'ouvre.
-- À observer : l'enfant devine-t-il le mot avant la fin du chemin ? C'est souhaitable, mais les pierres suivantes sont alors choisies avec l'aide du sens et non par le seul son.
+
+## 14. Version 1.3 (demande du créateur)
+D1 : « Écris le mot TUBA » remplace la dictée des syllabes une par une. L'exercice devient plus difficile, car l'enfant doit découper le mot, et plus proche de l'écriture réelle. Banque inchangée. À observer : le découpage des mots de trois syllabes et des groupes de quatre.

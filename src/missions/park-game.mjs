@@ -16,9 +16,9 @@ const MECHANICS = ['stone_path', 'word_machine', 'clue_crates', 'written_list', 
 const ACTIONS = ['Traverser ➜', 'Arrêter la machine', 'Ouvrir la caisse', 'Fermer le sac', '', 'Coller la photo'];
 const VOWEL = /[AEIOUY]/;
 
-export const itemTarget = item => item.path?.join('–') || item.target || item.answer || item.text || item.words.join(', ');
+export const itemTarget = item => item.word || item.path?.join('–') || item.target || item.answer || item.text || item.words.join(', ');
 export function itemObjective(item, index) {
-  if (index === 0) return 'SYL_ENC.CV';
+  if (index === 0) return `WORD_BUILD.${item.path.length > 2 ? '3plus' : '2syl'}`;
   if (index === 1) return item.target.length > item.from.length ? 'SYL_MAN.add' : changedPlaces(item).every(i => VOWEL.test(item.target[i])) ? 'SYL_MAN.replace_vowel' : 'SYL_MAN.replace_consonant';
   if (index === 2) return 'WORD_CLUES';
   if (index === 3) return item.level === 'S' ? 'READ_INIT.image.syllable' : item.words.length > 1 ? 'WORD_COMP.functional_list' : 'WORD_COMP.distinct_images';
@@ -33,8 +33,9 @@ export function answerDetails(item, index, { response, correct, input, modelled 
   if (index === 0) {
     const steps = item.path.map((expected, i) => ({ expected, response: response[i], correct: response[i] === expected }));
     const wrong = steps.filter(step => !step.correct);
-    // Après une erreur, seules les syllabes manquées sont mises en cause.
-    return { secondaryNotions: (correct ? steps : wrong).map(step => syllable(step.expected, 'encode')), itemDetails: { ...(item.word ? { mot_forme: item.word } : {}), pierres: steps, ...(wrong.length ? { erreur: [...response].sort().join() === [...item.path].sort().join() ? 'ordre' : 'syllabe' } : {}) } };
+    // Après une erreur, seules les syllabes manquées sont mises en cause. Un mot seul, construit
+    // du premier coup, entre dans la bibliothèque comme les constructions des autres missions.
+    return { ...(item.word && !item.word.includes(' ') && !modelled?.includes(item.word) ? { readingEvidence: { kind: 'word_build', word: item.word } } : {}), secondaryNotions: (correct ? steps : wrong).map(step => syllable(step.expected, 'encode')), itemDetails: { pierres: steps, ...(wrong.length ? { erreur: [...response].sort().join() === [...item.path].sort().join() ? 'ordre' : 'syllabe' } : {}) } };
   }
   if (index === 1) {
     const at = item.target.length > item.from.length ? [item.target.length - 1] : changedPlaces(item);
@@ -113,7 +114,7 @@ export function createParkGame(hooks) {
       readingEvidence: null, ...answerDetails(item, index, { response, correct, input: session.input, modelled: session.modelled }), ...traced,
     });
     if (interpretable) session.previousTargets.push(...worked);
-    // Le mot du chemin est montré et lu avec l'enfant : le relire ensuite n'est plus autonome.
+    // Le mot du chemin est dit puis montré : le relire ensuite n'est plus autonome.
     if (item.word) { const words = item.word.split(' '); session.previousTargets.push(...words); session.modelled.push(...words); }
     if (interpretable && !correct) session.modelled.push(...worked);
     tracker?.recorded(session, entry); session.entryId = entry.id;

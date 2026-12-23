@@ -34,20 +34,18 @@ export function sceneCaption(id, nameOnly = false) {
 /* Même action, rôles échangés. */
 export const isReversal = (expected, given) => { const a = parseScene(expected), b = parseScene(given || ''); return !!a.target && a.who === b.target && a.target === b.who; };
 
-/* Le mot formé par un chemin, une fois la question terminée. L'enfant le lit d'abord. */
+/* Mot à écrire avec les pierres, et son sens s'il est peu courant. */
 const MEANINGS = { TATAMI: 'le tapis du judo', SALAMI: 'un gros saucisson', SAFARI: 'un voyage pour voir les animaux sauvages', LAVABO: 'là où on se lave les mains', DOMINO: 'le jeu avec des points', BONOBO: 'un grand singe', TIPI: 'une tente pointue', RAVI: 'très content', 'PUMA RAVI': 'un puma très content', 'LAMA DODU': 'un lama bien rond' };
-export function pathWordNote({ path, word }) {
-  const meaning = MEANINGS[word];
-  return { text: `Demandez : « Quel mot as-tu fabriqué ? » Laissez l’enfant relire les pierres à la suite, puis dites : « ${path.map(lower).join('… ')}… ${lower(word)}${meaning ? `, ${meaning}` : ''}. »` };
-}
+const pathWord = item => item.word || item.path.join(' ');
+const meaningOf = word => MEANINGS[word] ? ` (${MEANINGS[word]})` : '';
+export const pathWordNote = item => ({ text: `Dites : « Relis ce que tu as écrit. » Montrez les pierres : « ${item.path.map(lower).join('… ')}… ${lower(pathWord(item))}. »` });
 
 /* Consigne de l'adulte avant la réponse. */
 export function adultNote(item, session) {
   const guided = item.guided ? guidedNote(item) : '';
   if (item.stones) {
-    const at = Math.min(session.input.path.filter(Boolean).length, item.path.length), oneByOne = ['S', 'N1'].includes(item.level);
-    const text = oneByOne && at < item.path.length ? `Dites : « Va sur la pierre… ${lower(item.path[at])}. » Puis donnez la suivante.` : `Dites : « Traverse en suivant ce chemin : ${item.path.map(lower).join(', ')}. »`;
-    return { text: `${guided}${text}${item.word ? ' Ne dites pas encore le mot.' : ''}` };
+    const word = pathWord(item);
+    return { text: `${guided}Dites : « Écris ${word.includes(' ') ? 'les mots' : 'le mot'} <b>${esc(word)}</b>. »${meaningOf(word)}${item.level === 'S' ? ` Vous pouvez répéter lentement : « ${item.path.map(lower).join('… ')} ».` : ''}` };
   }
   if (item.tiles) {
     const verb = item.target.length > item.from.length ? 'Ajoute une pièce' : changes(item).length > 1 ? 'Change deux pièces' : 'Change une pièce';
@@ -80,7 +78,7 @@ const underline = (word, { place, letter }) => [...word].map((char, i) => lower(
 export function parkHelp(item, response) {
   if (item.stones) {
     const wrong = item.path.map((code, i) => i).filter(i => response[i] !== item.path[i]), i = wrong[0];
-    return { html: compareHtml(response[i], item.path[i]), adult: `Pierre ${i + 1}. « Tu as choisi ${lower(response[i])}. Écoute : ${spokenBlocks(item.path[i])}. Quelle lettre change ? »` };
+    return { html: compareHtml(response[i], item.path[i]), adult: `« On veut écrire ${lower(pathWord(item))} : ${item.path.map(lower).join('… ')}. Tu as choisi ${lower(response[i])}. Écoute : ${spokenBlocks(item.path[i])}. Quelle lettre change ? »` };
   }
   if (item.tiles) return { html: compareHtml(response.join(''), item.target), adult: `« Ici, on lit ${lower(response.join(''))}. On veut ${lower(item.target)}. Écoute le début, le milieu et la fin : ${slowly(item.target)}. »` };
   if (item.clues) {

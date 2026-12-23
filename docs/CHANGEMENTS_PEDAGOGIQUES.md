@@ -1,6 +1,6 @@
 # Changements pédagogiques
 
-Destiné à la conversation pédagogique (ChatGPT), à Claude et à Codex. État au 23 décembre 2026, changements du plus récent au plus ancien depuis le 22 décembre. Les règles complètes sont dans les documents permanents : Captain Milo version 1.7, Wonder Mila version 1.7. En cas d'écart, ces documents priment sur ce résumé.
+Destiné à la conversation pédagogique (ChatGPT), à Claude et à Codex. État au 24 décembre 2026, changements du plus récent au plus ancien depuis le 22 décembre. Les règles complètes sont dans les documents permanents : Captain Milo version 1.7, Wonder Mila version 1.7. En cas d'écart, ces documents priment sur ce résumé.
 
 ## À retenir avant de concevoir la suite
 
@@ -20,9 +20,14 @@ Destiné à la conversation pédagogique (ChatGPT), à Claude et à Codex. État
 
 **Pour les deux :** aucun résultat réel d'enfant n'a encore servi à régler la difficulté. L'export pédagogique de l'espace parent est la donnée à fournir en priorité.
 
+## 24 décembre 2026 — Captain Milo, mission 6, défi 1 : dire le mot entier (fiche v1.3)
+
+- L'adulte dit « Écris le mot TUBA » au lieu de dicter TU puis BA. L'enfant découpe le mot et choisit ses syllabes.
+- L'exercice compte comme une construction de mot : un mot seul, réussi sans erreur ni aide, entre dans la bibliothèque. Il est plus difficile que la dictée de syllabes.
+
 ## 23 décembre 2026 — Captain Milo, mission 6 : retours après le premier essai (fiche v1.2, règles v1.7)
 
-- **Défi 1 :** les chemins de syllabes dictées forment maintenant de vrais mots : TI + PI, TA + TA + MI, MI + NI + MO + TO. Le mot est dévoilé après la réussite et relu avec l'enfant. Il ne compte pas comme un mot lu seul.
+- **Défi 1 :** les chemins de syllabes dictées forment maintenant de vrais mots : TI + PI, TA + TA + MI, MI + NI + MO + TO. Le mot est relu après la réussite.
 - **Règle durable :** quand des syllabes sont enchaînées, elles forment de préférence un vrai mot. À reprendre dans les prochaines missions.
 - **Consigne de l'adulte :** toujours ouverte, dans tous les défis de toutes les missions.
 - **Défi 3 :** « élimine les caisses impossibles » remplace « ferme ».

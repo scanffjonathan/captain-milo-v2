@@ -174,6 +174,22 @@ test('question retirée de la banque : une partie à peine ouverte repart avec u
   assert.ok(startM06(profile, id).questions.every(item => item.word && item.id !== 'M06-D1-07'));
 });
 
+test('défi 1 : l’adulte dit le mot, et le mot construit entre dans la bibliothèque', () => {
+  const [tuba, moto] = ['TUBA', 'LA MOTO'].map(word => M06_BANK[0].find(i => i.word === word)), plain = item => adultNote(item, { input: emptyInput() }).text.replace(/<[^>]+>/g, '');
+  assert.equal(plain(tuba), 'Dites : « Écris le mot TUBA. »');
+  assert.equal(plain(moto), 'Dites : « Écris les mots LA MOTO. »');
+  const words = (item, response, modelled = []) => {
+    const profile = freshProfile(), correct = isRight(item, response);
+    record(profile, { sessionId: 's', missionId: MISSION_06.id, itemId: item.id, miniGame: 'stone_path', target: itemTarget(item), primaryObjective: itemObjective(item, 0), correct, firstCorrect: correct, expected: item.path, response, nearModel: false, help: false, solutionRevealedBeforeResponse: false, ...answerDetails(item, 0, { response, correct, input: emptyInput(), modelled }) });
+    assert.equal(getSucceededSyllables(profile.history).length > 0, correct);
+    return getReadWords(profile.history).map(({ word }) => word);
+  };
+  assert.deepEqual(words(tuba, tuba.path), ['tuba']);
+  assert.deepEqual(words(tuba, ['TU', 'BO']), []);
+  assert.deepEqual(words(tuba, tuba.path, ['TUBA']), []);
+  assert.deepEqual(words(moto, moto.path), []);
+});
+
 test('un mot montré plus tôt dans la partie n’entre pas dans la bibliothèque', () => {
   const item = M06_BANK[4].find(i => i.text === 'TIPI'), given = { response: null, correct: true, input: emptyInput() };
   assert.deepEqual(answerDetails(item, 4, { ...given, modelled: ['TIPI'] }), {});

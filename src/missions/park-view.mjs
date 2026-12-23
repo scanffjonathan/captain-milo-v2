@@ -13,9 +13,9 @@ const mark = (expected, chosen, done) => done ? expected ? 'good' : chosen ? 'wr
 function pathView(item, { input }, done, locked, feedback) {
   const oneByOne = ['S', 'N1'].includes(item.level), next = item.stones.findIndex((_, i) => !input.path[i]), at = next < 0 ? item.stones.length : next;
   const columns = item.stones.map((stones, step) => `<div class="park-step ${!done && step === at ? 'current' : ''}" role="group" aria-label="Pas ${step + 1}">${stones.map(code => `<button class="park-stone ${mark(done && code === item.path[step], input.path[step] === code, done)}" data-park-stone="${step}:${esc(code)}" aria-pressed="${input.path[step] === code}" ${off(done || locked || oneByOne && step > at)}><span class="case-text">${esc(code)}</span></button>`).join('')}</div>`).join('');
-  // Le mot apparaît quand la question est finie : il donne son sens à la suite de syllabes.
+  // Le mot écrit apparaît quand la question est finie.
   const found = done && item.word && (feedback.correct || feedback.retried);
-  const top = found ? `<div class="park-found">${item.path.map(code => `<span class="case-text">${esc(code)}</span>`).join('<i>+</i>')}<i>➜</i><b class="case-text">${esc(item.word)}</b></div>` : `<p class="child-copy">${done ? 'Regarde les pierres du chemin.' : 'Écoute, touche les pierres et découvre le mot caché.'}</p>`;
+  const top = found ? `<div class="park-found">${item.path.map(code => `<span class="case-text">${esc(code)}</span>`).join('<i>+</i>')}<i>➜</i><b class="case-text">${esc(item.word)}</b></div>` : `<p class="child-copy">${done ? 'Regarde les pierres du chemin.' : 'Écoute le mot et choisis ses pierres.'}</p>`;
   return `${top}<div class="park-path park-steps-${item.stones.length}">${columns}</div>`;
 }
 

@@ -17,6 +17,8 @@ function activityFor(entry) {
   const objective=entry.primaryObjective || '';
   if (objective === 'SYL_READ.CV' && (entry.validation === 'parent' || entry.mode === 'parent_oral')) return { label:'Lecture', codes:fromSecondary(entry,'read') };
   if (objective === 'SYL_ENC.CV') return { label:entry.miniGame === 'syllable_builder' || entry.miniGame === 'm2build' ? 'Construction' : 'Choix du code entendu', codes:fromSecondary(entry,'encode') };
+  // Mission 6 : mot écrit en choisissant ses syllabes, chacune enregistrée.
+  if (entry.miniGame === 'stone_path' && objective.startsWith('WORD_BUILD')) return { label:'Construction', codes:fromSecondary(entry,'encode') };
   if (/^SYL_MAN\.(replace_|add)/.test(objective)) return { label:'Transformation', codes:fromSecondary(entry,'encode') };
   if (objective === 'FUS.CV' && (entry.validation === 'parent' || entry.mode === 'parent_oral')) return {label:'Fusion orale',codes:[]};
   if (objective === 'SYL_SEQ.two_CV' && typeof entry.target === 'string') return {label:'Séquence de syllabes',codes:entry.target.split(/[–—-]/).map(code).filter(Boolean),sequence:true};
