@@ -81,7 +81,7 @@ test('règles de construction : dimensions, transformations, motifs, images, pal
     if (/AAB/.test(i.target)) assert.ok(full[0] === full[1] && full[1] !== full[2]);
     if (/ABB/.test(i.target)) assert.ok(full[0] !== full[1] && full[1] === full[2]);
   }
-  for (const f of [...Object.keys(SPRITES).map(src), MILA_M05.puzzleImage, './mila/m05/introduction.png']) assert.ok(existsSync(new URL(`../public/${f}`, import.meta.url)), f);
+  for (const f of [...Object.keys(SPRITES).map(src), MILA_M05.puzzleImage, './mila/m05/introduction.webp']) assert.ok(existsSync(new URL(`../public/${f}`, import.meta.url)), f);
   assert.ok(allM05Items().every(i => !/\d/.test(i.parent_instruction) && !/\d/.test(i.correction)));
   for (const c of M05_CHALLENGES) {
     for (const n of c.notions) assert.ok(MILA_NOTION_LABELS[n.notion], n.notion);

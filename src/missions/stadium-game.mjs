@@ -12,7 +12,7 @@ const extra1={marteau:[0,0],moto:[1,1],ananas:[2,1]};
 const extra2={melon:[0,0],riz:[1,0],avion:[2,0],maison:[0,1],arbre:[1,1]};
 export const STADIUM_DELIVERY_IMAGES=Object.freeze([...Object.keys(zoo),...Object.keys(stadium),...Object.keys(extra1),...Object.keys(extra2),'micro','piano','vélo','captain_milo','docteur_panne','pirate','robot']);
 export function stadiumImageArt(name){
- if(name==='captain_milo'||name==='docteur_panne'||name==='robot')return `<img class="stadium-character" src="${name==='captain_milo'?'./captain-milo-standing.png':name==='docteur_panne'?'./docteur-panne-running.png':'./robot-objectif.svg'}" alt=""/>`;
+ if(name==='captain_milo'||name==='docteur_panne'||name==='robot')return `<img class="stadium-character" src="${name==='captain_milo'?'./captain-milo-standing.webp':name==='docteur_panne'?'./docteur-panne-running.webp':'./robot-objectif.svg'}" alt=""/>`;
  if(name==='pirate'||name==='micro')return `<span class="zoo-art m2-art ${name}" aria-hidden="true"></span>`;
  if(name==='vélo'||name==='piano')return `<span class="zoo-art island-art" style="background-position:${name==='vélo'?'0 0':'100% 0'}" aria-hidden="true"></span>`;
  if(zoo[name]){const [x,y]=zoo[name];return `<span class="zoo-art zoo-new" style="background-position:${x*100/3}% ${y*50}%" aria-hidden="true"></span>`;}

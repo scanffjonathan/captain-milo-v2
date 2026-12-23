@@ -3,8 +3,8 @@
 export const MISSION_03 = Object.freeze({
   id: 'mission.03.zoo',
   title: 'Les animaux se sont échappés',
-  introductionImage: './mission-03-introduction.png',
-  puzzleImage: './mission-03-puzzle.png',
+  introductionImage: './mission-03-introduction.webp',
+  puzzleImage: './mission-03-puzzle.webp',
   story: [
     'Le Docteur Panne rêve d’avoir plein d’animaux pour admirer ses inventions.',
     'Il a donc bricolé une télécommande pour ouvrir les portes du zoo.',

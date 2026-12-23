@@ -1,0 +1,74 @@
+# Changements pédagogiques
+
+Destiné à la conversation pédagogique (ChatGPT), à Claude et à Codex. État au 23 décembre 2026, changements du plus récent au plus ancien depuis le 22 décembre. Les règles complètes sont dans les documents permanents : Captain Milo version 1.6, Wonder Mila version 1.7. En cas d'écart, ces documents priment sur ce résumé.
+
+## À retenir avant de concevoir la suite
+
+**Captain Milo**
+
+- La prochaine mission doit apporter de nouveaux mots. En simulation sans erreur, la banque actuelle est épuisée après environ trois tours des cinq missions. Mots proposés en simulation : PAPA, PAPI, AMI, LAMA, PUMA, TUBA, TATA, MILO, JUDO, SALAMI, LAVABO.
+- BUS, FIL et MUR sont prêts mais fermés : aucun exercice n'enseigne la consonne finale prononcée. Il faut une fiche pédagogique.
+- Prévoir pour chaque exercice ce que l'enfant voit après une erreur et la phrase à dire par l'adulte.
+- Indiquer les syllabes à faire lire pour ouvrir chaque nouveau mot.
+- Ne pas refaire les missions 1 à 4 pour les différencier (décision du créateur). La variété des jeux se fait à partir de la mission 5.
+
+**Wonder Mila**
+
+- Cinq missions sont publiées. La mission 5 a été conçue par Claude : sa fiche reste à relire.
+- Garder l'esthétique sobre jusqu'à demande explicite du créateur.
+- Pour les quantités, trois propositions par défaut (règles v1.7). La mission 2 en montre encore souvent deux ; elle ne sera corrigée que sur demande.
+
+**Pour les deux :** aucun résultat réel d'enfant n'a encore servi à régler la difficulté. L'export pédagogique de l'espace parent est la donnée à fournir en priorité.
+
+## 23 décembre 2026 — Captain Milo, traitement de l'erreur (règles v1.6, section 7.1)
+
+**Avant :** la bonne réponse s'affichait, puis le jeu passait à la suite. Pour récupérer une pièce, il fallait rejouer toute la mission. « Pas interprétable » faisait perdre la pièce.
+
+**Maintenant, dans les missions 1 à 5 et les suivantes :**
+
+1. La réponse donnée et la réponse attendue sont côte à côte, avec la lettre qui diffère soulignée. Pour une lecture, le mot est découpé en morceaux. L'adulte voit la phrase à dire.
+2. L'enfant refait une fois la même question, propositions remélangées et solution cachée. Après un second échec, le jeu corrige et continue.
+3. Une erreur, même corrigée, ne donne ni pièce ni gadget (décision du créateur). Le défi entier doit être réussi sans erreur.
+4. Les défis manqués se rejouent seuls, en fin de mission ou depuis l'introduction, avec de nouvelles questions autant que la banque le permet.
+5. « Pas interprétable » n'est plus une erreur : on relit, comme un vrai premier essai, ou on passe. Un défi sans aucune réponse jugée ne donne pas de pièce.
+
+**Suivi :** le nouvel essai n'est ni une réussite autonome, ni une seconde erreur, et n'ajoute pas de mot à la bibliothèque. L'export le montre comme deuxième tentative. Une cible corrigée compte ensuite comme vue d'après modèle jusqu'à la fin de la partie.
+
+**À surveiller :** chaque erreur ajoute un écran et un essai, donc allonge la partie.
+
+## 23 décembre 2026 — Captain Milo, ouverture des mots (règles v1.5, section 6)
+
+**Problème :** un mot n'est proposé que si chacune de ses syllabes a été lue à voix haute, ou si sa famille est déclarée connue. Dès que PAPA et PAPI étaient ouverts, le jeu ne faisait presque plus lire de syllabes seules, et les autres mots restaient fermés.
+
+**Règle ajoutée, missions 1 à 5 et suivantes :**
+
+1. Tant qu'un mot dont les sons sont disponibles reste fermé, chaque partie propose au moins une lecture de syllabe qui aide à l'ouvrir, sans modèle vu auparavant dans la partie.
+2. La syllabe du mot le plus proche de s'ouvrir passe en premier ; une syllabe manquée passe après les autres.
+3. Un mot travaillé dans les deux parties précédentes laisse la place à un autre mot disponible.
+
+**Effet en simulation** (six tours des cinq missions, sans erreur) : 11 mots différents au lieu de 6 ; le mot le plus fréquent représente 13 % des mots au lieu de 40 %.
+
+**Inchangé :** conditions d'ouverture et seuils de maîtrise. Deux échecs récents sur une syllabe referment toujours les mots qui la contiennent.
+
+## 22 décembre 2026 — Wonder Mila, mission 5 « Le collier de la sirène »
+
+Fiche conçue par Claude à la demande du créateur : `Wonder_Mila_Mission_05_Le_collier_de_la_sirene_v1_0.md`. Six défis de trois questions, banque de 126 items.
+
+| Défi | Nouveauté |
+|---|---|
+| Les rubans et les tours | Longueur, puis hauteur, suivies séparément de petit/grand |
+| Le coffre aux trésors | Ajouter ou enlever un, puis deux objets |
+| En rang par taille | Ranger soi-même trois tailles |
+| Les cachettes du récif | « Entre » deux repères |
+| Le collier de la princesse | Suite avec un trou, suite à trois éléments |
+| Les petites histoires | Ranger trois images dans l'ordre |
+
+Un niveau s'ouvre après deux premiers essais réussis seul de suite et se ferme après deux erreurs de suite. La progression est conservée d'une partie à l'autre, comme en mission 4.
+
+## 22 décembre 2026 — Wonder Mila, mission 4 et règles v1.7
+
+La mission 4 « L'atelier des fées » a été intégrée selon la fiche fournie. Une correction a suivi : au défi 6, les tailles petit, moyen et grand sont plus écartées (0,40 / 0,65 / 1,00). Les règles v1.7 ont remplacé les précédentes sans autre modification.
+
+## Sans effet pédagogique
+
+Sauvegarde des profils, images allégées, tests avant mise en ligne, plein écran et rangement des documents : contenus, seuils et récompenses inchangés.

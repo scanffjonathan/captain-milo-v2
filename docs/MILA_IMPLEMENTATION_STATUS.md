@@ -2,11 +2,15 @@
 
 Référence : `docs/pedagogie/Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` §7.
 
+## En bref (23 décembre 2026)
+
+Cinq missions publiées. M01 à M03 choisissent la difficulté dans la partie en cours ; M04 et M05 relisent la progression d'une partie à l'autre (`mila-ladder.mjs`, à utiliser pour la suite). Mécaniques disponibles : `select_one`, `place`, `distribute`, `place_two`, `order`. Les étapes ci-dessous décrivent l'état à leur date, avec les choix qui restent valables. Les images citées sont désormais en `.webp`.
+
 ## Règles permanentes V1.5 (2026-12-21)
 
 Audit V1.5 : les positions sont mélangées sans interdire les répétitions. La difficulté et les séries de réussites ou d'erreurs sont séparées par notion, cible et modalité ; deux erreurs pertinentes déclenchent un repli de la même notion et modalité. Quand la cible exacte n'existe pas dans la banque de repli, une cible disponible est utilisée sans lui attribuer la réussite initiale. La sélection de collections reste enregistrée en reconnaissance, et son libellé parental ne prétend pas observer un comptage. Le niveau et les quantités admissibles sont déterminés par cible ; le suivi de maîtrise reste indépendant du niveau de jeu. L'historique et les récompenses existants sont conservés.
 
-La direction narrative concerne les missions M03 et suivantes, qui n'existent pas encore : elle devra être appliquée lors de leur conception, sans réécrire M01 ni M02. M01 garde son histoire. La fiche historique M01 prescrivait une alternance obligatoire ; la règle permanente V1.5 plus récente prévaut. Le 2026-12-21, le créateur a demandé de retirer aussi la démonstration du repli : l'encadré adulte contient seulement la phrase à dire, partout (Claude).
+La direction narrative concerne les missions M03 et suivantes, sans réécrire M01 ni M02. M01 garde son histoire. La fiche historique M01 prescrivait une alternance obligatoire ; la règle permanente V1.5 plus récente prévaut. Le 2026-12-21, le créateur a demandé de retirer aussi la démonstration du repli : l'encadré adulte contient seulement la phrase à dire, partout (Claude).
 
 ## Étape 1 — socle (2026-12-20, Claude)
 - Profil v2 dans `src/mila/mila-profile.mjs`, toujours sous la clé `wonder-mila-profile-v1` (migration v1 → v2 sans perte : récompenses conservées, champs ajoutés). Identifiant stable, parcours `wonder-mila`, prénom facultatif (`child.firstName`), déclarations parentales, historique (`history.sessions`, `history.attempts`).
@@ -35,14 +39,14 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_01_La_chambre_sens_dessus_dess
 - Espace parent : bouton « Réinitialiser le profil de Wonder Mila » (confirmation), qui efface tout le profil Mila sans toucher à Milo.
 
 ### Retours du créateur (2026-12-20, règles Mila v1.4)
-- Poses de Mila comme Milo : `public/wonder-mila-success.png` (saute, bras levé, bouche ouverte) et `public/wonder-mila-try.png` (regard baissé, bouche gênée, bras tombants). Obtenues en retouchant `wonder-mila-standing.png` (bras redessinés) et validées par le créateur le 2026-12-20 : pas d'autre illustration prévue.
+- Poses de Mila comme Milo : `public/wonder-mila-success.webp` (saute, bras levé, bouche ouverte) et `public/wonder-mila-try.webp` (regard baissé, bouche gênée, bras tombants). Obtenues en retouchant `wonder-mila-standing.webp` (bras redessinés) et validées par le créateur le 2026-12-20 : pas d'autre illustration prévue.
 - Gadgets équipés visibles partout : portail, accueil, animation d'accueil, course en haut de l'écran de jeu, Mila à gauche (toutes poses, baguette suivant la main), fin de mission, repaire.
 - Encadré « Pour l'adulte » : uniquement la phrase à dire ; les indications de repli (`parent_hint`) et les phrases de transition ne sont plus affichées.
 - D3 : plus de marquage des balles au toucher (remplace le choix §9.6 de la fiche).
 - Accueil Mila : route jaune et noire retirée sous l'animation.
 
 ### Illustrations M01
-Introduction et puzzle définitifs fournis par le créateur le 2026-12-21 : `public/mila/m01/introduction.png` et `public/mila/m01/puzzle.png` (1672 × 941), branchés dans `M01_ASSET_FILES` ; plus d'étiquette « Image provisoire ». Les objets, meubles, coffres, boîtes et chaussettes restent dessinés en SVG recolorable, ancrages fixés par meuble ; une planche illustrée pourra les remplacer plus tard, en revérifiant chaque scène D2/D4.
+Introduction et puzzle définitifs fournis par le créateur le 2026-12-21 : `public/mila/m01/introduction.webp` et `public/mila/m01/puzzle.webp` (1672 × 941), branchés dans `M01_ASSET_FILES` ; plus d'étiquette « Image provisoire ». Les objets, meubles, coffres, boîtes et chaussettes restent dessinés en SVG recolorable, ancrages fixés par meuble ; une planche illustrée pourra les remplacer plus tard, en revérifiant chaque scène D2/D4.
 
 ### Corrections M01 v1.0 (2026-12-21, Claude, après l'audit V1.5 de Codex)
 - Déjà conformes et conservés : mélange uniforme des positions (répétitions permises), adaptation par notion/cible/modalité, repli après deux erreurs (D5 compris), pas de baisse après une erreur isolée, libellé « Reconnaître une quantité ».
@@ -61,7 +65,7 @@ Introduction et puzzle définitifs fournis par le créateur le 2026-12-21 : `pub
 ## Étape 4 — Mission 02 « Les animaux cachés » (2026-12-21, Claude)
 Référence : `docs/pedagogie/Wonder_Mila_Mission_02_Les_animaux_caches_v1_0.md` (v1.0 du 21 décembre 2026, fournie par le créateur).
 - Données : `src/mila/missions/m02-data.mjs` recopie les banques D1–D6 (72 items, identifiants `M02-Dx-nn` de la fiche) et 6 démonstrations ; rendu `m02-view.mjs`, géométrie `m02-art.mjs`, déclaration `m02.mjs`. Gadget : baguette d'étoiles (`wand`, libre jusqu'ici).
-- Illustrations fournies : introduction (`public/mila/m02/introduction.png`), puzzle recadré de 1448 × 1086 en 1448 × 804 pour le plateau 720 × 400 sans déformation (le haut des fanions et du ciel est coupé), et deux planches découpées en 11 images à fond transparent (chien, poney, canard, lapin, caneton, chat, banc, table, enclos rond et rectangulaire, panier). Le fanion est redessiné en SVG à la même forme pour être recoloré.
+- Illustrations fournies : introduction (`public/mila/m02/introduction.webp`), puzzle recadré de 1448 × 1086 en 1448 × 804 pour le plateau 720 × 400 sans déformation (le haut des fanions et du ciel est coupé), et deux planches découpées en 11 images à fond transparent (chien, poney, canard, lapin, caneton, chat, banc, table, enclos rond et rectangulaire, panier). Le fanion est redessiné en SVG à la même forme pour être recoloré.
 - Animaux tous dessinés tête à droite : l'orientation G est obtenue en retournant l'image (aucun texte ni symbole). Pour « dans », l'avant de l'enclos ou du panier est redessiné par-dessus l'animal.
 - D4 : 4 items en deux sous-séries (règle d'équilibre `plan` : devant/derrière puis dedans/dehors, une relation par item). Les autres défis : 3 items, chaque relation au moins une fois (D1, D2, D5), quantités 1, 2 et 3 (D3).
 - Démonstrations (`demoPolicy: 'notion'`) : montrées seulement si chaque relation de la démonstration n'a encore aucune réussite autonome observée dans sa modalité ; jamais pour la mécanique seule. La seconde démonstration de D4 (dedans/dehors) arrive juste avant sa sous-série (`before_index`).
@@ -116,5 +120,6 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_05_Le_collier_de_la_sirene_v1_
 - Modalité par défaut : `recognition` pour `select_one`, `oral` pour `parent_oral`.
 
 ## Reste à faire
+- M02 propose encore souvent deux réponses pour les quantités, alors que la règle v1.7 en prévoit trois : correction seulement sur demande du créateur.
 - Poses dédiées de Mila pour l'animation d'accueil (course, enroulé, vol), si le créateur le souhaite.
-- Dates de révision, filtres du tableau parent, sélection adaptative 50/30/20 entre missions : à prévoir avec M02–M04.
+- Dates de révision, filtres du tableau parent, sélection adaptative 50/30/20 entre missions.

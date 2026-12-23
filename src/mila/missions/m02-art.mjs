@@ -6,8 +6,8 @@
 import { PALETTE } from './m01-art.mjs';
 
 export const M02_ASSET_FILES = {
-  introduction: './mila/m02/introduction.png', // 1672 × 941, fournie par le créateur
-  puzzle: './mila/m02/puzzle.png'              // 1448 × 804, recadrée depuis 1448 × 1086
+  introduction: './mila/m02/introduction.webp', // 1672 × 941, fournie par le créateur
+  puzzle: './mila/m02/puzzle.webp'              // 1448 × 804, recadrée depuis 1448 × 1086
 };
 const BASE = './mila/m02/';
 export { PALETTE };
@@ -30,7 +30,7 @@ export function sprite(name, cx, bottom, height, { flip = false, cls = '', clipF
   // Partie basse seulement (avant d'un contenant) : clipPath en fractions de l'image.
   const id = clipFrom === null ? null : `m02clip${++clipSeq}`;
   const defs = id ? `<clipPath id="${id}" clipPathUnits="objectBoundingBox"><rect x="0" y="${clipFrom}" width="1" height="${(1 - clipFrom).toFixed(3)}"/></clipPath>` : '';
-  const art = `<g transform="translate(${cx.toFixed(1)} ${bottom.toFixed(1)})${flip ? ' scale(-1 1)' : ''}">${defs}<image href="${BASE}${name}.png" x="${(-w / 2).toFixed(1)}" y="${-height}" width="${w.toFixed(1)}" height="${height}"${id ? ` clip-path="url(#${id})"` : ''}/></g>`;
+  const art = `<g transform="translate(${cx.toFixed(1)} ${bottom.toFixed(1)})${flip ? ' scale(-1 1)' : ''}">${defs}<image href="${BASE}${name}.webp" x="${(-w / 2).toFixed(1)}" y="${-height}" width="${w.toFixed(1)}" height="${height}"${id ? ` clip-path="url(#${id})"` : ''}/></g>`;
   // Classe animée sur un groupe sans attribut transform (une animation CSS l'écraserait).
   return cls ? `<g class="${cls}">${art}</g>` : art;
 }

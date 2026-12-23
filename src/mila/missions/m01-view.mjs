@@ -5,7 +5,7 @@ import { scaledObjectSvg, sceneSvg, furnitureZones, boxSvg, chestSvg, sockSvg, o
 export const M01_VIEW = {
   goal: { emoji: '🧸', label: 'Chambre rangée' },
   introArt(esc) {
-    return M01_ASSET_FILES.introduction ? `<img class="m01-intro-art" src="${esc(M01_ASSET_FILES.introduction)}" alt="La chambre de Wonder Mila en désordre"/>` : `<div class="m01-intro-art">${introProvisionalSvg()}<img class="m01-intro-mila" src="./wonder-mila-standing.png" alt="Wonder Mila"/></div>`;
+    return M01_ASSET_FILES.introduction ? `<img class="m01-intro-art" src="${esc(M01_ASSET_FILES.introduction)}" alt="La chambre de Wonder Mila en désordre"/>` : `<div class="m01-intro-art">${introProvisionalSvg()}<img class="m01-intro-mila" src="./wonder-mila-standing.webp" alt="Wonder Mila"/></div>`;
   },
   introProvisional: () => m01IntroIsProvisional(),
 

@@ -1,7 +1,7 @@
 import { graphWasTaught, syllableReadiness, syllableConstructionDifficulty } from './readiness.mjs';
 
 export const MISSION_04 = Object.freeze({
-  id:'mission.04.treasure_island', title:'L’île aux trésors', introductionImage:'./mission-04-introduction.png', puzzleImage:'./mission-04-puzzle.png',
+  id:'mission.04.treasure_island', title:'L’île aux trésors', introductionImage:'./mission-04-introduction.webp', puzzleImage:'./mission-04-puzzle.webp',
   story:["Le Docteur Panne rêve de devenir le pirate le plus riche du monde.","Il a inventé une machine pour déterrer tous les trésors d'une île mystérieuse.","Mais sa machine s'est emballée et a projeté les coffres aux quatre coins de l'île !","Pour les retrouver et les ouvrir, il faut déchiffrer de mystérieuses inscriptions."],
   invitation:"Aide Captain Milo à retrouver les trésors de l'île !",
   challenges:['Déchiffrer la carte au trésor','Trier les objets échoués','Réparer le pont suspendu','Trouver le bon chemin','Entrer dans le temple secret','Ouvrir les coffres','Découvrir le trésor final'].map((title,i)=>({id:`M04.D0${i+1}`,title})),

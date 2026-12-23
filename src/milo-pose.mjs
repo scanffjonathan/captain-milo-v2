@@ -11,6 +11,6 @@ export function renderMiloPose(rewards,pose='neutral',{className='',style=''}={}
  if(!Object.hasOwn(POSES,pose))throw new RangeError('Pose Milo inconnue');
  const wearing=name=>!!rewards?.equipment?.[name] && !!rewards?.equipped?.[name];
  const layer=(name,art)=>`<span class="milo-accessory accessory-${name}" aria-hidden="true">${art}</span>`;
- const accessories=`${wearing('cape')?layer('cape',CAPE):''}<img class="milo-pose-image" src="./captain-milo-${POSES[pose]}.png" alt="Captain Milo"/>${wearing('shield')?layer('shield',MILO_SHIELD):''}${wearing('islandHelmet')?layer('helmet',ISLAND_HELMET_WORN[pose]):''}${wearing('binoculars')?layer('binoculars',MILO_BINOCULARS):''}${wearing('stadiumBoots')?`${layer('boot-left',STADIUM_BOOT)}${layer('boot-right',STADIUM_BOOT)}`:''}`;
+ const accessories=`${wearing('cape')?layer('cape',CAPE):''}<img class="milo-pose-image" src="./captain-milo-${POSES[pose]}.webp" alt="Captain Milo"/>${wearing('shield')?layer('shield',MILO_SHIELD):''}${wearing('islandHelmet')?layer('helmet',ISLAND_HELMET_WORN[pose]):''}${wearing('binoculars')?layer('binoculars',MILO_BINOCULARS):''}${wearing('stadiumBoots')?`${layer('boot-left',STADIUM_BOOT)}${layer('boot-right',STADIUM_BOOT)}`:''}`;
  return `<span class="milo-pose pose-${pose} ${className}"${style?` style="${style}"`:''}><span class="milo-pose-canvas">${accessories}</span></span>`;
 }

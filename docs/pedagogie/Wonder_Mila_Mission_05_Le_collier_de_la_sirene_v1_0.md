@@ -233,7 +233,7 @@ Démonstrations avec un verre de jus (plein, à moitié, vide), « On boit le ju
 Correction : l'histoire est racontée dans l'ordre, images remises en place.
 
 ## 10. Images
-Prompts séparés : `docs/M05_MILA_PROMPTS_ILLUSTRATIONS.md`. Dessinés par le jeu, sans image à fournir : rubans, cordes, anguilles, bâtons, tours, algues, mâts (leur longueur varie, une image serait déformée). Aucun texte, chiffre ni coche dans les images. Tailles, groupes et colliers composés par le jeu.
+Prompts séparés : `docs/archives/M05_MILA_PROMPTS_ILLUSTRATIONS.md`. Dessinés par le jeu, sans image à fournir : rubans, cordes, anguilles, bâtons, tours, algues, mâts (leur longueur varie, une image serait déformée). Aucun texte, chiffre ni coche dans les images. Tailles, groupes et colliers composés par le jeu.
 
 ## 11. Critères d'acceptation
 - Six défis × 3 items, six pièces sans doublon, gadget gagné une fois les six défis terminés et non porté automatiquement ; données de Milo et de M01 à M04 inchangées.

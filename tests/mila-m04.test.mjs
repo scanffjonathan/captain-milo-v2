@@ -107,7 +107,7 @@ test('règles de construction : F2, périodes D2, Q1/Q2/Q3, rangées D6, images 
     if (i.level_code === 'Q3') assert.equal(new Set(i.options.map(totalOf)).size, 1);
   }
   for (const i of [...ofLevel('G3O'), ...ofLevel('G3D')]) assert.equal(new Set(i.options.map(o => o.id)).size, 3);
-  for (const name of [...Object.keys(SPRITES), ...['rond', 'carre', 'triangle'].flatMap(s => ['rouge', 'bleu', 'jaune', 'vert'].map(c => `${s}-${c}`)), 'introduction', 'puzzle']) assert.ok(existsSync(new URL(`../public/mila/m04/${name}.png`, import.meta.url)), name);
+  for (const name of [...Object.keys(SPRITES), ...['rond', 'carre', 'triangle'].flatMap(s => ['rouge', 'bleu', 'jaune', 'vert'].map(c => `${s}-${c}`)), 'introduction', 'puzzle']) assert.ok(existsSync(new URL(`../public/mila/m04/${name}.webp`, import.meta.url)), name);
   assert.ok(allM04Items().every(i => !/\d/.test(i.parent_instruction)));
   // Chaque palier cité existe et chaque palier a des items.
   for (const c of M04_CHALLENGES) for (const [id, s] of Object.entries(c.skills)) {

@@ -4,8 +4,8 @@
 // longueur varie, une image serait déformée.
 
 export const M05_ASSET_FILES = {
-  introduction: './mila/m05/introduction.png', // 1672 × 941
-  puzzle: './mila/m05/puzzle.png'              // 1672 × 929, au format du plateau
+  introduction: './mila/m05/introduction.webp', // 1672 × 941
+  puzzle: './mila/m05/puzzle.webp'              // 1672 × 929, au format du plateau
 };
 const BASE = './mila/m05/';
 
@@ -18,9 +18,9 @@ export const SPRITES = {
   coeur: [245, 211], lapin: [297, 360]
 };
 /* Cœur et lapin des démonstrations : images de M04. */
-export const src = name => (['coeur', 'lapin'].includes(name) ? `./mila/m04/${name}.png` : `${BASE}${name}.png`);
+export const src = name => (['coeur', 'lapin'].includes(name) ? `./mila/m04/${name}.webp` : `${BASE}${name}.webp`);
 export const imgTag = (name, cls = '') => `<img class="${cls}" src="${src(name)}" alt="" draggable="false"/>`;
-const beadSrc = b => (b.thing ? src(b.thing) : `./mila/m04/rond-${b.color}.png`);
+const beadSrc = b => (b.thing ? src(b.thing) : `./mila/m04/rond-${b.color}.webp`);
 export const beadTag = b => `<img src="${beadSrc(b)}" alt="" draggable="false"/>`;
 
 function standing(name, cx, bottom, height, cls = '') {

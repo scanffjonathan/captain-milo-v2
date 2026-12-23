@@ -4,8 +4,8 @@
 // Les quatre animaux regardent à droite : « G » (tête à gauche) = image retournée.
 
 export const M04_ASSET_FILES = {
-  introduction: './mila/m04/introduction.png', // 1672 × 941, fournie par le créateur
-  puzzle: './mila/m04/puzzle.png'              // 1448 × 804, recadrée depuis 1448 × 1086
+  introduction: './mila/m04/introduction.webp', // 1672 × 941, fournie par le créateur
+  puzzle: './mila/m04/puzzle.webp'              // 1448 × 804, recadrée depuis 1448 × 1086
 };
 const BASE = './mila/m04/';
 
@@ -15,7 +15,7 @@ export const SPRITES = {
   robe: [258, 256], bonnet: [251, 251], pantalon: [222, 254], chaussure: [266, 163], tasse: [269, 202], verre: [181, 228], gourde: [167, 267],
   baguette: [211, 257], flacon: [197, 271], chat: [360, 324], chien: [360, 298], lapin: [297, 360], poussin: [354, 360], table: [700, 388], tapis: [700, 268]
 };
-export const src = name => `${BASE}${name}.png`;
+export const src = name => `${BASE}${name}.webp`;
 export const imgTag = (name, cls = '', style = '') => `<img class="${cls}" src="${src(name)}" alt="" draggable="false"${style ? ` style="${style}"` : ''}/>`;
 
 /* Image posée par le milieu de sa base. */

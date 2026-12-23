@@ -37,7 +37,7 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
 
   /* Poses : 'standing' (neutre), 'success' (saute, bras levé), 'try' (regard
      baissé, bras tombants). Les poses success/try sont provisoires. */
-  const POSES = { standing: './wonder-mila-standing.png', success: './wonder-mila-success.png', try: './wonder-mila-try.png' };
+  const POSES = { standing: './wonder-mila-standing.webp', success: './wonder-mila-success.webp', try: './wonder-mila-try.webp' };
   function milaFigure(extraClass = '', pose = 'standing') {
     const worn = owned().filter(id => rewards().equipped[id]);
     const layer = where => worn.filter(id => MILA_GADGETS[id].layer === where).map(id => `<div class="${MILA_GADGETS[id].className}">${MILA_GADGETS[id].art}</div>`).join('');

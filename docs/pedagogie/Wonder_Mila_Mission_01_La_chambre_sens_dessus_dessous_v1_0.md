@@ -8,7 +8,7 @@ Fiche de mission — version 1.0 — 21 décembre 2026
 ## 0. Mise en œuvre (état au 21 décembre 2026)
 
 - Code : `src/mila/missions/m01-data.mjs` (banques exactes de cette fiche), `m01-art.mjs` (dessins des objets et scènes), `src/mila/mila-mission-session.mjs` (déroulé adaptatif), `src/mila/mila-mission-ui.mjs` (écrans), mécanique `place` dans `src/mila/mila-engine.mjs`. Identifiant `mila-m01`.
-- Illustrations définitives d'introduction et de puzzle : `public/mila/m01/introduction.png` et `public/mila/m01/puzzle.png` (fournies par le créateur, 16:9). Poses de Mila : `wonder-mila-standing.png`, `wonder-mila-success.png`, `wonder-mila-try.png`.
+- Illustrations définitives d'introduction et de puzzle : `public/mila/m01/introduction.webp` et `public/mila/m01/puzzle.webp` (fournies par le créateur, 16:9). Poses de Mila : `wonder-mila-standing.webp`, `wonder-mila-success.webp`, `wonder-mila-try.webp`.
 - Écran de jeu au même gabarit que Captain Milo (défi 1/6, compteur de pièces, course, Mila à gauche qui réagit). Pas de pause ni de reprise, pas de boutons « répéter la consigne » ni « non évaluable » (règles v1.3).
 
 ---
@@ -322,8 +322,8 @@ Toutes les décisions de difficulté sont prises **par notion, cible et modalit�
 ## 7. Assets
 
 ### 7.1 Assets existants à réutiliser
-- `public/wonder-mila-standing.png`, `wonder-mila-success.png`, `wonder-mila-try.png` : héroïne et ses deux poses validées. Ne pas inventer d'autre apparence.
-- `public/mila/m01/introduction.png` et `public/mila/m01/puzzle.png` : illustrations définitives fournies par le créateur le 21 décembre 2026 (prompts §8.1 et §8.2).
+- `public/wonder-mila-standing.webp`, `wonder-mila-success.webp`, `wonder-mila-try.webp` : héroïne et ses deux poses validées. Ne pas inventer d'autre apparence.
+- `public/mila/m01/introduction.webp` et `public/mila/m01/puzzle.webp` : illustrations définitives fournies par le créateur le 21 décembre 2026 (prompts §8.1 et §8.2).
 - Diadème étoilé (SVG du repaire Mila).
 
 ### 7.2 Planche d'objets (facultative : les objets et meubles sont actuellement dessinés en SVG dans `m01-art.mjs`)

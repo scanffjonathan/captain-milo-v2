@@ -9,8 +9,8 @@
 // alors l'image fournie à la place du dessin provisoire.
 
 export const M01_ASSET_FILES = {
-  introduction: './mila/m01/introduction.png', // 1672 × 941, fournie par le créateur
-  puzzle: './mila/m01/puzzle.png'              // 1672 × 941, découpée en 720 × 400
+  introduction: './mila/m01/introduction.webp', // 1672 × 941, fournie par le créateur
+  puzzle: './mila/m01/puzzle.webp'              // 1672 × 941, découpée en 720 × 400
 };
 
 const INK = '#4a2a3a';

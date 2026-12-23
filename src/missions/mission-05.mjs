@@ -4,8 +4,8 @@ import { M05_CHALLENGES } from './mission-05-plan.mjs';
 export const MISSION_05 = Object.freeze({
   id: 'mission.05.stadium',
   title: 'Le stade en folie',
-  introductionImage: './mission-05-introduction.png',
-  puzzleImage: './mission-05-puzzle.png',
+  introductionImage: './mission-05-introduction.webp',
+  puzzleImage: './mission-05-puzzle.webp',
   story: [
     'Le Docteur Panne rêve de devenir le meilleur footballeur du monde.',
     'Il a inventé une machine qui marque des buts toute seule.',

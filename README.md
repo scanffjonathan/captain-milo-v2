@@ -1,6 +1,23 @@
-# Captain Milo — première version jouable
+# Captain Milo et Wonder Mila
 
-Application web locale pour les premières missions de lecture de Captain Milo. Les missions **La ville dans le noir**, **L’atelier des robots en panne**, **Les animaux se sont échappés**, **L’île aux trésors** et **Le stade en folie** sont disponibles. Leurs fiches historiques ciblent notamment I/i, L/l et O/o, désormais déclarés connus par défaut avec les autres sons simples choisis par le parent.
+Application web locale pour deux enfants accompagnés d'un adulte, sur tablette. Captain Milo apprend à lire (cinq missions : **La ville dans le noir**, **L’atelier des robots en panne**, **Les animaux se sont échappés**, **L’île aux trésors**, **Le stade en folie**). Wonder Mila, 3 ans et demi, découvre les quantités, l'espace, les formes et la logique (cinq missions : **La chambre sens dessus dessous**, **Les animaux cachés**, **L'anniversaire enchanté**, **L'atelier des fées**, **Le collier de la sirène**).
+
+Les règles de travail communes à Claude et Codex sont dans `AGENTS.md`.
+
+## Documents du projet
+
+| Besoin | Document |
+|---|---|
+| Règles de travail, décisions en vigueur, trois dernières interventions | `AGENTS.md` |
+| Lancement, architecture, contrat puzzle et tablette | ce fichier |
+| Règles pédagogiques, référentiels, cahiers des charges, fiches de mission | `docs/pedagogie/` (tableau dans `AGENTS.md`) |
+| Changements pédagogiques, du plus récent au plus ancien | `docs/CHANGEMENTS_PEDAGOGIQUES.md` |
+| État de la mission 5 de Milo | `docs/M05_IMPLEMENTATION_STATUS.md` |
+| État des missions de Mila, choix à valider | `docs/MILA_IMPLEMENTATION_STATUS.md` |
+| Suivi détaillé, observations du parent, export | `docs/RETOUR_PEDAGOGIQUE.md` |
+| Sauvegarde et restauration | `docs/SAUVEGARDE.md` |
+| Historique complet des interventions | `docs/JOURNAL.md` |
+| Prompts d'illustration déjà utilisés, anciens états de la mission 5 | `docs/archives/` |
 
 ## Lancer l'application
 
@@ -11,21 +28,26 @@ npm install
 npm run dev
 ```
 
-Ouvrir l'adresse affichée (habituellement `http://localhost:5173`). Pour vérifier la production :
+Ouvrir l'adresse affichée (habituellement `http://localhost:5173`). Pour vérifier avant de publier :
 
 ```powershell
+npm test
 npm run build
 ```
+
+## Publication
+
+Chaque push sur `main` lance `.github/workflows/deploy-pages.yml` : installation, tests, build, puis mise en ligne sur GitHub Pages. Si un test ou le build échoue, rien n'est publié et la version précédente reste en ligne.
+
+## Illustrations
+
+Les images de `public/` sont en WebP, 700 Ko au plus. Pour une nouvelle image PNG ou JPEG : la déposer dans `public/`, lancer `python3 scripts/convertir-images.py` (Python 3 et Pillow), puis citer le fichier `.webp` dans le code. Les dimensions et la transparence sont conservées. Le script retire l'original de `public/` : garder une copie des fichiers fournis. `tests/images.test.mjs` refuse une image non convertie, trop lourde ou citée sans exister. Les PNG d'origine sont dans l'historique Git jusqu'au commit `57a011a`.
+
+## Plein écran et données
 
 Le bouton « Plein écran » demande au navigateur de masquer ses barres lorsque l’appareil le permet. Il est complet au choix du héros et devient une icône sur tous les autres écrans : sous « Quitter » pendant les exercices, en bas à droite ailleurs. Le toucher de nouveau quitte le plein écran. La mise en veille de la tablette peut le désactiver : toucher l’icône pour y revenir sans quitter l’exercice. Les gestes système peuvent les faire réapparaître temporairement. Si le navigateur refuse ou ne prend pas en charge le plein écran, un message l’indique.
 
 Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fermer ou actualiser la page ne les efface pas. Le bouton de réinitialisation de l'espace parent permet de repartir d'un profil de test vierge.
-
-## Documents pédagogiques
-
-Les documents de référence fournis par le créateur sont conservés dans `docs/pedagogie/` : les règles permanentes V1.6, le cahier des charges pédagogique V2.1 et le référentiel pédagogique V2.1. Les consulter avec la fiche de mission avant chaque conception ou modification ; toute nouvelle décision pédagogique durable est à reporter dans les règles permanentes. Les fiches et documents pédagogiques décrivent aussi des objectifs futurs : leur présence ne signifie pas que tout est déjà implémenté.
-
-Les fiches des missions 3 et 4 sont conservées comme références historiques. Leur contenu pédagogique a été migré à la demande du créateur ; les scénarios, illustrations, récompenses et puzzles sont conservés.
 
 ## Ce qui est livré
 
@@ -40,11 +62,19 @@ Les fiches des missions 3 et 4 sont conservées comme références historiques. 
 
 | Fichier | Rôle |
 |---|---|
-| `src/data.js` | Banques historiques, objectifs et statuts. |
-| `src/store.js` | Profil persistant, historique brut et calcul de maîtrise. |
-| `src/main.js` | Orchestration adaptative, écrans et mini-jeux réutilisables. |
-| `src/style.css` | Interface tactile, responsive et univers graphique. |
-| `src/missions/` | Banques R17, planification commune, contrôleurs et contenu historique des missions. |
+| `src/main.js` | Accueil, navigation, introductions, repaire, espace parent de Milo, puzzles des missions 1 et 2. |
+| `src/style.css` | Interface tactile et univers graphique. Des règles successives se surchargent : vérifier l'effet réel. |
+| `src/store.js` | Profil persistant de Milo, historique brut et calcul de maîtrise. |
+| `src/missions/island-ui.mjs` | Contrôleur commun des missions 1 à 4 de Milo. |
+| `src/missions/r17-content.mjs`, `r17-plan.mjs` | Banques et choix des exercices des missions 1 à 4. |
+| `src/missions/mission-05-*.mjs`, `stadium-game.mjs`, `stadium-shell.mjs` | Mission 5 : banques, plan, session, écrans, puzzle. |
+| `src/missions/word-opening.mjs`, `error-help.mjs` | Ouverture des mots et traitement de l'erreur, missions 1 à 5. |
+| `src/mila/` | Univers Wonder Mila complet (voir plus bas). |
+| `src/feedback/`, `src/backup/` | Suivi détaillé et export ; sauvegarde des profils. |
+| `src/mission-card.mjs`, `puzzle-drag.mjs`, `fullscreen.mjs` | Cartes de mission, puzzles et plein écran, communs aux deux héros. |
+| `tests/` | Tests automatiques ; `tests/helpers/milo-simulation.mjs` simule des parties de Milo. |
+
+`src/main.js`, `src/missions/zoo-ui.mjs` et `zoo-plan.mjs` contiennent encore les anciens exercices des missions 1 à 3, remplacés par le contrôleur commun. Leurs écrans de puzzle servent toujours.
 
 ## Moteur pédagogique
 
@@ -69,15 +99,15 @@ La section « Sauvegarde » des deux espaces parents crée un fichier unique con
 
 Chaque mission peut utiliser l’écran narratif partagé : ajouter son titre, ses paragraphes, son invitation et le chemin de son illustration dans `MISSION_INTROS` de `src/main.js`. L’illustration d’introduction est distincte de celle du puzzle. Les cinq missions possèdent chacune leur illustration narrative et leur puzzle.
 
-1. Ajouter les graphèmes introduits, les items validés, leurs prérequis et leurs objectifs stables dans une banque versionnée. Ajouter les syllabes ou mots contrôlés au répertoire approprié, sans génération arbitraire.
-2. Décrire le défi par son `mechanic_id`, son mode de validation et ses objectifs principaux/secondaires. Ne créditer que l'objectif réellement mesuré.
-3. Ajouter le composant de mécanique réutilisable dans `src/main.js`, puis l'orchestration dans le plan de session. Une découverte appelle `setDiscovery`; un item évalué appelle `record` via `logItem`.
-4. Ajouter les illustrations isolées dans `public/` et référencer leur `asset_id`, plutôt que d'inventer des mots ou des réponses.
-5. Vérifier les prérequis, la correction post-réponse, la persistance et la variante sans prérequis.
+1. Partir d'une fiche validée. Ajouter les items, leurs prérequis et leurs objectifs stables dans une banque versionnée, sans mot ni réponse inventés.
+2. Décrire chaque défi par sa mécanique, son mode de validation et ses objectifs. Ne créditer que l'objectif réellement mesuré.
+3. Réutiliser un contrôleur existant (`stadium-game.mjs` pour les objets intégrés au décor) avec `feedbackHtml`, `errorHelp`, la reprise des défis manqués et `word-opening.mjs`. Ajouter la mission à `MILO_EXPORT_MISSIONS` et utiliser `src/mission-card.mjs` pour sa carte.
+4. Ajouter les illustrations converties (voir « Illustrations ») et indiquer l'étagère du gadget dans l'armoire.
+5. Vérifier les prérequis, la correction, le nouvel essai, la reprise après rechargement, l'export et la variante sans prérequis.
 
 Chaque écran d'exercice doit proposer A/a, y compris lorsque les mots n'apparaissent qu'en correction. Le bouton change uniquement les lettres, syllabes et mots de l'activité et de sa correction ; il ne change ni les consignes ni les données de réponse, et ne doit pas effacer une sélection. Une activité qui compare volontairement les majuscules et les minuscules doit masquer ce bouton et neutraliser tout choix précédent ; les variantes futures du zoo peuvent déclarer `caseSensitive: true`.
 
-Pour alimenter la bibliothèque, enregistrer avec `record` une preuve explicite `readingEvidence: { kind, word }` pour une activité portant sur le mot entier : `kind` vaut `oral`, `word_choice`, `image_to_word`, `word_to_image` ou `word_build`. Enregistrer `solutionRevealedBeforeResponse` ; pour un nouvel essai, il doit être explicitement `false` pour distinguer une activité réalisée de la copie d'une solution déjà montrée. Fournir la cible, la réponse et la solution attendue ; le filtre de `src/reading-library.mjs` vérifie la cohérence des preuves et exclut les réponses erronées ou non interprétables. L'historique continue de distinguer les modalités sans attribuer de statut par mot.
+Pour alimenter la bibliothèque des mots, enregistrer avec `record` une preuve explicite `readingEvidence: { kind, word }` pour une activité portant sur le mot entier : `kind` vaut `oral`, `word_choice`, `image_to_word`, `word_to_image` ou `word_build`. Enregistrer `solutionRevealedBeforeResponse` ; pour un nouvel essai, il doit être explicitement `false` pour distinguer une activité réalisée de la copie d'une solution déjà montrée. Fournir la cible, la réponse et la solution attendue ; le filtre de `src/reading-library.mjs` vérifie la cohérence des preuves et exclut les réponses erronées ou non interprétables. L'historique continue de distinguer les modalités sans attribuer de statut par mot.
 
 ## Espace Wonder Mila
 

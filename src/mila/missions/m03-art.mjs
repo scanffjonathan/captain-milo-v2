@@ -4,8 +4,8 @@
 // chevauchement, aucun chiffre) ; tout texte est rendu par le jeu.
 
 export const M03_ASSET_FILES = {
-  introduction: './mila/m03/introduction.png', // 1672 × 941, fournie par le créateur
-  puzzle: './mila/m03/puzzle.png'              // 1448 × 804, recadrée depuis 1448 × 1086
+  introduction: './mila/m03/introduction.webp', // 1672 × 941, fournie par le créateur
+  puzzle: './mila/m03/puzzle.webp'              // 1448 × 804, recadrée depuis 1448 × 1086
 };
 const BASE = './mila/m03/';
 
@@ -17,7 +17,7 @@ export const SPRITES = {
   cupcake: [375, 420], etoile: [314, 293], fleur: [337, 312], fraise: [344, 420], 'gateau-apres': [420, 404],
   'gateau-avant': [420, 351], licorne: [420, 381], panier: [420, 236], rectangle: [420, 162], rond: [291, 298], triangle: [296, 254]
 };
-export const src = name => (name === 'lapin' ? './mila/m02/lapin.png' : `${BASE}${name}.png`);
+export const src = name => (name === 'lapin' ? './mila/m02/lapin.webp' : `${BASE}${name}.webp`);
 export const imgTag = (name, cls = '', alt = '') => `<img class="${cls}" src="${src(name)}" alt="${alt}" draggable="false"/>`;
 
 /* Image centrée dans une case carrée de côté `size` (cx, cy = centre). */
