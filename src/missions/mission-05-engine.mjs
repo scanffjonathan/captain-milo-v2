@@ -69,7 +69,7 @@ export function replayM05(profile, makeId, images, {sameGame=false}={}) {
   const missed=missedM05Challenges(profile,images);
   if (!missed.length) return null;
   let session=saved;
-  if (sameGame && saved?.completed) { session.completed=false; session.visit=(session.visit||0)+1; }
+  if (sameGame && saved?.completed) { session.completed=false; session.gained=[]; session.visit=(session.visit||0)+1; }
   else { session=newM05Session(profile,makeId,images); session.chaseTotal=missed.length; }
   session.replay=true;
   session.replayNo=(session.replayNo||0)+1;

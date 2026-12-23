@@ -2,6 +2,8 @@ import { MISSION_05 } from './mission-05.mjs';
 import { startM05, presentM05, answerM05, continueM05, replayM05, m05ReplayOffer, missedM05Challenges, shuffleM05Item } from './mission-05-engine.mjs';
 import { retryM05Item, recordM05Retry, askM05Again } from './mission-05-session.mjs';
 import { errorHelp, feedbackHtml, replayLabel } from './error-help.mjs';
+import { victoryHtml, victoryLevel } from './victory.mjs';
+import { STADIUM_BOOTS } from './stadium-reward.mjs';
 import { R17_SOUNDS } from './r17-content.mjs';
 
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -24,7 +26,7 @@ export function stadiumImageArt(name){
 
 // Les activités et leur historique sont raccordés à la session persistante.
 export function createStadiumGame(hooks){
- const {getProfile,save,record,setDiscovery,setScreen,rerender,caseToggle,caseClass,toggleCase,getCase,openPuzzle,miloPose,tracker,mountObservation}=hooks;
+ const {getProfile,save,record,setDiscovery,setScreen,rerender,caseToggle,caseClass,toggleCase,getCase,openPuzzle,miloPose,tracker,mountObservation,playSound=()=>{}}=hooks;
  let session=null;
  const persist=()=>{getProfile().m05Progress=session;save(getProfile());};
  const show=screen=>{setScreen(screen);rerender();};
@@ -50,11 +52,11 @@ export function createStadiumGame(hooks){
   session.feedback.response=response;
   const entry=(getProfile().history||[]).find(e=>e.id===session.entryId);
   if(entry)entry.retry={attempts:2,timestamp:new Date().toISOString(),correct,response,solutionRevealedBeforeResponse:true,trace:{responseMs:tracker?.clock.elapsed(`retry-${session.entryId}`)??null}};
-  tracker?.clock.stop();persist();rerender();
+  tracker?.clock.stop();persist();rerender();if(correct)playSound('success');
  };
  const answer=(correct,response,interpretable=true)=>{
   if(session.retrying){answerRetry(correct,response);return;}
-  const item=current(),corrected=(session.modelled||[]).includes(item.target);
+  const item=current(),before=session.gained?.length||0,corrected=(session.modelled||[]).includes(item.target);
   if(!answerM05(getProfile(),session,correct,{interpretable}))return;
   session.feedback.response=response;
   const evidence=item.isWord?({build:'word_build',read:'oral',wordChoice:'word_choice',comprehension:'word_to_image'}[item.type]):null;
@@ -64,11 +66,15 @@ export function createStadiumGame(hooks){
   const entry=record(getProfile(),{sessionId:session.id,missionId:MISSION_05.id,challengeId:MISSION_05.challenges[session.challengeIndex].id,itemId:item.id,miniGame:item.mechanic,primaryObjective:item.objective,secondaryNotions:syllable,target:item.target,expected:item.expected??null,response,options:item.choices||item.tiles||item.images||[],correct,firstCorrect:correct,interpretable,help:!!item.guided,nearModel,mode:item.mode,validation:item.type==='read'?'parent':'automatic',displayCase:getCase(),correctionShown:true,solutionRevealedBeforeResponse:!!item.guided,readingEvidence:evidence?{kind:evidence,word:item.target}:null,...prefixResults,...tracker?.answered(session,itemContext())});
   tracker?.recorded(session,entry);session.entryId=entry.id;
   persist();rerender();
+  if(correct&&interpretable)playSound((session.gained?.length||0)>before?'piece':'success');
  };
- const next=()=>{if(!continueM05(getProfile(),session))return;session.selected=[];session.tileIds=[];persist();show(session.completed?'m5complete':'m5game');};
+ const next=()=>{if(!continueM05(getProfile(),session))return;session.selected=[];session.tileIds=[];persist();show(session.completed?'m5complete':'m5game');if(session.completed)playSound(victoryLevel({gained:session.gained?.length,pieces:getProfile().rewards?.missions?.m05?.pieces?.length||0,total:MISSION_05.challenges.length}));};
  function view(){
   if(!session)return '';
-  if(session.completed){const rewards=getProfile().rewards,ready=MISSION_05.challenges.every(challenge=>rewards?.missions?.m05?.pieces?.includes(challenge.id)),missed=missedM05Challenges(getProfile(),STADIUM_DELIVERY_IMAGES).length;return `<main class="complete"><h1>${session.replay&&!ready?'Défis rejoués !':'Le stade retrouve son calme !'}</h1><p>Tu as aidé Captain Milo à préparer le match.</p><p>🧩 ${rewards?.missions?.m05?.pieces?.length||0}/${MISSION_05.challenges.length} pièces</p>${ready?'<p>Tu as gagné les crampons éclair ! Retrouve-les dans le repaire.</p><button class="primary" data-stadium-puzzle>Ouvrir le puzzle</button>':`<p>${missed?'Il manque des pièces : rejoue les défis manqués sans erreur pour les gagner.':'Tu pourras revenir pour les défis restants.'}</p>${missed?`<button class="primary" data-stadium-replay-missed>${replayLabel(missed)}</button>`:''}`}<button class="${missed?'quiet-btn':'primary'}" data-stadium-home>Retour aux missions</button></main>`;}
+  if(session.completed){
+   const pieces=getProfile().rewards?.missions?.m05?.pieces?.length||0,total=MISSION_05.challenges.length,ready=pieces>=total,missed=missedM05Challenges(getProfile(),STADIUM_DELIVERY_IMAGES).length;
+   return victoryHtml({miloPose,title:session.replay&&!ready?'Défis rejoués !':'Le stade retrouve son calme !',text:'Tu as aidé Captain Milo à préparer le match.',pieces,gained:session.gained?.length,total,reward:'les crampons éclair',rewardArt:STADIUM_BOOTS,note:ready?'':missed?'Il manque des pièces : rejoue les défis manqués sans erreur pour les gagner.':'Tu pourras revenir pour les défis restants.',actions:`${ready?'<button class="primary" data-stadium-puzzle>Ouvrir le puzzle</button>':missed?`<button class="primary" data-stadium-replay-missed>${replayLabel(missed)}</button>`:''}<button class="${ready||missed?'quiet-btn':'primary'}" data-stadium-home>Retour aux missions</button>`});
+  }
   const item=current(),done=!!session.feedback,locked=session.needsIntro,total=MISSION_05.challenges.length;
   const wrong=done&&!session.feedback.correct&&session.feedback.interpretable!==false,help=wrong?errorHelp(item,session.feedback.response).adult:null;
   // Après une erreur, l'explication prend la place de la consigne de l'adulte.

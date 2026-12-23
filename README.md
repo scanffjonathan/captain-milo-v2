@@ -56,6 +56,7 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 - Le zoo et les autres missions proposent des recherches sur images avec cible écrite lorsqu'un groupe compatible existe. Les mots sont révélés à la correction.
 - Une pièce est gagnée par défi entièrement réussi, sans doublon ; le gadget est débloqué une fois tous les défis réussis, même sur plusieurs parties. Les cinq puzzles restent consultables après déblocage.
 - Après une erreur, l’application montre l’écart, puis propose un seul nouvel essai (`src/missions/error-help.mjs`). Cet essai ne rend pas la pièce. Les défis sans pièce se rejouent à part, en fin de mission ou depuis l’introduction ; une mission entière en cours n’est jamais remplacée. « Pas interprétable » n’est pas une erreur.
+- La fin de mission (`src/missions/victory.mjs`) montre Milo content et fête seulement ce qui a été gagné dans la partie. Les sons courts (`src/sound-effects.mjs`) se coupent depuis l'accueil de Milo.
 - Les parties migrées reprennent au même défi. Une réponse ancienne non validée peut être à refaire ; les réponses déjà enregistrées, erreurs, pièces et récompenses sont conservées.
 
 ## Architecture

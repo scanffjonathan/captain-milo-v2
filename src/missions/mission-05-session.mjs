@@ -12,7 +12,7 @@ export function creditM05Challenge(session, rewards) {
   rewards.missions ||= {};
   rewards.missions.m05 ||= {pieces:[],puzzleCompleted:false};
   const pieces=rewards.missions.m05.pieces;
-  if (!pieces.includes(challenge.id)) pieces.push(challenge.id);
+  if (!pieces.includes(challenge.id)) { pieces.push(challenge.id); (session.gained ||= []).push(challenge.id); }
   session.chaseWins[challenge.id]=true;
   return true;
 }
