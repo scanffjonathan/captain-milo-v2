@@ -19,7 +19,7 @@ Au 23 décembre 2026. Fiche : `docs/pedagogie/Captain_Milo_Mission_05_Le_stade_e
 
 ## Limites connues
 
-- BUS, FIL et MUR exigent une preuve de lecture CVC qu'aucun exercice ne permet encore d'obtenir : ils restent fermés pour un nouveau profil. L'extension VC, CVC et CCV demande une fiche pédagogique.
+- BUS, FIL et MUR exigent une preuve de lecture CVC : elle s'obtient depuis la mission 6 (défi 5, lecture à voix haute). Avant elle, ils restent fermés. L'extension VC, CVC et CCV demande une fiche pédagogique.
 - Si aucune cible illustrée n'est admissible, la livraison reste reportée et sa pièce ne peut pas être gagnée. Un repli écrit reste à définir.
 - La banque de mots est épuisée après environ trois tours sans erreur (simulation).
 - Les mots demandant une confirmation de vocabulaire restent différés.

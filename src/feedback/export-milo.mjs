@@ -8,8 +8,8 @@ import { statusOf, missingFields, exportObservations, isEvaluated } from './expo
 const OBJECTIVE_LABELS = [
   [/^SYL_ENC\.CV/, 'Reconnaître ou construire une syllabe entendue'], [/^SYL_READ\.CV/, 'Lire une syllabe'],
   [/^SYL_MAN\.replace_vowel/, 'Transformer une syllabe : changer la voyelle'], [/^SYL_MAN\.replace_consonant/, 'Transformer une syllabe : changer la consonne'],
-  [/^SYL_SEQ/, 'Reconnaître une suite de deux syllabes'], [/^WORD_PREFIX/, 'Retrouver des mots par leur début'], [/^WORD_RECOG/, 'Reconnaître un mot écrit entendu'],
-  [/^WORD_BUILD/, 'Construire un mot'], [/^WORD_READ/, 'Lire un mot'], [/^WORD_COMP/, 'Lire un mot et choisir l’image'], [/^READ_INIT/, 'Lire une lettre et trouver les images'],
+  [/^SYL_MAN\.add/, 'Transformer une syllabe : ajouter une lettre'], [/^SYL_SEQ/, 'Reconnaître une suite de deux syllabes'], [/^WORD_PREFIX/, 'Retrouver des mots par leur début'], [/^WORD_RECOG/, 'Reconnaître un mot écrit entendu'],
+  [/^WORD_BUILD/, 'Construire un mot'], [/^WORD_READ/, 'Lire un mot'], [/^WORD_CLUES/, 'Analyser les sons de mots écrits pour en écarter'], [/^WORD_COMP\.functional_list/, 'Lire une liste et trouver les objets'], [/^WORD_COMP/, 'Lire un mot et choisir l’image'], [/^SENT_READ/, 'Lire une phrase courte'], [/^SENT_COMP\.role_reversal/, 'Comprendre qui fait quoi dans une phrase'], [/^SENT_COMP/, 'Comprendre une phrase courte'], [/^READ_INIT\.image\.syllable/, 'Lire une syllabe et trouver l’objet'], [/^READ_INIT/, 'Lire une lettre et trouver les images'],
   [/^gp\./, 'Correspondance lettre-son'], [/^GP_ENC/, 'Du son à la lettre'], [/^GP_DEC/, 'De la lettre au son'], [/^initial_map/, 'Relier le premier son à sa lettre'],
   [/^PH_INIT/, 'Repérer le premier son'], [/^PH_POS/, 'Repérer la place d’un son'], [/^OR_SYL_INIT/, 'Repérer la première syllabe entendue'], [/^OR_SYL/, 'Compter les syllabes orales'], [/^FUS/, 'Fusionner des sons'], [/^VIS/, 'Reconnaître visuellement une lettre']
 ];
@@ -20,11 +20,11 @@ export const miloNotionLabel = id => {
 };
 
 /* Compétences exercées par les parcours actuels, pour signaler celles peu vues. */
-const TRACKED = ['SYL_ENC.CV', 'SYL_READ.CV', 'SYL_MAN.replace_vowel', 'SYL_MAN.replace_consonant', 'SYL_SEQ.two_CV', 'READ_INIT.image.phoneme', 'WORD_PREFIX.initial', 'WORD_RECOG.heard', 'WORD_BUILD.2syl', 'WORD_BUILD.3plus', 'WORD_READ.2syl', 'WORD_READ.3plus', 'WORD_COMP.same_initial', 'WORD_COMP.distinct_images'];
+const TRACKED = ['SYL_ENC.CV', 'SYL_READ.CV', 'SYL_MAN.replace_vowel', 'SYL_MAN.replace_consonant', 'SYL_MAN.add', 'SYL_SEQ.two_CV', 'READ_INIT.image.phoneme', 'WORD_PREFIX.initial', 'WORD_RECOG.heard', 'WORD_BUILD.2syl', 'WORD_BUILD.3plus', 'WORD_READ.1syl', 'WORD_READ.2syl', 'WORD_READ.3plus', 'WORD_COMP.same_initial', 'WORD_COMP.distinct_images', 'WORD_COMP.functional_list', 'WORD_CLUES', 'SENT_READ.short', 'SENT_COMP.action', 'SENT_COMP.role_reversal'];
 
 /* Le parcours migré enregistre toujours un motif de sélection ; sans lui, une
    entrée des missions 1 à 4 vient de l'ancienne version de ces défis. */
-const generationOf = entry => entry.missionId === 'mission.05.stadium' || 'selectionReason' in entry ? 'actuelle' : 'ancienne_version';
+const generationOf = entry => ['mission.05.stadium', 'mission.06.park'].includes(entry.missionId) || 'selectionReason' in entry ? 'actuelle' : 'ancienne_version';
 
 /* Un nouvel essai ancien était une entrée séparée : il rejoint le premier.
    Depuis le 23 décembre 2026, il est rangé dans `retry` de la première réponse. */
@@ -73,14 +73,14 @@ export function miloItem(group, interruptions = []) {
   const known = first.nearModel !== undefined && first.nearModel !== null;
   const help = first.help === true || last.help === true && group.length === 1;
   const helped = help || parentHelp || first.nearModel === true ? true : known ? false : null;
-  const build = /builder|transform|build/.test(first.miniGame || '');
+  const build = /builder|transform|build|word_machine|stone_path/.test(first.miniGame || '');
   const oral = first.validation === 'parent';
   const firstCorrect = first.interpretable === false ? null : !!first.correct && Number(first.attempts || 1) === 1;
   const item = {
     essai_id: runId || first.id, profil: 'captain-milo', date: first.timestamp, session_id: first.sessionId ?? null, mission_id: first.missionId ?? null, defi_id: first.challengeId ?? null,
     version_du_defi: generationOf(first), type_mini_jeu: first.miniGame ?? null, item_id: first.itemId ?? null, version_contenu: null,
     notion_principale: first.primaryObjective ?? null, notions_secondaires: first.secondaryNotions || [],
-    difficulte: { niveau: null, code: null, repli: null, nombre_propositions: first.sortWords?.length || first.options?.length || null, guide_par_le_parcours: known ? help && !parentHelp : null, motif_de_selection: first.selectionReason ?? null },
+    difficulte: { niveau: null, code: first.level ?? null, repli: null, nombre_propositions: first.sortWords?.length || first.options?.length || null, guide_par_le_parcours: known ? help && !parentHelp : null, motif_de_selection: first.selectionReason ?? null },
     consigne: { enfant: first.trace?.instruction?.child ?? null, adulte: first.trace?.instruction?.adult ?? null },
     cible: first.target ?? null, ...(first.from ? { point_de_depart: first.from } : {}),
     propositions: optionsOf(first), reponse_attendue: expectedOf(first, details),
@@ -88,7 +88,7 @@ export function miloItem(group, interruptions = []) {
     reussite_premier_essai: firstCorrect, nombre_tentatives: Math.max(group.length, Number(last.attempts) || 1),
     resultat_final: !interpretable ? null : last.correct ? 'reussi' : 'echec',
     statut: statusOf({ interpretable, finalCorrect: !!last.correct, firstCorrect: !!firstCorrect, helped, attempts: Number(last.attempts) || 1 }),
-    details_selection: details, sequence_assemblee: build && Array.isArray(first.response) ? first.response : null,
+    details_selection: details, ...(first.itemDetails ? { precisions: first.itemDetails } : {}), sequence_assemblee: build && Array.isArray(first.response) ? first.response : null,
     aides: { aide_parent_signalee: parentHelp, aide_du_parcours: help && (!parentHelp || first.solutionRevealedBeforeResponse === true), modele_recent: known ? !!first.nearModel : null, correction_montree_avant_reessai: group.length > 1 || Number(last.attempts) > 1 ? last.solutionRevealedBeforeResponse ?? null : false },
     correction_montree: first.correctionShown ?? null, validation: oral ? 'parentale' : 'automatique',
     ...(oral ? { note_reponse: 'Réponse orale non enregistrée : seul le jugement du parent est connu.' } : {}),

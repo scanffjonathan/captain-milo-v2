@@ -1,6 +1,6 @@
 # Compagnons : le chien de Milo et la licorne de Mila
 
-État au 23 décembre 2026 : lots 1 à 4 terminés, et la mission 6 de Mila (lot 5) publiée : la licorne se gagne. Le chien reste invisible tant que la mission 6 de Milo n'existe pas. Décisions du créateur, sauf mention « proposé ».
+État au 23 décembre 2026 : lots 1 à 4 terminés, et les deux missions 6 (lot 5) publiées : la licorne et le chien se gagnent. Décisions du créateur, sauf mention « proposé ».
 
 ## Règles
 
@@ -37,7 +37,7 @@ Dans `rewards.companion` du profil de son héros ; absent tant que l'animal n'es
 
 | Lot | À faire |
 |---|---|
-| 5 | Mission 6 de Mila (`mila-m06`) : faite. Mission 6 de Milo (`m06`) : fiche rédigée, à programmer après réception des images. Le chien doit rester gagnable avec tout profil (fiche, §3.1) |
+| 5 | Mission 6 de Mila (`mila-m06`) : faite. Mission 6 de Milo (`m06`) : faite. Le chien reste gagnable avec tout profil (fiche, §3.1, vérifié par test) |
 | 6 | Révision de Milo, puis de Mila : `isReviewOpen`, puis `earnTreat` en terminant. Fiche pédagogique nécessaire ; réponses marquées comme révision dans l'historique et l'export |
 | 7 | Premier gadget d'animal |
 

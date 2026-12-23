@@ -34,11 +34,20 @@ function successfulWord(entry) {
   return null;
 }
 
+// Liste d'objets à trouver (mission 6) : chaque mot dont l'objet a été choisi est lu,
+// même si un autre a été oublié. Un objet en trop empêche de l'affirmer.
+function wordsOfList(entry) {
+  if (entry.readingEvidence?.kind !== 'word_list' || entry.interpretable === false || entry.help || entry.solutionRevealedBeforeResponse !== false || entry.falsePositives?.length) return [];
+  const chosen = new Set((entry.response || []).map(normalizeWord));
+  return (entry.readingEvidence.words || []).map(normalizeWord).filter(word => word && chosen.has(word));
+}
+
 export function getReadWords(history = []) {
   const words = new Set();
   for (const entry of history) {
     const word = successfulWord(entry);
     if (word) words.add(word);
+    for (const listed of wordsOfList(entry)) words.add(listed);
   }
   return [...words].sort((a,b)=>a.localeCompare(b,'fr')).map(word=>({word:word==='milo'?'Milo':word}));
 }

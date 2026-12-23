@@ -22,14 +22,14 @@ export function spokenBlocks(target){
  return [...blocks.map(block=>block.length===1&&!BLOCKS.has(text)?R17_SOUNDS[block.toLowerCase()]?.sound||lower(block):lower(block)),lower(text)].join('… ');
 }
 
-const marked=(text,other)=>{
+export const marked=(text,other)=>{
  const mine=[...text],theirs=[...other],different=mine.map((char,i)=>char!==theirs[i]);
  // Au-delà de la moitié des lettres, souligner n'aide plus à voir l'écart.
  if(mine.length!==theirs.length||different.filter(Boolean).length>mine.length/2)return esc(text);
  return mine.map((char,i)=>different[i]?`<u>${esc(char)}</u>`:esc(char)).join('');
 };
 const chip=(label,html,kind)=>`<span class="error-chip ${kind}"><small>${label}</small><b>${html}</b></span>`;
-const compare=(response,target)=>`<div class="error-compare">${chip('✗ Ta réponse',marked(response,target),'given')}${chip('✓ Il fallait',marked(target,response),'wanted')}</div>`;
+export const compareHtml=(response,target)=>`<div class="error-compare">${chip('✗ Ta réponse',marked(response,target),'given')}${chip('✓ Il fallait',marked(target,response),'wanted')}</div>`;
 
 /* `html` montre l'écart à l'enfant, `adult` remplace la consigne de l'adulte. */
 export function errorHelp(item,response){
@@ -38,16 +38,16 @@ export function errorHelp(item,response){
   html:`<div class="error-compare">${chip('Morceau par morceau',readingBlocks(target).map(esc).join('<i>·</i>'),'wanted')}</div>`,
   adult:`Montrez chaque morceau et lisez avec l’enfant : « ${spokenBlocks(target)} ». Ensuite, laissez-le relire seul.`};
  if(item.type==='comprehension')return {
-  html:compare(given,target),
+  html:compareHtml(given,target),
   adult:`Montrez le mot écrit et lisez-le ensemble : « ${spokenBlocks(target)} ». L’image choisie est : ${lower(given)}.`};
  if(item.type==='build')return {
-  html:compare(given,target),
+  html:compareHtml(given,target),
   adult:`Suivez les lettres du doigt : « ${spokenBlocks(target)} ». Comparez avec ce qui a été fabriqué, puis laissez l’enfant recommencer.`};
  if(item.type==='transform')return {
-  html:compare(given,target),
+  html:compareHtml(given,target),
   adult:`Partez de ${lower(item.from)} et montrez la seule lettre à changer pour faire ${lower(target)} : « ${spokenBlocks(target)} ».`};
  if(item.type==='choice'||item.type==='wordChoice')return {
-  html:compare(given,target),
+  html:compareHtml(given,target),
   adult:`Montrez la différence : ici, c’est écrit « ${spokenBlocks(given)} ». On cherchait « ${spokenBlocks(target)} ».`};
  if(item.type==='prefix'){
   const missed=item.expected.filter(word=>!response?.includes(word)),extra=(response||[]).filter(word=>!item.expected.includes(word));
@@ -60,14 +60,15 @@ export function errorHelp(item,response){
 }
 
 const button=(text,attribute)=>`<button class="primary visual-validate" ${attribute}>${text}</button>`;
-/* Message et boutons après une réponse. `feedback` : correct, interpretable,
+/* `helpHtml` remplace l'explication commune (mission 6).
+   Message et boutons après une réponse. `feedback` : correct, interpretable,
    retried (deuxième essai) et response. `prefix` distingue les écrans. */
-export function feedbackHtml({feedback,item,prefix,replayLater=false}){
+export function feedbackHtml({feedback,item,prefix,replayLater=false,helpHtml=null}){
  const next=button('Continuer ➜',`data-${prefix}-next`);
  if(feedback.interpretable===false)return `<div class="feedback-message try"><p>On n’a pas pu savoir. Ce n’est pas une erreur.</p></div><div class="feedback-actions">${button('Relire ↻',`data-${prefix}-again`)}<button class="quiet-btn" data-${prefix}-next>Passer</button></div>`;
  const later=replayLater?'<p class="feedback-later">Rejoue ce défi sans erreur pour gagner sa pièce.</p>':'';
  if(feedback.correct)return `<div class="feedback-message success"><p>${feedback.retried?'Bravo, tu as corrigé !':'Bravo !'}</p>${later}</div>${next}`;
- return `<div class="feedback-row"><div class="feedback-message try"><p>${feedback.retried?'Regardons encore.':'Regardons ensemble.'}</p>${errorHelp(item,feedback.response).html}${feedback.retried?later:''}</div>${feedback.retried?next:button('On réessaie ↻',`data-${prefix}-retry`)}</div>`;
+ return `<div class="feedback-row"><div class="feedback-message try"><p>${feedback.retried?'Regardons encore.':'Regardons ensemble.'}</p>${helpHtml??errorHelp(item,feedback.response).html}${feedback.retried?later:''}</div>${feedback.retried?next:button('On réessaie ↻',`data-${prefix}-retry`)}</div>`;
 }
 
 /* Bouton proposé en fin de mission et avant une nouvelle partie. */
