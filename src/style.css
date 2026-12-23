@@ -412,5 +412,4 @@ body:has(.game-shell .game-top) .compact #fullscreen-toggle svg{padding:4px;widt
 .victory-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
 .victory-confetti i{position:absolute;top:-24px;width:11px;height:18px;border-radius:3px;opacity:0;animation:victory-confetti 2.6s ease-in both}
 @keyframes victory-confetti{0%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translate(var(--drift),105vh) rotate(560deg)}}
-.sound-toggle{min-width:44px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.victory .milo-pose,.victory .new,.victory .gadget-unlock{animation:none!important}.victory-confetti{display:none}}

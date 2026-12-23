@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { victoryHtml, victoryLevel } from '../src/missions/victory.mjs';
-import { SOUND_EFFECTS, createSoundPlayer, setSoundsEnabled, soundsEnabled } from '../src/sound-effects.mjs';
 import { startM05, answerM05, continueM05, replayM05 } from '../src/missions/mission-05-engine.mjs';
 import { STADIUM_DELIVERY_IMAGES as IMAGES } from '../src/missions/stadium-game.mjs';
 import { installStorage } from './helpers/milo-simulation.mjs';
@@ -39,19 +38,4 @@ test('au stade, seules les nouvelles pièces de la partie sont comptées, repris
  assert.deepEqual(again.gained,['M05.D03']);
  const full=startM05(profile,id,IMAGES);play(full,false);
  assert.equal(full.gained,undefined);
-});
-
-test('sons courts, actifs par défaut et coupés par le réglage du profil',async()=>{
- for(const notes of Object.values(SOUND_EFFECTS))assert.ok(Math.max(...notes.map(([,start,duration])=>start+duration))<=2);
- const profile={};assert.ok(soundsEnabled(profile));
- let started=0;
- const param=()=>({setValueAtTime(){},exponentialRampToValueAtTime(){}});
- class FakeAudio{state='suspended';currentTime=0;destination={};async resume(){this.state='running';}createGain(){return {gain:param(),connect:node=>node,disconnect(){}};}createOscillator(){return {frequency:{},connect:node=>node,start(){started++;},stop(){}};}}
- const player=createSoundPlayer({enabled:()=>soundsEnabled(profile),AudioContextClass:FakeAudio});
- assert.equal(await player.play('piece'),true);assert.equal(started,3);
- setSoundsEnabled(profile,false);
- assert.equal(await player.play('gadget'),false);assert.equal(started,3);
- assert.equal(await createSoundPlayer({AudioContextClass:undefined}).play('piece'),false);
- class Broken{constructor(){throw new Error('indisponible');}}
- assert.equal(await createSoundPlayer({AudioContextClass:Broken}).play('piece'),false);
 });
