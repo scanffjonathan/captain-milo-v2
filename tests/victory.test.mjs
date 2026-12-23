@@ -57,8 +57,10 @@ test('au stade, seules les nouvelles pièces de la partie sont comptées, repris
  assert.equal(full.gained,undefined);
 });
 
-test('la chorégraphie du héros est jouée pour une pièce gagnée ou une mission déjà complète',()=>{
+test('la chorégraphie du héros est jouée à chaque fin de mission, même sans pièce gagnée',()=>{
  assert.match(view({hero:'milo',pieces:3,gained:1}),/data-celebrate="milo"/);
  assert.match(view({hero:'mila',pieces:7,gained:0}),/data-celebrate="mila"/);
- assert.doesNotMatch(view({hero:'milo',pieces:3,gained:0}),/data-celebrate/);
+ const nothing=view({hero:'milo',pieces:0,gained:0});
+ assert.match(nothing,/data-celebrate="milo"/);
+ assert.doesNotMatch(nothing,/victory-confetti/);
 });

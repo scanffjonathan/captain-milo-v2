@@ -9,7 +9,7 @@ Validées par le créateur le 23 décembre 2026. Aucun son, aucune image : Milo 
 
 ## Quand
 
-Juste après le dernier exercice, avant le bilan. `victoryHtml` pose `data-celebrate` si une pièce a été gagnée dans la partie ou si la mission est déjà complète (`celebrates`). `render()` de `main.js` ne lance la scène que si l'écran précédent était un exercice (`.game-shell`) : une nouvelle mission qui utilise ces deux éléments n'a rien à ajouter. Le bilan reste caché (`.victory-waiting`) pour que ses confettis partent à son apparition. Un toucher passe la scène, sauf pendant la première demi-seconde environ. Avec les animations réduites : trois poses fixes, 5 s.
+Juste après le dernier exercice, avant le bilan. À chaque fin de mission, même avec des erreurs et sans pièce gagnée (choix du créateur) : `victoryHtml` pose toujours `data-celebrate`. Les confettis du bilan dépendent, eux, des pièces gagnées. `render()` de `main.js` ne lance la scène que si l'écran précédent était un exercice (`.game-shell`) : une nouvelle mission qui utilise ces deux éléments n'a rien à ajouter. Le bilan reste caché (`.victory-waiting`) pour que ses confettis partent à son apparition. Un toucher passe la scène, sauf pendant la première demi-seconde environ. Avec les animations réduites : trois poses fixes, 5 s.
 
 ## Code
 
