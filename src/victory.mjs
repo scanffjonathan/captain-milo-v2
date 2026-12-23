@@ -17,11 +17,12 @@ const puzzleLink=({image,attribute,completed})=>`<button class="victory-puzzle" 
 
 /* `figure`, `title`, `text`, `reward`, `rewardArt`, `note`, `actions`, `extra` et
    les champs de `puzzle` ({image, attribute, completed}) sont du HTML déjà échappé.
+   `rewardText` : textes à la place de ceux du gadget (compagnon de la mission 6).
    `figure` : le héros en pose `success`, avec ses gadgets portés. */
-export function victoryHtml({hero='milo',figure,title,text,pieces,gained=0,total,reward,rewardArt,puzzle,note='',actions,extra=''}){
+export function victoryHtml({hero='milo',figure,title,text,pieces,gained=0,total,reward,rewardArt,rewardText={},puzzle,note='',actions,extra=''}){
  const {name,confetti:colors}=HEROES[hero],level=victoryLevel({gained,pieces,total}),complete=pieces>=total;
  const count=gained?`<b>+${gained} ${gained>1?'pièces':'pièce'}</b> · ${pieces}/${total}`:`${pieces}/${total} pièces du puzzle`;
- const art=`<span class="gadget-art">${rewardArt}</span>`,place=`<small>À retrouver dans le repaire de ${name}.</small>`;
- const gadget=level==='gadget'?`<div class="victory-reward">${art}<div><p>Nouveau gadget !</p><b>${reward}</b>${place}</div></div>`:complete?`<div class="gadget-unlock">${art}<div><b>Gadget déjà gagné : ${reward}</b>${place}</div></div>`:'';
+ const art=`<span class="gadget-art">${rewardArt}</span>`,{won='Nouveau gadget !',had='Gadget déjà gagné',place:where=`À retrouver dans le repaire de ${name}.`}=rewardText,place=`<small>${where}</small>`;
+ const gadget=level==='gadget'?`<div class="victory-reward">${art}<div><p>${won}</p><b>${reward}</b>${place}</div></div>`:complete?`<div class="gadget-unlock">${art}<div><b>${had} : ${reward}</b>${place}</div></div>`:'';
  return `<main class="complete victory victory-${level} victory-${hero}" data-celebrate="${hero}">${level==='end'?'':confetti(level==='gadget'?36:16,colors)}<div class="victory-hero">${figure}</div><section class="victory-panel"><h1>${title}</h1><div class="victory-text">${text}</div>${gadget}${pieceRow(pieces,gained,total)}<p class="victory-count">${count}</p>${note?`<p class="small">${note}</p>`:''}<div class="victory-bottom">${complete?puzzleLink(puzzle):''}<div class="victory-actions">${actions}</div></div>${extra}</section></main>`;
 }

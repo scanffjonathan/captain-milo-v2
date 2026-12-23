@@ -1,6 +1,6 @@
 # Compagnons : le chien de Milo et la licorne de Mila
 
-État au 23 décembre 2026 : lots 1 à 4 terminés, invisibles pour les enfants. Décisions du créateur, sauf mention « proposé ».
+État au 23 décembre 2026 : lots 1 à 4 terminés, et la mission 6 de Mila (lot 5) publiée : la licorne se gagne. Le chien reste invisible tant que la mission 6 de Milo n'existe pas. Décisions du créateur, sauf mention « proposé ».
 
 ## Règles
 
@@ -37,8 +37,8 @@ Dans `rewards.companion` du profil de son héros ; absent tant que l'animal n'es
 
 | Lot | À faire |
 |---|---|
-| 5 | Mission 6 de Milo (`m06`), puis de Mila (`mila-m06`), après lecture des exports réels et rédaction des fiches |
+| 5 | Mission 6 de Mila (`mila-m06`) : faite. Reste la mission 6 de Milo (`m06`), après sa fiche |
 | 6 | Révision de Milo, puis de Mila : `isReviewOpen`, puis `earnTreat` en terminant. Fiche pédagogique nécessaire ; réponses marquées comme révision dans l'historique et l'export |
 | 7 | Premier gadget d'animal |
 
-À brancher au lot 5 : Mila est déjà prête (`awardMilaPiece` et la lecture du profil appellent `unlockCompanionIfComplete`) ; chez Milo, l'appeler quand une pièce de `m06` est gagnée et dans `rewardState`. L'écran de fin doit dire « Nouveau compagnon ! ».
+Chez Milo, il reste à appeler `unlockCompanionIfComplete` quand une pièce de `m06` est gagnée et dans `rewardState`. Pour l'écran de fin, reprendre l'exemple de Mila (`mila-mission-ui.mjs`, `reward`) : `victoryHtml` reçoit l'image de l'animal et `rewardText` (`won`, `had`, `place`), ce qui affiche « Nouveau compagnon ! ».

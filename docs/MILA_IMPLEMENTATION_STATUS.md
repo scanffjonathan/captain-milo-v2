@@ -4,7 +4,7 @@ Référence : `docs/pedagogie/Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` 
 
 ## En bref (23 décembre 2026)
 
-Cinq missions publiées. M01 à M03 choisissent la difficulté dans la partie en cours ; M04 et M05 relisent la progression d'une partie à l'autre (`mila-ladder.mjs`, à utiliser pour la suite). Mécaniques disponibles : `select_one`, `place`, `distribute`, `place_two`, `order`. M06 (« La licorne timide ») : fiche rédigée, rien de programmé ; mécaniques à créer `place_many`, `distribute_kinds`, `path`, `sequence`. Les étapes ci-dessous décrivent l'état à leur date, avec les choix qui restent valables. Les images citées sont désormais en `.webp`.
+Six missions publiées. M01 à M03 choisissent la difficulté dans la partie en cours ; M04 à M06 relisent la progression d'une partie à l'autre (`mila-ladder.mjs`, à utiliser pour la suite). Mécaniques disponibles : `select_one`, `place`, `distribute`, `place_two`, `order`, et depuis M06 `place_many`, `distribute_kinds`, `path`, `sequence`. Les étapes ci-dessous décrivent l'état à leur date, avec les choix qui restent valables. Les images citées sont désormais en `.webp`.
 
 ## Règles permanentes V1.5 (2026-12-21)
 
@@ -111,6 +111,20 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_05_Le_collier_de_la_sirene_v1_
 - Gadget `pearlNecklace` (collier de perles étoilé), dessiné en SVG : confirmé par le créateur (2026-12-22).
 - Illustrations fournies le 2026-12-22 : introduction, puzzle recadré 1672 × 941 → 1672 × 929, trois planches découpées en 25 images. Chaque série d'histoire garde une échelle et un sol communs. Dans le récif, les colonnes des repères sont un peu plus larges que les places libres. Rubans, tours, algues et mâts restent dessinés par le jeu.
 - Vérifié : 211 tests (dont 12 M05), build, parcours complets à 1024 × 768, 1280 × 800 et 1882 × 845, M01 à M04 rejouées. Pas d'essai sur tablette réelle.
+
+## Étape 8 — Mission 06 « La licorne timide » (2026-12-23, Claude)
+Référence : `docs/pedagogie/Wonder_Mila_Mission_06_La_licorne_timide_v1_0.md` (v1.0, conçue avec le créateur, banques à relire).
+- Données : `m06-data.mjs`, 151 items (`M06-Dx-nn`) et 10 démonstrations, comparés à la fiche par `tests/mila-m06.test.mjs`, qui recalcule aussi les trajets et vérifie que chaque indice est nécessaire.
+- Mécaniques dans `mila-mechanics-m06.mjs`, réutilisables. Chacune fournit `presented`, `validate`, `evaluate`.
+  - `place_many` : pièces à poser sur des places (pont, étagère) ; `complete` exige de tout poser. Des pièces identiques sont interchangeables.
+  - `distribute_kinds` : plusieurs aliments, corbeilles inépuisables, plusieurs bols.
+  - `path` : `walk` (parcourir), `follow` (suivre des flèches), `build` (poser les flèches). Toute solution valable est acceptée.
+  - `sequence` : modèle montré, caché par l'enfant, puis refait.
+- Consigne à plusieurs parties : chaque partie est enregistrée dans `first_relations` avec son `error` (forme, couleur, place, quantité, autre bol, en trop, oubli). Un oubli vaut `correct: null`, pas `false`. L'export les donne dans `details_selection.parties_premier_essai`.
+- `mila-ladder.mjs` accepte `ownDemo` : la démonstration reste montrée même si une preuve d'une autre mission fait partir plus haut.
+- Récompense : pas de gadget. La mission déclare `companion: 'wonder-mila'` au lieu de `gadget` ; `victoryHtml` accepte `rewardText` pour annoncer « Nouveau compagnon ! ». Le nom est demandé au retour aux missions.
+- Illustrations fournies par le créateur : introduction, puzzle recadré à 1672 × 929, trois planches découpées en 19 images (`public/mila/m06/`).
+- Vérifié : 279 tests (dont 12 M06), build ; mission jouée en entier sur la version construite à 1024 × 768 et 1280 × 800, avec de vrais glissés et des erreurs, nom de la licorne, accueil, puzzle ouvert et nouvelle partie. Pas d'essai sur tablette réelle ni par l'enfant.
 
 ## Choix techniques à faire valider
 - Correspondance libellés déclarés → identifiants (ex. « Formes simples » → `for.recognize` seulement ; « Lettres » → `ecr.letter.recognize` et `ecr.letter.name`).

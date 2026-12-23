@@ -14,20 +14,24 @@ Destiné à la conversation pédagogique (ChatGPT), à Claude et à Codex. État
 
 **Wonder Mila**
 
-- Cinq missions sont publiées. La mission 5 a été conçue par Claude : sa fiche reste à relire.
+- Six missions sont publiées. Les missions 5 et 6 ont été conçues par Claude, la 6 avec le créateur : leurs fiches restent à relire.
 - Garder l'esthétique sobre jusqu'à demande explicite du créateur.
 - Pour les quantités, trois propositions par défaut (règles v1.7). La mission 2 en montre encore souvent deux ; elle ne sera corrigée que sur demande.
 
 **Pour les deux :** aucun résultat réel d'enfant n'a encore servi à régler la difficulté. L'export pédagogique de l'espace parent est la donnée à fournir en priorité.
 
-## 23 décembre 2026 — Wonder Mila, mission 6 « La licorne timide » (fiche rédigée, pas encore programmée)
+## 23 décembre 2026 — Wonder Mila, mission 6 « La licorne timide » (publiée)
 
 Fiche complète : `docs/pedagogie/Wonder_Mila_Mission_06_La_licorne_timide_v1_0.md`. Conçue sans export : le créateur observe que les exercices simples sont devenus trop faciles pour l'enfant.
 
 - **Repris et renforcé :** poser des formes en croisant forme et couleur, avec deux actions ; remplir deux bols avec plusieurs aliments, jusqu'à 5 objets par bol (décision du créateur, pour cette mission).
 - **Nouveau :** trouver une cachette par déduction, y compris avec « ne pas » ; suivre puis poser des flèches sur un quadrillage ; tableau à deux entrées ; suite de couleurs refaite de mémoire.
 - **Écartés par le créateur :** usage des objets, ce qui manque, au-dessus/au-dessous. Chiffres écrits reportés.
-- **À surveiller :** dans une longue consigne, un oubli n'est pas une erreur de comptage. Chaque partie de la réponse est suivie séparément.
+- **Suivi :** dans une longue consigne, un oubli n'est pas une erreur de comptage. Chaque partie de la réponse est enregistrée séparément (forme, couleur, place, quantité, oubli) et figure dans l'export.
+- **Départ :** premier palier pour tous les défis, sauf pour le pont et le goûter, qui commencent à deux actions ou deux bols si l'enfant a déjà réussi l'équivalent en missions 3 à 5.
+- **Récompense :** la licorne, une fois les six défis terminés, même avec des erreurs corrigées. L'enfant choisit son nom.
+- **Référentiel v1.1 :** deux notions ajoutées, trajet sur quadrillage et déduction par indices.
+- **À observer en priorité :** longueur des consignes à trois actions et à cinq objets, compréhension de « ne pas », passage des flèches suivies aux flèches posées. Le niveau n'a pas été essayé par l'enfant.
 
 ## 23 décembre 2026 — Milo et Mila, mission de révision (décidée, pas encore active)
 

@@ -1,5 +1,5 @@
 # Wonder Mila — Mission 06 : La licorne timide
-Version 1.0 — 23 décembre 2026 — conçue par Claude avec le créateur, qui a validé l'histoire et les six défis. Banques détaillées à relire. Pas encore programmée.
+Version 1.0 — 23 décembre 2026 — conçue par Claude avec le créateur, qui a validé l'histoire et les six défis. Banques détaillées à relire. Programmée et publiée le même jour ; les points ajustés pendant la programmation sont signalés « (programmation) ».
 
 ## 0. Références et périmètre
 Wonder Mila uniquement. Règles permanentes v1.7, référentiel v1.0, cahier des charges v1.1, fiches M01 à M05. Esthétique sobre maintenue. Ne modifie ni Captain Milo, ni les missions, données ou récompenses antérieures.
@@ -26,7 +26,7 @@ Six défis × 3 items = 18 items évalués, démonstrations hors score, 5 à 10 
 | D5 La cabane | tri par un critère | tableau à deux entrées | `place_many`, select_one | tri.two_criteria |
 | D6 L'arc-en-ciel | suites de couleurs visibles | refaire une suite de mémoire | `sequence` (nouvelle, étend `order`) | mot.copy, cible « mémoire » |
 
-Une seule notion primaire par item. `log.clues` et `esp.path` sont à ajouter au référentiel et à `mila-notions.mjs` lors de la programmation. Aucune lecture nécessaire.
+Une seule notion primaire par item. `log.clues` et `esp.path` sont ajoutées au référentiel (v1.1) et à `mila-notions.mjs`. (Programmation) D2 : la notion primaire est lan.instruction.two pour G1 à G3, num.make en secondaire ; num.make devient primaire en R. Aucune lecture nécessaire.
 
 ## 3. Règles communes
 - Chaque ligne des tableaux est un item exact, identifiant stable préfixé `M06-`. Aucun item évalué n'est généré. Propositions, réserves et cachettes sont mélangées à chaque présentation ; la répétition de position est permise.
@@ -72,12 +72,12 @@ Pour chaque pièce et chaque pierre demandée, hors R, il existe toujours une pr
 | D1-26 | R | Pose le rectangle vert sur le rond rouge. | Lv,Tj | Or,Cb | Lv sur Or |
 
 P1 : une action. P2 : deux actions. P3 : la même pièce à deux endroits, puis trois actions. R : une action, propositions qui diffèrent par la forme et par la couleur.
-Prérequis : P2 après P1 ; P3 après P2. Repli : P3 → P2 ; P2 → P1 ; P1 → R. Preuve acceptée pour P1 : consigne double réussie en M04 ou M05. L'enfant qui les réussit déjà commence donc en P2.
+Prérequis : P2 après P1 ; P3 après P2. Repli : P3 → P2 ; P2 → P1 ; P1 → R. Preuve acceptée pour P1 : consigne double réussie en M04 ou M05. L'enfant qui les réussit déjà commence donc en P2, après la démonstration.
 Démonstration : « Pose le rond vert sur le carré rouge. » La pièce est posée, puis la coche touchée.
 Correction : « Regarde, le [carré rouge] va sur le [triangle vert]. »
 
 ## 5. D2 — Le goûter
-Deux bols, un vert et un jaune, et une corbeille par sorte d'aliment. Chaque corbeille est inépuisable : prendre une fraise en laisse toujours autant, donc la réserve ne donne aucun indice sur la quantité. Un aliment se retire du bol en le ressortant. Un bol accepte plus de 5 objets, sans blocage ni signal. Les aliments restent tous visibles dans le bol.
+Deux bols, un vert et un jaune, et une corbeille par sorte d'aliment. Chaque corbeille est inépuisable : prendre une fraise en laisse toujours autant, donc la réserve ne donne aucun indice sur la quantité. Un aliment se retire du bol en le ressortant. Un bol accepte plus de 5 objets, sans signal ; (programmation) au-delà de 9, un aliment de plus n'est pas ajouté, faute de place. Les aliments restent tous visibles dans le bol.
 | ID | Niveau | Phrase pour l'adulte | Aliments proposés | Attendu |
 |---|---|---|---|---|
 | D2-01 | G1 | Mets deux fraises et une pomme dans le bol vert. | fraise, pomme, banane, œuf | bol vert : 2 fraises, 1 pomme ; bol jaune : vide |
@@ -106,12 +106,12 @@ Deux bols, un vert et un jaune, et une corbeille par sorte d'aliment. Chaque cor
 | D2-24 | R | Mets deux pommes dans le bol jaune. | pomme, carotte | bol jaune : 2 pommes ; bol vert : vide |
 
 G1 : deux sortes dans un bol. G2 : deux sortes dans un bol, une sorte dans l'autre, 1 ou 2 de chaque. G3 : jusqu'à 5 objets par bol. R : une seule sorte, un seul bol.
-Prérequis : G2 après G1 ; G3 après G2. Repli : G3 → G2 ; G2 → G1 ; G1 → R. Preuve acceptée pour G1 : « constituer trois » réussi en M03 ou M05. L'enfant qui le réussit déjà commence donc en G2.
+Prérequis : G2 après G1 ; G3 après G2. Repli : G3 → G2 ; G2 → G1 ; G1 → R. Preuve acceptée pour G1 : « constituer trois » réussi en M03 ou M05. L'enfant qui le réussit déjà commence donc en G2, après la démonstration.
 Démonstration : « Mets une poire et une fraise dans le bol jaune. »
-Correction : le contenu de chaque bol est dit en comptant : « Une fraise, deux fraises, et une pomme. »
+Correction : le bon contenu est montré dans chaque bol (ajouts en halo, surplus estompé) et dit : « Dans le bol vert, il faut deux fraises et une pomme. »
 
 ## 6. D3 — La cachette
-Scène fixe : des maisons, des arbres et des champignons, chacun rouge ou bleu, grand ou petit (rapport 0,55 et 1). Pour les maisons, la couleur est celle du toit. L'enfant touche une cachette puis la coche ; la licorne en sort si la réponse est juste. Rien ne dépasse avant la réponse.
+Scène fixe : des maisons, des arbres et des champignons, chacun rouge ou bleu, grand ou petit (rapport 0,55 et 1). Pour les maisons, la couleur est celle du toit. (Programmation) Toucher une cachette valide aussitôt, sans coche, comme dans tous les choix d'images de Mila ; la licorne en sort si la réponse est juste. Rien ne dépasse avant la réponse.
 Dans chaque item hors R, une seule cachette convient et chaque indice est nécessaire.
 | ID | Niveau | Phrase pour l'adulte | Cachettes | Réponse |
 |---|---|---|---|---|
@@ -152,7 +152,7 @@ Correction : les indices sont repris un par un et les cachettes exclues s'estomp
 ## 7. D4 — Le chemin
 Quadrillage de grandes cases d'herbe. Colonnes A, B, C, D de gauche à droite, lignes 1, 2, 3 de haut en bas ; ces repères servent à la fiche et ne sont jamais affichés. Déplacements d'une case, jamais en diagonale.
 C : l'enfant touche les cases une à une à partir de Mila ; seule une case voisine répond, toucher la case précédente annule le dernier pas. Les flaques peuvent être touchées : l'erreur reste possible. Coche active quand la licorne est atteinte.
-F : les flèches sont données, l'enfant touche la case d'arrivée. Toutes les cases peuvent être choisies.
+F : les flèches sont données, l'enfant touche la case d'arrivée, ce qui valide aussitôt (programmation). Toutes les cases peuvent être choisies.
 B : l'enfant remplit les places vides avec des flèches. Coche active quand toutes les places sont remplies ; Mila parcourt alors le trajet pas à pas. Toute suite qui arrive à la licorne sans flaque ni sortie est juste.
 | ID | Niveau | Quadrillage | Phrase pour l'adulte | Mila | Licorne | Flaques | Flèches données | Attendu |
 |---|---|---|---|---|---|---|---|---|
@@ -190,10 +190,10 @@ B : l'enfant remplit les places vides avec des flèches. Coche active quand tout
 Prérequis : F3 après C1 ; B3 après F3 ; B4 après B3. Repli : C1 → RC ; F3 → RF ; B3 → RB ; B4 → B3.
 Démonstrations : C1 (trois cases, une flaque) ; F3, « Cette flèche va par là : Mila avance d'une case » ; B3, deux flèches posées puis suivies.
 Les flèches sont toujours vues du dessus et ne tournent pas avec Mila : « vers la droite » désigne la droite de l'écran. Les mots gauche et droite ne sont pas demandés.
-Correction : Mila suit le bon trajet, une case à la fois.
+Correction : Mila suit le bon trajet, une case à la fois. Avec des flèches à poser, elle suit d'abord celles de l'enfant, puis le bon trajet (programmation).
 
 ## 8. D5 — La cabane
-K1, K2 : étagère vide. Une tache de couleur au début de chaque ligne, le contour gris d'un objet en haut de chaque colonne. K3 : étagère remplie, sans repère, avec une seule case vide à la place de la bonne réponse. R : deux paniers de couleur, un seul critère.
+K1, K2 : étagère vide. Une tache de couleur au début de chaque ligne, le contour gris d'un objet en haut de chaque colonne. K3 : étagère remplie, sans repère, avec une seule case vide à la place de la bonne réponse. R : deux rangées de couleur sur l'étagère, un seul critère.
 | ID | Niveau | Couleurs des lignes | Objets des colonnes | Phrase pour l'adulte | Objets proposés | Attendu |
 |---|---|---|---|---|---|---|
 | D5-01 | K1 | rouge, bleu | ruban, brosse | Regarde les couleurs et les objets. Où ranges-tu ces deux objets ? | ruban bleu, brosse rouge | ruban bleu : ligne 2, colonne 1 ; brosse rouge : ligne 1, colonne 2 |
@@ -222,7 +222,7 @@ K1, K2 : étagère vide. Une tache de couleur au début de chaque ligne, le cont
 Prérequis : K2 après K1 ; K3 après K2. Repli : K3 → K2 ; K2 → K1 ; K1 → R.
 K3 : les objets proposés comprennent toujours au moins un autre objet de la bonne couleur et un autre du bon type.
 Démonstration K1, avec des étoiles et des cœurs verts et jaunes : « Ici, tout est vert. Là, il n'y a que des cœurs. Le cœur vert va ici. » Démonstration K3 sur la même étagère.
-Correction : la ligne puis la colonne s'éclairent, « Il est bleu, et c'est une brosse. »
+Correction : l'objet est montré dans sa bonne case, « Il est bleu, et c'est un ruban. »
 
 ## 9. D6 — L'arc-en-ciel
 Phrase pour l'adulte, la même partout : « Regarde bien l'arc-en-ciel magique. Quand tu es prête, touche-le : il disparaît. Puis refais-le. »
@@ -255,10 +255,10 @@ Prérequis : A4 après A3 ; A5 après A4. Repli : A5 → A4 ; A4 → A3 ; A3 →
 « Magique » est voulu : ses couleurs ne suivent jamais l'ordre d'un vrai arc-en-ciel, que l'enfant pourrait déjà connaître.
 Démonstration : deux bandes, violet et orange.
 Correction : le modèle réapparaît à côté de la réponse, bande par bande.
-Après le dernier item, l'arc-en-ciel s'agrandit et mène à l'écran de fin.
+Après le dernier item, la chorégraphie de fin commune est jouée, puis l'écran de fin.
 
 ## 10. Images
-Prompt unique : `docs/archives/M06_MILA_PROMPTS_ILLUSTRATIONS.md` (introduction, puzzle, cachettes, œuf-carotte-bols, affaires de la licorne). Réutilisés : formes de M04, fraise, pomme, banane et poire de M04, licorne compagnon. Dessinés par le jeu : pierres du pont, corbeilles, quadrillage, flaques, flèches, étagère, arc-en-ciel.
+Prompt unique : `docs/archives/M06_MILA_PROMPTS_ILLUSTRATIONS.md` (introduction, puzzle, cachettes, œuf-carotte-bols, affaires de la licorne). Réutilisés : fraise, pomme, banane et poire de M04, licorne compagnon. Dessinés par le jeu : formes et pierres du pont, corbeilles, quadrillage, flaques, flèches, étagère, arc-en-ciel.
 
 ## 11. Critères d'acceptation
 - Six défis × 3 items, six pièces sans doublon, licorne gagnée une fois les six défis terminés ; données de Milo et de M01 à M05 inchangées.

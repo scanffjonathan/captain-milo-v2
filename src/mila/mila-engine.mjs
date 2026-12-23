@@ -1,20 +1,21 @@
 // Moteur minimal Wonder Mila : contrat des items, validation des banques,
 // mécanique select_one, voie de validation parentale orale, enregistrement
 // des tentatives et suivi des notions (référentiel Mila §4, cahier §4–5).
-// Mécaniques implémentées : select_one, place (M01), distribute (M03), place_two (M04), order (M05) et la voie parent_oral.
+// Mécaniques implémentées : select_one, place (M01), distribute (M03), place_two (M04), order (M05), place_many, distribute_kinds, path, sequence (M06) et la voie parent_oral.
 // Aucun item de production n'est défini ici : les banques viennent des fiches.
 import { MILA_TRACK, isMilaNotion, canonicalNotion } from './mila-notions.mjs';
 import { normalizeMilaProfile } from './mila-profile.mjs';
+import { M06_MECHANICS } from './mila-mechanics-m06.mjs';
 
 export const ITEM_MODES = ['discovery', 'independent_action', 'parent_oral'];
 export const MODALITIES = ['recognition', 'manipulation', 'oral', 'reproduction'];
 /* Les huit moteurs du cahier §3. Seuls ceux de IMPLEMENTED_MECHANICS sont
    acceptés ; les autres attendent la fiche de mission qui les requiert. */
-export const PLANNED_MECHANICS = ['select_one', 'select_many', 'sort', 'match', 'place', 'place_two', 'distribute', 'order', 'complete'];
-export const IMPLEMENTED_MECHANICS = ['select_one', 'place', 'place_two', 'distribute', 'order', 'parent_oral'];
+export const PLANNED_MECHANICS = ['select_one', 'select_many', 'sort', 'match', 'place', 'place_two', 'distribute', 'order', 'place_many', 'distribute_kinds', 'path', 'sequence', 'complete'];
+export const IMPLEMENTED_MECHANICS = ['select_one', 'place', 'place_two', 'distribute', 'order', 'place_many', 'distribute_kinds', 'path', 'sequence', 'parent_oral'];
 export const PARENT_VERDICTS = ['correct', 'to_review', 'not_evaluable'];
 export const OUTCOMES = ['completed', 'abandoned', 'not_evaluable'];
-const DEFAULT_MODALITY = { select_one: 'recognition', place: 'manipulation', place_two: 'manipulation', distribute: 'manipulation', order: 'manipulation', parent_oral: 'oral' };
+const DEFAULT_MODALITY = { select_one: 'recognition', place: 'manipulation', place_two: 'manipulation', distribute: 'manipulation', order: 'manipulation', place_many: 'manipulation', distribute_kinds: 'manipulation', path: 'manipulation', sequence: 'reproduction', parent_oral: 'oral' };
 
 /* Repères du référentiel §4, paramétrables et indépendants de Captain Milo. */
 export const MILA_MASTERY_DEFAULTS = Object.freeze({ minDistinctItems: 5, minSessions: 2, window: 10, minWindow: 5, successRate: 0.8, consolidationDelayDays: 7, consolidationSuccesses: 2, reviewWindow: 3, reviewErrors: 2 });
@@ -107,6 +108,7 @@ export function validateItem(item) {
     if (expected.length !== cards.length || cards.some(id => !expected.includes(id))) err('ordre attendu incomplet');
     if (item.fixed !== undefined && item.fixed !== expected[0]) err('seul le premier objet de l’ordre attendu peut être déjà posé');
   }
+  M06_MECHANICS[item.mechanic_id]?.validate(item).forEach(err);
   return errors;
 }
 
@@ -209,8 +211,12 @@ export function evaluateAnswer(item, answer) {
   if (item.mechanic_id === 'distribute') return evaluateDistribute(item, answer);
   if (item.mechanic_id === 'place_two') return evaluatePlaceTwo(item, answer);
   if (item.mechanic_id === 'order') return evaluateOrder(item, answer);
+  if (M06_MECHANICS[item.mechanic_id]) return M06_MECHANICS[item.mechanic_id].evaluate(item, answer);
   return evaluateSelectOne(item, answer);
 }
+export const arrangeIds = (list, rng = Math.random) => arrangeOptions({ options: list }, { rng });
+/* Ce qui était proposé à l'écran, pour l'historique (M06) ; null pour les autres mécaniques. */
+export const presentedOf = item => M06_MECHANICS[item.mechanic_id]?.presented(item) || null;
 
 export function evaluateParentVerdict(verdict) {
   if (!PARENT_VERDICTS.includes(verdict) || verdict === 'not_evaluable') return { evaluable: false, correct: null };

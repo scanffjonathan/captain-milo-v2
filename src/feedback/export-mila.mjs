@@ -1,10 +1,10 @@
 // Traduit le profil Wonder Mila existant vers le format d'export.
 // Ne lit jamais les données de Captain Milo ; le prénom n'est jamais exporté.
-import { computeNotionStates, itemModality } from '../mila/mila-engine.mjs';
+import { computeNotionStates, itemModality, presentedOf } from '../mila/mila-engine.mjs';
 import { MILA_DOMAINS, notionDomain, canonicalNotion } from '../mila/mila-notions.mjs';
 import { statusOf, missingFields, exportObservations, isEvaluated } from './export-common.mjs';
 
-export const MILA_NOTION_LABELS = { 'gra.size.recognize': 'Reconnaître grand / petit', 'esp.on': 'Dessus (sur)', 'esp.under': 'Dessous (sous)', 'esp.front': 'Devant', 'esp.behind': 'Derrière', 'esp.inside': 'Dedans (à l’intérieur)', 'esp.outside': 'Dehors (à l’extérieur)', 'mot.continue': 'Continuer une suite', 'num.count': 'Reconnaître ou dénombrer une quantité', 'num.make': 'Constituer une quantité', 'num.one_to_one': 'Donner un objet à chacun', 'num.compare.more': 'Comparer : le plus', 'num.compare.less': 'Comparer : le moins', 'num.compare.equal': 'Comparer : autant', 'for.recognize': 'Reconnaître une forme', 'tem.before': 'Avant', 'tem.after': 'Après', 'tri.color': 'Trier par couleur', 'log.match_identical': 'Retrouver l’objet identique', 'tri.two_criteria': 'Choisir selon la forme et la couleur', 'log.intruder': 'Trouver l’intrus', 'esp.next_to': 'À côté', 'lan.instruction.two': 'Suivre une consigne double', 'gra.size.order': 'Ordre de tailles', 'gra.length': 'Long / court', 'gra.height': 'Haut / bas', 'num.add': 'Ajouter des objets', 'num.remove': 'Enlever des objets', 'esp.between': 'Entre', 'mot.complete_gap': 'Compléter un trou dans une suite', 'tem.order': 'Ranger une histoire en images' };
+export const MILA_NOTION_LABELS = { 'gra.size.recognize': 'Reconnaître grand / petit', 'esp.on': 'Dessus (sur)', 'esp.under': 'Dessous (sous)', 'esp.front': 'Devant', 'esp.behind': 'Derrière', 'esp.inside': 'Dedans (à l’intérieur)', 'esp.outside': 'Dehors (à l’extérieur)', 'mot.continue': 'Continuer une suite', 'num.count': 'Reconnaître ou dénombrer une quantité', 'num.make': 'Constituer une quantité', 'num.one_to_one': 'Donner un objet à chacun', 'num.compare.more': 'Comparer : le plus', 'num.compare.less': 'Comparer : le moins', 'num.compare.equal': 'Comparer : autant', 'for.recognize': 'Reconnaître une forme', 'tem.before': 'Avant', 'tem.after': 'Après', 'tri.color': 'Trier par couleur', 'log.match_identical': 'Retrouver l’objet identique', 'tri.two_criteria': 'Choisir selon la forme et la couleur', 'log.intruder': 'Trouver l’intrus', 'esp.next_to': 'À côté', 'lan.instruction.two': 'Suivre une consigne double', 'gra.size.order': 'Ordre de tailles', 'gra.length': 'Long / court', 'gra.height': 'Haut / bas', 'num.add': 'Ajouter des objets', 'num.remove': 'Enlever des objets', 'esp.between': 'Entre', 'mot.complete_gap': 'Compléter un trou dans une suite', 'tem.order': 'Ranger une histoire en images', 'esp.path': 'Suivre ou prévoir un trajet', 'log.clues': 'Déduire à partir d’indices', 'mot.copy': 'Refaire une suite de mémoire' };
 export const milaNotionLabel = id => MILA_NOTION_LABELS[id] || id || 'Notion non enregistrée';
 
 const WORDS = { front: 'devant', behind: 'derrière', on: 'sur', under: 'sous', next: 'à côté', rug: 'sur le tapis', between: 'entre', over: 'sur le lapin', left: 'à gauche', right: 'à droite', inside: 'dedans', outside: 'dehors', avant: 'avant', apres: 'après', G: 'tête à gauche', D: 'tête à droite' };
@@ -22,13 +22,17 @@ export function describeOption(option) {
    sa version de contenu est la même : il décrit l'exercice, jamais la réponse. */
 function describe(attempt, bank) {
   const same = bank && bank.content_version === attempt.content_version ? bank : null;
-  const presented = attempt.presented || same?.options || same?.cards || same?.zones || (same?.destinations ? { destinations: same.destinations, reserve: same.reserve, ...(same.initial ? { initial: same.initial } : {}) } : null);
+  const presented = attempt.presented || (same && presentedOf(same)) || same?.options || same?.cards || same?.zones || (same?.destinations ? { destinations: same.destinations, reserve: same.reserve, ...(same.initial ? { initial: same.initial } : {}) } : null);
   return { presented, expected: attempt.expected || same?.expected || same?.accepted_answers || null, adult: attempt.instruction?.adult || same?.parent_instruction || null, secondary: attempt.secondary || same?.secondary_notions || [], fromBank: !attempt.presented && !!same, object: same ? (same.object?.id || same.object || null) : null };
 }
 
+/* place_many (M06) : { pièce: place } devient une liste lisible des pièces posées. */
+const placedPairs = (answer, attempt, pieceName) => Object.entries(answer).filter(([, zone]) => zone).map(([piece, zone]) => `${pieceName(piece)} : ${pieceName(zone)}`);
+
 export function milaItem(attempt, bank, interruptions = []) {
   const d = describe(attempt, bank), list = Array.isArray(d.presented) ? d.presented : null;
-  const name = answer => answer === null || answer === undefined ? null : Array.isArray(answer) ? answer.map(name) : list && typeof answer === 'string' ? describeOption(list.find(o => o.id === answer)) ?? answer : answer;
+  const pieceName = id => describeOption(list?.find(o => o.id === id)) ?? id;
+  const name = answer => answer === null || answer === undefined ? null : attempt.mechanic_id === 'place_many' && typeof answer === 'object' ? placedPairs(answer, attempt, pieceName) : Array.isArray(answer) ? answer.map(name) : list && typeof answer === 'string' ? describeOption(list.find(o => o.id === answer)) ?? answer : answer;
   const answers = attempt.first_answer === null || attempt.first_answer === undefined ? [] : [attempt.first_answer, ...(attempt.later_answers || [])];
   const demo = attempt.mode === 'discovery', interpretable = attempt.outcome === 'completed' && typeof attempt.first_correct === 'boolean';
   const parentHelp = !!attempt.parent_help, helped = parentHelp || !!attempt.revealing_help_before_first;
@@ -42,13 +46,13 @@ export function milaItem(attempt, bank, interruptions = []) {
     notion_principale: attempt.notion ?? null, notions_secondaires: d.secondary, modalite: attempt.modality ?? null,
     difficulte: { niveau: attempt.level ?? null, code: attempt.level_code ?? null, repli: !!attempt.fallback, nombre_propositions: list?.length ?? null, guide_par_le_parcours: demo, motif_de_selection: null },
     consigne: { enfant: null, adulte: d.adult }, cible: attempt.target || null, objet: d.object,
-    propositions: list ? order.map(describeOption) : d.presented ? { destinations: d.presented.destinations.map(x => x.id), reserve: d.presented.reserve, ...(d.presented.initial ? { depart: d.presented.initial } : {}) } : null,
-    reponse_attendue: Array.isArray(d.expected) ? d.expected.length === 1 ? name(d.expected[0]) : d.expected.map(name) : d.expected,
+    propositions: list ? order.map(describeOption) : d.presented?.destinations ? { destinations: d.presented.destinations.map(x => x.id), reserve: d.presented.reserve, ...(d.presented.initial ? { depart: d.presented.initial } : {}) } : null,
+    reponse_attendue: attempt.mechanic_id === 'place_many' && d.expected ? Object.entries(d.expected).map(([zone, piece]) => `${pieceName(piece)} : ${pieceName(zone)}`) : Array.isArray(d.expected) ? d.expected.length === 1 ? name(d.expected[0]) : d.expected.map(name) : d.expected,
     tentatives: oral ? answers.map((a, i) => ({ numero: i + 1, reponse: null, correcte: correctAt(i), temps_ms: attempt.response_ms?.[i] ?? null })) : answers.map((a, i) => ({ numero: i + 1, reponse: name(a), correcte: correctAt(i), temps_ms: attempt.response_ms?.[i] ?? null })),
     reussite_premier_essai: interpretable ? attempt.first_correct : null, nombre_tentatives: answers.length,
     resultat_final: !interpretable ? null : attempt.final_correct ? 'reussi' : 'echec',
     statut: statusOf({ demo, interrupted: attempt.outcome === 'abandoned', interpretable, finalCorrect: attempt.final_correct, firstCorrect: attempt.first_correct, helped, attempts: answers.length }),
-    details_selection: attempt.first_relations ? { relations_premier_essai: attempt.first_relations.map(({ object, relation, ref, correct }) => ({ objet: object, relation: WORDS[relation] || relation, repere: ref, correcte: correct })) } : null, sequence_assemblee: null,
+    details_selection: attempt.first_relations?.some(r => 'error' in r) ? { parties_premier_essai: attempt.first_relations.map(({ object, ref, correct, error }) => ({ objet: pieceName(object), endroit: pieceName(ref), correcte: correct, erreur: error })) } : attempt.first_relations ? { relations_premier_essai: attempt.first_relations.map(({ object, relation, ref, correct }) => ({ objet: object, relation: WORDS[relation] || relation, repere: ref, correcte: correct })) } : null, sequence_assemblee: null,
     aides: { aide_parent_signalee: parentHelp, aide_du_parcours: !!attempt.revealing_help_before_first, modele_recent: null, correction_montree_avant_reessai: answers.length > 1 ? !!attempt.revealing_help : false },
     correction_montree: attempt.first_correct === false, validation: oral ? 'parentale' : 'automatique',
     ...(oral ? { note_reponse: 'Réponse orale non enregistrée : seul le jugement du parent est connu.' } : {}),

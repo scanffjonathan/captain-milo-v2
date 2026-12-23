@@ -46,7 +46,8 @@ test('le profil de Mila est séparé et résiste à une sauvegarde absente ou co
 
 test('les missions déclarées utilisent des gadgets connus et des défis uniques', () => {
   for (const m of MILA_MISSIONS) {
-    assert.ok(MILA_GADGETS[m.gadget], m.id);
+    // La mission 6 fait gagner la licorne, pas un gadget.
+    assert.ok(m.companion ? !m.gadget : MILA_GADGETS[m.gadget], m.id);
     assert.equal(new Set(m.challenges.map(c => c.id)).size, m.challenges.length);
   }
 });

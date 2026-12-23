@@ -10,7 +10,9 @@
 //  - reserve : palier de repli seulement, jamais proposé d'emblée ;
 //  - last : extension facultative, au plus une, en dernier, sans erreur avant ;
 //  - evidence : essais d'autres missions qui prouvent la même chose (un ou plusieurs) ;
-//  - demo : démonstration avant la première réussite (redemo : aussi après blocage).
+//  - demo : démonstration avant la première réussite (redemo : aussi après blocage ;
+//    ownDemo : seules les réussites de cette mission en dispensent).
+// Un défi `skipReview` ne commence pas par la révision d'un palier déjà réussi.
 // Ces paliers règlent la difficulté ; la maîtrise reste calculée par computeNotionStates.
 import { canonicalNotion } from './mila-notions.mjs';
 import { normalizeMilaProfile } from './mila-profile.mjs';
@@ -19,7 +21,7 @@ export const CLIMB_AFTER = 2;
 export const FALL_AFTER = 2;
 
 const proves = (a, evidence) => [].concat(evidence || []).some(e => canonicalNotion(a.notion) === canonicalNotion(e.notion) && a.modality === e.modality && (!e.target || a.target === e.target));
-const fresh = () => ({ ok: 0, errors: 0, successes: 0, seen: 0, functional: false, blocked: false, open: false });
+const fresh = () => ({ ok: 0, errors: 0, successes: 0, own: 0, seen: 0, functional: false, blocked: false, open: false });
 
 /* État de chaque palier d'un défi, rejoué depuis l'historique (sérialisable). */
 export function computeSkills(profile, mission, challenge) {
@@ -47,7 +49,7 @@ export function computeSkills(profile, mission, challenge) {
     // Une réussite aidée n'est pas une preuve ; une erreur reste une difficulté.
     if (a.first_correct && (a.status !== 'autonomous' || a.parent_help || (!own && a.fallback))) continue;
     if (a.first_correct) for (const d of challenge.demo || []) if (proves(a, d.evidence)) demoProof[d.item_id] = true;
-    if (own) { if (skillOf[a.item_id]) apply(skillOf[a.item_id], a.first_correct); }
+    if (own) { const id = skillOf[a.item_id]; if (id) { apply(id, a.first_correct); if (a.first_correct) skills[id].own++; } }
     else for (const id of ids) if (proves(a, defs[id].evidence)) apply(id, a.first_correct);
   }
   for (const id of ids) skills[id].open = !defs[id].reserve && (defs[id].requires || []).every(r => skills[r].functional) && (!defs[id].gate || defs[id].gate(p));
@@ -56,7 +58,7 @@ export function computeSkills(profile, mission, challenge) {
   for (const id of ids) {
     const demo = defs[id].demo;
     if (!demo) continue;
-    const known = demoProof[demo] || ids.some(o => defs[o].demo === demo && skills[o].successes);
+    const known = (!defs[id].ownDemo && demoProof[demo]) || ids.some(o => defs[o].demo === demo && (defs[id].ownDemo ? skills[o].own : skills[o].successes));
     demoDue[id] = !known || !!(defs[id].redemo && skills[id].blocked);
   }
   return { skills, plays, demoDue };
@@ -106,13 +108,13 @@ export function pickLadderItem(state, mission, { rng = Math.random, perChallenge
   const usable = [...new Set(Object.keys(defs).filter(id => skills[id].open && allowed(id)).flatMap(id => resolve(defs, skills, id)))].filter(id => free(id).length);
   // Premier item : une révision réussie auparavant, si le défi en a.
   const known = usable.filter(id => skills[id].functional);
-  const ids = !chosen.length && known.length ? known : usable;
+  const ids = !chosen.length && known.length && !challenge.skipReview ? known : usable;
   if (ids.length) {
     const score = id => {
       const s = skills[id];
       let v = s.functional ? 10 : s.seen ? 40 : 30;
       // Tout est déjà réussi : préférer les paliers les plus avancés après la révision.
-      if (s.functional && chosen.length && !Object.keys(defs).some(o => skills[o].open && !defs[o].last && (defs[o].requires || []).includes(id))) v += 10;
+      if (s.functional && (chosen.length || challenge.skipReview) && !Object.keys(defs).some(o => skills[o].open && !defs[o].last && (defs[o].requires || []).includes(id))) v += 10;
       if (defs[id].last) v = 45;
       const target = free(id)[0].target;
       if (chosen.some(c => c.skill === id)) v -= 15;
