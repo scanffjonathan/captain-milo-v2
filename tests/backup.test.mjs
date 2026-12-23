@@ -70,7 +70,7 @@ test('anciens profils acceptés : récompenses historiques de Milo, profil Mila 
 
 test('résumé et comparaison : un appareil plus récent que le fichier est signalé', () => {
   const p = played(), mila = summarizeProfile('wonder-mila', p['wonder-mila']);
-  assert.deepEqual(mila, { pieces: 1, answers: 1, lastActivity: Date.parse('2026-12-20T10:00:00.000Z') });
+  assert.deepEqual(mila, { pieces: 1, answers: 1, lastActivity: Date.parse('2026-12-20T10:00:00.000Z'), companion: null });
   assert.equal(summarizeProfile('captain-milo', p['captain-milo']).pieces, 2);
   const none = summarizeProfile('wonder-mila', freshMilaProfile());
   assert.equal(none.lastActivity, null);

@@ -42,10 +42,10 @@ export function normalizeMilaProfile(profile) {
 
 /* Prénom facultatif : lettres (accents compris), espaces, tirets, apostrophes.
    Retourne le prénom enregistré, '' s'il est effacé, ou null s'il est refusé. */
-export function cleanFirstName(value) {
+export function cleanFirstName(value, max = MILA_FIRST_NAME_MAX) {
   const name = String(value ?? '').normalize('NFC').replace(/\s+/g, ' ').trim().replace(/’/g, '\'');
   if (!name) return '';
-  if (name.length > MILA_FIRST_NAME_MAX || !/^\p{L}+(?:[ '-]\p{L}+)*$/u.test(name)) return null;
+  if (name.length > max || !/^\p{L}+(?:[ '-]\p{L}+)*$/u.test(name)) return null;
   return name;
 }
 

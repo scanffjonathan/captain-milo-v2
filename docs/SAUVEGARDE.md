@@ -1,6 +1,6 @@
 # Sauvegarde et restauration des profils
 
-Section « Sauvegarde » présente dans les deux espaces parents. Un seul fichier contient les profils complets de Captain Milo et de Wonder Mila : pièces, puzzles, gadgets, réponses, déclarations, observations et partie en cours.
+Section « Sauvegarde » présente dans les deux espaces parents. Un seul fichier contient les profils complets de Captain Milo et de Wonder Mila : pièces, puzzles, gadgets, réponses, déclarations, observations, partie en cours, ainsi que l'animal gagné (nom, gadgets, friandises).
 
 À ne pas confondre avec l'export pédagogique (`docs/RETOUR_PEDAGOGIQUE.md`), qui sert à l'analyse et ne peut pas être restauré.
 
@@ -23,7 +23,9 @@ Format `captain-milo.sauvegarde`, version 1 : `{ format, version, date, profils:
 - Changement de structure d'un profil : la migration doit se faire à la lecture (`load`, `normalizeMilaProfile`) pour que les anciennes sauvegardes restent utilisables. Si sa `version` augmente, mettre à jour `BACKUP_PROFILES`, sinon les nouvelles sauvegardes seraient refusées.
 - Nouveau héros : l'ajouter à `BACKUP_PROFILES` et à `createBackupPanel` dans `src/main.js`.
 
+- Animal (`rewards.companion`) : absent des anciennes sauvegardes, qui restent valables ; présent mais abîmé, ou appartenant à l'autre héros, le fichier est refusé (`companionOk`). Le nommer ou lui donner une friandise compte comme un changement plus récent (`updatedAt`) dans la comparaison avec l'appareil.
+
 ## Limites
 
 - Une sauvegarde ne contient que ce qui était joué à sa date.
-- Le fichier n'est pas chiffré ; il contient le prénom saisi pour Mila et les commentaires du parent.
+- Le fichier n'est pas chiffré ; il contient le prénom saisi pour Mila, le nom des animaux et les commentaires du parent.

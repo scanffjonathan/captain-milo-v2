@@ -3,6 +3,7 @@
 // à la relecture. À distinguer de l'export pédagogique, qui n'est pas réimportable.
 import { MILA_STORAGE_KEY, MILA_PROFILE_VERSION } from '../mila/mila-profile.mjs';
 import { STORAGE_KEY as MILO_STORAGE_KEY } from '../store.js';
+import { companionOk, getCompanion } from '../companions/companion.mjs';
 import { EXPORT_FORMAT } from '../feedback/export-common.mjs';
 
 export const BACKUP_FORMAT = 'captain-milo.sauvegarde';
@@ -14,20 +15,21 @@ const optional = (value, check) => value === undefined || value === null || chec
 const objectsOnly = list => Array.isArray(list) && list.every(isObject);
 /* `m02Progress`, `rewards.missions`… sont lus dès le démarrage : une forme
    inattendue bloquerait l'application, donc elle est refusée ici. */
-const rewardsOk = rewards => isObject(rewards) && optional(rewards.missions, m => isObject(m) && Object.values(m).every(r => isObject(r) && Array.isArray(r.pieces)))
-  && optional(rewards.equipment, isObject) && optional(rewards.equipped, isObject);
+const rewardsOk = (rewards, hero) => isObject(rewards) && optional(rewards.missions, m => isObject(m) && Object.values(m).every(r => isObject(r) && Array.isArray(r.pieces)))
+  && optional(rewards.equipment, isObject) && optional(rewards.equipped, isObject)
+  && optional(rewards.companion, c => companionOk(hero, c));
 
 export const BACKUP_PROFILES = Object.freeze({
   'captain-milo': {
     label: 'Captain Milo', key: MILO_STORAGE_KEY, version: 1,
-    valid: p => objectsOnly(p.history) && objectsOnly(p.sessions) && rewardsOk(p.rewards) && isObject(p.notions) && Object.values(p.notions).every(n => isObject(n) && optional(n.evidence, objectsOnly))
+    valid: p => objectsOnly(p.history) && objectsOnly(p.sessions) && rewardsOk(p.rewards, 'captain-milo') && isObject(p.notions) && Object.values(p.notions).every(n => isObject(n) && optional(n.evidence, objectsOnly))
       && optional(p.parentDeclarations, isObject) && optional(p.observations, objectsOnly) && optional(p.interruptions, objectsOnly),
     answers: p => p.history || [], dates: p => [...(p.history || []).map(x => x.timestamp), ...(p.sessions || []).map(x => x.startedAt)]
   },
   'wonder-mila': {
     label: 'Wonder Mila', key: MILA_STORAGE_KEY, version: MILA_PROFILE_VERSION,
     // Un profil v1 ne contient que des récompenses : il sera complété à la relecture.
-    valid: p => rewardsOk(p.rewards) && optional(p.history, h => isObject(h) && optional(h.attempts, objectsOnly) && optional(h.sessions, objectsOnly))
+    valid: p => rewardsOk(p.rewards, 'wonder-mila') && optional(p.history, h => isObject(h) && optional(h.attempts, objectsOnly) && optional(h.sessions, objectsOnly))
       && optional(p.declarations, d => isObject(d) && Object.values(d).every(isObject)) && optional(p.progress, isObject) && optional(p.child, isObject)
       && optional(p.observations, objectsOnly) && optional(p.interruptions, objectsOnly),
     answers: p => p.history?.attempts || [], dates: p => [...(p.history?.attempts || []).map(x => x.at), ...(p.history?.sessions || []).map(x => x.startedAt)]
@@ -71,12 +73,15 @@ export function summarizeProfile(id, profile) {
   return {
     pieces: Object.values(profile.rewards?.missions || {}).reduce((sum, m) => sum + (m?.pieces?.length || 0), 0),
     answers: spec.answers(profile).length,
-    lastActivity: times.length ? times.reduce((a, b) => Math.max(a, b)) : null
+    lastActivity: times.length ? times.reduce((a, b) => Math.max(a, b)) : null,
+    companion: getCompanion(profile, id)
   };
 }
 
-/* Vrai si l'appareil contient une activité postérieure à celle du fichier. */
-export const deviceIsNewer = (device, saved) => device.lastActivity !== null && (saved.lastActivity === null || device.lastActivity > saved.lastActivity);
+/* Vrai si l'appareil contient une activité postérieure à celle du fichier :
+   réponse, ou changement de l'animal (nom, friandise donnée). */
+const lastChange = s => Math.max(s.lastActivity ?? -Infinity, s.companion ? Date.parse(s.companion.updatedAt) : -Infinity);
+export const deviceIsNewer = (device, saved) => lastChange(device) > lastChange(saved);
 
 /* Remplace les profils choisis, puis `reload()` relit et affiche. Au moindre
    échec, l'état précédent est remis en entier. Retourne cet état précédent. */

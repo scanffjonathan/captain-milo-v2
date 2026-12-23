@@ -8,6 +8,8 @@ import { MILA_NOTION_LABELS } from '../feedback/export-mila.mjs';
 import { recoverMilaInterruptions } from '../feedback/item-trace.mjs';
 import { bindPuzzlePieces } from '../puzzle-drag.mjs';
 import { missionCard } from '../mission-card.mjs';
+import { needsCompanionName } from '../companions/companion.mjs';
+import { createCompanionPanel } from '../companions/companion-ui.mjs';
 import './mila.css';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -31,6 +33,9 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
   recover();
   const show = screen => { setScreen(screen); rerender(); };
   const rewards = () => profile.rewards;
+  const companion = createCompanionPanel({ hero: 'wonder-mila', getProfile: () => profile, save, done: () => show('mila-home'), theme: 'mila-theme' });
+  // Animal gagné mais pas encore nommé : la question précède l'accueil des missions.
+  const naming = screen => screen === 'mila-home' && needsCompanionName(profile, 'wonder-mila');
   const owned = () => Object.keys(MILA_GADGETS).filter(id => rewards().equipment[id]);
   const screens = createMissionScreens({ getProfile: () => profile, save, show, rerender, milaFigure: (...a) => milaFigure(...a), openPuzzle: id => openPuzzle(id) });
   const startMission = id => { const mission = missions.find(m => m.id === id); if (mission) screens.open(mission); };
@@ -64,7 +69,7 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
   /* Réglages parent : prénom facultatif et profil déclaré, séparé des observations. */
   function parentView() {
     const rows = Object.entries(profile.declarations).map(([key, d]) => `<div class="choice mila-declaration"><b>${esc(d.label)}</b>${DECLARATION_STATUSES.map(status => `<button class="${d.status === status ? 'selected' : ''}" data-mila-declare="${esc(key)}:${status}" aria-pressed="${d.status === status}">${DECLARATION_LABELS[status]}</button>`).join('')}</div>`).join('');
-    return `<main class="setup mila-theme mila-parent"><button class="quiet-btn" data-mila-home>← Missions</button><div class="setup-card"><h1>Espace parent</h1><form class="mila-name-form" id="mila-name-form"><label for="mila-first-name">Prénom de l’enfant (facultatif)</label><div><input id="mila-first-name" maxlength="${MILA_FIRST_NAME_MAX}" autocomplete="off" value="${esc(profile.child.firstName)}"/><button class="primary" type="submit">Enregistrer</button></div><p class="small" role="status">${esc(parentNotice)}</p></form><h2>Ce que l’enfant connaît déjà, selon vous</h2><p class="small">Ces déclarations guident le choix des activités. Elles restent séparées des observations faites pendant le jeu et ne comptent jamais comme des réussites.</p>${rows}${observationsView()}${exportPanel?.html('wonder-mila') || ''}${backupPanel?.html() || ''}<h2>Réinitialiser</h2><p class="small">Efface sur cet appareil toutes les données de Wonder Mila : pièces, puzzles, gadgets, observations, déclarations et prénom. Captain Milo n’est pas touché.</p><button class="danger" data-mila-reset>Réinitialiser le profil de Wonder Mila</button></div></main>`;
+    return `<main class="setup mila-theme mila-parent"><button class="quiet-btn" data-mila-home>← Missions</button><div class="setup-card"><h1>Espace parent</h1><form class="mila-name-form" id="mila-name-form"><label for="mila-first-name">Prénom de l’enfant (facultatif)</label><div><input id="mila-first-name" maxlength="${MILA_FIRST_NAME_MAX}" autocomplete="off" value="${esc(profile.child.firstName)}"/><button class="primary" type="submit">Enregistrer</button></div><p class="small" role="status">${esc(parentNotice)}</p></form><h2>Ce que l’enfant connaît déjà, selon vous</h2><p class="small">Ces déclarations guident le choix des activités. Elles restent séparées des observations faites pendant le jeu et ne comptent jamais comme des réussites.</p>${rows}${companion.parentHtml()}${observationsView()}${exportPanel?.html('wonder-mila') || ''}${backupPanel?.html() || ''}<h2>Réinitialiser</h2><p class="small">Efface sur cet appareil toutes les données de Wonder Mila : pièces, puzzles, gadgets, observations, déclarations et prénom. Captain Milo n’est pas touché.</p><button class="danger" data-mila-reset>Réinitialiser le profil de Wonder Mila</button></div></main>`;
   }
 
   /* Tableau des observations : notion, cible, modalité, déclaration, état,
@@ -100,13 +105,14 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
   }
 
   const handles = screen => screen === 'portal' || screen.startsWith('mila-');
-  const view = screen => screens.handles(screen) && screens.current() ? screens.view(screen) : screen === 'portal' ? portalView() : screen === 'mila-home' ? homeView() : screen === 'mila-lair' ? lairView() : screen === 'mila-parent' ? parentView() : screen === 'mila-puzzle' && puzzle ? puzzleView() : homeView();
+  const view = screen => naming(screen) ? companion.namingHtml() : screens.handles(screen) && screens.current() ? screens.view(screen) : screen === 'portal' ? portalView() : screen === 'mila-home' ? homeView() : screen === 'mila-lair' ? lairView() : screen === 'mila-parent' ? parentView() : screen === 'mila-puzzle' && puzzle ? puzzleView() : homeView();
   const on = (selector, fn) => document.querySelectorAll(selector).forEach(el => el.addEventListener('click', () => fn(el)));
 
   function bind(screen) {
+    if (naming(screen)) { companion.bindNaming(); return; }
     if (screens.handles(screen)) screens.bind(screen);
     on('[data-portal]', () => show('portal'));
-    if (screen === 'mila-parent') { exportPanel?.bind(); backupPanel?.bind(); }
+    if (screen === 'mila-parent') { companion.bindParent(); exportPanel?.bind(); backupPanel?.bind(); }
     on('[data-mila-home]', () => show('mila-home'));
     on('#portal-milo', () => show('home'));
     on('#portal-mila', () => show('mila-home'));
@@ -121,7 +127,7 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
       rerender();
     });
     on('[data-mila-reset]', () => {
-      if (!confirm('Réinitialiser toutes les données de Wonder Mila sur cet appareil ? Captain Milo ne sera pas modifié.')) return;
+      if (!confirm('Réinitialiser toutes les données de Wonder Mila sur cet appareil ? Captain Milo ne sera pas modifié.' + companion.resetWarning())) return;
       screens.leave(); profile = freshMilaProfile(); save(); parentNotice = 'Profil de Wonder Mila réinitialisé.'; show('mila-parent');
     });
     on('[data-mila-play]', el => startMission(el.dataset.milaPlay));

@@ -1,0 +1,22 @@
+/* Choix du nom d'un compagnon et section de l'espace parent. */
+.companion-naming{height:100vh;height:100dvh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:24px;padding:24px clamp(24px,5vw,80px) 76px;color:#fff;background:radial-gradient(circle at 28% 45%,#2a72b8,#0b2856 75%)}
+.companion-naming.mila-theme{background:radial-gradient(circle at 28% 45%,#a83c93,#3d1055 75%)}
+.companion-picture{width:100%;max-height:78vh;object-fit:contain;filter:drop-shadow(0 12px 14px #0005)}
+.companion-choice{text-align:center}
+.companion-choice h1{font:800 clamp(1.8rem,3.6vw,2.8rem)/1.1 'Baloo 2',sans-serif;margin:0 0 22px;color:#fff}
+.companion-names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.companion-names button{min-height:84px;padding:8px;border-radius:20px;background:#fff;color:#12366d;font:700 clamp(1.3rem,2.5vw,1.8rem)/1.1 'Baloo 2',sans-serif;box-shadow:0 5px 0 #0003}
+.companion-naming .companion-read button,.companion-naming .companion-choice .companion-chosen{font-family:'Lecture Milo','Baloo 2',sans-serif}
+.companion-choice .companion-chosen{font-size:clamp(2.8rem,7vw,5rem);overflow-wrap:anywhere}
+.companion-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px}
+.companion-other{margin-top:26px;font-size:.95rem}
+.companion-other label,.companion-parent label{display:block;font-weight:800;margin-bottom:6px}
+.companion-other div,.companion-parent form div{display:flex;gap:10px}
+.companion-other div{max-width:380px;margin:auto}
+.companion-other input,.companion-parent input{flex:1;min-width:0;font:inherit;font-size:1.1rem;padding:9px 14px;border-radius:14px;border:2px solid #7f9fca;background:#fff;color:#112451}
+.companion-other button{padding:9px 16px;min-height:44px;border-radius:14px;background:#ffffff26;color:#fff;border:2px solid #ffffff80;font-weight:800}
+.companion-other p{min-height:1.4em;margin:8px 0 0}
+.companion-parent{text-align:left;margin:22px 0}
+.dashboard .companion-parent{background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 24px #1a376012}
+.companion-parent form div{max-width:460px;align-items:center}
+@media(max-width:700px){.companion-naming{grid-template-columns:minmax(0,1fr);align-content:start}.companion-picture{max-height:34vh}.companion-names{grid-template-columns:repeat(2,minmax(0,1fr))}}

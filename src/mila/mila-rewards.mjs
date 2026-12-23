@@ -7,6 +7,7 @@ import { MILA_M02 } from './missions/m02.mjs';
 import { MILA_M03 } from './missions/m03.mjs';
 import { MILA_M04 } from './missions/m04.mjs';
 import { MILA_M05 } from './missions/m05.mjs';
+import { unlockCompanionIfComplete } from '../companions/companion.mjs';
 import { MILA_STORAGE_KEY, freshMilaProfile, normalizeMilaProfile, loadMilaProfile as loadStoredProfile, saveMilaProfile } from './mila-profile.mjs';
 
 // Ré-export pour les modules existants : le profil vit dans mila-profile.mjs.
@@ -70,6 +71,7 @@ export function awardMilaPiece(profile, mission, challengeId) {
   if (reward.pieces.includes(challengeId)) return false;
   reward.pieces.push(challengeId);
   unlockMilaGadgets(profile, [mission]);
+  unlockCompanionIfComplete(profile, 'wonder-mila', mission);
   return true;
 }
 
@@ -87,5 +89,8 @@ export function completeMilaPuzzle(profile, mission) {
 }
 
 export function loadMilaProfile(storage = globalThis.localStorage) {
-  return loadStoredProfile(storage, profile => unlockMilaGadgets(profile).length > 0);
+  return loadStoredProfile(storage, profile => {
+    const gadgets = unlockMilaGadgets(profile).length > 0;
+    return MILA_MISSIONS.some(mission => unlockCompanionIfComplete(profile, 'wonder-mila', mission)) || gadgets;
+  });
 }

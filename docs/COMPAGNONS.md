@@ -1,0 +1,43 @@
+# Compagnons : le chien de Milo et la licorne de Mila
+
+État au 23 décembre 2026 : lots 1 à 3 terminés, invisibles pour les enfants. Décisions du créateur, sauf mention « proposé ».
+
+## Règles
+
+- Mission 6 de Milo : un chien. Mission 6 de Mila : une licorne. L'animal remplace le gadget de cette mission et suit la règle des pièces de son héros (Milo : défi sans erreur ; Mila : défi terminé), par cumul entre tentatives.
+- L'enfant choisit le nom au moment du gain ; l'adulte peut le changer dans l'espace parent.
+- L'animal accompagne son héros partout : accueils, repaire (où on l'équipe), exercices, fin de mission. Proposé : immobile pendant les exercices.
+- À partir de la mission 7, un gadget par mission, pour le héros ou pour l'animal. Proposé : commencer par des objets de cou, qui tiennent sur toutes les poses.
+- Mission de révision, volontaire et hors parcours, ouverte dès que l'animal est gagné. Elle rapporte un os (Milo) ou une carotte enchantée (Mila), même avec des erreurs, une seule fois par jour. Elle ne donne ni pièce ni gadget.
+- L'animal ne régresse jamais, n'est jamais triste ni affamé. Aucun son.
+
+## Données
+
+Dans `rewards.companion` du profil de son héros ; absent tant que l'animal n'est pas gagné. Aucun changement de version de profil.
+
+| Champ | Contenu |
+|---|---|
+| `id` | `dog` ou `unicorn` |
+| `unlockedAt`, `updatedAt` | dates ISO ; `updatedAt` change à chaque nom ou friandise |
+| `name` | 14 caractères au plus, `null` tant qu'il n'est pas choisi |
+| `equipment`, `equipped` | gadgets de l'animal, gagnés et portés |
+| `treats` | `available` (en réserve), `given` (données), `lastEarnedOn` (jour local) |
+
+## Code
+
+- `src/companions/companion.mjs` : règles et données, sans affichage. Toujours passer par ses fonctions.
+- `src/companions/companion-ui.mjs`, `companions.css` : choix du nom, section de l'espace parent. Tant que l'animal n'a pas de nom, la question remplace l'accueil des missions, donc aussi après une page fermée trop tôt.
+- `src/companions/companion-show.mjs` : les deux chorégraphies validées par le créateur, dessinées sur un `canvas`. `drawShow(ctx, 'dog' | 'unicorn', t, { W, images, clock, reduced })` dessine l'instant `t` en secondes ; `t` négatif = attente. `reduced` = animations réduites. Pas plus de deux éclats lumineux par seconde. Aucun écran ne l'appelle encore.
+- `public/companions/` : six poses par animal, canevas 640 × 640, pieds au point (320, 600). Chien C1 à C6 : assis, yeux énormes, bond, museau levé, mâche, saut. Licorne L1 à L6 : debout, yeux énormes, bond, mâche, vol sans queue, galop. La queue en hélice et la roue des pattes sont dessinées par le code. Les effets sont calés sur ces images : si une pose change, vérifier la scène.
+- Tests : `tests/companion.test.mjs`, `tests/backup.test.mjs`.
+
+## Suite
+
+| Lot | À faire |
+|---|---|
+| 4 | Animal aux accueils, au repaire (friandise à donner, puis `giveTreat` à la fin de la scène), dans les exercices et en fin de mission |
+| 5 | Mission 6 de Milo (`m06`), puis de Mila (`mila-m06`), après lecture des exports réels et rédaction des fiches |
+| 6 | Révision de Milo, puis de Mila : `isReviewOpen`, puis `earnTreat` en terminant. Fiche pédagogique nécessaire ; réponses marquées comme révision dans l'historique et l'export |
+| 7 | Premier gadget d'animal |
+
+À brancher au lot 5 : Mila est déjà prête (`awardMilaPiece` et la lecture du profil appellent `unlockCompanionIfComplete`) ; chez Milo, l'appeler quand une pièce de `m06` est gagnée et dans `rewardState`. L'écran de fin doit dire « Nouveau compagnon ! ». Ensuite, prévu par le créateur : refaire les animations de Milo et Mila sur le même modèle.

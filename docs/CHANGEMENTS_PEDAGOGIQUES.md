@@ -20,6 +20,16 @@ Destiné à la conversation pédagogique (ChatGPT), à Claude et à Codex. État
 
 **Pour les deux :** aucun résultat réel d'enfant n'a encore servi à régler la difficulté. L'export pédagogique de l'espace parent est la donnée à fournir en priorité.
 
+## 23 décembre 2026 — Milo et Mila, mission de révision (décidée, pas encore active)
+
+Aucun changement dans les missions actuelles. Décisions du créateur à respecter dans les prochaines fiches :
+
+- La mission 6 de Milo fait gagner un chien, celle de Mila une licorne, à la place du gadget. L'enfant choisit son nom.
+- Une mission de révision, volontaire et hors parcours, s'ouvre dès que l'animal est gagné. La terminer, même avec des erreurs, rapporte un os ou une carotte enchantée, une seule fois par jour. Elle ne donne ni pièce ni gadget.
+- L'animal n'est jamais triste ni affamé : ne pas jouer un jour n'a aucune conséquence.
+
+**À concevoir :** la fiche de la mission 6 et celle de la révision, pour chaque héros. La fiche de révision doit préciser quels acquis revoir, dans quel ordre, combien d'exercices, et comment lire ces réponses dans le suivi.
+
 ## 23 décembre 2026 — Captain Milo, traitement de l'erreur (règles v1.6, section 7.1)
 
 **Avant :** la bonne réponse s'affichait, puis le jeu passait à la suite. Pour récupérer une pièce, il fallait rejouer toute la mission. « Pas interprétable » faisait perdre la pièce.

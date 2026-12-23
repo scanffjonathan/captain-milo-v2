@@ -16,6 +16,7 @@ Les règles de travail communes à Claude et Codex sont dans `AGENTS.md`.
 | État des missions de Mila, choix à valider | `docs/MILA_IMPLEMENTATION_STATUS.md` |
 | Suivi détaillé, observations du parent, export | `docs/RETOUR_PEDAGOGIQUE.md` |
 | Sauvegarde et restauration | `docs/SAUVEGARDE.md` |
+| Compagnons (chien, licorne), friandises, chorégraphies, lots à venir | `docs/COMPAGNONS.md` |
 | Historique complet des interventions | `docs/JOURNAL.md` |
 | Prompts d'illustration déjà utilisés, anciens états de la mission 5 | `docs/archives/` |
 
