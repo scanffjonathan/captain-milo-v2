@@ -7,7 +7,7 @@ Destiné à la conversation pédagogique (ChatGPT), à Claude et à Codex. État
 **Captain Milo**
 
 - La prochaine mission doit apporter de nouveaux mots. En simulation sans erreur, la banque actuelle est épuisée après environ trois tours des cinq missions. Mots proposés en simulation : PAPA, PAPI, AMI, LAMA, PUMA, TUBA, TATA, MILO, JUDO, SALAMI, LAVABO.
-- BUS, FIL et MUR sont prêts mais fermés : aucun exercice n'enseigne la consonne finale prononcée. Il faut une fiche pédagogique.
+- BUS, FIL et MUR sont prêts mais fermés : aucun exercice n'enseigne la consonne finale prononcée. La fiche de la mission 6 l'introduit ; elle reste à programmer.
 - Prévoir pour chaque exercice ce que l'enfant voit après une erreur et la phrase à dire par l'adulte.
 - Indiquer les syllabes à faire lire pour ouvrir chaque nouveau mot.
 - Ne pas refaire les missions 1 à 4 pour les différencier (décision du créateur). La variété des jeux se fait à partir de la mission 5.
@@ -19,6 +19,17 @@ Destiné à la conversation pédagogique (ChatGPT), à Claude et à Codex. État
 - Pour les quantités, trois propositions par défaut (règles v1.7). La mission 2 en montre encore souvent deux ; elle ne sera corrigée que sur demande.
 
 **Pour les deux :** aucun résultat réel d'enfant n'a encore servi à régler la difficulté. L'export pédagogique de l'espace parent est la donnée à fournir en priorité.
+
+## 23 décembre 2026 — Captain Milo, mission 6 « Le toutou perdu » (fiche rédigée, pas encore programmée)
+
+Fiche complète : `docs/pedagogie/Captain_Milo_Mission_06_Le_toutou_perdu_v1_0.md`. Conçue sans export.
+
+- **Nouveau :** consonne finale prononcée (FIL, BUS, MUR), premières phrases de trois à cinq mots, 26 mots de plus. Aucun son nouveau.
+- **Reporté par le créateur :** le son OU, à la mission 7.
+- **Mécaniques :** chemin de syllabes dicté, mot à transformer, déduction par indices sonores, liste à lire, lecture à voix haute, phrase et scène.
+- **Jamais bloqué (décision du créateur) :** aucun défi n'est reporté. Dans cette mission seulement, un mot est proposé dès que ses sons sont disponibles, sans attendre la lecture de chaque syllabe. Un niveau de secours, puis un secours guidé par l'adulte, donnent aussi la pièce. Une erreur ne donne toujours pas la pièce : le défi se rejoue seul, un niveau plus bas.
+- **Limite :** gagner le chien ne prouve donc pas une lecture autonome. Lire le suivi, pas les pièces.
+- **À relire en priorité :** sens de TIPI, TATAMI et RADAR, mémoire des chemins dictés, compréhension de IL pour désigner le chien.
 
 ## 23 décembre 2026 — Wonder Mila, mission 6 « La licorne timide » (publiée)
 
@@ -41,7 +52,7 @@ Aucun changement dans les missions actuelles. Décisions du créateur à respect
 - Une mission de révision, volontaire et hors parcours, s'ouvre dès que l'animal est gagné. La terminer, même avec des erreurs, rapporte un os ou une carotte enchantée, une seule fois par jour. Elle ne donne ni pièce ni gadget.
 - L'animal n'est jamais triste ni affamé : ne pas jouer un jour n'a aucune conséquence.
 
-**À concevoir :** la fiche de la mission 6 de Milo, et celle de la révision pour chaque héros. La fiche de révision doit préciser quels acquis revoir, dans quel ordre, combien d'exercices, et comment lire ces réponses dans le suivi.
+**À concevoir :** la fiche de la révision pour chaque héros. La fiche de révision doit préciser quels acquis revoir, dans quel ordre, combien d'exercices, et comment lire ces réponses dans le suivi.
 
 ## 23 décembre 2026 — Captain Milo, traitement de l'erreur (règles v1.6, section 7.1)
 

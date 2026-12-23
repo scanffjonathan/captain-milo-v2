@@ -37,7 +37,7 @@ Dans `rewards.companion` du profil de son héros ; absent tant que l'animal n'es
 
 | Lot | À faire |
 |---|---|
-| 5 | Mission 6 de Mila (`mila-m06`) : faite. Reste la mission 6 de Milo (`m06`), après sa fiche |
+| 5 | Mission 6 de Mila (`mila-m06`) : faite. Mission 6 de Milo (`m06`) : fiche rédigée, à programmer après réception des images. Le chien doit rester gagnable avec tout profil (fiche, §3.1) |
 | 6 | Révision de Milo, puis de Mila : `isReviewOpen`, puis `earnTreat` en terminant. Fiche pédagogique nécessaire ; réponses marquées comme révision dans l'historique et l'export |
 | 7 | Premier gadget d'animal |
 
