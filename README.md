@@ -129,6 +129,7 @@ Ces règles s'appliquent à **toutes les missions existantes et futures**. Elles
 - Chaque défi possède un identifiant de récompense stable et unique. Une réussite complète donne sa pièce ; un échec ne donne pas de pièce ; une pièce déjà obtenue n'est pas dupliquée.
 - Le plateau doit être découpé en exactement le même nombre de zones que de pièces. Les zones, les fragments disponibles et les pièces placées doivent toujours totaliser ce nombre.
 - Les fragments proviennent tous de la même illustration source, sans déformation, et chaque contour doit pouvoir recevoir une seule pièce correspondante.
+- Une pièce posée reste dans la page avec la classe `placed` (masquée) : sa place vide est conservée et les pièces restantes ne bougent pas. Ne pas la retirer de la liste affichée.
 - Une pièce se place en la touchant puis en touchant son contour, ou en la faisant glisser au doigt ou à la souris. Tout puzzle, présent ou futur, utilise `bindPuzzlePieces` (`src/puzzle-drag.mjs`). Le glisser-déposer HTML5 (`draggable`) n'est pas utilisé, car il ne convient pas au tactile.
 - Avant livraison, vérifier au minimum : `zones du plateau = pièces disponibles + pièces placées = nombre de défis` ; refaire une mission partiellement réussie ; compléter puis rouvrir le puzzle.
 

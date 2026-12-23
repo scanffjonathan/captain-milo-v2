@@ -12,7 +12,7 @@ export function createStadiumShell({getProfile, save, setScreen, rerender, puzzl
     puzzle = { replay, order: MISSION_05.challenges.map((_, i) => i).sort(() => Math.random() - .5), placed: [], selected: null };
     show('m5puzzle');
   };
-  const piece = s => `<button class="m2-puzzle-piece" data-stadium-piece="${s.id}" aria-label="Pièce de puzzle"><svg viewBox="${s.box}" aria-hidden="true"><defs><clipPath id="stadium-piece-${s.id}"><path d="${s.path}"/></clipPath></defs><image href="${MISSION_05.puzzleImage}" width="720" height="400" preserveAspectRatio="xMidYMid slice" clip-path="url(#stadium-piece-${s.id})"/></svg></button>`;
+  const piece = s => `<button class="m2-puzzle-piece ${puzzle.placed.includes(s.id)?'placed':''}" data-stadium-piece="${s.id}" aria-label="Pièce de puzzle"><svg viewBox="${s.box}" aria-hidden="true"><defs><clipPath id="stadium-piece-${s.id}"><path d="${s.path}"/></clipPath></defs><image href="${MISSION_05.puzzleImage}" width="720" height="400" preserveAspectRatio="xMidYMid slice" clip-path="url(#stadium-piece-${s.id})"/></svg></button>`;
   function view(screen) {
     if (screen === 'm5intro') return introView();
     if (screen === 'm5pending') return `<main class="setup"><button class="quiet-btn" data-stadium-home>← Missions</button><div class="setup-card"><h1>Mission en préparation</h1><p>Les défis du stade ne sont pas encore disponibles.</p>${unlocked()?'<button class="primary" data-stadium-puzzle>Ouvrir le puzzle</button>':''}</div></main>`;
@@ -30,7 +30,7 @@ export function createStadiumShell({getProfile, save, setScreen, rerender, puzzl
     on('[data-stadium-replay]', () => openPuzzle(true));
     const place = (id, slot) => {
       if (String(id) !== slot.dataset.stadiumSlot || puzzle.placed.includes(+id)) return;
-      puzzle.placed.push(+id); puzzle.order = puzzle.order.filter(i => i !== +id); puzzle.selected = null;
+      puzzle.placed.push(+id); puzzle.selected = null;
       if (puzzle.placed.length === MISSION_05.challenges.length) { rewards().puzzleCompleted = true; save(getProfile()); puzzle.replay = false; }
       rerender();
     };

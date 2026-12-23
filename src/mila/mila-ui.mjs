@@ -99,7 +99,7 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
     // Adresse absolue : dans une variable CSS, une adresse relative serait cherchée à côté de la feuille de style publiée.
     const boardImg = esc(new URL(mission.puzzleImage, document.baseURI).href);
     if (missionRewards(profile, mission.id).puzzleCompleted && !puzzle.replay) return `<main class="puzzle-screen mila-theme"><button class="quiet-btn" data-mila-home>← Missions</button><h1>Le puzzle de ${esc(mission.title)}</h1><p>Histoire retrouvée !</p><figure class="completed-puzzle"><img src="${img}" alt="${esc(mission.puzzleAlt || mission.title)}"/></figure><button class="primary" data-mila-replay>Refaire le puzzle</button></main>`;
-    const piece = s => `<button class="m2-puzzle-piece ${String(puzzle.selected) === String(s.id) ? 'selected' : ''}" data-mila-piece="${s.id}" aria-label="Pièce de puzzle"><svg viewBox="${s.box}" aria-hidden="true"><defs><clipPath id="mila-piece-${s.id}"><path d="${s.path}"/></clipPath></defs><image href="${img}" width="720" height="400" preserveAspectRatio="xMidYMid slice" clip-path="url(#mila-piece-${s.id})"/></svg></button>`;
+    const piece = s => `<button class="m2-puzzle-piece ${String(puzzle.selected) === String(s.id) ? 'selected' : ''} ${puzzle.placed.includes(s.id) ? 'placed' : ''}" data-mila-piece="${s.id}" aria-label="Pièce de puzzle"><svg viewBox="${s.box}" aria-hidden="true"><defs><clipPath id="mila-piece-${s.id}"><path d="${s.path}"/></clipPath></defs><image href="${img}" width="720" height="400" preserveAspectRatio="xMidYMid slice" clip-path="url(#mila-piece-${s.id})"/></svg></button>`;
     const half = Math.ceil(puzzle.order.length / 2);
     return `<main class="puzzle-screen mila-theme"><button class="quiet-btn" data-mila-home>← Missions</button><h1>Le puzzle de ${esc(mission.title)}</h1><p>Replace les pièces pour retrouver l’histoire.</p><div class="puzzle-layout"><div class="puzzle-pieces puzzle-side">${puzzle.order.slice(0, half).map(i => piece(shapes[i])).join('')}</div><div class="puzzle-board mila-puzzle-board" style="--mila-puzzle:url('${boardImg}')"><svg class="puzzle-outlines" viewBox="0 0 720 400" aria-hidden="true">${shapes.map(s => `<path d="${s.path}"/>`).join('')}</svg>${shapes.map(s => `<div class="m2-puzzle-slot ${puzzle.placed.includes(s.id) ? 'filled' : ''}" data-mila-slot="${s.id}" style="--piece-clip:${s.clip}"></div>`).join('')}</div><div class="puzzle-pieces puzzle-side">${puzzle.order.slice(half).map(i => piece(shapes[i])).join('')}</div></div><p class="small">Glisse une pièce, ou touche-la puis touche son contour.</p></main>`;
   }
@@ -137,7 +137,7 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
     on('[data-mila-replay]', () => openPuzzle(puzzle.mission.id, true));
     const place = (id, slot) => {
       if (id === null || id === '' || String(id) !== slot.dataset.milaSlot || puzzle.placed.includes(+id)) return;
-      puzzle.placed.push(+id); puzzle.order = puzzle.order.filter(x => x !== +id); puzzle.selected = null;
+      puzzle.placed.push(+id); puzzle.selected = null;
       if (puzzle.placed.length === pieceCount(puzzle.mission)) { completeMilaPuzzle(profile, puzzle.mission); save(); puzzle.replay = false; }
       rerender();
     };
