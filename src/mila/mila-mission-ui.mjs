@@ -9,12 +9,14 @@ import { startMissionSession, ensureCurrent, answerCurrent, retryCurrent, comple
 import { createItemClock, milaInterruption } from '../feedback/item-trace.mjs';
 import { addInterruption, addObservation, newId, PARENT_HELP } from '../feedback/observations.mjs';
 import { mountObservationButton } from '../feedback/observation-ui.mjs';
-import { awardMilaPiece, missionRewards, isMissionComplete, MILA_GADGETS } from './mila-rewards.mjs';
+import { awardMilaPiece, missionRewards, MILA_GADGETS } from './mila-rewards.mjs';
+import { victoryHtml } from '../victory.mjs';
+import { playPieceAward } from '../piece-award.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function createMissionScreens({ getProfile, save, show, rerender, milaFigure, openPuzzle }) {
-  let mission = null, state = null, ui = { justAwarded: false, newGadget: null };
+  let mission = null, state = null, ui = { justAwarded: false, gained: 0 };
   /* Répartition en cours (distribute) : rien n'est enregistré avant la coche. */
   let work = { itemId: null, counts: {}, selected: null };
   /* Consigne double (place_two) ou rangement (order) en cours : idem, positions modifiables à volonté. */
@@ -37,7 +39,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
   }
 
   function open(m) {
-    mission = m; state = null; ui = { justAwarded: false, newGadget: null };
+    mission = m; state = null; ui = { justAwarded: false, gained: 0 };
     show('mila-intro');
   }
 
@@ -45,7 +47,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     state = startMissionSession(getProfile(), mission);
     work.itemId = null; pair.itemId = null;
     ensureCurrent(state, mission, per());
-    save(); resetUi();
+    save(); resetUi(); ui.gained = 0;
     show('mila-game');
   }
 
@@ -105,10 +107,9 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
 
   function feedback(item, cur) {
     const said = mission.view.correctionText?.(item, cur) || item.correction;
-    const fly = ui.justAwarded ? '<span class="puzzle-fly" aria-hidden="true">🧩</span>' : '';
-    if (cur.phase === 'success') return `${fly}<div class="feedback-message success"><p>Bravo !</p></div><button class="primary" data-m01-next>Continuer ➜</button>`;
+    if (cur.phase === 'success') return `<div class="feedback-message success"><p>Bravo !</p></div><button class="primary" data-m01-next>Continuer ➜</button>`;
     if (cur.phase === 'correction') return `<div class="feedback-message try"><p>Regardons ensemble.</p><p class="m01-parent-say">« ${esc(said)} »</p></div><button class="primary" data-m01-retry>On réessaie</button>`;
-    if (cur.phase === 'final') return `${fly}<div class="feedback-message try"><p>Regardons ensemble.</p><p class="m01-parent-say">« ${esc(said)} »</p></div><button class="primary" data-m01-next>Continuer ➜</button>`;
+    if (cur.phase === 'final') return `<div class="feedback-message try"><p>Regardons ensemble.</p><p class="m01-parent-say">« ${esc(said)} »</p></div><button class="primary" data-m01-next>Continuer ➜</button>`;
     return '';
   }
 
@@ -118,11 +119,9 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     if (cur.demo || !['success', 'final'].includes(cur.phase)) return;
     if (state.challenge.evaluated.length + 1 < itemsNow()) return;
     const profile = getProfile();
-    const before = { ...profile.rewards.equipment };
+    // Gadget gagné mais pas porté : l'enfant l'équipe elle-même dans le repaire (choix du créateur).
     ui.justAwarded = awardMilaPiece(profile, mission, state.challenge.id);
-    const gained = Object.keys(profile.rewards.equipment).find(id => profile.rewards.equipment[id] && !before[id]);
-    // Gagné mais pas porté : l'enfant l'équipe elle-même dans le repaire (choix du créateur).
-    if (gained) ui.newGadget = gained;
+    if (ui.justAwarded) ui.gained++;
   }
 
   function header() {
@@ -148,9 +147,16 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
 
   function completeView() {
     const profile = getProfile();
-    const r = missionRewards(profile, mission.id), total = mission.challenges.length, ready = isMissionComplete(profile, mission);
-    const gadget = ui.newGadget ? MILA_GADGETS[ui.newGadget] : null;
-    return `<main class="mila-play mila-complete mila-theme"><div class="m01-complete-grid"><div class="m01-complete-mila">${milaFigure('m01-mila-figure')}</div><section><h1>Mission terminée !</h1><p class="mila-adult-text"><b>À lire à l’enfant :</b> ${esc(mission.text.end)}</p><p class="m01-pieces">🧩 ${r.pieces.length}/${total} pièces</p>${gadget ? `<div class="m01-gadget-won">${gadget.closetArt || gadget.art}<span>Nouveau gadget : <b>${esc(gadget.name)}</b> ! Il t’attend dans le repaire.</span></div>` : ''}<div class="mila-intro-actions">${ready ? `<button class="primary huge" data-m01-puzzle>${r.puzzleCompleted ? 'Revoir le puzzle' : 'Faire le puzzle'}</button>` : ''}<button class="quiet-btn" data-mila-home>Retour aux missions</button><button class="quiet-btn" data-m01-replay>Rejouer la mission</button></div><details class="m01-real"><summary>Pour prolonger à la maison (parent)</summary><ul>${mission.text.realLife.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details></section></div></main>`;
+    const r = missionRewards(profile, mission.id), total = mission.challenges.length;
+    const gadget = MILA_GADGETS[mission.gadget];
+    return victoryHtml({
+      hero: 'mila', figure: milaFigure('', 'success'), title: 'Mission terminée !',
+      text: `<p class="mila-adult-text"><b>À lire à l’enfant :</b> ${esc(mission.text.end)}</p>`,
+      pieces: r.pieces.length, gained: ui.gained, total, reward: esc(gadget.name), rewardArt: gadget.closetArt || gadget.art,
+      puzzle: { image: esc(mission.puzzleImage), attribute: 'data-m01-puzzle', completed: r.puzzleCompleted },
+      actions: `<button class="quiet-btn" data-mila-home>Retour aux missions</button><button class="quiet-btn" data-m01-replay>Rejouer la mission</button>`,
+      extra: `<details class="m01-real"><summary>Pour prolonger à la maison (parent)</summary><ul>${mission.text.realLife.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`
+    });
   }
 
   /* ---------- Suivi de l'exercice affiché et observations du parent ---------- */
@@ -351,11 +357,12 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     if (screen === 'mila-intro' || (screen === 'mila-game' && !state)) { on('[data-m01-begin]', () => begin()); return; }
     if (screen === 'mila-complete') {
       on('[data-m01-puzzle]', () => openPuzzle(mission.id));
-      on('[data-m01-replay]', () => { ui.newGadget = null; begin(); });
+      on('[data-m01-replay]', () => begin());
       return;
     }
     if (screen !== 'mila-game' || !state || state.finished) return;
     track();
+    if (ui.justAwarded) { ui.justAwarded = false; playPieceAward(); }
     on('[data-m01-leave]', () => { drop(); show('mila-home'); });
     on('[data-m01-parent]', () => { drop(); show('mila-parent'); });
     on('[data-m01-retry]', () => retry());

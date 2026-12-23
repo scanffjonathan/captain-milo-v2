@@ -2,7 +2,8 @@ import { MISSION_05 } from './mission-05.mjs';
 import { startM05, presentM05, answerM05, continueM05, replayM05, m05ReplayOffer, missedM05Challenges, shuffleM05Item } from './mission-05-engine.mjs';
 import { retryM05Item, recordM05Retry, askM05Again } from './mission-05-session.mjs';
 import { errorHelp, feedbackHtml, replayLabel } from './error-help.mjs';
-import { victoryHtml } from './victory.mjs';
+import { victoryHtml } from '../victory.mjs';
+import { playPieceAward } from '../piece-award.mjs';
 import { STADIUM_BOOTS } from './stadium-reward.mjs';
 import { R17_SOUNDS } from './r17-content.mjs';
 
@@ -27,7 +28,8 @@ export function stadiumImageArt(name){
 // Les activités et leur historique sont raccordés à la session persistante.
 export function createStadiumGame(hooks){
  const {getProfile,save,record,setDiscovery,setScreen,rerender,caseToggle,caseClass,toggleCase,getCase,openPuzzle,miloPose,tracker,mountObservation}=hooks;
- let session=null;
+ let session=null,justAwarded=false;
+ const pieceCount=()=>getProfile().rewards?.missions?.m05?.pieces?.length||0;
  const persist=()=>{getProfile().m05Progress=session;save(getProfile());};
  const show=screen=>{setScreen(screen);rerender();};
  const current=()=>session.questions[session.itemIndex];
@@ -57,7 +59,9 @@ export function createStadiumGame(hooks){
  const answer=(correct,response,interpretable=true)=>{
   if(session.retrying){answerRetry(correct,response);return;}
   const item=current(),corrected=(session.modelled||[]).includes(item.target);
+  const before=pieceCount();
   if(!answerM05(getProfile(),session,correct,{interpretable}))return;
+  justAwarded=pieceCount()>before;
   session.feedback.response=response;
   const evidence=item.isWord?({build:'word_build',read:'oral',wordChoice:'word_choice',comprehension:'word_to_image'}[item.type]):null;
   const nearModel=!!item.guided || corrected || !!(session.novelty && session.presented && session.previousTargets.length===1 && item.target.toLowerCase().includes(session.novelty));
@@ -67,12 +71,12 @@ export function createStadiumGame(hooks){
   tracker?.recorded(session,entry);session.entryId=entry.id;
   persist();rerender();
  };
- const next=()=>{if(!continueM05(getProfile(),session))return;session.selected=[];session.tileIds=[];persist();show(session.completed?'m5complete':'m5game');};
+ const next=()=>{const before=pieceCount();if(!continueM05(getProfile(),session))return;justAwarded=pieceCount()>before;session.selected=[];session.tileIds=[];persist();show(session.completed?'m5complete':'m5game');};
  function view(){
   if(!session)return '';
   if(session.completed){
    const pieces=getProfile().rewards?.missions?.m05?.pieces?.length||0,total=MISSION_05.challenges.length,ready=pieces>=total,missed=missedM05Challenges(getProfile(),STADIUM_DELIVERY_IMAGES).length;
-   return victoryHtml({miloPose,title:session.replay&&!ready?'Défis rejoués !':'Le stade retrouve son calme !',text:'Tu as aidé Captain Milo à préparer le match.',pieces,gained:session.gained?.length,total,reward:'les crampons éclair',rewardArt:STADIUM_BOOTS,note:ready?'':missed?'Il manque des pièces : rejoue les défis manqués sans erreur pour les gagner.':'Tu pourras revenir pour les défis restants.',actions:`${ready?'<button class="primary" data-stadium-puzzle>Ouvrir le puzzle</button>':missed?`<button class="primary" data-stadium-replay-missed>${replayLabel(missed)}</button>`:''}<button class="${ready||missed?'quiet-btn':'primary'}" data-stadium-home>Retour aux missions</button>`});
+   return victoryHtml({figure:miloPose('success'),title:session.replay&&!ready?'Défis rejoués !':'Le stade retrouve son calme !',text:'Tu as aidé Captain Milo à préparer le match.',pieces,gained:session.gained?.length,total,reward:'les crampons éclair',rewardArt:STADIUM_BOOTS,puzzle:{image:'./mission-05-puzzle.webp',attribute:'data-stadium-puzzle',completed:getProfile().rewards?.missions?.m05?.puzzleCompleted},note:ready?'':missed?'Il manque des pièces : rejoue les défis manqués sans erreur pour les gagner.':'Tu pourras revenir pour les défis restants.',actions:`${missed?`<button class="primary" data-stadium-replay-missed>${replayLabel(missed)}</button>`:''}<button class="${ready||missed?'quiet-btn':'primary'}" data-stadium-home>Retour aux missions</button>`});
   }
   const item=current(),done=!!session.feedback,locked=session.needsIntro,total=MISSION_05.challenges.length;
   const wrong=done&&!session.feedback.correct&&session.feedback.interpretable!==false,help=wrong?errorHelp(item,session.feedback.response).adult:null;
@@ -102,6 +106,7 @@ export function createStadiumGame(hooks){
    if(!session.feedback&&!session.retrying&&!session.needsIntro&&!session.deferred&&current())tracker.show(session,itemContext());
    mountObservation?.({clock:tracker.clock,label:`Défi ${session.challengeIndex+1} : ${MISSION_05.challenges[session.challengeIndex].title}`,save:input=>tracker.observe(session,itemContext(),input)});
   }
+  if(justAwarded){justAwarded=false;playPieceAward();}
   on('[data-stadium-puzzle]',()=>openPuzzle());
   on('[data-stadium-next]',next);
   on('[data-stadium-retry]',retry);

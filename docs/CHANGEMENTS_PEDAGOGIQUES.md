@@ -71,4 +71,4 @@ La mission 4 « L'atelier des fées » a été intégrée selon la fiche fournie
 
 ## Sans effet pédagogique
 
-Sauvegarde des profils, images allégées, tests avant mise en ligne, plein écran et rangement des documents : contenus, seuils et récompenses inchangés.
+Fins de mission communes à Milo et Mila, gadget présenté en grand, lien en image vers le puzzle, pièce gagnée animée, sauvegarde des profils, images allégées, tests avant mise en ligne, plein écran et rangement des documents : contenus, seuils et récompenses inchangés.

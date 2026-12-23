@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { victoryHtml, victoryLevel } from '../src/missions/victory.mjs';
+import { victoryHtml, victoryLevel } from '../src/victory.mjs';
+import { countBefore } from '../src/piece-award.mjs';
 import { startM05, answerM05, continueM05, replayM05 } from '../src/missions/mission-05-engine.mjs';
 import { STADIUM_DELIVERY_IMAGES as IMAGES } from '../src/missions/stadium-game.mjs';
 import { installStorage } from './helpers/milo-simulation.mjs';
 import { freshProfile } from '../src/store.js';
 
 installStorage();
-const view=details=>victoryHtml({miloPose:pose=>`[${pose}]`,title:'Titre',text:'Texte',total:7,reward:'la cape',rewardArt:'<svg></svg>',actions:'',...details});
+const view=details=>victoryHtml({figure:'[success]',puzzle:{image:'p.webp',attribute:'data-puzzle'},title:'Titre',text:'Texte',total:7,reward:'la cape',rewardArt:'<svg></svg>',actions:'',...details});
 
 test('la fête suit ce qui a été gagné dans la partie',()=>{
  assert.equal(victoryLevel({gained:0,pieces:3,total:7}),'end');
@@ -16,16 +17,32 @@ test('la fête suit ce qui a été gagné dans la partie',()=>{
  assert.equal(victoryLevel({gained:1,pieces:7,total:7}),'gadget');
 });
 
-test('Milo est toujours content, sans annoncer une récompense non gagnée',()=>{
+test('le héros est toujours content, sans annoncer une récompense non gagnée',()=>{
  const nothing=view({gained:0,pieces:3});
  assert.match(nothing,/\[success\]/);
- assert.doesNotMatch(nothing,/confetti|class="new"|équipement|\+/i);
+ assert.doesNotMatch(nothing,/confetti|class="new"|gadget-art|\+/i);
  const some=view({gained:2,pieces:5});
- assert.match(some,/confetti/);assert.match(some,/\+2 pièces/);assert.doesNotMatch(some,/équipement/i);
+ assert.match(some,/confetti/);assert.match(some,/\+2 pièces/);assert.doesNotMatch(some,/gadget-art/);
  assert.equal(some.match(/class="new"/g).length,2);assert.equal(some.match(/class="missing"/g).length,2);
- assert.match(view({gained:1,pieces:7}),/Nouvel équipement/);
+ assert.match(view({gained:1,pieces:7}),/victory-reward.*Nouveau gadget/);
  const replayed=view({gained:0,pieces:7});
- assert.match(replayed,/Équipement déjà gagné/);assert.doesNotMatch(replayed,/Nouvel équipement|confetti/);
+ assert.match(replayed,/Gadget déjà gagné/);assert.doesNotMatch(replayed,/Nouveau gadget|victory-reward|confetti/);
+});
+
+test('le puzzle est proposé dès que toutes les pièces sont gagnées, et seulement alors',()=>{
+ assert.doesNotMatch(view({gained:2,pieces:5}),/data-puzzle/);
+ assert.match(view({gained:1,pieces:7}),/data-puzzle.*Faire le puzzle/);
+ assert.match(view({pieces:7,puzzle:{image:'p.webp',attribute:'data-puzzle',completed:true}}),/Revoir le puzzle/);
+});
+
+test('Milo et Mila partagent le même écran, chacun avec son repaire',()=>{
+ assert.match(view({gained:1,pieces:7}),/victory-milo.*repaire de Milo/);
+ assert.match(view({hero:'mila',gained:1,pieces:7}),/victory-mila.*repaire de Mila/);
+});
+
+test('le compteur montre le nombre précédent pendant le trajet de la pièce',()=>{
+ assert.equal(countBefore('🧩 3/7'),'🧩 2/7');
+ assert.equal(countBefore('🧩 10/10'),'🧩 9/10');
 });
 
 test('au stade, seules les nouvelles pièces de la partie sont comptées, reprise comprise',()=>{

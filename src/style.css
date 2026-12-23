@@ -387,16 +387,21 @@ body:has(.game-shell .game-top) .compact #fullscreen-toggle svg{padding:4px;widt
 .stadium-scene .feedback-actions .quiet-btn{color:#102d53;background:#fff;border-color:#102d53}
 .complete [data-island-replay-missed],.complete [data-stadium-replay-missed]{display:block;margin:0 auto 14px}
 .intro-replay{margin-left:14px}
-/* Fin de mission : Milo content à gauche, ce qui a été gagné à droite (src/missions/victory.mjs). */
-.complete.victory{position:relative;display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px);height:100dvh;min-height:0;padding:20px clamp(20px,4vw,64px);overflow:hidden}
-.victory-milo{display:grid;place-items:center;height:min(78vh,620px)}
-.victory-milo .milo-pose{width:100%;height:100%;filter:drop-shadow(0 12px 12px #00133888);animation:hero-proud .55s ease-out}
-.victory-mission .victory-milo .milo-pose{animation:hero-proud .55s ease-out,victory-jump .6s ease-in-out .6s 2}
-.victory-gadget .victory-milo .milo-pose{animation:hero-proud .55s ease-out,victory-jump .6s ease-in-out .6s 4}
+/* Fin de mission : héros content à gauche, ce qui a été gagné à droite (src/victory.mjs). */
+.complete.victory{position:relative;display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px);height:100dvh;min-height:0;padding:20px clamp(20px,4vw,64px);overflow:hidden auto}
+.victory-hero{display:grid;place-items:center;height:min(78vh,620px)}
+.victory-hero>*{width:100%;height:100%;filter:drop-shadow(0 12px 12px #00133888);animation:hero-proud .55s ease-out}
+.victory-mission .victory-hero>*{animation:hero-proud .55s ease-out,victory-jump .6s ease-in-out .6s 2}
+.victory-gadget .victory-hero>*{animation:hero-proud .55s ease-out,victory-jump .6s ease-in-out .6s 4}
 @keyframes victory-jump{50%{transform:translateY(-7%)}}
 .victory-panel{position:relative;z-index:2;max-width:620px}
 .victory-panel h1{font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.05;margin:0 0 10px}
 .victory-panel p{margin:8px 0}
+.victory-mila{background:linear-gradient(135deg,#3a0d4f,#7b2471)}
+.victory-mila .victory-hero>*{width:auto;max-width:100%}
+.victory-mila{--reward:min(27vh,20vw)}.victory-mila .victory-reward .gadget-art{width:var(--reward);height:var(--reward)}
+.victory-mila .victory-puzzle{width:min(240px,23vw)}
+@media(max-height:780px){.victory-mila .victory-text .mila-adult-text{padding:9px 14px;font-size:.98rem;line-height:1.35}}
 .victory-pieces{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px 0 4px;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.2}
 .victory-pieces .missing{filter:grayscale(1);opacity:.3}
 .victory-pieces .new{animation:victory-piece .5s cubic-bezier(.3,1.6,.6,1) both}
@@ -406,10 +411,30 @@ body:has(.game-shell .game-top) .compact #fullscreen-toggle svg{padding:4px;widt
 .victory .gadget-unlock{width:fit-content;max-width:100%}
 .victory .gadget-unlock .gadget-art{flex:none;width:76px;font-size:0}
 .victory .gadget-unlock svg{display:block;width:100%;height:auto;max-height:76px}
-.victory-gadget .gadget-unlock{animation:victory-piece .6s cubic-bezier(.3,1.4,.6,1) .9s both}
-.victory-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px}
+.victory-reward{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(14px,2.4vw,30px);margin:12px 0;text-align:left}
+.victory-reward .gadget-art{display:grid;place-items:center;width:min(32vh,23vw);height:min(32vh,23vw);margin-left:10px;padding:min(3.2vh,2.3vw);border-radius:50%;background:radial-gradient(circle,#fff 30%,#ffe98a 72%,#ffd23f);box-shadow:0 0 0 8px #ffffff40,0 0 46px #ffe36b99;animation:victory-reward 1s cubic-bezier(.3,1.4,.6,1) .5s both}
+.victory-reward svg{display:block;width:100%;height:100%}
+.victory-reward p{margin:0;color:#ffdf65;font:800 clamp(1.2rem,2.2vw,1.6rem) 'Baloo 2'}
+.victory-reward b{display:block;font:800 clamp(1.7rem,3.4vw,2.7rem)/1.05 'Baloo 2'}
+.victory-reward b::first-letter{text-transform:uppercase}
+.victory-reward small{display:block;margin-top:8px;font-size:1rem}
+@keyframes victory-reward{0%{transform:scale(0) rotate(-30deg);opacity:0}60%{transform:scale(1.22) rotate(6deg);opacity:1}100%{transform:none;opacity:1}}
+.victory-bottom{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.victory-puzzle{flex:none;width:min(270px,26vw);padding:7px;border-radius:18px;background:#ffd94a;color:#17356e;box-shadow:0 6px 0 #bd7917}
+.victory-puzzle img{display:block;width:100%;height:auto;aspect-ratio:16/8;margin:0;object-fit:cover;border-radius:12px}
+.victory-puzzle span{display:block;padding:6px 4px 1px;font:800 1.2rem 'Baloo 2'}
+.victory:not(.victory-end) .victory-puzzle{animation:victory-invite 1.1s ease-in-out 2.2s 3}
+@keyframes victory-invite{50%{transform:scale(1.05)}}
+.victory-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .victory-actions button{margin:0!important}
 .victory-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
 .victory-confetti i{position:absolute;top:-24px;width:11px;height:18px;border-radius:3px;opacity:0;animation:victory-confetti 2.6s ease-in both}
 @keyframes victory-confetti{0%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translate(var(--drift),105vh) rotate(560deg)}}
-@media(prefers-reduced-motion:reduce){.victory .milo-pose,.victory .new,.victory .gadget-unlock{animation:none!important}.victory-confetti{display:none}}
+@media(prefers-reduced-motion:reduce){.victory-hero>*,.victory .new,.victory .gadget-art,.victory-puzzle{animation:none!important}.victory-confetti{display:none}}
+
+/* Pièce gagnée dans un défi : en grand au centre, puis vers le compteur (src/piece-award.mjs). */
+.piece-award{position:fixed;left:50%;top:44%;z-index:30;width:1.4em;margin:-.7em 0 0 -.7em;font-size:min(30vh,220px);line-height:1.4em;text-align:center;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fff8d0 25%,#ffe36bcc 52%,#ffe36b00 70%)}
+.piece-award.flying{animation:piece-award 2s ease-in-out both}
+@keyframes piece-award{0%{transform:scale(.1) rotate(-50deg);opacity:0}18%{transform:scale(1.15) rotate(8deg);opacity:1}28%,55%{transform:none;opacity:1}96%{transform:translate(var(--fly-x),var(--fly-y)) scale(.14) rotate(360deg);opacity:1}100%{transform:translate(var(--fly-x),var(--fly-y)) scale(.1) rotate(360deg);opacity:0}}
+.piece-live.received{animation:piece-received .5s ease-out}
+@keyframes piece-received{40%{transform:scale(1.35);background:#fff}}

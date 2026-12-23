@@ -34,7 +34,7 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_01_La_chambre_sens_dessus_dess
 - Vérifié : 129 tests, build, parcours complets avec erreurs dans Chromium à 1024 × 768 et 1280 × 800 sans défilement, reprise après rechargement. Pas d'essai sur tablette réelle.
 
 ### Ajustements du créateur (2026-12-20, règles Mila v1.3)
-- Écran de jeu au gabarit de Captain Milo : compteur de défi (1/6), compteur de pièces, course de Mila vers l'objectif, Wonder Mila à gauche qui saute de joie (réussite) ou se penche avec un « ? » (essai), retour ⌂ et espace parent en haut à droite. La pièce s'envole vers le compteur dès que le dernier item du défi est résolu.
+- Écran de jeu au gabarit de Captain Milo : compteur de défi (1/6), compteur de pièces, course de Mila vers l'objectif, Wonder Mila à gauche qui saute de joie (réussite) ou se penche avec un « ? » (essai), retour ⌂ et espace parent en haut à droite. La pièce apparaît en grand puis rejoint le compteur dès que le dernier item du défi est résolu (`src/piece-award.mjs`). Fin de mission commune avec Milo depuis le 2026-12-23 (`src/victory.mjs`).
 - Plus de pause ni de reprise : quitter une mission l'abandonne, la suivante repart du début ; les pièces gagnées restent. Plus de boutons « Répéter la consigne », « Non évaluable » ni « Passer la démonstration » (le moteur sait encore enregistrer un item non évaluable, sans bouton).
 - Espace parent : bouton « Réinitialiser le profil de Wonder Mila » (confirmation), qui efface tout le profil Mila sans toucher à Milo.
 

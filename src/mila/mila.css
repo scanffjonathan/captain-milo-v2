@@ -104,15 +104,9 @@
 .m01-in-chest{position:absolute;left:25%;top:-30%;width:50%;z-index:2;animation:m01-drop .7s ease-out}
 .m01-in-chest svg{width:100%}
 
-/* Fin de mission */
-.m01-complete-grid{flex:1;display:grid;grid-template-columns:minmax(160px,.6fr) 1.4fr;gap:clamp(14px,3vw,40px);align-items:center;min-height:0}
-.m01-complete-mila{height:min(70vh,520px)}
-.m01-complete-mila .mila-figure{height:100%}
-.mila-complete h1{font-size:clamp(2.2rem,5vw,3.6rem)}
-.m01-pieces{font-size:1.3rem;font-weight:900}
-.m01-gadget-won{display:flex;align-items:center;gap:14px;background:#ffffff22;border-radius:16px;padding:8px 14px}
-.m01-gadget-won svg{width:90px;flex:none}
-.m01-real{margin-top:14px;background:#ffffff1a;border-radius:14px;padding:8px 14px}
+/* Fin de mission : gabarit commun (src/victory.mjs, style.css) ; conseils au parent dépliés par-dessus. */
+.m01-real{width:fit-content;margin:12px auto 0;background:#ffffff1a;border-radius:14px;padding:8px 14px}
+.m01-real ul{position:absolute;z-index:5;left:0;right:0;bottom:54px;margin:0;padding:12px 16px 12px 34px;border-radius:14px;background:#fff6fb;color:#4a1a4a;text-align:left;box-shadow:0 10px 24px #0006}
 .m01-real summary{font-weight:800;cursor:pointer}
 .m01-real li{margin:4px 0}
 @media(max-height:800px){.mila-play{padding:10px 18px}}
