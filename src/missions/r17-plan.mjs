@@ -3,6 +3,11 @@ import { graphReadiness, graphWasTaught, syllableReadiness } from './readiness.m
 import { R17_CODES, R17_WORDS, R17_SOUNDS, R17_SEQUENCES } from './r17-content.mjs';
 import { M03_INITIAL_HUNTS } from './mission-03.mjs';
 import { prepareInitialCards } from './initial-sound.mjs';
+import { openingSyllables, recentWordUse } from './word-opening.mjs';
+import { M05_OPENABLE_WORDS } from './mission-05-plan.mjs';
+
+// Une syllabe lue ici sert aussi aux mots propres au stade, et inversement.
+const OPENABLE_WORDS=[...R17_WORDS,...M05_OPENABLE_WORDS.filter(({word})=>!R17_WORDS.some(item=>item.word===word))];
 
 const pick=(items,index)=>items[((index%items.length)+items.length)%items.length];
 const hasGraph=(profile,graph)=>{
@@ -39,7 +44,7 @@ export function r17ItemAvailable(profile,item,{novelty=null,presented=false}={})
  return true;
 }
 
-function planR17Item(profile,step,visit=0,{novelty=null,presented=false,previousActivities=[],missionKey=''}={}){
+function planR17Item(profile,step,visit=0,{novelty=null,presented=false,previousActivities=[],missionKey='',sessionId=null}={}){
  const graphs=new Set(DEFAULT_SIMPLE_SOUNDS.filter(graph=>hasGraph(profile,graph)));
  if(novelty&&presented)graphs.add(novelty);
  const codes=R17_CODES.filter(item=>codeAllowed(item,graphs));
@@ -64,7 +69,8 @@ function planR17Item(profile,step,visit=0,{novelty=null,presented=false,previous
  const difficult=recent.length===2&&recent.every(e=>e.correct===false);
  const choices=[target,...similar.slice(0,difficult?2:5)];
  const choice={id:`R17-SEL-${target}`,type:'choice',mechanic:'spoken_syllable_choice',objective:'SYL_ENC.CV',target,expected:target,choices,secondary:[`syl.${target.toLowerCase()}.encode`],mode:'automatic',selectionReason:reason};
- const read={id:`R17-LIRE-${target}`,type:'read',mechanic:'oral_reading',objective:'SYL_READ.CV',target,secondary:[`syl.${target.toLowerCase()}.read`],mode:'parent_oral',selectionReason:reason};
+ const readCode=(code,selectionReason)=>({id:`R17-LIRE-${code}`,type:'read',mechanic:'oral_reading',objective:'SYL_READ.CV',target:code,secondary:[`syl.${code.toLowerCase()}.read`],mode:'parent_oral',selectionReason});
+ const read=readCode(target,reason);
  const build={id:`R17-CON-${target}`,type:'build',mechanic:'syllable_builder',objective:'SYL_ENC.CV',target,expected:[...target],choices:[...new Set([...target,...choices.flatMap(code=>[...code])])].slice(0,7),secondary:[`syl.${target.toLowerCase()}.encode`],mode:'automatic',selectionReason:reason};
  if(step===0)return [choices.length>1?choice:build];
  if(step===1||step===4)return [build];
@@ -79,8 +85,19 @@ function planR17Item(profile,step,visit=0,{novelty=null,presented=false,previous
   return [choices.length>1?choice:read];
  }
  if(step===5||step===6){
+  // Une syllabe déjà vue dans la partie, ou portant le son qui vient d'être
+  // présenté, serait enregistrée comme lue d'après modèle et n'ouvrirait rien.
+  const seen=previousActivities.flatMap(a=>String(a.target||'').toUpperCase().split('–'));
+  const [opening]=openingSyllables(profile,OPENABLE_WORDS,{canUse:graph=>graphs.has(graph),exclude:[...seen,...codes.filter(item=>novelty&&presented&&item.graphs.includes(novelty)).map(item=>item.code)]});
+  const openingRead=opening?readCode(opening,'ouverture_mot'):null;
   const eligible=R17_WORDS.filter(word=>word.graphs.every(graph=>graphs.has(graph))&&word.syllables.every(code=>code.length===1||syllableReadiness(profile,code.toLowerCase(),'read'))&&!previous.has(word.word)&&(step!==5||word.word.length<=4));
-  if(eligible.length){const word=pick(eligible,visit+step);if(step===5){const target=word.word,extras=[...graphs].map(x=>x.toUpperCase()).filter(x=>!target.includes(x)).slice(0,2);return [{id:word.id,type:'build',mechanic:'word_builder',objective:'WORD_BUILD.2syl',target,expected:[...target],choices:[...target,...extras],isWord:true,secondary:[`word.${target.toLowerCase()}.build`],mode:'automatic'}];}return [{id:word.id,type:'read',mechanic:'oral_reading',objective:word.syllables.length>=3?'WORD_READ.3plus':'WORD_READ.2syl',target:word.word,isWord:true,secondary:[`word.${word.word.toLowerCase()}.read`],mode:'parent_oral'}];}
+  if(eligible.length){
+   const uses=recentWordUse(profile,sessionId),least=Math.min(...eligible.map(item=>uses(item.word)));
+   const word=pick(eligible.filter(item=>uses(item.word)===least),visit+step);
+   if(step===5){const target=word.word,extras=[...graphs].map(x=>x.toUpperCase()).filter(x=>!target.includes(x)).slice(0,2);return [{id:word.id,type:'build',mechanic:'word_builder',objective:'WORD_BUILD.2syl',target,expected:[...target],choices:[...target,...extras],isWord:true,secondary:[`word.${target.toLowerCase()}.build`],mode:'automatic'},...(openingRead?[openingRead]:[])];}
+   return [{id:word.id,type:'read',mechanic:'oral_reading',objective:word.syllables.length>=3?'WORD_READ.3plus':'WORD_READ.2syl',target:word.word,isWord:true,secondary:[`word.${word.word.toLowerCase()}.read`],mode:'parent_oral'}];
+  }
+  if(openingRead)return [openingRead];
  }
  return [read];
 }

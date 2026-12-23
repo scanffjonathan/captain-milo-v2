@@ -1,5 +1,6 @@
 import { graphReadiness, graphWasTaught, syllableConstructionDifficulty, syllableReadiness } from './readiness.mjs';
 import { M05_CV, M05_PREFIX_GROUPS, M05_WORD_POOLS } from './mission-05-content.mjs';
+import { openingSyllables, recentWordUse } from './word-opening.mjs';
 
 // Une déclaration parentale rend la correspondance utilisable sans créer de preuve.
 const ready = (profile, graph) => graphReadiness(profile, graph, 'decode') && graphReadiness(profile, graph, 'encode');
@@ -37,6 +38,7 @@ export function m05BalloonChoices(profile, code, { novelty = null, presented = f
 // Cette première banque active se limite aux mots dont les blocs CV peuvent
 // être vérifiés individuellement. Les autres mots restent différés.
 const WORD_BLOCKS = Object.freeze({LAMA:['LA','MA'], AMI:['A','MI'], MILO:['MI','LO'], PAPA:['PA','PA'], PAPI:['PA','PI'], PUMA:['PU','MA'], TATA:['TA','TA'], TUBA:['TU','BA'], JUDO:['JU','DO'], LAVABO:['LA','VA','BO'], SALAMI:['SA','LA','MI']});
+export const M05_OPENABLE_WORDS = Object.freeze(Object.entries(WORD_BLOCKS).map(([word,syllables])=>({word,syllables})));
 const PREFIX_CONTRASTS = [
  'MA MI LA LI','MO LO MA MI','PA PI MA LA MI LI','PO MO LO PA','PU PI PA TU',
  'TA TI PA SA PI','TU PU JU TI','FA FI VA SA','FU JU PU FI','SA SI TA FA',
@@ -177,7 +179,7 @@ export { M05_CHALLENGES };
 // Le moteur appelant conserve l'ordre tiré et ne crédite pas de défi reporté.
 // La banque et les prérequis sont recalculés à chaque nouveau défi, après les
 // réponses précédentes ; une reprise recharge les items déjà préparés.
-export function planM05Challenge(profile, index, {novelty=null,presented=false,previousTargets=[],availableImages=[],visit=0}={}) {
+export function planM05Challenge(profile, index, {novelty=null,presented=false,previousTargets=[],availableImages=[],visit=0,sessionId=null}={}) {
   const options={novelty,presented};
   const allCodes=M05_CV.map(item=>item.code);
   const offset=(Math.max(0,visit)*3)%allCodes.length;
@@ -191,7 +193,8 @@ export function planM05Challenge(profile, index, {novelty=null,presented=false,p
   const eligibleCodes=codes.filter(code=>[...code.toLowerCase()].every(graph=>ready(profile,graph) || (graph===novelty && presented && graphWasTaught(profile,graph)))).sort((a,b)=>urgency(b)-urgency(a));
   const wordPool=m05WordsForProfile(profile,options);
   const wordOffset=wordPool.length?(Math.max(0,visit)*3)%wordPool.length:0;
-  const words=prioritize([...wordPool.slice(wordOffset),...wordPool.slice(0,wordOffset)]);
+  const uses=recentWordUse(profile,sessionId);
+  const words=prioritize([...wordPool.slice(wordOffset),...wordPool.slice(0,wordOffset)].sort((a,b)=>uses(a)-uses(b)));
   let items=[];
   if(index===0){
     const ordered=prioritize(eligibleCodes);
@@ -209,8 +212,15 @@ export function planM05Challenge(profile, index, {novelty=null,presented=false,p
   } else if(index===3){
     items=words.map(word=>m05LockerOptions(profile,word,options)).filter(Boolean).slice(0,3);
   } else if(index===4){
-    items=words.slice(0,3).map(word=>({id:`M05.D05.${word}.read`,type:'read',mechanic:'parent_read',objective:['LAVABO','SALAMI'].includes(word)?'WORD_READ.3plus':'WORD_READ.2syl',target:word,mode:'parent_oral',isWord:true}));
-    if(!items.length)items=prioritize(eligibleCodes).slice(0,3).map(code=>({id:`M05.D05.${code}.sylread`,type:'read',mechanic:'parent_read',objective:'SYL_READ.CV',target:code,mode:'parent_oral',isWord:false}));
+    // Garder une syllabe utile à lire tant qu'un mot reste fermé, sans allonger
+    // le défi ; sans mot disponible, les trois lectures préparent l'ouverture.
+    const canUse=graph=>ready(profile,graph) || (graph===novelty && presented && graphWasTaught(profile,graph));
+    const opening=prioritize(openingSyllables(profile,M05_OPENABLE_WORDS,{canUse}).filter(code=>eligibleCodes.includes(code)));
+    const syllableRead=code=>({id:`M05.D05.${code}.sylread`,type:'read',mechanic:'parent_read',objective:'SYL_READ.CV',target:code,mode:'parent_oral',isWord:false});
+    const wordReads=words.slice(0,opening.length?2:3).map(word=>({id:`M05.D05.${word}.read`,type:'read',mechanic:'parent_read',objective:['LAVABO','SALAMI'].includes(word)?'WORD_READ.3plus':'WORD_READ.2syl',target:word,mode:'parent_oral',isWord:true}));
+    items=wordReads.length
+      ? [...opening.slice(0,1).map(syllableRead),...wordReads]
+      : [...new Set([...opening,...prioritize(eligibleCodes)])].slice(0,3).map(syllableRead);
   } else if(index===5){
     const deliveries=m05DeliveryItems(profile,availableImages,options);
     const offset=deliveries.length?(Math.max(0,visit)*3)%deliveries.length:0;

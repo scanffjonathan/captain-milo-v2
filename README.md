@@ -23,7 +23,7 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 
 ## Documents pédagogiques
 
-Les documents de référence fournis par le créateur sont conservés dans `docs/pedagogie/` : les règles permanentes V1.4, le cahier des charges pédagogique V2.1 et le référentiel pédagogique V2.1. Les consulter avec la fiche de mission avant chaque conception ou modification ; toute nouvelle décision pédagogique durable est à reporter dans les règles permanentes. Les fiches et documents pédagogiques décrivent aussi des objectifs futurs : leur présence ne signifie pas que tout est déjà implémenté.
+Les documents de référence fournis par le créateur sont conservés dans `docs/pedagogie/` : les règles permanentes V1.5, le cahier des charges pédagogique V2.1 et le référentiel pédagogique V2.1. Les consulter avec la fiche de mission avant chaque conception ou modification ; toute nouvelle décision pédagogique durable est à reporter dans les règles permanentes. Les fiches et documents pédagogiques décrivent aussi des objectifs futurs : leur présence ne signifie pas que tout est déjà implémenté.
 
 Les fiches des missions 3 et 4 sont conservées comme références historiques. Leur contenu pédagogique a été migré à la demande du créateur ; les scénarios, illustrations, récompenses et puzzles sont conservés.
 
@@ -49,6 +49,7 @@ Les fiches des missions 3 et 4 sont conservées comme références historiques. 
 
 - Les 17 correspondances simples choisies précédemment par le parent sont connues par défaut. L'espace parent permet de les modifier ; une déclaration ne crée aucune observation ni maîtrise et les modifications récentes sont datées. Les anciennes cases nulles ne permettaient pas de distinguer absence de choix et retrait : vérifier les coches après migration.
 - Le fichier r17-content.mjs contient les syllabes, séquences et mots statiques ainsi que leurs prérequis ; r17-plan.mjs filtre les propositions selon le profil, les réponses et les activités de la partie. Les mots entiers demandent leurs graphèmes et syllabes fonctionnels ; les distracteurs écrits utilisent seulement les sons disponibles. Aucune combinaison complexe n'est introduite par défaut.
+- Le fichier word-opening.mjs choisit, pour les cinq missions, la syllabe à faire lire pour ouvrir de nouveaux mots et repère les mots travaillés dans les deux parties précédentes.
 - Le parent présente la nouveauté sans défi de lettre isolée. Les réponses après présentation immédiate sont marquées comme accompagnées par modèle ; elles ne constituent pas une maîtrise autonome. Les difficultés répétées réduisent le nombre de choix, et les révisions échues sont prioritaires quand elles sont admissibles.
 - Les modes de validation automatique et parentale restent distincts. Les résultats, identifiants de défis et seuils historiques sont conservés ; la progression des récompenses ne prouve pas une maîtrise pédagogique.
 - Les syllabes réussies sont reconstruites depuis les réponses. La bibliothèque parentale contient les mots entiers réussis, sans statut de maîtrise ni ajout à partir d'un simple préfixe ou d'une correction.
