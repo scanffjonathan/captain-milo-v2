@@ -1,5 +1,5 @@
 # Captain Milo — Mission 06 : Le toutou perdu
-Version 1.0 — 23 décembre 2026 — conçue par Claude avec le créateur, qui a validé l'histoire, les six défis et les premières phrases. Banques détaillées à relire. Pas encore programmée.
+Version 1.1 — 23 décembre 2026 — conçue par Claude avec le créateur, qui a validé l'histoire, les six défis et les premières phrases. Banques détaillées à relire. Programmée le 23 décembre 2026 ; banques inchangées, précisions de la version 1.1 au §12.
 
 ## 0. Références et périmètre
 Captain Milo uniquement. Règles permanentes v1.6, référentiel et cahier des charges v2.1, fiche M05. Ne modifie ni Wonder Mila, ni les missions, données ou récompenses antérieures. Conçue sans export de résultats : la difficulté réelle est à observer.
@@ -81,7 +81,7 @@ Scène : le parc et un grand trou. Des pierres plates portent des syllabes, une 
 
 Phrase pour l'adulte, S et N1 : « Va sur la pierre… [première syllabe] », puis la suivante après chaque choix. N2 et N3 : « Traverse en suivant ce chemin : [toutes les syllabes] ». Le chemin dicté n'est visible que dans l'encadré de l'adulte, replié pendant la réponse.
 
-Un choix par rangée, modifiable jusqu'à la coche. Chaque rangée est enregistrée séparément : une erreur d'ordre (syllabes justes, mal placées) est distinguée d'une confusion de sons. Dans chaque rangée, un piège change la voyelle et un autre la consonne ; au niveau S, un seul des deux.
+Une rangée est affichée en colonne : le chemin se lit de gauche à droite. Un choix par rangée, modifiable jusqu'à la coche. Chaque rangée est enregistrée séparément : une erreur d'ordre (syllabes justes, mal placées) est distinguée d'une confusion de sons. Dans chaque rangée, un piège change la voyelle et un autre la consonne ; au niveau S, un seul des deux.
 
 Correct : Milo traverse. Erreur : la pierre choisie s'enfonce doucement, sans chute. Adulte : « Tu as choisi [réponse]. Écoute : [cible]. Quelle lettre change ? »
 
@@ -177,9 +177,9 @@ Scène : le bord du tunnel et des caisses identiques, chacune avec une étiquett
 
 Phrase pour l'adulte : « La corde est dans une caisse. Écoute l'indice et ferme les caisses impossibles. » Donner un indice, laisser l'enfant agir, puis donner le suivant. Les sons sont prononcés, jamais le nom des lettres.
 
-Toucher une caisse l'écarte ou la remet. Coche active quand il en reste une seule. Aucun retour pendant les indices. L'étape où la bonne caisse a été écartée est enregistrée.
+Toucher une caisse l'écarte ou la remet. Coche active quand il en reste une seule et que tous les indices ont été donnés. Aucun retour pendant les indices. L'étape où la bonne caisse a été écartée est enregistrée.
 
-Correct : la caisse s'ouvre et la corde apparaît. Erreur : les indices réapparaissent un par un à côté des mots, avec la lettre utile soulignée. Adulte : « Relisons cette étiquette. Est-ce qu'on entend [son] ? »
+Correct : la caisse s'ouvre et la corde apparaît. Erreur : l'indice qui exclut la caisse choisie est montré avec son mot, la lettre utile soulignée quand elle y figure. Adulte : « Relisons cette étiquette. Est-ce qu'on entend [son] ? »
 
 Vérifié par calcul : une seule réponse par question, et chaque indice est nécessaire.
 
@@ -229,7 +229,7 @@ L'enfant pose et retire librement jusqu'à la coche, active dès qu'un objet est
 
 Correct : le sac se ferme et rebondit. Erreur : chaque mot de la liste est relié à son objet, avec le nom écrit sous les images. Adulte : « Relis ce mot morceau par morceau. »
 
-Un oubli peut venir de l'attention : la question reste non réussie, mais le mot oublié n'est pas compté comme mal lu. Seuls les mots dont l'objet a été choisi entrent dans la bibliothèque.
+Un oubli peut venir de l'attention : la question reste non réussie, mais le mot oublié n'est pas compté comme mal lu. Seuls les mots dont l'objet a été choisi entrent dans la bibliothèque, et seulement sans objet en trop : tout prendre ne prouve pas une lecture.
 
 | ID | Niveau | Liste affichée | Objets proposés | Attendu |
 |---|---|---|---|---|
@@ -344,3 +344,9 @@ Le petit chien n'a pas de collier avant la fin : Milo le lui donne. Les images d
 - Écrans sans défilement à 1024 × 768 et 1280 × 800, en particulier D1 en N3 (16 pierres), D3 en N3 (6 caisses), D4 en N3 (8 objets) et D6 en N3.
 - Erreur, nouvel essai, reprise des défis manqués, export et observations conformes aux règles v1.6.
 - À observer lors des premières parties : mémoire des chemins dictés en N2 et N3, longueur des indices de D3, sens de TIPI et TATAMI, compréhension de IL.
+
+## 12. Précisions de la version 1.1 (programmation)
+- « Échecs récents » sur un mot : les deux dernières réponses autonomes sur ce mot, si elles datent des trois dernières parties. Un mot n'est donc jamais écarté pour toujours.
+- L'encadré de l'adulte des défis 1 et 2 est replié : il contient la réponse. Il s'ouvre d'un toucher et se referme au geste suivant de l'enfant. En secours guidé, il reste ouvert.
+- Dans un défi, pas deux fois la même cible ni une transformation et son inverse ; en D6, les types de phrases sont mélangés dans la même partie.
+- D5 : le mot ou la phrase découpés apparaissent après « À revoir » ; la lampe s'allume si le nouvel essai réussit, sans rendre la pièce.

@@ -13,6 +13,7 @@ Les règles de travail communes à Claude et Codex sont dans `AGENTS.md`.
 | Règles pédagogiques, référentiels, cahiers des charges, fiches de mission | `docs/pedagogie/` (tableau dans `AGENTS.md`) |
 | Changements pédagogiques, du plus récent au plus ancien | `docs/CHANGEMENTS_PEDAGOGIQUES.md` |
 | État de la mission 5 de Milo | `docs/M05_IMPLEMENTATION_STATUS.md` |
+| État de la mission 6 de Milo | `docs/M06_IMPLEMENTATION_STATUS.md` |
 | État des missions de Mila, choix à valider | `docs/MILA_IMPLEMENTATION_STATUS.md` |
 | Suivi détaillé, observations du parent, export | `docs/RETOUR_PEDAGOGIQUE.md` |
 | Sauvegarde et restauration | `docs/SAUVEGARDE.md` |
@@ -72,7 +73,8 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 | `src/missions/island-ui.mjs` | Contrôleur commun des missions 1 à 4 de Milo. |
 | `src/missions/r17-content.mjs`, `r17-plan.mjs` | Banques et choix des exercices des missions 1 à 4. |
 | `src/missions/mission-05-*.mjs`, `stadium-game.mjs`, `stadium-shell.mjs` | Mission 5 : banques, plan, session, écrans, puzzle. |
-| `src/missions/word-opening.mjs`, `error-help.mjs` | Ouverture des mots et traitement de l'erreur, missions 1 à 5. |
+| `src/missions/mission-06-*.mjs`, `park-*.mjs`, `park.css` | Mission 6 : banque, niveaux, déroulé, écrans, chien gagné. Puzzle : `stadium-shell.mjs` avec `config`. |
+| `src/missions/word-opening.mjs`, `error-help.mjs` | Ouverture des mots et traitement de l'erreur, missions de Milo. |
 | `src/mila/` | Univers Wonder Mila complet (voir plus bas). |
 | `src/feedback/`, `src/backup/` | Suivi détaillé et export ; sauvegarde des profils. |
 | `src/mission-card.mjs`, `puzzle-drag.mjs`, `fullscreen.mjs` | Cartes de mission, puzzles et plein écran, communs aux deux héros. |

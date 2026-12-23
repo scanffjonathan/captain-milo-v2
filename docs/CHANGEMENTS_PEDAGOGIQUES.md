@@ -7,7 +7,7 @@ Destiné à la conversation pédagogique (ChatGPT), à Claude et à Codex. État
 **Captain Milo**
 
 - La prochaine mission doit apporter de nouveaux mots. En simulation sans erreur, la banque actuelle est épuisée après environ trois tours des cinq missions. Mots proposés en simulation : PAPA, PAPI, AMI, LAMA, PUMA, TUBA, TATA, MILO, JUDO, SALAMI, LAVABO.
-- BUS, FIL et MUR sont prêts mais fermés : aucun exercice n'enseigne la consonne finale prononcée. La fiche de la mission 6 l'introduit ; elle reste à programmer.
+- BUS, FIL et MUR étaient fermés, faute d'exercice sur la consonne finale prononcée. La mission 6 l'introduit ; lire l'un de ces mots à voix haute l'ouvre aussi dans la mission 5.
 - Prévoir pour chaque exercice ce que l'enfant voit après une erreur et la phrase à dire par l'adulte.
 - Indiquer les syllabes à faire lire pour ouvrir chaque nouveau mot.
 - Ne pas refaire les missions 1 à 4 pour les différencier (décision du créateur). La variété des jeux se fait à partir de la mission 5.
@@ -20,11 +20,12 @@ Destiné à la conversation pédagogique (ChatGPT), à Claude et à Codex. État
 
 **Pour les deux :** aucun résultat réel d'enfant n'a encore servi à régler la difficulté. L'export pédagogique de l'espace parent est la donnée à fournir en priorité.
 
-## 23 décembre 2026 — Captain Milo, mission 6 « Le toutou perdu » (fiche rédigée, pas encore programmée)
+## 23 décembre 2026 — Captain Milo, mission 6 « Le toutou perdu » (publiée)
 
 Fiche complète : `docs/pedagogie/Captain_Milo_Mission_06_Le_toutou_perdu_v1_0.md`. Conçue sans export.
 
 - **Nouveau :** consonne finale prononcée (FIL, BUS, MUR), premières phrases de trois à cinq mots, 26 mots de plus. Aucun son nouveau.
+- **Précisé en programmant (fiche v1.1) :** tous les indices sont donnés avant d'ouvrir une caisse ; un mot de la liste n'entre dans la bibliothèque que sans objet en trop ; un mot manqué deux fois revient après trois parties.
 - **Reporté par le créateur :** le son OU, à la mission 7.
 - **Mécaniques :** chemin de syllabes dicté, mot à transformer, déduction par indices sonores, liste à lire, lecture à voix haute, phrase et scène.
 - **Jamais bloqué (décision du créateur) :** aucun défi n'est reporté. Dans cette mission seulement, un mot est proposé dès que ses sons sont disponibles, sans attendre la lecture de chaque syllabe. Un niveau de secours, puis un secours guidé par l'adulte, donnent aussi la pièce. Une erreur ne donne toujours pas la pièce : le défi se rejoue seul, un niveau plus bas.

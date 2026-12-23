@@ -1,0 +1,145 @@
+/* Mission 6 de Milo, « Le toutou perdu ». Tout tient sans défilement à 1024 × 768 et 1280 × 800. */
+.game-shell.island-shell .park-scene{background:linear-gradient(#ffffff80,#ffffff80),url('/mission-06/parc.webp') center/cover}
+.game-shell.island-shell .park-scene[data-park-step="5"]{background-image:linear-gradient(rgb(12 10 48/calc(.62 - var(--lit)*.18)),rgb(12 10 48/calc(.62 - var(--lit)*.18))),url('/mission-06/tunnel.webp')}
+.park-scene{height:calc(100dvh - 94px);display:flex;flex-direction:column;align-items:center;border-radius:24px 24px 0 0;padding-top:8px!important}
+.park-scene>*{flex:0 0 auto}
+.game-shell .park-scene :is(.zoo-title,.child-copy,.feedback-message){color:#102d53;text-shadow:none}
+.park-scene .zoo-title{background:#fffdf4e0;border-radius:99px;padding:3px 18px}
+.park-scene .child-copy{background:#fffdf4e0;border-radius:12px;padding:3px 14px;min-height:0!important;margin:2px auto 4px!important}
+.park-scene .parent-note{width:min(100%,660px)}
+.park-scene .parent-note small{display:block;opacity:.8}
+.park-scene .park-dictation:not([open]){cursor:pointer}
+.park-scene .park-check{margin:auto auto 10px!important}
+.park-scene :is(.feedback-row,.feedback-actions,.feedback-message){background:#fffdf4ee;border-radius:18px;padding:2px 14px}
+.park-scene .feedback-row .feedback-message{background:none;padding:0}
+.park-scene :is(.feedback-row,.feedback-actions){margin-top:auto;margin-bottom:8px}
+.park-scene>.feedback-message{margin:auto auto 0}
+.park-scene>.feedback-message+.primary{margin:4px auto 10px!important}
+.park-scene .feedback-actions .quiet-btn,.park-clues .quiet-btn{color:#102d53;background:#fff;border-color:#102d53}
+.park-scene button .case-text,.park-list .case-text,.park-sentence .case-text,.park-sign .case-text{line-height:1.1}
+.park-scene button{touch-action:manipulation}
+.park-scene button:focus-visible{outline:4px solid #ffb703;outline-offset:2px}
+
+/* D1 : une colonne de pierres par pas. */
+.park-path{position:relative;display:flex;justify-content:center;gap:clamp(6px,1.2vw,18px);width:100%;margin:auto 0}
+.park-step{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:8px 4px;border-radius:26px;flex:0 1 200px;min-width:0}
+.park-step.current{background:#fff8c9b0;box-shadow:0 0 0 3px #ffd84a}
+.park-stone{position:relative;width:100%;aspect-ratio:330/172;max-height:13.5vh;background:url('/mission-06/pierre.webp') center/contain no-repeat;color:#102d53;font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:700;padding:0}
+.park-stone .case-text{display:block;transform:translateY(-14%)}
+.park-stone:disabled{color:#102d53;opacity:.62}
+.park-stone.selected{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #00a590);opacity:1;transform:translateY(-4px)}
+.park-stone.selected::after,.park-card.selected::after,.park-photo.selected::after{content:'✓';position:absolute;right:4px;top:2px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#00a590;color:#fff;border:2px solid #fff;font:800 1rem Nunito,sans-serif}
+.park-photo:has(.park-order)::after{display:none!important}
+.park-stone.good{opacity:1;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #038b4d)}
+.park-stone.wrong{opacity:.75;filter:drop-shadow(0 0 5px #c51f31);animation:park-sink .8s ease-out forwards}
+@keyframes park-sink{to{transform:translateY(12px)}}
+.park-runner{position:absolute;left:0;top:0;height:96px;width:auto;z-index:6;pointer-events:none}
+
+/* D2 : le bas de la machine est caché pour agrandir l'écran où l'on lit le mot. */
+.park-machine{position:relative;width:min(100%,600px,72vh);aspect-ratio:829/560;overflow:hidden;margin:auto 0 0}
+.park-machine>img{display:block;width:100%}
+.park-machine{-webkit-mask-image:linear-gradient(#000 88%,#0000);mask-image:linear-gradient(#000 88%,#0000)}
+.park-machine.running>img{animation:park-shake .5s linear infinite}
+@keyframes park-shake{50%{transform:translateY(2px)}}
+.park-machine.stopped>img{filter:saturate(.45)}
+.park-panel{position:absolute;left:37.5%;top:32%;width:42.6%;height:26%;display:flex;justify-content:center;align-items:center;gap:3%}
+.park-slot{flex:0 1 23%;height:88%;border-radius:10px;background:#fff;color:#102d53;border:2px solid #b8a87c;font-size:clamp(1.9rem,4.2vw,2.9rem);font-weight:700;padding:0}
+.park-slot.empty{border-style:dashed;color:#a08f60}
+.park-slot.changed{background:#fff3b0;border:3px solid #e39a00}
+.park-slot.good{border-color:#038b4d;background:#d8f7e7}.park-slot.wrong{border-color:#c51f31;background:#ffe1e1}
+.park-slot:disabled{color:#102d53}
+.park-tiles,.park-words{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:8px 0}
+.park-tile{width:72px;height:72px;border-radius:16px;background:#ffd84a;color:#102d53;font-size:2.4rem;font-weight:700;box-shadow:0 5px 0 #b98500}
+.park-tile.selected{background:#67e8d1;box-shadow:0 0 0 4px #fff,0 0 0 8px #218977}
+.park-tile:disabled{opacity:.3}
+.park-smoke{display:none;position:absolute;left:12%;top:0;width:30%;height:44%;border-radius:50%;background:radial-gradient(circle at 40% 60%,#9aa3ad 0 32%,#9aa3ad00 60%),radial-gradient(circle at 65% 40%,#b9c0c8 0 30%,#b9c0c800 58%);animation:park-puff 1.4s ease-out forwards}
+.park-machine.smoking .park-smoke{display:block}
+@keyframes park-puff{from{transform:scale(.3);opacity:1}to{transform:translateY(-14%) scale(1.25);opacity:0}}
+
+/* D3 : le mot est écrit sur l'étiquette de la caisse. */
+.park-crates{display:grid;grid-template-columns:repeat(3,minmax(0,200px));justify-content:center;gap:clamp(4px,1vh,12px) 16px;width:100%;margin:auto 0}
+.park-crates-4{grid-template-columns:repeat(2,minmax(0,215px))}
+.park-crate{position:relative;aspect-ratio:314/262;background:none;padding:0;max-height:26vh;justify-self:center;width:100%}
+.park-crate>img{position:absolute;inset:auto 0 0;width:100%;height:100%;object-fit:contain}
+.park-crate.open>img{height:100%}
+.park-label{position:absolute;left:21%;top:46%;width:58%;height:34%;display:grid;place-items:center;color:#102d53;font-size:clamp(1.2rem,2.6vw,1.75rem);font-weight:700}
+.park-crate.open .park-label{top:auto;bottom:0;left:0;right:0;width:max-content;height:auto;margin:auto;padding:2px 14px;border-radius:12px;background:#fffdf4;border:3px solid #038b4d;z-index:2}
+.park-crate.out{filter:grayscale(.8);opacity:.6}
+.park-crate>i{position:absolute;inset:0;display:grid;place-items:center;font:800 4.4rem/1 Nunito,sans-serif;color:#c51f31;opacity:.85}
+.park-crate.wrong{filter:drop-shadow(0 0 7px #c51f31)}
+.park-rope{position:absolute;left:22%;top:26%;width:56%;z-index:1;animation:park-pop .6s ease-out}
+@keyframes park-pop{from{transform:translateY(40px) scale(.4)}60%{transform:translateY(-8px) scale(1.1)}}
+.park-clues{display:flex;align-items:center;justify-content:center;gap:14px;background:#fffdf4e0;border-radius:14px;padding:4px 14px;margin:4px;color:#102d53;font-weight:800}
+
+/* D4 : liste et sac à gauche, objets à droite. */
+.park-bag-layout{display:grid;grid-template-columns:minmax(150px,200px) minmax(0,1fr);gap:14px;width:100%;margin:auto 0;align-items:center}
+.park-list{display:grid;justify-items:center;gap:2px;background:#fffdf4;border-radius:12px;padding:6px 12px 8px;color:#102d53;box-shadow:0 4px 0 #cbb98a;font-size:clamp(1.5rem,2.7vw,2.1rem);font-weight:700}
+.park-list>b{font:800 .85rem Nunito,sans-serif;opacity:.75}.park-list>b:empty{display:none}
+.park-bag-art{position:relative;margin-top:6px}
+.park-bag-art>img{display:block;height:min(26vh,200px);max-width:100%;margin:auto;object-fit:contain}
+.park-bag.closed .park-bag-art{animation:park-bounce .7s ease-out}
+@keyframes park-bounce{30%{transform:translateY(-22px)}60%{transform:none}80%{transform:translateY(-8px)}}
+.park-inside-row{position:absolute;left:0;right:0;top:16%;display:flex;justify-content:center;flex-wrap:wrap;gap:3px}
+.park-inside{width:46px;height:46px;padding:3px;border-radius:12px;background:#fff;box-shadow:0 2px 5px #0005;display:grid;place-items:center;overflow:hidden}
+.park-objects{display:grid;grid-template-columns:repeat(2,minmax(0,150px));justify-content:center;gap:10px}
+.park-objects-3{grid-template-columns:repeat(3,minmax(0,140px))}
+.park-objects-6{grid-template-columns:repeat(3,minmax(0,130px))}
+.park-objects-8{grid-template-columns:repeat(4,minmax(0,118px))}
+.park-scene .park-card{position:relative;width:100%!important;min-width:0;min-height:0!important;height:clamp(112px,17.5vh,150px);padding:6px!important;border-radius:17px;background:#fff;color:#102d53;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.park-card :is(.zoo-art,.stadium-art,.stadium-extra-art,.stadium-character,.park-object){width:92px!important;height:80px!important;min-height:0!important;margin:0;flex:0 1 auto;object-fit:contain}
+.park-inside :is(.zoo-art,.stadium-art,.stadium-extra-art,.stadium-character,.park-object){width:40px!important;height:38px!important;min-height:0!important;margin:0;object-fit:contain}
+.park-card.selected{background:#d5faf2;box-shadow:0 0 0 4px #00a590}
+.park-card.good,.park-photo.good{box-shadow:0 0 0 5px #17b978}.park-card.wrong,.park-photo.wrong{box-shadow:0 0 0 5px #ff6b6b}
+.park-scene .shown-word{font-size:.95rem;line-height:1.1;margin:2px 0 0;opacity:1;color:#102d53}
+.park-list-help b{font-family:'Lecture Milo','Baloo 2',sans-serif;font-size:1.25rem}
+
+/* D5 : trois lanternes, la silhouette du chien au bout du tunnel. */
+.park-tunnel{position:relative;width:100%;height:min(27vh,215px);margin-top:auto}
+.park-shadow{position:absolute;left:50%;bottom:0;height:46%;transform:translateX(-50%);filter:brightness(0);opacity:.75}
+.park-lamps{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:flex-end}
+.park-lamps img{height:100%;max-height:200px}
+.park-lamps img:nth-child(2){height:50%;align-self:flex-start}
+.park-lamps .lit{filter:drop-shadow(0 0 22px #ffe15a) drop-shadow(0 0 8px #fff3a8)}
+.park-sign{display:grid;place-items:center;margin:8px auto;padding:10px 34px;background:#fff6dc;border:8px solid #9a6431;border-radius:20px;color:#102d53;box-shadow:0 8px 14px #0005;max-width:100%}
+.park-sign .case-text{font-weight:700;font-size:clamp(4.6rem,10vw,7rem)}
+.park-sign-medium .case-text{font-size:clamp(3.6rem,8vw,5.6rem)}
+.park-sign-long{padding:14px 20px}.park-sign-long .case-text{font-size:clamp(2.2rem,4.7vw,3.6rem);white-space:nowrap}
+.park-scene .parent-validation{margin:6px auto auto}
+
+/* D6 : photos de l'album. */
+.park-sentence{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 28px;background:#fffdf4;border-radius:14px;padding:6px 22px;margin:4px 0;color:#102d53;font-size:clamp(1.9rem,3.7vw,2.8rem);font-weight:700}
+.park-album{display:grid;grid-template-columns:repeat(2,minmax(0,200px));justify-content:center;gap:12px 18px;margin:auto 0;width:100%}
+.park-album-3{grid-template-columns:repeat(3,minmax(0,200px))}
+.park-album-5{grid-template-columns:repeat(3,minmax(0,185px))}
+.park-album.wide{grid-template-columns:repeat(2,minmax(0,225px))}
+.park-photo{position:relative;background:#fff;border-radius:12px;padding:6px 6px 4px;box-shadow:0 4px 10px #0004;color:#102d53;display:flex;flex-direction:column;align-items:center;min-width:0}
+.park-photo img{display:block;width:100%;height:clamp(120px,21vh,180px);object-fit:contain}
+.park-photo.selected{box-shadow:0 0 0 5px #00a590}
+.park-order{position:absolute;left:6px;top:6px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#ff9d00;color:#fff;border:3px solid #fff;font:800 1.3rem Nunito,sans-serif;box-shadow:0 2px 4px #0005}
+.park-success .park-photo.good{animation:park-stick .5s ease-out}
+@keyframes park-stick{from{transform:rotate(-7deg) scale(1.12)}}
+.park-shown{margin:auto 0 4px}.park-shown img{height:clamp(170px,30vh,250px)}
+.park-line{display:flex;align-items:center;gap:8px;margin:6px 0;color:#102d53;font-size:2.4rem;font-weight:800}
+.park-word{min-width:76px;height:62px;padding:0 14px;border-radius:14px;background:#ffd84a;color:#102d53;font-size:clamp(1.6rem,3vw,2.1rem);font-weight:700;box-shadow:0 4px 0 #b98500}
+.park-word:disabled{color:#102d53}.park-words .park-word:disabled{opacity:.3}
+.park-line .park-word{background:#fff;box-shadow:0 0 0 3px #00a590}
+.park-line .park-word.empty{background:#fffdf4b0;box-shadow:none;border:3px dashed #7a8bab}
+
+/* Démonstrations et présentation d'un son. */
+.park-demo{margin:auto;display:grid;justify-items:center;gap:14px;background:#fffdf4f0;border-radius:24px;padding:20px 26px;max-width:640px}
+.park-demo-art{display:flex;align-items:center;gap:18px;color:#102d53;font-size:clamp(3rem,7vw,5rem);line-height:1.1}
+.park-demo-art i{font:800 2.4rem Nunito,sans-serif;color:#7a8bab}
+.park-puzzle-board .m2-puzzle-slot.filled{background:url('/mission-06-puzzle.webp') center/cover no-repeat!important}
+.complete [data-park-replay-missed]{display:block;margin:0 auto 14px}
+
+/* Après une réponse, l'explication prend de la place : le dessin se tasse. */
+.park-answered .park-machine,.park-success .park-machine{width:min(100%,480px,58vh)}
+:is(.park-answered,.park-success) .park-photo img{height:clamp(96px,16.5vh,150px)}
+:is(.park-answered,.park-success) .park-shown img{height:clamp(130px,22vh,200px)}
+:is(.park-answered,.park-success) .park-stone{max-height:11.5vh}
+:is(.park-answered,.park-success) .park-crate{max-height:21vh}
+.park-scene[data-park-step="6"] .error-chip{padding:3px 10px 4px}.park-scene[data-park-step="6"] .error-chip b{font-size:1.2rem}
+.park-answered .park-album{gap:8px 14px}.park-answered .park-album.wide img{height:clamp(86px,13.5vh,130px)}
+.park-answered .park-tunnel{height:min(20vh,160px)}
+@media(max-width:900px){.park-scene{height:calc(100dvh - 78px)}}
+@media(prefers-reduced-motion:reduce){.park-scene *{animation:none!important}}
