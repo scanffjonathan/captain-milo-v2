@@ -20,3 +20,24 @@
 .dashboard .companion-parent{background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 24px #1a376012}
 .companion-parent form div{max-width:460px;align-items:center}
 @media(max-width:700px){.companion-naming{grid-template-columns:minmax(0,1fr);align-content:start}.companion-picture{max-height:34vh}.companion-names{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* L'animal à côté de son héros. Les zones viennent de `companion-scene.mjs`. */
+.portal-hero .companion-beside,.home-split .home-milo-col .companion-beside,.exercise-milo .companion-beside,.victory-hero .companion-beside,.milo-display .companion-beside{position:absolute;z-index:4;width:auto;max-width:none;margin:0;object-fit:contain;filter:drop-shadow(0 8px 8px #0006);pointer-events:none;animation:none!important}
+.portal-hero .companion-beside{right:3%;bottom:15%;height:min(30vh,24vw)}
+.home-split .home-milo-col .companion-beside{right:2%;bottom:44px;height:min(27vh,calc(var(--milo-col)*.68))}
+.exercise-milo .companion-beside{left:46%;top:78%;height:min(25vh,17vw)}
+.victory-hero:has(.companion-beside){position:relative;grid-template:minmax(0,100%)/minmax(0,100%)}
+.victory-hero .companion-beside{right:-6%;bottom:0;height:min(38%,17vw)}
+.milo-display{position:relative}
+.milo-display .companion-beside{left:60%;bottom:0;height:58%}
+.milo-display .companion-unicorn{left:54%;height:50%}
+.companion-label{position:absolute;z-index:5;left:60%;bottom:-30px;min-width:150px;text-align:center;font:700 1.3rem/1.2 'Baloo 2',sans-serif;color:#fff}
+.companion-label.companion-read{font-family:'Lecture Milo','Baloo 2',sans-serif}
+.companion-give{display:flex;align-items:center;gap:14px;width:fit-content;min-height:64px;margin:34px auto 0;padding:8px 22px;border-radius:36px;background:#ffd84a;color:#14284d;font:700 1.25rem/1.15 'Baloo 2',sans-serif;box-shadow:0 5px 0 #b8860b}
+.companion-give svg{width:86px;height:50px}
+.companion-give b{display:grid;place-items:center;min-width:36px;height:36px;padding:0 8px;border-radius:18px;background:#14284d;color:#fff}
+.companion-stage{position:fixed;inset:0;z-index:1000;animation:companion-stage .2s ease-out}
+.companion-stage canvas{display:block;width:100%;height:100%}
+.companion-stage .quiet-btn{position:absolute;right:16px;top:14px;color:#fff}
+@keyframes companion-stage{from{opacity:0}}
+@media(max-width:760px){.milo-display:has(.companion-label){margin-bottom:36px}}
