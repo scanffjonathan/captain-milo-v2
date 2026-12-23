@@ -1,6 +1,7 @@
 // L'animal aux côtés de son héros sur tous les écrans, et la friandise donnée au repaire.
 import { COMPANIONS, getCompanion, giveTreat } from './companion.mjs';
 import { SHOWS, drawShow } from './companion-show.mjs';
+import { playStage, reducedMotion } from '../stage.mjs';
 import './companions.css';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -67,31 +68,10 @@ async function playTreat(id, figure) {
     [show.hero, ...show.images].forEach((name, i) => { images[name] = poses[i]; });
   } catch { return false; }
   if (!figure.isConnected) return false;
-  const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches, end = reduced ? 4.4 : show.duration;
-  const colors = id === 'dog' ? ['#2a72b8', '#0b2856', '#123a70'] : ['#a83c93', '#3d1055', '#5c1a70'];
-  const stage = document.createElement('div');
-  stage.className = 'companion-stage'; stage.setAttribute('role', 'dialog'); stage.setAttribute('aria-modal', 'true'); stage.setAttribute('aria-label', id === 'dog' ? 'Le chien mange son os' : 'La licorne mange sa carotte enchantée');
-  stage.innerHTML = '<canvas></canvas><button type="button" class="quiet-btn">Fermer</button>';
-  document.body.append(stage);
-  const canvas = stage.firstChild, ctx = canvas.getContext('2d'), close = stage.lastChild;
-  close.focus({ preventScroll: true });
-  return new Promise(resolve => {
-    let t = 0, last = performance.now(), frame = 0;
-    const finish = eaten => { cancelAnimationFrame(frame); removeEventListener('keydown', escape); stage.remove(); resolve(eaten); };
-    const escape = event => { if (event.key === 'Escape') finish(false); else if (event.key === 'Tab') event.preventDefault(); };
-    const paint = () => {
-      const w = innerWidth, h = innerHeight, d = Math.min(2, devicePixelRatio || 1);
-      if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); }
-      const s = Math.min(h / 800, w / 1000), top = (h - 800 * s) / 2;
-      ctx.setTransform(d, 0, 0, d, 0, 0);
-      const light = ctx.createRadialGradient(w / 2, h * .45, 20, w / 2, h * .45, Math.max(w, h) * .7); light.addColorStop(0, colors[0]); light.addColorStop(1, colors[1]);
-      ctx.fillStyle = light; ctx.fillRect(0, 0, w, h); ctx.fillStyle = colors[2]; ctx.fillRect(0, top + 612 * s, w, h);
-      ctx.setTransform(d * s, 0, 0, d * s, 0, d * top);
-      drawShow(ctx, id, t, { W: w / s, images, clock: t, reduced });
-    };
-    // Une page mise en veille reprend là où elle s'était arrêtée.
-    const tick = now => { t += Math.min(.05, Math.max(0, now - last) / 1000); last = now; if (t >= end) { finish(true); return; } paint(); frame = requestAnimationFrame(tick); };
-    close.addEventListener('click', () => finish(false)); addEventListener('keydown', escape);
-    paint(); frame = requestAnimationFrame(tick);
+  const reduced = reducedMotion(), dog = id === 'dog';
+  return playStage({
+    label: dog ? 'Le chien mange son os' : 'La licorne mange sa carotte enchantée', closeText: 'Fermer',
+    colors: dog ? ['#2a72b8', '#0b2856', '#123a70'] : ['#a83c93', '#3d1055', '#5c1a70'], floor: 612, duration: reduced ? 4.4 : show.duration,
+    draw: (ctx, t, W) => drawShow(ctx, id, t, { W, images, clock: t, reduced }),
   });
 }

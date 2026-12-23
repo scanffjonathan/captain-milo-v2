@@ -40,10 +40,9 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_01_La_chambre_sens_dessus_dess
 
 ### Retours du créateur (2026-12-20, règles Mila v1.4)
 - Poses de Mila comme Milo : `public/wonder-mila-success.webp` (saute, bras levé, bouche ouverte) et `public/wonder-mila-try.webp` (regard baissé, bouche gênée, bras tombants). Obtenues en retouchant `wonder-mila-standing.webp` (bras redessinés) et validées par le créateur le 2026-12-20 : pas d'autre illustration prévue.
-- Gadgets équipés visibles partout : portail, accueil, animation d'accueil, course en haut de l'écran de jeu, Mila à gauche (toutes poses, baguette suivant la main), fin de mission, repaire.
+- Gadgets équipés visibles partout : portail, accueil, course en haut de l'écran de jeu, Mila à gauche (toutes poses, baguette suivant la main), fin de mission, repaire.
 - Encadré « Pour l'adulte » : uniquement la phrase à dire ; les indications de repli (`parent_hint`) et les phrases de transition ne sont plus affichées.
 - D3 : plus de marquage des balles au toucher (remplace le choix §9.6 de la fiche).
-- Accueil Mila : route jaune et noire retirée sous l'animation.
 
 ### Illustrations M01
 Introduction et puzzle définitifs fournis par le créateur le 2026-12-21 : `public/mila/m01/introduction.webp` et `public/mila/m01/puzzle.webp` (1672 × 941), branchés dans `M01_ASSET_FILES` ; plus d'étiquette « Image provisoire ». Les objets, meubles, coffres, boîtes et chaussettes restent dessinés en SVG recolorable, ancrages fixés par meuble ; une planche illustrée pourra les remplacer plus tard, en revérifiant chaque scène D2/D4.
@@ -52,7 +51,7 @@ Introduction et puzzle définitifs fournis par le créateur le 2026-12-21 : `pub
 - Déjà conformes et conservés : mélange uniforme des positions (répétitions permises), adaptation par notion/cible/modalité, repli après deux erreurs (D5 compris), pas de baisse après une erreur isolée, libellé « Reconnaître une quantité ».
 - Ajoutés : D3 utilise une règle d'équilibre `vary` (chaque item vise de préférence une quantité différente, donc 1, 2 et 3 dans chaque défi) ; les séries de montée et de repli sont comptées par cible même quand une autre cible s'intercale (avant, toute alternance sur/sous remettait la série à zéro et rendait la montée presque impossible) ; note du tableau parent sur la reconnaissance de quantité sans preuve de comptage.
 - Suivi de maîtrise par notion/cible/modalité, niveau enregistré dans chaque tentative mais hors de la clé de maîtrise (V1.5 : ne pas assimiler changement de difficulté et maîtrise).
-- Animation d'accueil en trois phases (course, salto enroulé, vol) avec les figures équipées, réalisée en CSS à partir des poses existantes : des poses dédiées « course » et « vol » amélioreraient le rendu.
+- Accueil sans animation depuis le 23 décembre 2026 : la chorégraphie de Mila est jouée en fin de mission (`docs/VICTOIRES.md`).
 
 ### Choix techniques M01 (validés par le créateur le 2026-12-20)
 - Sortie du repli : après une réussite autonome au premier essai en R, retour au N1 du défi.
@@ -121,5 +120,4 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_05_Le_collier_de_la_sirene_v1_
 
 ## Reste à faire
 - M02 propose encore souvent deux réponses pour les quantités, alors que la règle v1.7 en prévoit trois : correction seulement sur demande du créateur.
-- Poses dédiées de Mila pour l'animation d'accueil (course, enroulé, vol), si le créateur le souhaite.
 - Dates de révision, filtres du tableau parent, sélection adaptative 50/30/20 entre missions.

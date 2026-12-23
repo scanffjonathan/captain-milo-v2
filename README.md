@@ -17,6 +17,7 @@ Les règles de travail communes à Claude et Codex sont dans `AGENTS.md`.
 | Suivi détaillé, observations du parent, export | `docs/RETOUR_PEDAGOGIQUE.md` |
 | Sauvegarde et restauration | `docs/SAUVEGARDE.md` |
 | Compagnons (chien, licorne), friandises, chorégraphies, lots à venir | `docs/COMPAGNONS.md` |
+| Chorégraphies de fin de mission de Milo et Mila, nouveaux gadgets sur le pantin | `docs/VICTOIRES.md` |
 | Historique complet des interventions | `docs/JOURNAL.md` |
 | Prompts d'illustration déjà utilisés, anciens états de la mission 5 | `docs/archives/` |
 
@@ -64,6 +65,7 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 
 | Fichier | Rôle |
 |---|---|
+| `src/hero-show.mjs`, `victory-show.mjs`, `stage.mjs` | Chorégraphies de fin de mission de Milo et Mila, scène en plein écran (voir `docs/VICTOIRES.md`). |
 | `src/main.js` | Accueil, navigation, introductions, repaire, espace parent de Milo, puzzles des missions 1 et 2. |
 | `src/style.css` | Interface tactile et univers graphique. Des règles successives se surchargent : vérifier l'effet réel. |
 | `src/store.js` | Profil persistant de Milo, historique brut et calcul de maîtrise. |

@@ -10,6 +10,9 @@ export function victoryLevel({gained=0,pieces=0,total}){
  if(!gained)return 'end';
  return pieces>=total?'gadget':'mission';
 }
+// Chorégraphie du héros (`src/victory-show.mjs`) : dès qu'une pièce est gagnée, et à
+// chaque fois que l'on rejoue une mission déjà complète.
+export const celebrates=({gained=0,pieces=0,total})=>gained>0||pieces>=total;
 const confetti=(count,colors)=>`<div class="victory-confetti" aria-hidden="true">${Array.from({length:count},(_,i)=>`<i style="left:${(i*37+5)%100}%;background:${colors[i%colors.length]};animation-delay:${(i*7%12)/10}s;--drift:${(i*53%120)-60}px"></i>`).join('')}</div>`;
 const pieceRow=(pieces,gained,total)=>`<div class="victory-pieces" role="img" aria-label="${pieces} pièces sur ${total}, dont ${gained} gagnées dans cette partie">${Array.from({length:total},(_,i)=>i>=pieces?'<span class="missing">🧩</span>':i>=pieces-gained?`<span class="new" style="animation-delay:${.35+(i-pieces+gained)*.15}s">🧩</span>`:'<span>🧩</span>').join('')}</div>`;
 const puzzleLink=({image,attribute,completed})=>`<button class="victory-puzzle" ${attribute}><img src="${image}" alt=""/><span>🧩 ${completed?'Revoir le puzzle':'Faire le puzzle'} ➜</span></button>`;
@@ -22,5 +25,5 @@ export function victoryHtml({hero='milo',figure,title,text,pieces,gained=0,total
  const count=gained?`<b>+${gained} ${gained>1?'pièces':'pièce'}</b> · ${pieces}/${total}`:`${pieces}/${total} pièces du puzzle`;
  const art=`<span class="gadget-art">${rewardArt}</span>`,place=`<small>À retrouver dans le repaire de ${name}.</small>`;
  const gadget=level==='gadget'?`<div class="victory-reward">${art}<div><p>Nouveau gadget !</p><b>${reward}</b>${place}</div></div>`:complete?`<div class="gadget-unlock">${art}<div><b>Gadget déjà gagné : ${reward}</b>${place}</div></div>`:'';
- return `<main class="complete victory victory-${level} victory-${hero}">${level==='end'?'':confetti(level==='gadget'?36:16,colors)}<div class="victory-hero">${figure}</div><section class="victory-panel"><h1>${title}</h1><div class="victory-text">${text}</div>${gadget}${pieceRow(pieces,gained,total)}<p class="victory-count">${count}</p>${note?`<p class="small">${note}</p>`:''}<div class="victory-bottom">${complete?puzzleLink(puzzle):''}<div class="victory-actions">${actions}</div></div>${extra}</section></main>`;
+ return `<main class="complete victory victory-${level} victory-${hero}"${celebrates({gained,pieces,total})?` data-celebrate="${hero}"`:''}>${level==='end'?'':confetti(level==='gadget'?36:16,colors)}<div class="victory-hero">${figure}</div><section class="victory-panel"><h1>${title}</h1><div class="victory-text">${text}</div>${gadget}${pieceRow(pieces,gained,total)}<p class="victory-count">${count}</p>${note?`<p class="small">${note}</p>`:''}<div class="victory-bottom">${complete?puzzleLink(puzzle):''}<div class="victory-actions">${actions}</div></div>${extra}</section></main>`;
 }

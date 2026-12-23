@@ -41,4 +41,4 @@ Dans `rewards.companion` du profil de son héros ; absent tant que l'animal n'es
 | 6 | Révision de Milo, puis de Mila : `isReviewOpen`, puis `earnTreat` en terminant. Fiche pédagogique nécessaire ; réponses marquées comme révision dans l'historique et l'export |
 | 7 | Premier gadget d'animal |
 
-À brancher au lot 5 : Mila est déjà prête (`awardMilaPiece` et la lecture du profil appellent `unlockCompanionIfComplete`) ; chez Milo, l'appeler quand une pièce de `m06` est gagnée et dans `rewardState`. L'écran de fin doit dire « Nouveau compagnon ! ». Ensuite, prévu par le créateur : refaire les animations de Milo et Mila sur le même modèle.
+À brancher au lot 5 : Mila est déjà prête (`awardMilaPiece` et la lecture du profil appellent `unlockCompanionIfComplete`) ; chez Milo, l'appeler quand une pièce de `m06` est gagnée et dans `rewardState`. L'écran de fin doit dire « Nouveau compagnon ! ».

@@ -56,3 +56,9 @@ test('au stade, seules les nouvelles pièces de la partie sont comptées, repris
  const full=startM05(profile,id,IMAGES);play(full,false);
  assert.equal(full.gained,undefined);
 });
+
+test('la chorégraphie du héros est jouée pour une pièce gagnée ou une mission déjà complète',()=>{
+ assert.match(view({hero:'milo',pieces:3,gained:1}),/data-celebrate="milo"/);
+ assert.match(view({hero:'mila',pieces:7,gained:0}),/data-celebrate="mila"/);
+ assert.doesNotMatch(view({hero:'milo',pieces:3,gained:0}),/data-celebrate/);
+});

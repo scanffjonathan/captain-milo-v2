@@ -36,8 +36,4 @@
 .companion-give{display:flex;align-items:center;gap:14px;width:fit-content;min-height:64px;margin:34px auto 0;padding:8px 22px;border-radius:36px;background:#ffd84a;color:#14284d;font:700 1.25rem/1.15 'Baloo 2',sans-serif;box-shadow:0 5px 0 #b8860b}
 .companion-give svg{width:86px;height:50px}
 .companion-give b{display:grid;place-items:center;min-width:36px;height:36px;padding:0 8px;border-radius:18px;background:#14284d;color:#fff}
-.companion-stage{position:fixed;inset:0;z-index:1000;animation:companion-stage .2s ease-out}
-.companion-stage canvas{display:block;width:100%;height:100%}
-.companion-stage .quiet-btn{position:absolute;right:16px;top:14px;color:#fff}
-@keyframes companion-stage{from{opacity:0}}
 @media(max-width:760px){.milo-display:has(.companion-label){margin-bottom:36px}}
