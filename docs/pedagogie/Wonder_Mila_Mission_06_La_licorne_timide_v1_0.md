@@ -31,6 +31,7 @@ Une seule notion primaire par item. `log.clues` et `esp.path` sont ajoutées au 
 ## 3. Règles communes
 - Chaque ligne des tableaux est un item exact, identifiant stable préfixé `M06-`. Aucun item évalué n'est généré. Propositions, réserves et cachettes sont mélangées à chaque présentation ; la répétition de position est permise.
 - Un palier s'ouvre après deux premiers essais autonomes réussis de suite sur ses prérequis ; deux erreurs de suite mènent au repli indiqué ; une réussite au repli rouvre le palier ; une erreur isolée ne change rien. La progression continue d'une partie à l'autre. Palier ≠ maîtrise : seuils du référentiel §4 inchangés.
+- Correction en deux temps au pont, au goûter et à la cabane : « Ta réponse », puis « La bonne réponse ». Au chemin, Mila refait d'abord le trajet de l'enfant ; à l'arc-en-ciel, les deux restent côte à côte.
 - Première erreur : explication concrète, puis nouvel essai du même item, compté comme guidé. Seconde erreur : la bonne réponse est montrée et l'item est terminé.
 - Encadré « Pour l'adulte » : la phrase à dire, rien d'autre. L'adulte peut la redire. Pas de pause, de bouton répéter, de chronomètre ni de chiffre affiché.
 - Glisser, ou toucher l'objet puis sa destination. L'objet glissé garde sa taille. Tout reste repositionnable jusqu'à la coche ; aucun retour avant elle.
@@ -39,7 +40,7 @@ Une seule notion primaire par item. `log.clues` et `esp.path` sont ajoutées au 
 - Démonstrations hors score avant la première rencontre d'un palier qui en a une, avec des exemples absents des banques.
 
 ## 4. D1 — Le pont
-De grandes pierres forment le pont, chacune avec sa forme et sa couleur. L'enfant pose de plus petites formes dessus. Une pierre accepte n'importe quelle pièce, et une seule.
+De grandes pierres forment le pont, chacune avec sa forme et sa couleur. L'enfant pose de plus petites formes dessus. La scène est vue de face : la forme posée repose sur le haut de la pierre, elle n'est jamais dessinée à l'intérieur (demande du créateur, 23 décembre 2026). Une pierre accepte n'importe quelle pièce, et une seule.
 Notation : C carré, O rond, T triangle, L rectangle ; r rouge, b bleu, j jaune, v vert. « Cr » : carré rouge.
 Pour chaque pièce et chaque pierre demandée, hors R, il existe toujours une proposition de même forme mais d'une autre couleur, et une autre de même couleur mais d'une autre forme. Carré et rectangle ne sont jamais proposés ensemble dans la même réserve ni sur le même pont. Le rectangle est nettement allongé (2 pour 1).
 | ID | Niveau | Phrase pour l'adulte | Formes à poser | Pierres du pont | Attendu |
@@ -74,7 +75,7 @@ Pour chaque pièce et chaque pierre demandée, hors R, il existe toujours une pr
 P1 : une action. P2 : deux actions. P3 : la même pièce à deux endroits, puis trois actions. R : une action, propositions qui diffèrent par la forme et par la couleur.
 Prérequis : P2 après P1 ; P3 après P2. Repli : P3 → P2 ; P2 → P1 ; P1 → R. Preuve acceptée pour P1 : consigne double réussie en M04 ou M05. L'enfant qui les réussit déjà commence donc en P2, après la démonstration.
 Démonstration : « Pose le rond vert sur le carré rouge. » La pièce est posée, puis la coche touchée.
-Correction : « Regarde, le [carré rouge] va sur le [triangle vert]. »
+Correction : la partie fausse est nommée, par exemple « Sur le triangle vert, il faut le carré rouge, pas le carré bleu. »
 
 ## 5. D2 — Le goûter
 Deux bols, un vert et un jaune, et une corbeille par sorte d'aliment. Chaque corbeille est inépuisable : prendre une fraise en laisse toujours autant, donc la réserve ne donne aucun indice sur la quantité. Un aliment se retire du bol en le ressortant. Un bol accepte plus de 5 objets, sans signal ; (programmation) au-delà de 9, un aliment de plus n'est pas ajouté, faute de place. Les aliments restent tous visibles dans le bol.
@@ -108,7 +109,7 @@ Deux bols, un vert et un jaune, et une corbeille par sorte d'aliment. Chaque cor
 G1 : deux sortes dans un bol. G2 : deux sortes dans un bol, une sorte dans l'autre, 1 ou 2 de chaque. G3 : jusqu'à 5 objets par bol. R : une seule sorte, un seul bol.
 Prérequis : G2 après G1 ; G3 après G2. Repli : G3 → G2 ; G2 → G1 ; G1 → R. Preuve acceptée pour G1 : « constituer trois » réussi en M03 ou M05. L'enfant qui le réussit déjà commence donc en G2, après la démonstration.
 Démonstration : « Mets une poire et une fraise dans le bol jaune. »
-Correction : le bon contenu est montré dans chaque bol (ajouts en halo, surplus estompé) et dit : « Dans le bol vert, il faut deux fraises et une pomme. »
+Correction : le bon contenu est montré dans chaque bol (ajouts en halo, surplus estompé) et l'écart est dit : « Il manque une banane dans le bol jaune. » À partir de trois écarts, le contenu attendu est redit en entier.
 
 ## 6. D3 — La cachette
 Scène fixe : des maisons, des arbres et des champignons, chacun rouge ou bleu, grand ou petit (rapport 0,55 et 1). Pour les maisons, la couleur est celle du toit. (Programmation) Toucher une cachette valide aussitôt, sans coche, comme dans tous les choix d'images de Mila ; la licorne en sort si la réponse est juste. Rien ne dépasse avant la réponse.
@@ -152,7 +153,7 @@ Correction : les indices sont repris un par un et les cachettes exclues s'estomp
 ## 7. D4 — Le chemin
 Quadrillage de grandes cases d'herbe. Colonnes A, B, C, D de gauche à droite, lignes 1, 2, 3 de haut en bas ; ces repères servent à la fiche et ne sont jamais affichés. Déplacements d'une case, jamais en diagonale.
 C : l'enfant touche les cases une à une à partir de Mila ; seule une case voisine répond, toucher la case précédente annule le dernier pas. Les flaques peuvent être touchées : l'erreur reste possible. Coche active quand la licorne est atteinte.
-F : les flèches sont données, l'enfant touche la case d'arrivée, ce qui valide aussitôt (programmation). Toutes les cases peuvent être choisies.
+F : les flèches sont données. L'enfant fait avancer Mila case par case, puis touche la coche ; les flèches déjà suivies pâlissent. Toute case voisine répond, donc l'erreur reste possible, et il faut suivre toutes les flèches dans l'ordre. (Remplace, le 23 décembre 2026, le choix direct de la case d'arrivée : toucher la première case du trajet comptait comme une erreur.)
 B : l'enfant remplit les places vides avec des flèches. Coche active quand toutes les places sont remplies ; Mila parcourt alors le trajet pas à pas. Toute suite qui arrive à la licorne sans flaque ni sortie est juste.
 | ID | Niveau | Quadrillage | Phrase pour l'adulte | Mila | Licorne | Flaques | Flèches données | Attendu |
 |---|---|---|---|---|---|---|---|---|
@@ -162,12 +163,12 @@ B : l'enfant remplit les places vides avec des flèches. Coche active quand tout
 | D4-04 | C1 | 4 × 3 | Emmène Mila jusqu'à la licorne, sans marcher dans les flaques. | B1 | B3 | B2, A2 | — | tout chemin sans flaque (4 cases au plus court) |
 | D4-05 | C1 | 4 × 3 | Emmène Mila jusqu'à la licorne, sans marcher dans les flaques. | D1 | A1 | C1, B2 | — | tout chemin sans flaque (7 cases au plus court) |
 | D4-06 | C1 | 4 × 3 | Emmène Mila jusqu'à la licorne, sans marcher dans les flaques. | C3 | C1 | C2, D2 | — | tout chemin sans flaque (4 cases au plus court) |
-| D4-07 | F3 | 4 × 3 | Mila suit les flèches. Dans quelle case arrive-t-elle ? | A1 | — | — | → → ↓ | C2 |
-| D4-08 | F3 | 4 × 3 | Mila suit les flèches. Dans quelle case arrive-t-elle ? | D3 | — | — | ← ↑ ← | B2 |
-| D4-09 | F3 | 4 × 3 | Mila suit les flèches. Dans quelle case arrive-t-elle ? | B3 | — | — | ↑ ↑ → | C1 |
-| D4-10 | F3 | 4 × 3 | Mila suit les flèches. Dans quelle case arrive-t-elle ? | C1 | — | — | ↓ ← ↓ | B3 |
-| D4-11 | F3 | 4 × 3 | Mila suit les flèches. Dans quelle case arrive-t-elle ? | A3 | — | — | ↑ → → | C2 |
-| D4-12 | F3 | 4 × 3 | Mila suit les flèches. Dans quelle case arrive-t-elle ? | D1 | — | — | ↓ ↓ ← | C3 |
+| D4-07 | F3 | 4 × 3 | Fais avancer Mila en suivant les flèches. | A1 | — | — | → → ↓ | C2 |
+| D4-08 | F3 | 4 × 3 | Fais avancer Mila en suivant les flèches. | D3 | — | — | ← ↑ ← | B2 |
+| D4-09 | F3 | 4 × 3 | Fais avancer Mila en suivant les flèches. | B3 | — | — | ↑ ↑ → | C1 |
+| D4-10 | F3 | 4 × 3 | Fais avancer Mila en suivant les flèches. | C1 | — | — | ↓ ← ↓ | B3 |
+| D4-11 | F3 | 4 × 3 | Fais avancer Mila en suivant les flèches. | A3 | — | — | ↑ → → | C2 |
+| D4-12 | F3 | 4 × 3 | Fais avancer Mila en suivant les flèches. | D1 | — | — | ↓ ↓ ← | C3 |
 | D4-13 | B3 | 4 × 3 | Pose les flèches pour que Mila arrive jusqu'à la licorne. | A1 | D1 | — | — | → → → |
 | D4-14 | B3 | 4 × 3 | Pose les flèches pour que Mila arrive jusqu'à la licorne. | A3 | B1 | — | — | → ↑ ↑ ou ↑ → ↑ ou ↑ ↑ → |
 | D4-15 | B3 | 4 × 3 | Pose les flèches pour que Mila arrive jusqu'à la licorne. | D1 | C3 | — | — | ← ↓ ↓ ou ↓ ← ↓ ou ↓ ↓ ← |
@@ -180,10 +181,10 @@ B : l'enfant remplit les places vides avec des flèches. Coche active quand tout
 | D4-22 | B4 | 4 × 3 | Pose les flèches pour que Mila arrive jusqu'à la licorne. Attention aux flaques ! | B1 | D1 | C1 | — | ↓ → → ↑ |
 | D4-23 | RC | 3 × 2 | Emmène Mila jusqu'à la licorne, sans marcher dans les flaques. | A1 | C1 | B1 | — | tout chemin sans flaque (4 cases au plus court) |
 | D4-24 | RC | 3 × 2 | Emmène Mila jusqu'à la licorne, sans marcher dans les flaques. | A2 | C2 | B2 | — | tout chemin sans flaque (4 cases au plus court) |
-| D4-25 | RF | 3 × 3 | Mila suit les flèches. Dans quelle case arrive-t-elle ? | A1 | — | — | → → | C1 |
-| D4-26 | RF | 3 × 3 | Mila suit les flèches. Dans quelle case arrive-t-elle ? | C3 | — | — | ↑ ← | B2 |
-| D4-27 | RF | 3 × 3 | Mila suit les flèches. Dans quelle case arrive-t-elle ? | B1 | — | — | ↓ ↓ | B3 |
-| D4-28 | RF | 3 × 3 | Mila suit les flèches. Dans quelle case arrive-t-elle ? | A3 | — | — | → ↑ | B2 |
+| D4-25 | RF | 3 × 3 | Fais avancer Mila en suivant les flèches. | A1 | — | — | → → | C1 |
+| D4-26 | RF | 3 × 3 | Fais avancer Mila en suivant les flèches. | C3 | — | — | ↑ ← | B2 |
+| D4-27 | RF | 3 × 3 | Fais avancer Mila en suivant les flèches. | B1 | — | — | ↓ ↓ | B3 |
+| D4-28 | RF | 3 × 3 | Fais avancer Mila en suivant les flèches. | A3 | — | — | → ↑ | B2 |
 | D4-29 | RB | 3 × 3 | Pose les flèches pour que Mila arrive jusqu'à la licorne. | A1 | B2 | — | — | → ↓ ou ↓ → |
 | D4-30 | RB | 3 × 3 | Pose les flèches pour que Mila arrive jusqu'à la licorne. | C3 | A3 | — | — | ← ← |
 

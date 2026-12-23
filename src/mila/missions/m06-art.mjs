@@ -24,6 +24,9 @@ const OUTLINE = {
   T: '<path d="M50 10 L92 86 H8 Z"', L: '<rect x="4" y="27" width="92" height="46"'
 };
 export const shapeSvg = code => `<svg viewBox="0 0 100 100" aria-hidden="true">${OUTLINE[code[0]]} fill="${TINTS[code[1]]}" ${LINE}/></svg>`;
+/* La même forme, cadrée au ras du trait : posée sur le pont ou sur une pierre, elle la touche vraiment. */
+const TIGHT = { C: [11, 78], O: [8, 84], T: [6, 83], L: [24, 52] };
+export const standingSvg = code => shapeSvg(code).replace('viewBox="0 0 100 100"', `viewBox="0 ${TIGHT[code[0]][0]} 100 ${TIGHT[code[0]][1]}"`);
 export const bridgeSvg = '<svg class="m06-bridge" viewBox="0 0 700 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H700 V60 H640 Q350 6 60 60 H0 Z" fill="#cfc6d6" stroke="#15151b" stroke-width="5" vector-effect="non-scaling-stroke"/></svg>';
 
 /* D5 : étoile et cœur, réservés aux démonstrations. */

@@ -229,8 +229,10 @@ function d4(levelCode, n, width, height, start, goal, mud, arrows = '') {
   const solutions = mode === 'follow' ? [] : shortest(item), walked = walkArrows(item, solutions[0] || item.arrows).cells;
   return base('D4', levelCode, n, {
     mechanic_id: 'path', primary_objective: 'esp.path', target: { walk: 'contourner', follow: 'suivre des flèches', build: item.mud.length ? 'prévoir, avec flaques' : 'prévoir' }[mode], object: `${mode} ${start}`,
-    ...item, path_mode: mode, slots: solutions[0]?.length || 0, shown_path: walked, expected: mode === 'walk' ? walked : mode === 'follow' ? [walked.at(-1)] : solutions[0],
-    parent_instruction: mode === 'follow' ? 'Mila suit les flèches. Dans quelle case arrive-t-elle ?' : mode === 'walk' ? 'Emmène Mila jusqu’à la licorne, sans marcher dans les flaques.' : `Pose les flèches pour que Mila arrive jusqu’à la licorne.${item.mud.length ? ' Attention aux flaques !' : ''}`,
+    ...item, path_mode: mode, slots: solutions[0]?.length || 0, shown_path: walked, expected: mode === 'build' ? solutions[0] : walked,
+    parent_instruction: mode === 'follow' ? 'Fais avancer Mila en suivant les flèches.' : mode === 'walk' ? 'Emmène Mila jusqu’à la licorne, sans marcher dans les flaques.' : `Pose les flèches pour que Mila arrive jusqu’à la licorne.${item.mud.length ? ' Attention aux flaques !' : ''}`,
+    // Version 2 : l'enfant avance case par case ; avant, un seul toucher sur la case d'arrivée.
+    content_version: mode === 'follow' ? 2 : 1,
     correction: mode === 'follow' ? 'Regarde, Mila avance d’une case à chaque flèche.' : mode === 'walk' ? 'Regarde, on fait le tour des flaques.' : 'Regarde, une flèche, une case.'
   });
 }
@@ -248,7 +250,7 @@ const D4_BANK = [
 ];
 const D4_DEMO = [
   demo('D4-DEMO-C', d4('C1', 0, 3, 2, 'A2', 'C2', 'B2'), { parent_instruction: 'Touche les cases une par une pour emmener Mila jusqu’à la licorne. Fais le tour de la flaque, puis touche la coche.' }),
-  demo('D4-DEMO-F', d4('F3', 0, 3, 2, 'A1', null, '', '→'), { parent_instruction: 'Cette flèche va par là : Mila avance d’une case. Touche la case où elle arrive.' }),
+  demo('D4-DEMO-F', d4('F3', 0, 3, 2, 'A1', null, '', '→'), { parent_instruction: 'Cette flèche va par là : Mila avance d’une case. Touche la case où elle arrive, puis touche la coche.' }),
   demo('D4-DEMO-B', d4('B3', 0, 3, 2, 'A2', 'C2', ''), { parent_instruction: 'Une flèche, c’est une case. Touche deux flèches pour que Mila arrive jusqu’à la licorne, puis touche la coche.' })
 ];
 const D4_SKILLS = {

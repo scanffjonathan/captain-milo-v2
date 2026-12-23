@@ -433,11 +433,10 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
   const spot = id => ['ABCDE'.indexOf(id[0]), +id[1]];
   function touchCell(id) {
     const item = findItem(mission, state.current.itemId);
-    if (item.path_mode === 'follow') { answer(id); return; }
     const seen = trip.cells.indexOf(id), [x, y] = spot(id), [u, v] = spot(trip.cells.at(-1));
     // Case déjà parcourue : on revient jusqu'à elle. Case voisine : un pas de plus.
     if (seen >= 0) trip.cells.length = seen + 1;
-    else if (Math.abs(x - u) + Math.abs(y - v) === 1 && trip.cells.at(-1) !== item.goal) trip.cells.push(id);
+    else if (Math.abs(x - u) + Math.abs(y - v) === 1 && trip.cells.at(-1) !== item.goal && (item.path_mode !== 'follow' || trip.cells.length <= item.arrows.length)) trip.cells.push(id);
     else return;
     rerender();
   }
@@ -460,7 +459,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     document.querySelectorAll('[data-m06-cell]').forEach(el => el.addEventListener('click', () => touchCell(el.dataset.m06Cell)));
     document.querySelectorAll('[data-m06-arrow]').forEach(el => el.addEventListener('click', () => { const i = trip.arrows.indexOf(null); if (i < 0) return; trip.arrows[i] = el.dataset.m06Arrow; rerender(); }));
     document.querySelectorAll('[data-m06-slot]').forEach(el => el.addEventListener('click', () => { if (!trip.arrows[+el.dataset.m06Slot]) return; trip.arrows[+el.dataset.m06Slot] = null; rerender(); }));
-    document.querySelector('[data-m06-go]')?.addEventListener('click', () => answer(findItem(mission, state.current.itemId).path_mode === 'walk' ? [...trip.cells] : [...trip.arrows]));
+    document.querySelector('[data-m06-go]')?.addEventListener('click', () => answer(findItem(mission, state.current.itemId).path_mode === 'build' ? [...trip.arrows] : [...trip.cells]));
     document.querySelector('[data-m06-hide]')?.addEventListener('click', () => { pair.hidden = true; rerender(); });
     playRun();
   }

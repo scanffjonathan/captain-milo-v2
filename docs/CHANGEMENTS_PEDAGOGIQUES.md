@@ -42,6 +42,7 @@ Fiche complète : `docs/pedagogie/Wonder_Mila_Mission_06_La_licorne_timide_v1_0.
 - **Départ :** premier palier pour tous les défis, sauf pour le pont et le goûter, qui commencent à deux actions ou deux bols si l'enfant a déjà réussi l'équivalent en missions 3 à 5.
 - **Récompense :** la licorne, une fois les six défis terminés, même avec des erreurs corrigées. L'enfant choisit son nom.
 - **Référentiel v1.1 :** deux notions ajoutées, trajet sur quadrillage et déduction par indices.
+- **Ajusté le même jour, après essai du créateur :** pont vu de face, formes posées sur les pierres ; pour suivre des flèches, l'enfant avance case par case au lieu de deviner la case d'arrivée ; après une erreur, sa réponse est montrée avant la bonne, et la phrase dit ce qui n'allait pas (« Il manque une banane dans le bol jaune »).
 - **À observer en priorité :** longueur des consignes à trois actions et à cinq objets, compréhension de « ne pas », passage des flèches suivies aux flèches posées. Le niveau n'a pas été essayé par l'enfant.
 
 ## 23 décembre 2026 — Milo et Mila, mission de révision (décidée, pas encore active)

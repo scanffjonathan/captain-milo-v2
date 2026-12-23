@@ -24,7 +24,7 @@ function pose(item, expected) {
 }
 const right = i => ({
   place_many: () => pose(i, i.expected), distribute_kinds: () => i.expected, sequence: () => i.expected,
-  path: () => (i.path_mode === 'follow' ? i.expected[0] : i.expected)
+  path: () => i.expected
 }[i.mechanic_id] || (() => i.accepted_answers[0]))();
 const wrong = i => ({
   place_many: () => {
@@ -35,7 +35,7 @@ const wrong = i => ({
   },
   distribute_kinds: () => { const b = Object.keys(i.expected).find(x => Object.keys(i.expected[x]).length), k = Object.keys(i.expected[b])[0]; return { ...i.expected, [b]: { ...i.expected[b], [k]: i.expected[b][k] + 1 } }; },
   sequence: () => [...i.expected].reverse(),
-  path: () => (i.path_mode === 'follow' ? ['A1', 'B2', 'C1'].find(c => c !== i.start && c !== i.expected[0]) : i.path_mode === 'build' ? Object.keys(MOVES).map(m => Array(i.slots).fill(m)).find(a => !evaluateAnswer(i, a).correct) : muddy(i))
+  path: () => (i.path_mode === 'follow' ? i.expected.slice(0, -1).concat(i.expected.length === 2 ? ['A2'] : []) : i.path_mode === 'build' ? Object.keys(MOVES).map(m => Array(i.slots).fill(m)).find(a => !evaluateAnswer(i, a).correct) : muddy(i))
 }[i.mechanic_id] || (() => i.options.map(o => o.id).find(id => !i.accepted_answers.includes(id))))();
 /* Trajet qui passe par une flaque. */
 function muddy(i) {
@@ -96,7 +96,7 @@ test('banques M06 valides et identiques aux lignes de la fiche', () => {
     if (d === 'D3') assert.deepEqual([i.parent_instruction, i.options.map(o => placeName(o.id)).join(', '), placeName(i.accepted_answers[0])], [typo(r[1]), r[2], r[3]], id);
     if (d === 'D4') {
       assert.deepEqual([i.grid.join(' × '), i.parent_instruction, i.start, i.goal || '—', i.mud.join(', ') || '—', i.arrows.join(' ') || '—'], [r[1], typo(r[2]), r[3], r[4], r[5], r[6]], id);
-      if (i.path_mode === 'follow') { assert.equal(i.expected[0], r[7], id); assert.equal(walkArrows(i, i.arrows).cells.at(-1), r[7], id); }
+      if (i.path_mode === 'follow') { assert.equal(i.expected.at(-1), r[7], id); assert.equal(new Set(i.expected).size, i.arrows.length + 1, id); assert.equal(walkArrows(i, i.arrows).cells.at(-1), r[7], id); }
       if (i.path_mode === 'build') assert.deepEqual(new Set(solutions(i)), new Set(r[7].split(' ou ')), id);
       if (i.path_mode === 'walk') { assert.equal(shortest(i), +/(\d+) cases/.exec(r[7])[1], id); assert.equal(i.expected.length - 1, shortest(i), id); }
     }
@@ -150,7 +150,11 @@ test('pont : forme, couleur, place, oubli et pièce en trop distingués', () => 
   assert.equal(evaluateAnswer(one, { Cr: 'pierre-Lv' }).relations[0].error, 'place');
   let r = evaluateAnswer(two, { Tb: 'pierre-Or' });
   assert.deepEqual([r.correct, r.relations.map(x => x.correct)], [false, [true, null]]);
-  assert.equal(m06Correction(two, r), 'Regarde, le carré jaune va sur le rectangle vert.');
+  assert.equal(m06Correction(two, { answer: { Tb: 'pierre-Or' }, ...r }), 'Il manque le carré jaune sur le rectangle vert.');
+  const say = (i, a) => m06Correction(i, { answer: a, ...evaluateAnswer(i, a) });
+  assert.equal(say(one, { Cb: 'pierre-Tv' }), 'Sur le triangle vert, il faut le carré rouge, pas le carré bleu.');
+  assert.equal(say(one, { Cr: 'pierre-Lv' }), 'Pose le carré rouge sur le triangle vert, pas sur le rectangle vert.');
+  assert.equal(say(one, { Cr: 'pierre-Tv', Cb: 'pierre-Tb' }), 'Il ne fallait pas poser le carré bleu.');
   r = evaluateAnswer(one, { Cr: 'pierre-Tv', Cb: 'pierre-Tb' });
   assert.deepEqual([r.correct, r.relations.at(-1).error], [false, 'en trop']);
   // Les deux carrés rouges sont interchangeables.
@@ -166,6 +170,9 @@ test('goûter : quantité, bol et aliment oublié distingués', () => {
   assert.deepEqual(errors({ vert: { fraise: 2, pomme: 1 }, jaune: {} }), [null, null, 'oubli']);
   assert.deepEqual(errors({ vert: { fraise: 2, pomme: 1, oeuf: 1 }, jaune: {} }), [null, null, 'en trop', 'autre bol']);
   assert.equal(foods('oeuf', 3), 'trois œufs');
+  const say = a => m06Correction(i, { answer: a, ...evaluateAnswer(i, a) });
+  assert.equal(say({ vert: { fraise: 2 }, jaune: { oeuf: 1 } }), 'Il manque une pomme dans le bol vert.');
+  assert.equal(say({ vert: { fraise: 3, pomme: 1 }, jaune: { oeuf: 1 } }), 'Il y a une fraise de trop dans le bol vert.');
 });
 
 test('chemin et arc-en-ciel : réponse incomplète refusée, erreur expliquée', () => {
@@ -176,6 +183,11 @@ test('chemin et arc-en-ciel : réponse incomplète refusée, erreur expliquée',
   assert.match(m06Correction(build, { answer: ['↑', '→', '→', '→'] }), /^Ici, Mila sort du chemin\./);
   assert.equal(evaluateAnswer(walk, walk.expected.slice(0, -1)).evaluable, false);
   assert.equal(evaluateAnswer(walk, muddy(walk)).correct, false);
+  // Flèches suivies case par case : s'arrêter trop tôt ou changer d'ordre est une erreur, sauter une case est impossible.
+  const follow = byId('D4-08');
+  assert.deepEqual([['D3', 'C3', 'C2', 'B2'], ['D3', 'C3'], ['D3', 'D2', 'C2', 'B2']].map(a => evaluateAnswer(follow, a).correct), [true, false, false]);
+  assert.equal(evaluateAnswer(follow, ['D3', 'B2']).evaluable, false);
+  assert.match(m06Correction(follow, { answer: ['D3', 'C3'] }), /^Il reste des flèches à suivre\./);
   assert.equal(evaluateAnswer(rainbow, ['r', 'j', 'b', 'v', null]).evaluable, false);
   assert.equal(evaluateAnswer(rainbow, ['r', 'b', 'j', 'v', 'o']).correct, false);
 });
@@ -183,7 +195,7 @@ test('chemin et arc-en-ciel : réponse incomplète refusée, erreur expliquée',
 test('chaque item s’affiche à chaque phase, sans donnée manquante ni chiffre écrit', () => {
   const RENDER = { place_many: 'placeMany', distribute_kinds: 'distributeKinds', path: 'path', sequence: 'sequence', select_one: 'selectOne' };
   for (const c of M06_CHALLENGES) for (const item of [...c.demo, ...c.bank]) for (const phase of ['first', 'correction', 'retry', 'final', 'success']) for (const hidden of [false, true]) {
-    const cur = { phase, optionOrder: item.options?.map(o => o.id), cardOrder: (item.pieces || item.kinds || item.cards || []).map(x => x.id), answers: phase === 'first' ? [] : [{ answer: phase === 'success' ? right(item) : wrong(item) }] };
+    const cur = { phase, optionOrder: item.options?.map(o => o.id), cardOrder: (item.pieces || item.kinds || item.cards || []).map(x => x.id), answers: phase === 'first' ? [] : [{ answer: phase === 'success' ? right(item) : wrong(item), ...evaluateAnswer(item, phase === 'success' ? right(item) : wrong(item)) }] };
     const ctx = { challengeId: c.id, esc: String, slotId: i => `s${i}`, star: '★', phaseClass: () => '', locked: () => false, row: (item.expected?.map?.(() => null)), work: { hidden, selected: null, placements: {}, bowls: { vert: {}, jaune: {} }, cells: [item.start], arrows: Array(item.slots || 0).fill(null) } };
     const html = M06_VIEW[RENDER[item.mechanic_id]](item, cur, ctx) + M06_VIEW.correctionText(item, cur);
     assert.ok(!/undefined|NaN|null|\[object/.test(html), `${item.item_id} ${phase}`);

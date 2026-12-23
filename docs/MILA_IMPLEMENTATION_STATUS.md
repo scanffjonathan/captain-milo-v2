@@ -118,11 +118,12 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_06_La_licorne_timide_v1_0.md` 
 - Mécaniques dans `mila-mechanics-m06.mjs`, réutilisables. Chacune fournit `presented`, `validate`, `evaluate`.
   - `place_many` : pièces à poser sur des places (pont, étagère) ; `complete` exige de tout poser. Des pièces identiques sont interchangeables.
   - `distribute_kinds` : plusieurs aliments, corbeilles inépuisables, plusieurs bols.
-  - `path` : `walk` (parcourir), `follow` (suivre des flèches), `build` (poser les flèches). Toute solution valable est acceptée.
+  - `path` : `walk` (parcourir), `follow` (suivre des flèches, case par case), `build` (poser les flèches). Toute solution valable est acceptée.
   - `sequence` : modèle montré, caché par l'enfant, puis refait.
 - Consigne à plusieurs parties : chaque partie est enregistrée dans `first_relations` avec son `error` (forme, couleur, place, quantité, autre bol, en trop, oubli). Un oubli vaut `correct: null`, pas `false`. L'export les donne dans `details_selection.parties_premier_essai`.
 - `mila-ladder.mjs` accepte `ownDemo` : la démonstration reste montrée même si une preuve d'une autre mission fait partir plus haut.
 - Récompense : pas de gadget. La mission déclare `companion: 'wonder-mila'` au lieu de `gadget` ; `victoryHtml` accepte `rewardText` pour annoncer « Nouveau compagnon ! ». Le nom est demandé au retour aux missions.
+- Retours du créateur (2026-12-23) : pont vu de face, formes posées sur les pierres (`standingSvg`). Bonne réponse jugée comptée fausse au pont et au goûter : non reproduite (plus de 260 bonnes réponses rejouées à la souris et au toucher) ; l'écran de correction ne montrait que la bonne réponse, sans celle de l'enfant. Désormais « Ta réponse » puis « La bonne réponse » (`twoSteps`), et la phrase nomme l'écart. Flèches à suivre : la première case touchée validait ; l'enfant avance maintenant case par case, puis touche la coche (`content_version` 2 pour ces items).
 - Illustrations fournies par le créateur : introduction, puzzle recadré à 1672 × 929, trois planches découpées en 19 images (`public/mila/m06/`).
 - Vérifié : 279 tests (dont 12 M06), build ; mission jouée en entier sur la version construite à 1024 × 768 et 1280 × 800, avec de vrais glissés et des erreurs, nom de la licorne, accueil, puzzle ouvert et nouvelle partie. Pas d'essai sur tablette réelle ni par l'enfant.
 

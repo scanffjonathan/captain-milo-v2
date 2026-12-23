@@ -292,13 +292,15 @@
 /* D1 : de grandes pierres sur le pont, les pièces posées dessus à taille réduite. */
 .m06-bridge-play{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.4vh,26px);--piece:min(7.4vw,96px,calc((100vh - 400px) / 3.4));--stone:min(12.4vw,176px,calc((100vh - 400px) / 1.9))}
 .m06-no-check{width:76px;flex:none}
-.m06-stones{display:flex;gap:clamp(6px,1vw,16px);padding:0 14px}
-.m06-stone{position:relative;width:var(--stone);height:var(--stone);cursor:pointer}
-.m06-stone>svg{display:block;width:100%;height:100%;pointer-events:none}
-.m06-stone>.m06-piece{position:absolute;left:29%;top:29%;width:42%;height:42%}
-.m06-stone:has(>svg>path)>.m06-piece{top:42%}
-.m06-stone>.m06-piece svg{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff)}
-.m06-bridge{display:block;width:100%;height:clamp(26px,5vh,46px);margin-top:4px}
+.m06-stones{display:flex;align-items:flex-end;gap:clamp(6px,1vw,16px);padding:0 14px}
+.m06-stone{width:var(--stone);min-height:calc(var(--stone) * .84 + var(--piece) * .84);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer}
+.m06-stone>svg{display:block;width:100%;height:auto;flex:none;pointer-events:none}
+/* Vue de face : la forme repose sur le haut de la pierre, les deux traits se touchent. */
+.m06-stone>.m06-piece{flex:none;width:var(--piece);height:auto;margin-bottom:-3px;border-radius:10px}
+.m06-stone>.m06-piece svg{height:auto}
+.m06-stone>.m04-moved svg{animation:m06-point 1.1s ease-in-out 3;filter:drop-shadow(0 0 5px #ff4fa8) drop-shadow(0 0 5px #fff)}
+.m06-stone>.m04-moved svg{transform-origin:50% 100%}
+.m06-bridge{display:block;width:100%;height:clamp(26px,5vh,46px);margin-top:-3px}
 .is-done .m06-stones,.is-done .m06-shelf,.is-done .m06-board{animation:m01-hop .6s ease-in-out 2}
 .m06-bridge-play>.m01-star,.m06-shelf-play>.m01-star,.m06-snack>.m01-star,.m06-path>.m01-star,.m06-sky>.m01-star{top:-6px;right:2%;z-index:4}
 /* D2 : corbeilles et bols. */
@@ -337,10 +339,10 @@ button.m06-cell{cursor:pointer}
 .m06-goal+.m06-walker{left:-14%}
 .m06-step{position:absolute;width:26%;height:26%;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ff5fb4}
 .m06-cell.is-goal{box-shadow:0 0 0 5px #fff,0 0 0 9px #ff6ec7;z-index:2}
-.m06-cell.is-tried{opacity:1;transform:none;box-shadow:inset 0 0 0 5px #7b2471}
 .m06-strip{display:flex;justify-content:center;gap:10px;margin-bottom:10px}
 .m06-slot{display:block;box-sizing:border-box;width:min(7.4vw,74px,10vh);aspect-ratio:1;padding:6px;border:4px dashed #ffffffbb;border-radius:16px;background:#ffffff26}
 .m06-slot.full{background:#fff;border-style:solid;border-color:#fff}
+.m06-slot.is-used{opacity:.4}
 .m06-slot svg,.m06-arrow svg{display:block;width:100%;height:100%;pointer-events:none}
 .m06-path-side{display:flex;flex-direction:column;align-items:center;gap:18px}
 .m06-palette{display:grid;grid-template-columns:repeat(3,min(6.6vw,76px));grid-template-rows:repeat(3,min(6.6vw,76px))}
@@ -380,3 +382,16 @@ button.m06-cell{cursor:pointer}
 .is-done .m06-rainbows{animation:m01-hop .6s ease-in-out 2}
 /* Fin de mission : la licorne gagnée remplace le dessin du gadget. */
 .victory .gadget-art img{display:block;width:100%;height:100%;object-fit:contain}
+
+/* Correction en deux temps : la réponse de l'enfant, puis la bonne. */
+.m06-two{display:grid;justify-items:center}
+.m06-two>div{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.m06-two-label{margin:0;padding:3px 16px;border-radius:99px;background:#fff;color:#4a1259;font-weight:800;font-size:clamp(15px,1.7vw,20px)}
+.m06-two-right .m06-two-label{background:#ffe066}
+.m06-two .m06-bridge-play>.m06-reserve{display:none}
+.m06-two-mine{animation:m06-leave .3s 2.6s both}
+.m06-two-right{animation:m06-come .3s 2.8s both}
+.m06-two-right .m04-moved svg,.m06-two-right .m03-added{animation-delay:3s}
+@keyframes m06-leave{to{opacity:0;visibility:hidden}}
+@keyframes m06-come{from{opacity:0;visibility:hidden}}
+@keyframes m06-point{50%{transform:scale(1.18)}}

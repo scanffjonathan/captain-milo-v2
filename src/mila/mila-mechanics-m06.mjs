@@ -80,10 +80,11 @@ const path = {
     return out;
   },
   evaluate(item, answer) {
-    if (item.path_mode === 'follow') return inside(item, answer) && answer !== item.start ? { evaluable: true, correct: answer === item.expected[0] } : no;
     if (!Array.isArray(answer)) return no;
-    if (item.path_mode === 'walk') {
-      if (answer[0] !== item.start || answer.at(-1) !== item.goal || answer.some((c, i) => !inside(item, c) || (i && !near(c, answer[i - 1])))) return no;
+    if (item.path_mode !== 'build') {
+      if (answer[0] !== item.start || answer.length < 2 || answer.some((c, i) => !inside(item, c) || (i && !near(c, answer[i - 1])))) return no;
+      if (item.path_mode === 'follow') return { evaluable: true, correct: answer.join() === item.expected.join() };
+      if (answer.at(-1) !== item.goal) return no;
       return { evaluable: true, correct: !answer.some(c => item.mud.includes(c)) };
     }
     if (answer.length !== item.slots || answer.some(m => !MOVES[m])) return no;
