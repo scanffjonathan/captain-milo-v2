@@ -4,7 +4,7 @@ Référence : `docs/pedagogie/Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` 
 
 ## En bref (23 décembre 2026)
 
-Cinq missions publiées. M01 à M03 choisissent la difficulté dans la partie en cours ; M04 et M05 relisent la progression d'une partie à l'autre (`mila-ladder.mjs`, à utiliser pour la suite). Mécaniques disponibles : `select_one`, `place`, `distribute`, `place_two`, `order`. Les étapes ci-dessous décrivent l'état à leur date, avec les choix qui restent valables. Les images citées sont désormais en `.webp`.
+Cinq missions publiées. M01 à M03 choisissent la difficulté dans la partie en cours ; M04 et M05 relisent la progression d'une partie à l'autre (`mila-ladder.mjs`, à utiliser pour la suite). Mécaniques disponibles : `select_one`, `place`, `distribute`, `place_two`, `order`. M06 (« La licorne timide ») : fiche rédigée, rien de programmé ; mécaniques à créer `place_many`, `distribute_kinds`, `path`, `sequence`. Les étapes ci-dessous décrivent l'état à leur date, avec les choix qui restent valables. Les images citées sont désormais en `.webp`.
 
 ## Règles permanentes V1.5 (2026-12-21)
 
