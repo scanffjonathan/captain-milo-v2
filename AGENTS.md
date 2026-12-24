@@ -93,11 +93,11 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les missions 1 �
 
 Les trois plus récentes ; les précédentes sont dans `docs/JOURNAL.md`.
 
+- 2026-12-24 — Claude : bouclier de Milo agrandi d'un tiers à la demande du créateur, partout où il est porté : accueils et repaire (`.worn-shield`, légèrement décalé vers l'extérieur pour dégager l'éclair du torse), six poses des missions (`.accessory-shield`), pantin de victoire (`hero-show.mjs`). Icône de l'armoire inchangée. Fichiers `style.css`, `hero-show.mjs`. Build et 297 tests réussis ; accueils et repaire affichés à 1024 × 768 et 1280 × 800, poses et pantin sur page d'essai. Pas de tablette physique.
+
 - 2026-12-24 — Claude : défi 1 de la mission 6 de Milo, à la demande du créateur : « Écris le mot TUBA » au lieu de dicter les syllabes. Objectif WORD_BUILD, mot seul ajouté à la bibliothèque. `park-help`, `park-game`, `park-view`, `syllable-observations`, tests, fiche v1.3. Banque et données inchangées. Build et 297 tests réussis ; défi 1 affiché à 1024 × 768 et 1280 × 800. Pas de tablette physique.
 
 - 2026-12-23 — Claude : retours du créateur sur la mission 6 de Milo. Défi 1 : 34 chemins remplacés par de vrais mots, dévoilés après réussite. Consigne de l'adulte toujours ouverte. Défi 3 : « élimine » au lieu de « ferme ». Pierres et machine un peu réduites pour garder les boutons visibles. Fichiers `park-*.mjs`, `park.css`, `mission-06-data.mjs`, `mission-06-engine.mjs`, fiche v1.2. Build et 296 tests réussis ; défis 1 à 3 affichés à 1024 × 768 et 1280 × 800. Pas de tablette physique.
-
-- 2026-12-23 — Claude : retours du créateur sur la mission 6 de Mila. Pont vu de face, formes posées sur les pierres ; flèches suivies case par case ; correction en deux temps (réponse de l'enfant, puis la bonne) avec l'écart nommé. Les bonnes réponses signalées comme fausses n'ont pas été reproduites (détails : `docs/MILA_IMPLEMENTATION_STATUS.md`, étape 8). `m06-view`, `m06-data`, `m06-art`, `mila-mechanics-m06`, `mila-mission-ui`, `mila.css`, fiche et tests. Récompenses et données inchangées. Build et 279 tests réussis ; mission rejouée en entier à 1024 × 768 et 1880 × 850 ; pas de tablette physique.
 
 ## Points fragiles
 
