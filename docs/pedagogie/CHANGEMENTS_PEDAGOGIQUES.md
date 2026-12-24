@@ -2,6 +2,12 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
+## 24 décembre 2026 — Captain Milo : ordre des sons complexes (règles v1.10, section 4)
+
+- Décidé par le créateur : les sons sans variante d'abord, comme OU. La lettre C vient plus tard : CE/CI, puis CA/CO/CU avec une scène d'opposition franche dès cette mission, puis une mission qui mélange les deux, puis CH à part.
+- Les groupes du référentiel ne sont pas un calendrier : il n'est pas modifié. Rien n'est programmé.
+- Questions ouvertes (place de CH, mots pour CE/CI) dans `README.md`.
+
 ## 24 décembre 2026 — Captain Milo : une mission dédiée par son complexe (règles v1.9, section 4)
 
 - Demande du créateur, pour les prochaines missions : un graphème complexe ou une lettre à plusieurs sons a sa mission dédiée, avec beaucoup de répétitions et des défis faciles intercalés sur des sons connus.
