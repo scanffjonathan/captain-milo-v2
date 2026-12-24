@@ -1,6 +1,6 @@
 # Mission 06 de Milo « Le toutou perdu » — état actuel
 
-Au 23 décembre 2026 : publiée. Fiche : `docs/pedagogie/Captain_Milo_Mission_06_Le_toutou_perdu_v1_0.md` (version interne 1.1).
+Au 24 décembre 2026 : publiée. Fiche : `docs/pedagogie/Captain_Milo_Mission_06_Le_toutou_perdu_v1_0.md` (version interne 1.3).
 
 ## En place
 

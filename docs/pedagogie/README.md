@@ -1,0 +1,81 @@
+# Pédagogie — point d'entrée
+
+Pour Claude Code, Codex et le créateur. État au 24 décembre 2026. Tout ce qui concerne la pédagogie est dans ce dossier : une idée ou une décision née dans une conversation s'écrit ici avant de rendre la main.
+
+## Que lire
+
+| | Captain Milo (lecture, 5 ans) | Wonder Mila (éveil, 3 ans et demi) |
+|---|---|---|
+| 1. Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.8) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.8) |
+| 2. Fiche de la mission | `Captain_Milo_Mission_….md` | `Wonder_Mila_Mission_….md` |
+| 3. Référentiel : notions, prérequis, seuils | `Captain_Milo_Referentiel_pedagogique_v2.md` (2.1) | `Wonder_Mila_Referentiel_pedagogique_v1.md` (1.2) |
+| 4. Cahier des charges : moteur, suivi | `Captain_Milo_Cahier_des_charges_pedagogique_v2.md` (2.1) | `Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` (1.1) |
+
+- **Concevoir une mission :** les quatre documents du héros, plus la fiche de sa mission précédente comme modèle.
+- **Modifier une mission :** les règles permanentes et la fiche de cette mission.
+- **Comprendre un choix passé :** `CHANGEMENTS_PEDAGOGIQUES.md`, l'historique.
+
+**En cas de contradiction :** les « Décisions » et le « Cadrage prioritaire » de `AGENTS.md`, puis les règles permanentes, puis la fiche, puis le référentiel et le cahier des charges. Signaler la contradiction et corriger le document en retard. Le cahier et le référentiel décrivent aussi des objectifs pas encore réalisés : vérifier le code.
+
+Les règles d'un héros ne s'appliquent jamais à l'autre. Les fiches anciennes parlent de « Codex » ou de relectures par un GPT : lire « l'assistant », ces relectures n'ont plus lieu.
+
+Ne pas renommer ni déplacer les fiches : des tests les lisent et comparent leurs tableaux au jeu.
+
+## Missions
+
+| | Captain Milo | Wonder Mila |
+|---|---|---|
+| 1 | La ville dans le noir (pas de fiche : le contenu est dans le code) | La chambre sens dessus dessous |
+| 2 | L'atelier des robots en panne (pas de fiche : le contenu est dans le code) | Les animaux cachés |
+| 3 | Les animaux se sont échappés (fiche historique) | L'anniversaire enchanté |
+| 4 | L'île aux trésors (fiche historique) | L'atelier des fées |
+| 5 | Le stade en folie | Le collier de la sirène |
+| 6 | Le toutou perdu | La licorne timide |
+| 7 | À concevoir | Le château endormi |
+| Révision | L'os enterré | La carotte enchantée |
+
+Toutes sont publiées, sauf la mission 7 de Milo. Les missions 1 à 4 de Milo utilisent aujourd'hui les 17 correspondances simples (R17) : le code et le cadrage de `AGENTS.md` priment sur les fiches 3 et 4.
+
+## Méthode pour une nouvelle mission
+
+1. **Partir des résultats** si le créateur fournit un export pédagogique (espace parent). Sans export, le dire et traiter les niveaux comme des hypothèses. Ne jamais mettre un export ou une sauvegarde réels dans le dépôt : il est public.
+2. **Proposer** l'histoire et les défis en quelques lignes, avec les points faibles et les choix à faire. Attendre la validation du créateur.
+3. **Écrire la fiche** dans ce dossier, au format des règles permanentes (Milo §9, Mila §6), avec les banques exactes.
+4. **Donner les prompts d'images** au créateur. Une fois les images reçues, ranger les prompts dans `docs/archives/`.
+5. **Programmer** depuis la fiche, sans inventer de contenu. Si la fiche change, la corriger avant le code. Suite technique : « Ajouter une mission » du `README.md` principal.
+6. **Mettre à jour** cette page, `CHANGEMENTS_PEDAGOGIQUES.md`, et les règles ou le référentiel si une règle durable ou une notion a changé.
+
+## À savoir avant de concevoir la suite
+
+**Captain Milo**
+
+- La mission 7 doit apporter de nouveaux mots : les missions 5 et 6 ne font lire que 37 mots entiers, qui reviennent souvent en révision.
+- Le son OU a été reporté à la mission 7 par le créateur.
+- Indiquer les syllabes à faire lire pour ouvrir chaque nouveau mot.
+- Prévoir pour chaque exercice ce que l'enfant voit après une erreur et la phrase à dire par l'adulte.
+- Quand des syllabes sont enchaînées, elles forment de préférence un vrai mot, que l'adulte dit en entier.
+- Ajouter les questions de la mission à la révision « L'os enterré ».
+- Ne pas refaire les missions 1 à 4 pour les différencier (décision du créateur). La variété des jeux se fait à partir de la mission 5.
+
+**Wonder Mila**
+
+- Le créateur observe que les exercices simples sont devenus trop faciles (23 décembre 2026).
+- Refusés par le créateur pour la mission 7 : formes à placer dans un trou (trop simple), silhouette à recomposer (trop dur).
+- Les chiffres écrits commencent en mission 7, de 1 à 5, seulement dans la recette de la cuisine.
+- Garder l'esthétique sobre jusqu'à demande explicite du créateur.
+- Pour les quantités, trois propositions par défaut. La mission 2 en montre encore souvent deux ; elle ne sera corrigée que sur demande.
+
+## Points ouverts
+
+- Aucun résultat réel d'enfant n'a encore servi à régler la difficulté des missions. L'export pédagogique est la donnée la plus utile à fournir.
+- À relire par le créateur : les banques des missions 5, 6 et 7 de Mila et de la mission 6 de Milo (sens de TIPI, TATAMI et RADAR, compréhension de IL pour désigner le chien).
+- À observer : dans la mission 6 de Mila, les consignes longues et « ne pas » ; dans la mission 7, les chiffres sans points et le découpage en syllabes des mots dits normalement.
+- Répartition des révisions (3 difficultés, 2 exigeants, 3 acquis anciens) : estimation à ajuster avec un export.
+- Milo : les syllabes de structure VC, CVC et CCV demandent une fiche pour aller plus loin que la mission 6.
+
+## Idées à reprendre
+
+Rien n'est décidé ici. Ajouter une ligne par idée, avec sa date ; la retirer quand elle est faite ou refusée.
+
+- Mila : retrouver les places en miroir, après la version à l'identique de la mission 7 (24 décembre 2026).
+- Mila : bonus de découverte des chiffres de la mission 3, reporté (21 décembre 2026).

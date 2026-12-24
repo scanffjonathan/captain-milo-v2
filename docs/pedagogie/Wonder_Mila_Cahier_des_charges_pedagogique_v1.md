@@ -1,6 +1,6 @@
 # Wonder Mila — Cahier des charges pédagogique et fonctionnel
 Version 1.1 — 20 décembre 2026
-Destinataire : Codex. À appliquer avec le référentiel et les règles permanentes Wonder Mila.
+Commun à Claude Code et à Codex. À appliquer avec le référentiel et les règles permanentes Wonder Mila.
 
 ## 1. Objectif et périmètre du développement
 Ajouter un parcours Wonder Mila indépendant, pour un enfant de 3 ans et demi en petite section, au site qui contient Captain Milo. Il ne s'agit pas de réécrire le jeu existant ni de reproduire son cursus de lecture.
@@ -53,7 +53,7 @@ M01–M04 : écran visible et sobre, grands objets, peu de distracteurs, fonds s
 Utiliser grandes zones tactiles espacées, contrastes lisibles, sélection puis destination, pas de gestes obligatoirement précis, pas de mini-jeu de vitesse. Aucun compte à rebours. Le niveau d'un enfant ne doit pas dépendre de sa maîtrise de la souris/tablette.
 
 ## 7. Plan de mise en œuvre
-Faire un état des lieux du dépôt, composants et assets. Ne pas créer les missions complètes tant que leurs fiches ne sont pas fournies. Les étapes ci-dessous décrivent un ordre logique, pas un découpage obligatoire des demandes à Codex. Une mission peut être implémentée intégralement à partir de sa fiche, en une seule demande. Le découpage en lots est facultatif en cas de difficulté ou de complexité particulière. Vérifier l’intégration et les tests à la fin de chaque tâche.
+Faire un état des lieux du dépôt, composants et assets. Ne pas créer les missions complètes tant que leurs fiches ne sont pas écrites et validées. Les étapes ci-dessous décrivent un ordre logique, pas un découpage obligatoire des demandes. Une mission peut être implémentée intégralement à partir de sa fiche, en une seule demande. Le découpage en lots est facultatif en cas de difficulté ou de complexité particulière. Vérifier l’intégration et les tests à la fin de chaque tâche.
 1. Socle : accès Wonder Mila, isolement des profils et de la sauvegarde, identité et navigation, écran sans mission fictive ; tests de non-régression Milo.
 2. Moteur minimal : format des items, validation, suivi d'une notion, select_one et une mécanique requise par la future M01, tests sur fixtures explicitement non productives.
 3. M01 : intégrer les défis, données et assets validés de sa future fiche ; tester les replis, la reprise et le tableau parent.

@@ -1,6 +1,6 @@
 // VISUELS PROVISOIRES — Mission 01 de Wonder Mila.
 // Dessins SVG simples, à remplacer par les illustrations définitives (voir
-// docs/MILA_IMPLEMENTATION_STATUS.md, section « Illustrations M01 »).
+// docs/archives/MILA_M01_M03_historique.md, section « Illustrations M01 »).
 // Les objets restent recolorables ; les scènes D2/D4 sont composées sur des
 // ancrages fixés une fois par meuble (fiche M01 §7.3), jamais au hasard.
 //

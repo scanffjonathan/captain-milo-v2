@@ -367,7 +367,7 @@ Les illustrations §8.1 et §8.2 ont été produites et intégrées ; les prompt
 
 ## 9. Choix validés par le créateur (20 décembre 2026)
 
-Le créateur a accepté les 12 choix proposés ci-dessous. Le GPT pédagogie peut signaler une objection argumentée, mais ne doit pas les modifier sans accord du créateur.
+Le créateur a accepté les 12 choix proposés ci-dessous. Ne pas les modifier sans son accord.
 
 | # | Choix proposé | Alternative | Pourquoi ce choix |
 |---|---|---|---|

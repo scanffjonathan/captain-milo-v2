@@ -1,6 +1,6 @@
 # Captain Milo — Cahier des charges pédagogique et fonctionnel
 
-**Document à transmettre à Codex**  
+**Commun à Claude Code et à Codex** (rôles mis à jour le 24 décembre 2026, contenu pédagogique inchangé)  
 Version 2.1 — 20 décembre 2026  
 Objet : définir le fonctionnement général du moteur pédagogique et des futures missions, en préservant l’application existante.
 
@@ -31,9 +31,9 @@ L'enfant doit pouvoir agir lui-même à l'écran le plus souvent possible. Il ne
 
 ## 2. Répartition des responsabilités
 
-### ChatGPT — conception pédagogique et conception des défis
+### Conception pédagogique et conception des défis — Claude Code ou Codex, avec le créateur
 
-ChatGPT fournit, progressivement et dans des documents séparés :
+L'assistant prépare, dans des documents séparés de `docs/pedagogie/`, validés par le créateur :
 
 - Le référentiel des compétences, la progression des correspondances graphèmes-phonèmes et les prérequis entre notions.
 - Le catalogue des mécaniques de mini-jeux : présentation à l'écran, interaction, consigne, déroulement, réponse attendue et correction pédagogique.
@@ -42,11 +42,11 @@ ChatGPT fournit, progressivement et dans des documents séparés :
 - Les banques de contenus validés : lettres, phonèmes, graphèmes, syllabes, mots, phrases, images à prévoir, réponses et distracteurs.
 - Les indications permettant de mesurer les apprentissages et de sélectionner les exercices appropriés.
 
-Les fiches de M01 à M03 sont séparées de ce document. Les nouvelles missions sont transmises une par une ; ne pas inventer des exercices non validés.
+Les missions sont conçues une par une ; ne pas programmer des exercices non validés.
 
-### Codex — conception technique et implémentation
+### Conception technique et programmation — Claude Code ou Codex
 
-Codex doit :
+L'assistant doit :
 
 - Traduire les fiches pédagogiques en mini-jeux fonctionnels et réutilisables.
 - Concevoir le stockage persistant du profil pédagogique, l'historique des réponses et le moteur adaptatif.
@@ -57,7 +57,7 @@ Codex doit :
 - Prévoir l'ajout de nouvelles missions, notions, mécaniques et banques de données sans devoir reconstruire le moteur pédagogique.
 - Signaler les données manquantes, incohérences pédagogiques ou cas non couverts plutôt que d'inventer une progression ou des exemples non vérifiés.
 
-Le créateur de l'application et Codex décident ensemble des animations, récompenses, pièces de puzzle, transitions, points éventuels, design et modalités de gratification. ChatGPT peut proposer des pistes, mais ne fixe pas ces décisions. Les choix déjà actés avec Codex doivent être conservés.
+Le créateur de l'application décide des animations, récompenses, pièces de puzzle, transitions, points éventuels, design et modalités de gratification, sur proposition de l'assistant. Les choix déjà actés doivent être conservés.
 
 ## 3. Architecture : quatre éléments indépendants mais liés
 
@@ -109,7 +109,7 @@ Les phases suivantes se chevauchent ; il ne s'agit pas de niveaux strictement cl
 - Les mots illustrés ou utilisés pour le repérage d’un début régulier peuvent contenir des graphèmes inconnus dans la partie non évaluée. Leur affichage après correction est une exposition à l’écrit, pas une preuve de lecture du mot entier.
 - Ne pas confondre reconnaissance visuelle, encodage (passer du son à l'écrit), décodage (passer de l'écrit au son) et compréhension.
 - Une image peut soutenir la compréhension, le tri vers une destination écrite, l’encodage ou la lecture ; elle ne doit pas permettre de contourner le décodage évalué. Les séries mixtes distinguent les preuves fournies par les cartes illustrées et écrites. Dès que possible, privilégier les mots écrits seuls.
-- L'ordre détaillé des graphèmes et les banques de mots seront fournis par ChatGPT ; les exemples de ce document sont illustratifs, pas une progression obligatoire.
+- L'ordre détaillé des graphèmes et les banques de mots sont fixés dans le référentiel et les fiches ; les exemples de ce document sont illustratifs, pas une progression obligatoire.
 
 ## 5. Mémoire pédagogique persistante
 
@@ -226,7 +226,7 @@ Afficher des barres de progression par compétence, par exemple :
 
 Ces chiffres sont fictifs, destinés uniquement à montrer le type d'interface souhaité. Ne jamais les préremplir comme résultats réels de l'enfant.
 
-Le pourcentage doit représenter une progression pédagogique définie, et non une simple proportion de clics corrects ni une estimation de niveau scolaire. Proposition initiale à discuter avec le créateur et ChatGPT :
+Le pourcentage doit représenter une progression pédagogique définie, et non une simple proportion de clics corrects ni une estimation de niveau scolaire. Proposition initiale, à discuter avec le créateur :
 
 - Chaque compétence possède un ensemble versionné de sous-objectifs pédagogiques de référence, de poids égaux par défaut.
 - Attribuer une valeur par sous-objectif : non abordé ou en découverte = 0 ; en acquisition = 0,5 ; acquis ou consolidé = 1.
@@ -239,7 +239,7 @@ Exemple : sur 10 sous-objectifs, 3 acquis, 4 en acquisition et 3 non abordés do
 
 ### 6.4. Proposition de règles d'acquisition (paramétrable)
 
-Conserver les seuils paramétrables validés avec Codex ; le référentiel V2 reprend les repères V1 sans les recalculer : passage à « acquise » après au moins 5 items distincts pertinents sur au moins 2 sessions, au moins 80 % de réussites autonomes au premier essai parmi les 10 derniers items admissibles, et variété des exemples/combinaisons. Ne pas utiliser une série de répétitions du même item comme preuves indépendantes.
+Conserver les seuils paramétrables validés ; le référentiel V2 reprend les repères V1 sans les recalculer : passage à « acquise » après au moins 5 items distincts pertinents sur au moins 2 sessions, au moins 80 % de réussites autonomes au premier essai parmi les 10 derniers items admissibles, et variété des exemples/combinaisons. Ne pas utiliser une série de répétitions du même item comme preuves indépendantes.
 
 Passage à « consolidée » proposé après au moins 2 réussites autonomes nouvelles à partir de J+7 après acquisition, conformément au référentiel V2. Pour les notions qui ne peuvent pas être évaluées dans plusieurs mécaniques, appliquer une règle adaptée à la fiche. Si deux erreurs autonomes récentes sur trois réapparaissent, remettre la notion en révision et réexaminer son état, selon les paramètres validés.
 
@@ -358,7 +358,7 @@ Cette activité entraîne l'encodage puis l'association mot-image. Comme le pare
 
 ### 8.5. Progression de la difficulté
 
-Les fiches de ChatGPT préciseront les axes à faire varier selon le mini-jeu : nombre de choix, proximité sonore ou visuelle des distracteurs, longueur des combinaisons, position du phonème, casse, nombre de graphèmes, degré d'aide, nombre d'actions et complexité des consignes.
+Les fiches précisent les axes à faire varier selon le mini-jeu : nombre de choix, proximité sonore ou visuelle des distracteurs, longueur des combinaisons, position du phonème, casse, nombre de graphèmes, degré d'aide, nombre d'actions et complexité des consignes.
 
 Exemple pour le code secret : répertoire mêlant MA/MI/LA/LI, puis pièges partageant voyelle ou consonne, puis inversion régulière explicitement enseignée (LA/AL), puis structures plus complexes. Deux à quatre choix sont réservés au guidage ou au repli temporaire. Il n'est pas nécessaire d'introduire de nouveaux sons pour augmenter la difficulté.
 
@@ -372,13 +372,13 @@ Par défaut proposer au moins cinq choix ou cartes manipulables si le répertoir
 
 ## 9. Format des futures fiches de mission et de défi
 
-ChatGPT fournit quatre livrables par nouvelle mission selon les règles permanentes :
+Quatre livrables par nouvelle mission, selon les règles permanentes :
 1. La fiche de mission Markdown avec histoire initiale de 4–5 phrases courtes et appel à l’action, page d’introduction distincte avant les défis, nouveautés/révisions, banques, règles adaptatives, corrections, ressources et checklist.
 2. Prompt séparé pour l’illustration d’introduction (bêtise initiale, paysage 4:3, pas de texte).
 3. Prompt séparé pour le puzzle (scène de résolution distincte, pas de quadrillage ni de texte).
 4. Prompt séparé de planche des nouvelles illustrations nécessaires (images isolées sans texte, vérifier l’inventaire réel des assets, éviter les doublons).
 
-L’objectif narratif et la progression ludique restent distincts des apprentissages mesurés. Les règles de gratification sont décidées avec le créateur et Codex.
+L’objectif narratif et la progression ludique restent distincts des apprentissages mesurés. Les règles de gratification sont décidées par le créateur.
 
 Chaque fiche de mission contiendra : identifiant, titre, scénario, objectifs, prérequis, notions à réviser, nouveauté principale et éventuelles alternatives validées, liste des défis, variantes possibles, banques de données diversifiées selon R17 et conditions de remplacement ou de report. Les options nécessitant de lire un graphème doivent respecter la disponibilité fonctionnelle ; le moteur n’invente ni syllabes ambiguës ni mots.
 
@@ -416,11 +416,11 @@ Utiliser des identifiants stables, des contenus versionnés et des paramètres m
 
 ## 11. Décisions à discuter avec moi, créateur de l'application
 
-Codex doit me consulter, lorsque ces choix ne sont pas déjà définis, sur les animations de validation, la présentation graphique des corrections, les aides interactives, les nouvelles tentatives, la durée de visibilité des corrections, les transitions, les récompenses et la gratification.
+L'assistant doit me consulter, lorsque ces choix ne sont pas déjà définis, sur les animations de validation, la présentation graphique des corrections, les aides interactives, les nouvelles tentatives, la durée de visibilité des corrections, les transitions, les récompenses et la gratification.
 
 Le principe pédagogique de révéler la solution lorsque la fiche le demande, et de conserver le premier résultat, doit être respecté quelle que soit la présentation choisie. Les récompenses ne doivent pas être utilisées pour déduire automatiquement le niveau de lecture.
 
-Les seuils de maîtrise, la méthode de calcul des pourcentages, la planification des révisions et le plafond de nouveautés restent paramétrables ; conserver les choix validés avec Codex et ne pas les présenter comme des normes scientifiques ni les coder de manière irréversible.
+Les seuils de maîtrise, la méthode de calcul des pourcentages, la planification des révisions et le plafond de nouveautés restent paramétrables ; conserver les choix validés et ne pas les présenter comme des normes scientifiques ni les coder de manière irréversible.
 
 ## 12. Critères d'acceptation du moteur général
 
@@ -444,10 +444,10 @@ Pour les nouvelles missions et modifications explicitement demandées, vérifier
 - [ ] Les mini-jeux peuvent être réutilisés avec de nouveaux contenus et de nouvelles missions sans duplication inutile de code.
 - [ ] Les modalités de gratification déjà validées avec moi restent intactes.
 
-## 13. Demande à Codex à réception de ce document
+## 13. Utilisation de ce document
 
 Utiliser cette V2.1 avec le référentiel V2.1 et les règles permanentes V1.3 ou ultérieures. Examiner l’existant avant toute modification ; signaler les incohérences, préserver le moteur validé, les sauvegardes, les identifiants et les choix ludiques. Les fiches M01–M04 sont historiques : ne pas les réécrire sauf demande explicite de migration ; M03 v1.2 décrit les corrections ciblées, à intégrer lorsque le créateur le demande. Ne pas supprimer l’historique de compétences.
 
-Le document n’est pas une autorisation de développer une nouvelle mission, générer des banques d’exercices ou refondre l’interface. Attendre les fiches détaillées de ChatGPT et les arbitrages du créateur. Quand une règle durable change, mettre à jour le fichier permanent, versionner la modification et signaler les conflits.
+Le document n’est pas une autorisation de développer une nouvelle mission, générer des banques d’exercices ou refondre l’interface. Attendre une fiche détaillée validée et les arbitrages du créateur. Quand une règle durable change, mettre à jour le fichier permanent, versionner la modification et signaler les conflits.
 
 **Principe directeur : l'enfant joue pour accomplir une mission ; le moteur pédagogique adapte les défis pour lui apprendre progressivement à lire, sans le confronter en permanence à des notions inconnues.**

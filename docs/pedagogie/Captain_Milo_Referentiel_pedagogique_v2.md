@@ -1,6 +1,6 @@
 # Captain Milo — Référentiel pédagogique
 Version 2.1 — 20 décembre 2026
-Document permanent pour ChatGPT et Codex, complément du cahier des charges pédagogique V2.1. Les fiches de mission fournissent les items concrets. Ne pas remplacer les choix techniques déjà validés. Ce référentiel n'est ni un test standardisé ni un programme complet de CP : il vise un enfant de cinq ans accompagné, jusqu'à la lecture et compréhension de phrases simples.
+Document permanent, commun à Claude Code et à Codex, complément du cahier des charges pédagogique V2.1. Les fiches de mission fournissent les items concrets. Ne pas remplacer les choix techniques déjà validés. Ce référentiel n'est ni un test standardisé ni un programme complet de CP : il vise un enfant de cinq ans accompagné, jusqu'à la lecture et compréhension de phrases simples.
 
 ## 0. Statut et priorité
 
@@ -76,7 +76,7 @@ Les syllabes de type CV, VC, CVC, CCV, CCVC sont des structures de travail, non 
 
 ## 3. Compétences, sous-objectifs et preuves
 
-Les identifiants sont stables ; les sous-objectifs listés constituent le périmètre de calcul v1 conservé à l’identique dans cette V2. Pour chaque objectif, stocker une maîtrise indépendante. Un item ne crédite que l'objectif qu'il teste effectivement. Les futurs documents préciseront des items de transfert et les cas plus fins. Les identifiants composés sont des conventions logiques ; Codex peut les mapper au modèle existant.
+Les identifiants sont stables ; les sous-objectifs listés constituent le périmètre de calcul v1 conservé à l’identique dans cette V2. Pour chaque objectif, stocker une maîtrise indépendante. Un item ne crédite que l'objectif qu'il teste effectivement. Les futurs documents préciseront des items de transfert et les cas plus fins. Les identifiants composés sont des conventions logiques ; l'assistant peut les mapper au modèle existant.
 
 Les compétences VIS, CASE et les objectifs exclusivement oraux du tableau sont conservés pour préserver le suivi et les résultats antérieurs. Leur description de preuve ne les rend pas sélectionnables dans les nouvelles missions : les activités uniquement visuelles et uniquement orales sont exclues du parcours standard et de ses replis. Si une activité écrite permet de mesurer un sous-objectif, la fiche précise la preuve réellement apportée (sans attribuer un résultat de fusion orale au seul encodage). Une brève présentation orale parentale reste une aide non évaluée. Ne pas changer les dénominateurs sans décision explicite.
 

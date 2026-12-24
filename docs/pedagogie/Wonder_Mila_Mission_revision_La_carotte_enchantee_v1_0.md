@@ -1,6 +1,6 @@
 # Wonder Mila — Mission de révision « La carotte enchantée »
 
-Version 1.0 — 24 décembre 2026. Conçue par Claude, proposition validée par le créateur, à relire par la conversation pédagogique.
+Version 1.0 — 24 décembre 2026. Conçue par Claude, proposition validée par le créateur.
 
 ## 1. Principe
 

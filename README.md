@@ -10,8 +10,8 @@ Les règles de travail communes à Claude et Codex sont dans `AGENTS.md`.
 |---|---|
 | Règles de travail, décisions en vigueur, trois dernières interventions | `AGENTS.md` |
 | Lancement, architecture, contrat puzzle et tablette | ce fichier |
-| Règles pédagogiques, référentiels, cahiers des charges, fiches de mission | `docs/pedagogie/` (tableau dans `AGENTS.md`) |
-| Changements pédagogiques, du plus récent au plus ancien | `docs/CHANGEMENTS_PEDAGOGIQUES.md` |
+| **Pédagogie** : par où commencer, règles, référentiels, fiches de mission, points ouverts, idées | `docs/pedagogie/README.md` |
+| Changements pédagogiques, du plus récent au plus ancien | `docs/pedagogie/CHANGEMENTS_PEDAGOGIQUES.md` |
 | État de la mission 5 de Milo | `docs/M05_IMPLEMENTATION_STATUS.md` |
 | État de la mission 6 de Milo | `docs/M06_IMPLEMENTATION_STATUS.md` |
 | État des missions de Mila, choix à valider | `docs/MILA_IMPLEMENTATION_STATUS.md` |
@@ -20,7 +20,7 @@ Les règles de travail communes à Claude et Codex sont dans `AGENTS.md`.
 | Compagnons (chien, licorne), friandises, chorégraphies, lots à venir | `docs/COMPAGNONS.md` |
 | Chorégraphies de fin de mission de Milo et Mila, nouveaux gadgets sur le pantin | `docs/VICTOIRES.md` |
 | Historique complet des interventions | `docs/JOURNAL.md` |
-| Prompts d'illustration déjà utilisés, anciens états de la mission 5 | `docs/archives/` |
+| Prompts d'illustration déjà utilisés, anciens états de la mission 5 de Milo et des missions 1 à 3 de Mila | `docs/archives/` |
 
 ## Lancer l'application
 
@@ -54,10 +54,10 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 
 ## Ce qui est livré
 
-- Les cinq missions utilisent les correspondances R17 disponibles dans le profil, sans verrou lié au numéro de mission.
+- Les missions 1 à 5 de Milo utilisent les correspondances R17 disponibles dans le profil, sans verrou lié au numéro de mission.
 - Chaque mission présente au maximum une correspondance simple non fonctionnelle lorsqu'une combinaison admissible existe, puis propose des activités écrites et des révisions. Si les 17 sont disponibles ou si aucun prérequis n'est accessible, la nouveauté est reportée ; les sons complexes ne sont pas introduits automatiquement.
 - Le zoo et les autres missions proposent des recherches sur images avec cible écrite lorsqu'un groupe compatible existe. Les mots sont révélés à la correction.
-- Une pièce est gagnée par défi entièrement réussi, sans doublon ; le gadget est débloqué une fois tous les défis réussis, même sur plusieurs parties. Les cinq puzzles restent consultables après déblocage.
+- Une pièce est gagnée par défi entièrement réussi, sans doublon ; le gadget est débloqué une fois tous les défis réussis, même sur plusieurs parties. Les puzzles restent consultables après déblocage.
 - Après une erreur, l’application montre l’écart, puis propose un seul nouvel essai (`src/missions/error-help.mjs`). Cet essai ne rend pas la pièce. Les défis sans pièce se rejouent à part, en fin de mission ou depuis l’introduction ; une mission entière en cours n’est jamais remplacée. « Pas interprétable » n’est pas une erreur.
 - La fin de mission (`src/victory.mjs`, commune à Milo et Mila) montre le héros content et fête seulement ce qui a été gagné dans la partie : gadget débloqué en grand, puzzle ouvert d’un toucher sur son image quand toutes les pièces sont gagnées. Pendant les défis, la pièce gagnée apparaît en grand puis rejoint le compteur (`src/piece-award.mjs`).
 - Les parties migrées reprennent au même défi. Une réponse ancienne non validée peut être à refaire ; les réponses déjà enregistrées, erreurs, pièces et récompenses sont conservées.
@@ -86,12 +86,12 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 
 - Les 17 correspondances simples choisies précédemment par le parent sont connues par défaut. L'espace parent permet de les modifier ; une déclaration ne crée aucune observation ni maîtrise et les modifications récentes sont datées. Les anciennes cases nulles ne permettaient pas de distinguer absence de choix et retrait : vérifier les coches après migration.
 - Le fichier r17-content.mjs contient les syllabes, séquences et mots statiques ainsi que leurs prérequis ; r17-plan.mjs filtre les propositions selon le profil, les réponses et les activités de la partie. Les mots entiers demandent leurs graphèmes et syllabes fonctionnels ; les distracteurs écrits utilisent seulement les sons disponibles. Aucune combinaison complexe n'est introduite par défaut.
-- Le fichier word-opening.mjs choisit, pour les cinq missions, la syllabe à faire lire pour ouvrir de nouveaux mots et repère les mots travaillés dans les deux parties précédentes.
+- Le fichier word-opening.mjs choisit, pour les missions 1 à 5, la syllabe à faire lire pour ouvrir de nouveaux mots et repère les mots travaillés dans les deux parties précédentes.
 - Le parent présente la nouveauté sans défi de lettre isolée. Les réponses après présentation immédiate sont marquées comme accompagnées par modèle ; elles ne constituent pas une maîtrise autonome. Les difficultés répétées réduisent le nombre de choix, et les révisions échues sont prioritaires quand elles sont admissibles.
 - Les modes de validation automatique et parentale restent distincts. Les résultats, identifiants de défis et seuils historiques sont conservés ; la progression des récompenses ne prouve pas une maîtrise pédagogique.
 - Les syllabes réussies sont reconstruites depuis les réponses. La bibliothèque parentale contient les mots entiers réussis, sans statut de maîtrise ni ajout à partir d'un simple préfixe ou d'une correction.
 - Les proportions 50/30/20, la consolidation à J+7 et la progression vers les graphèmes complexes restent des objectifs à compléter ; le planificateur actuel ne garantit pas ces proportions et ne crée pas automatiquement de textes.
-- Au stade, les défis sont recalculés selon les prérequis ; une activité sans contenu admissible est reportée sans pièce. Les codes tournent entre les sessions, avec priorité aux difficultés récentes et aux révisions échues. Les structures VC/CVC/CCV de l'extension et les mots nécessitant une confirmation préalable de vocabulaire restent différés ; les livraisons illustrées LAMA, PUMA, LAVABO, TUBA, SALAMI et MILO tournent selon les prérequis. BUS, FIL et MUR exigent une preuve préalable de lecture CVC entière ; l’extension qui permet de l’obtenir dans un nouveau profil reste à réaliser.
+- Au stade, les défis sont recalculés selon les prérequis ; une activité sans contenu admissible est reportée sans pièce. Les codes tournent entre les sessions, avec priorité aux difficultés récentes et aux révisions échues. Les structures VC/CVC/CCV de l'extension et les mots nécessitant une confirmation préalable de vocabulaire restent différés ; les livraisons illustrées LAMA, PUMA, LAVABO, TUBA, SALAMI et MILO tournent selon les prérequis. BUS, FIL et MUR exigent une preuve préalable de lecture CVC entière, obtenue depuis la mission 6 (défi 5).
 
 ## Retour pédagogique
 
@@ -103,7 +103,7 @@ La section « Sauvegarde » des deux espaces parents crée un fichier unique con
 
 ## Ajouter une mission
 
-Chaque mission peut utiliser l’écran narratif partagé : ajouter son titre, ses paragraphes, son invitation et le chemin de son illustration dans `MISSION_INTROS` de `src/main.js`. L’illustration d’introduction est distincte de celle du puzzle. Les cinq missions possèdent chacune leur illustration narrative et leur puzzle.
+Chaque mission peut utiliser l’écran narratif partagé : ajouter son titre, ses paragraphes, son invitation et le chemin de son illustration dans `MISSION_INTROS` de `src/main.js`. L’illustration d’introduction est distincte de celle du puzzle. Chaque mission possède son illustration narrative et son puzzle.
 
 1. Partir d'une fiche validée. Ajouter les items, leurs prérequis et leurs objectifs stables dans une banque versionnée, sans mot ni réponse inventés.
 2. Décrire chaque défi par sa mécanique, son mode de validation et ses objectifs. Ne créditer que l'objectif réellement mesuré.

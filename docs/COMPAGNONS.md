@@ -48,4 +48,4 @@ Dans `rewards.companion` du profil de son héros ; absent tant que l'animal n'es
 | 6 | Révision de Mila : faite (`mila-review.mjs`, étape 9 de `MILA_IMPLEMENTATION_STATUS.md`). Révision de Milo : faite (`src/missions/milo-review.mjs`, `milo-review-ui.mjs`). Choix par mot dans les banques des missions 5 et 6 ; les écrans `park-game` et `stadium-game` sont ouverts avec `review` : en-tête, suite et sortie fournis par la révision, aucune pièce. Partie affichée dans `reviewProgress`, effacée à la fin ou en quittant |
 | 7 | Premier gadget d'animal : collier à grelot de la licorne (mission 7 de Mila). Fait le 24 décembre 2026 |
 
-Chez Milo, il reste à appeler `unlockCompanionIfComplete` quand une pièce de `m06` est gagnée et dans `rewardState`. Pour l'écran de fin, reprendre l'exemple de Mila (`mila-mission-ui.mjs`, `reward`) : `victoryHtml` reçoit l'image de l'animal et `rewardText` (`won`, `had`, `place`), ce qui affiche « Nouveau compagnon ! ».
+Chez Milo, le chien est gagné par `unlockDog` (`mission-06-engine.mjs`), avec la même règle de cumul.

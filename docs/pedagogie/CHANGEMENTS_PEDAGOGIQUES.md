@@ -1,26 +1,11 @@
 # Changements pédagogiques
 
-Destiné à Claude et à Codex. État au 24 décembre 2026, changements du plus récent au plus ancien depuis le 22 décembre. Les règles complètes sont dans les documents permanents : Captain Milo version 1.7, Wonder Mila version 1.7. En cas d'écart, ces documents priment sur ce résumé.
+Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
-## À retenir avant de concevoir la suite
+## 24 décembre 2026 — Milo et Mila : qui conçoit les missions (règles v1.8 des deux héros)
 
-**Captain Milo**
-
-- La prochaine mission doit apporter de nouveaux mots. En simulation sans erreur, la banque actuelle est épuisée après environ trois tours des cinq missions. Mots proposés en simulation : PAPA, PAPI, AMI, LAMA, PUMA, TUBA, TATA, MILO, JUDO, SALAMI, LAVABO.
-- BUS, FIL et MUR étaient fermés, faute d'exercice sur la consonne finale prononcée. La mission 6 l'introduit ; lire l'un de ces mots à voix haute l'ouvre aussi dans la mission 5.
-- Prévoir pour chaque exercice ce que l'enfant voit après une erreur et la phrase à dire par l'adulte.
-- Indiquer les syllabes à faire lire pour ouvrir chaque nouveau mot.
-- Ne pas refaire les missions 1 à 4 pour les différencier (décision du créateur). La variété des jeux se fait à partir de la mission 5.
-
-**Wonder Mila**
-
-- Sept missions sont publiées. Les missions 5, 6 et 7 ont été conçues par Claude, les 6 et 7 avec le créateur : leurs banques restent à relire.
-- Refusés par le créateur pour la mission 7 : formes à placer dans un trou (trop simple), silhouette à recomposer (trop dur).
-- Les chiffres écrits commencent en mission 7, de 1 à 5, seulement dans la recette de la cuisine.
-- Garder l'esthétique sobre jusqu'à demande explicite du créateur.
-- Pour les quantités, trois propositions par défaut (règles v1.7). La mission 2 en montre encore souvent deux ; elle ne sera corrigée que sur demande.
-
-**Pour les deux :** aucun résultat réel d'enfant n'a encore servi à régler la difficulté. L'export pédagogique de l'espace parent est la donnée à fournir en priorité.
+- La conversation pédagogique séparée (ChatGPT) est arrêtée. Claude Code ou Codex conçoit la pédagogie avec le créateur, qui valide, puis programme.
+- Aucun contenu, seuil, exercice ni récompense ne change.
 
 ## 24 décembre 2026 — Wonder Mila : mission 7 « Le château endormi » (fiche v1.0, référentiel 1.2)
 
@@ -99,7 +84,7 @@ Aucun changement dans les missions actuelles. Décisions du créateur à respect
 - Une mission de révision, volontaire et hors parcours, s'ouvre dès que l'animal est gagné. La terminer, même avec des erreurs, rapporte un os ou une carotte enchantée, une seule fois par jour. Elle ne donne ni pièce ni gadget.
 - L'animal n'est jamais triste ni affamé : ne pas jouer un jour n'a aucune conséquence.
 
-**À concevoir :** la fiche de la révision pour chaque héros. La fiche de révision doit préciser quels acquis revoir, dans quel ordre, combien d'exercices, et comment lire ces réponses dans le suivi.
+**Suite :** les deux révisions ont été conçues et publiées le 24 décembre (voir plus haut).
 
 ## 23 décembre 2026 — Captain Milo, traitement de l'erreur (règles v1.6, section 7.1)
 

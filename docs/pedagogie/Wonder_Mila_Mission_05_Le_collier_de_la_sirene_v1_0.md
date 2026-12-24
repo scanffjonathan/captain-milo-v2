@@ -1,5 +1,5 @@
 # Wonder Mila — Mission 05 : Le collier de la sirène
-Version 1.0 — 22 décembre 2026 — conçue par Claude à la demande du créateur, à relire par le créateur (et le GPT pédagogie s'il le souhaite).
+Version 1.0 — 22 décembre 2026 — conçue par Claude à la demande du créateur, à relire par le créateur.
 
 ## 0. Références et périmètre
 Wonder Mila uniquement. Règles permanentes v1.7 (prioritaires), référentiel v1.0, cahier des charges v1.1, fiches M01 à M04. Esthétique sobre maintenue (règles v1.7 §3) : pas de décor interactif. Ne modifie ni Captain Milo, ni les missions, données ou récompenses antérieures.
