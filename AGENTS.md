@@ -88,7 +88,7 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les missions 1 �
 
 Les trois plus récentes ; les précédentes sont dans `docs/JOURNAL.md`.
 
-- 2026-12-24 — Claude : remarques et décisions du créateur notées pour les prochaines missions de Milo : mission dédiée par son complexe et ordre des sons (règles v1.10, section 4) ; idée du labyrinthe des sons et questions ouvertes dans `docs/pedagogie/README.md`. Documents seulement, rien de programmé. 326 tests réussis.
+- 2026-12-24 — Claude : remarques et décisions du créateur notées pour les prochaines missions de Milo : mission dédiée par son complexe et ordre des sons (règles v1.11, section 4) ; idée du labyrinthe des sons et questions ouvertes dans `docs/pedagogie/README.md`. Documents seulement, rien de programmé. 326 tests réussis.
 
 - 2026-12-24 — Claude : à la demande du créateur, pédagogie centralisée dans `docs/pedagogie/` pour Claude Code et Codex : page d'entrée `README.md`, journal pédagogique déplacé au même endroit, rôles ChatGPT / Codex remplacés (règles v1.8 des deux héros, cahiers, référentiel Milo), documents en retard corrigés, historique de Mila M01 à M03 archivé. Fiches non déplacées : des tests les lisent. Dans l'application, une seule phrase change (« Export pédagogique »). Liens entre documents vérifiés, build et 326 tests réussis ; écran non rejoué.
 

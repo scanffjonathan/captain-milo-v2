@@ -6,7 +6,7 @@ Pour Claude Code, Codex et le créateur. État au 24 décembre 2026. Tout ce qui
 
 | | Captain Milo (lecture, 5 ans) | Wonder Mila (éveil, 3 ans et demi) |
 |---|---|---|
-| 1. Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.10) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.8) |
+| 1. Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.11) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.8) |
 | 2. Fiche de la mission | `Captain_Milo_Mission_….md` | `Wonder_Mila_Mission_….md` |
 | 3. Référentiel : notions, prérequis, seuils | `Captain_Milo_Referentiel_pedagogique_v2.md` (2.1) | `Wonder_Mila_Referentiel_pedagogique_v1.md` (1.2) |
 | 4. Cahier des charges : moteur, suivi | `Captain_Milo_Cahier_des_charges_pedagogique_v2.md` (2.1) | `Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` (1.1) |
@@ -52,7 +52,7 @@ Toutes sont publiées, sauf la mission 7 de Milo. Les missions 1 à 4 de Milo ut
 - La mission 7 doit apporter de nouveaux mots : les missions 5 et 6 ne font lire que 37 mots entiers, qui reviennent souvent en révision.
 - Le son OU a été reporté à la mission 7 par le créateur.
 - Son complexe (OU, CH, C, G…) : mission dédiée, beaucoup de répétitions, défis faciles intercalés (règles permanentes, section 4).
-- Ordre décidé par le créateur : sons sans variante d'abord, comme OU ; plus tard la lettre C, en quatre missions : CE/CI, puis CA/CO/CU avec une opposition franche, puis les deux mélangés, puis CH à part (même section).
+- Ordre décidé par le créateur : sons sans variante d'abord, comme OU et CH ; puis le E final muet ; puis la lettre C en trois missions : CA/CO/CU, puis CE/CI avec une opposition franche, puis les deux mélangés (même section).
 - Indiquer les syllabes à faire lire pour ouvrir chaque nouveau mot.
 - Prévoir pour chaque exercice ce que l'enfant voit après une erreur et la phrase à dire par l'adulte.
 - Quand des syllabes sont enchaînées, elles forment de préférence un vrai mot, que l'adulte dit en entier.
@@ -75,8 +75,7 @@ Toutes sont publiées, sauf la mission 7 de Milo. Les missions 1 à 4 de Milo ut
 - Répartition des révisions (3 difficultés, 2 exigeants, 3 acquis anciens) : estimation à ajuster avec un export.
 - Milo : les syllabes de structure VC, CVC et CCV demandent une fiche pour aller plus loin que la mission 6.
 
-- Milo, place de CH : ce son n'a presque pas de variante et pourrait donc venir avant la lettre C. Question posée au créateur, sans réponse ; en attendant, il reste après (24 décembre 2026).
-- Milo, mission CE/CI : avec les seuls sons simples, très peu de mots sont déchiffrables (ICI, CIL). PUCE, LIMACE ou POLICE demandent le E final muet, à enseigner avant. Vérifier la banque de mots avant de concevoir la mission.
+- Milo, mission CE/CI : même avec le E final muet, vérifier qu'il y a assez de mots pour de nombreuses répétitions avant de la concevoir.
 
 ## Idées à reprendre
 
