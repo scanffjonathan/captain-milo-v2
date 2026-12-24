@@ -88,11 +88,11 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les missions 1 �
 
 Les trois plus récentes ; les précédentes sont dans `docs/JOURNAL.md`.
 
+- 2026-12-24 — Claude : remarque du créateur notée pour les prochaines missions de Milo : mission dédiée par son complexe (règles v1.9, section 4) ; idée du labyrinthe des sons dans `docs/pedagogie/README.md`. Documents seulement, rien de programmé. 326 tests réussis.
+
 - 2026-12-24 — Claude : à la demande du créateur, pédagogie centralisée dans `docs/pedagogie/` pour Claude Code et Codex : page d'entrée `README.md`, journal pédagogique déplacé au même endroit, rôles ChatGPT / Codex remplacés (règles v1.8 des deux héros, cahiers, référentiel Milo), documents en retard corrigés, historique de Mila M01 à M03 archivé. Fiches non déplacées : des tests les lisent. Dans l'application, une seule phrase change (« Export pédagogique »). Liens entre documents vérifiés, build et 326 tests réussis ; écran non rejoué.
 
 - 2026-12-24 — Claude : mission 7 de Mila « Le château endormi », conçue avec le créateur : six défis, 171 exercices, mécaniques `taps` et `fix_pattern`, premier gadget d'animal (collier à grelot de la licorne). Nouveaux `m07*.mjs`, `mila-mechanics-m07.mjs`, `companion-gadgets.mjs`, fiche, images et tests ; moteur, paliers (`guided`), export, repaire, scène de la licorne. Aucune migration. Build et 326 tests réussis ; mission jouée en entier, avec erreurs, à 1024 × 768, 1280 × 800 et 1880 × 850. Pas de tablette physique.
-
-- 2026-12-24 — Claude : mission de révision de Milo, « L'os enterré » (validée par le créateur) : 8 exercices choisis par mot, os qui sort de terre, scène du chien à la fin. Nouveaux `milo-review.mjs`, `milo-review-ui.mjs`, `milo-review.css`, fiche et tests ; `park-game` et `stadium-game` acceptent `review` (une question à la fois, sans pièce) ; `main.js`, export, `item-trace`. Aucune migration. Build et 312 tests réussis ; révision jouée en entier, avec erreurs, à 1024 × 768 et sans erreur à 1280 × 800, avec une copie de la sauvegarde du 23 décembre. Pas de tablette physique.
 
 ## Points fragiles
 

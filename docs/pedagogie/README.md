@@ -6,7 +6,7 @@ Pour Claude Code, Codex et le créateur. État au 24 décembre 2026. Tout ce qui
 
 | | Captain Milo (lecture, 5 ans) | Wonder Mila (éveil, 3 ans et demi) |
 |---|---|---|
-| 1. Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.8) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.8) |
+| 1. Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.9) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.8) |
 | 2. Fiche de la mission | `Captain_Milo_Mission_….md` | `Wonder_Mila_Mission_….md` |
 | 3. Référentiel : notions, prérequis, seuils | `Captain_Milo_Referentiel_pedagogique_v2.md` (2.1) | `Wonder_Mila_Referentiel_pedagogique_v1.md` (1.2) |
 | 4. Cahier des charges : moteur, suivi | `Captain_Milo_Cahier_des_charges_pedagogique_v2.md` (2.1) | `Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` (1.1) |
@@ -51,6 +51,7 @@ Toutes sont publiées, sauf la mission 7 de Milo. Les missions 1 à 4 de Milo ut
 
 - La mission 7 doit apporter de nouveaux mots : les missions 5 et 6 ne font lire que 37 mots entiers, qui reviennent souvent en révision.
 - Le son OU a été reporté à la mission 7 par le créateur.
+- Son complexe (OU, CH, C, G…) : mission dédiée, beaucoup de répétitions, défis faciles intercalés (règles v1.9, section 4).
 - Indiquer les syllabes à faire lire pour ouvrir chaque nouveau mot.
 - Prévoir pour chaque exercice ce que l'enfant voit après une erreur et la phrase à dire par l'adulte.
 - Quand des syllabes sont enchaînées, elles forment de préférence un vrai mot, que l'adulte dit en entier.
@@ -77,5 +78,9 @@ Toutes sont publiées, sauf la mission 7 de Milo. Les missions 1 à 4 de Milo ut
 
 Rien n'est décidé ici. Ajouter une ligne par idée, avec sa date ; la retirer quand elle est faite ou refusée.
 
+- Milo, lettre C (24 décembre 2026) :
+  - *Idée du créateur :* un défi labyrinthe où l'on suit le chemin des mots qui ont le même son, par exemple [k] : CAR, CARTON…
+  - *Proposé par Claude, pas validé :* une seule valeur à la fois, C de CA/CO/CU, puis CH, puis C de CE/CI ; opposer les valeurs seulement ensuite. L'ordre est compatible avec le référentiel (C=/k/ et CH en groupe G4, C=/s/ en G6).
+  - *À régler dans la fiche :* si seuls les mots du bon chemin ont un C, l'enfant suit la lettre sans lire. Le labyrinthe est donc surtout utile quand CA/CO/CU et CE/CI sont connus et s'opposent. Les mots doivent être déchiffrables : CAR convient, CARTON demande aussi ON.
 - Mila : retrouver les places en miroir, après la version à l'identique de la mission 7 (24 décembre 2026).
 - Mila : bonus de découverte des chiffres de la mission 3, reporté (21 décembre 2026).

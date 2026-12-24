@@ -2,6 +2,12 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
+## 24 décembre 2026 — Captain Milo : une mission dédiée par son complexe (règles v1.9, section 4)
+
+- Demande du créateur, pour les prochaines missions : un graphème complexe ou une lettre à plusieurs sons a sa mission dédiée, avec beaucoup de répétitions et des défis faciles intercalés sur des sons connus.
+- Chaque valeur d'une lettre reste une nouveauté à part (règle existante : une seule par mission).
+- L'idée du labyrinthe des sons est dans `README.md`, « Idées à reprendre ». Rien n'est programmé.
+
 ## 24 décembre 2026 — Milo et Mila : qui conçoit les missions (règles v1.8 des deux héros)
 
 - La conversation pédagogique séparée (ChatGPT) est arrêtée. Claude Code ou Codex conçoit la pédagogie avec le créateur, qui valide, puis programme.
