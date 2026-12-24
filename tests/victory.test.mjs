@@ -64,3 +64,10 @@ test('la chorégraphie du héros est jouée à chaque fin de mission, même sans
  assert.match(nothing,/data-celebrate="milo"/);
  assert.doesNotMatch(nothing,/victory-confetti/);
 });
+
+test('le repaire du héros s’ouvre depuis chaque fin de mission, en avant quand un gadget vient d’être gagné',()=>{
+ assert.match(view({gained:1,pieces:7}),/class="primary" data-lair="equipment">Repaire de Milo/);
+ assert.match(view({gained:0,pieces:3}),/class="quiet-btn" data-lair="equipment"/);
+ assert.match(view({hero:'mila',gained:1,pieces:7}),/class="primary" data-lair="mila-lair">Repaire de Mila/);
+ assert.match(view({hero:'mila',gained:0,pieces:7}),/class="quiet-btn" data-lair="mila-lair"/);
+});

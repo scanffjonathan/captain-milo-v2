@@ -138,7 +138,7 @@ export function createParkGame(hooks) {
       rewardText: { won: 'Nouveau compagnon !', had: 'Compagnon déjà gagné', place: name ? 'Il accompagne Milo partout.' : 'Tu choisiras son nom en revenant aux missions.' },
       puzzle: { image: MISSION_06.puzzleImage, attribute: 'data-park-puzzle', completed: profile.rewards?.missions?.m06?.puzzleCompleted },
       note: ready ? '' : 'Il manque des pièces : rejoue les défis manqués, un peu plus faciles, pour retrouver le toutou.',
-      actions: `${missed ? `<button class="primary" data-park-replay-missed>${replayLabel(missed)}</button>` : ''}<button class="${ready && !missed ? 'primary' : 'quiet-btn'}" data-park-home>Retour aux missions</button>`,
+      actions: `${missed ? `<button class="primary" data-park-replay-missed>${replayLabel(missed)}</button>` : ''}<button class="${ready || missed ? 'quiet-btn' : 'primary'}" data-park-home>Retour aux missions</button>`,
     });
   }
   function introduction() {
