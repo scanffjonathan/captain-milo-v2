@@ -44,3 +44,7 @@ Changer la structure des fichiers exportés impose d'augmenter `EXPORT_VERSION`.
 ## Mission de révision de Mila
 
 Un exercice fait pendant « La carotte enchantée » garde sa mission d'origine dans l'export. Il porte en plus `revision: true` et `motif_revision` (difficulté récente, réussi il y a longtemps, exigeant déjà réussi). Sa session a pour mission `mila-revision`. Le rapport Markdown en fait une section à part, déjà comptée dans le bilan des missions.
+
+## Mission de révision de Milo
+
+Mêmes champs pour « L'os enterré » : l'exercice garde sa mission d'origine (5 ou 6), avec `revision: true` et `motif_revision`. Sa session a pour mission `milo-revision`. Dans l'historique : `review: true` et `reviewRole`, sans `runKey`, pour ne pas changer les niveaux de la mission 6.

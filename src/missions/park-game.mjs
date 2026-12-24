@@ -2,7 +2,7 @@
 import { MISSION_06, M06_CHALLENGES } from './mission-06.mjs';
 import { startM06, presentM06, answerM06, continueM06, replayM06, m06ReplayOffer, missedM06, askM06Again, shuffleM06Item, emptyInput, m06Pieces } from './mission-06-engine.mjs';
 import { m06Demo, syllablesOf } from './mission-06-plan.mjs';
-import { retryM05Item, recordM05Retry } from './mission-05-session.mjs';
+import { recordM05Result, retryM05Item, recordM05Retry } from './mission-05-session.mjs';
 import { feedbackHtml, replayLabel } from './error-help.mjs';
 import { esc, adultNote, pathWordNote, parkHelp, changedPlaces, isReversal } from './park-help.mjs';
 import { challengeHtml, demoHtml, readyResponse, isRight, machineLetters } from './park-view.mjs';
@@ -60,15 +60,17 @@ export function answerDetails(item, index, { response, correct, input, modelled 
 }
 
 export function createParkGame(hooks) {
-  const { getProfile, save, record, setDiscovery, setScreen, rerender, caseToggle, caseClass, toggleCase, getCase, openPuzzle, miloPose, tracker, mountObservation } = hooks;
+  const { getProfile, save, record, setDiscovery, setScreen, rerender, caseToggle, caseClass, toggleCase, getCase, openPuzzle, miloPose, tracker, mountObservation, review = null } = hooks;
+  // `review` : écran prêté à la mission de révision, une question à la fois et sans pièce.
   let session = null, justAwarded = false, justAnswered = false;
   const persist = () => save(getProfile());
+  const exit = screen => { leave(); if (review) review.quit(screen); else show(screen); };
   const show = screen => { setScreen(screen); rerender(); };
   const current = () => session.questions[session.itemIndex];
   const demo = () => session.needsIntro || session.feedback || session.retrying ? null : m06Demo(getProfile(), current());
   const itemContext = () => {
     const item = current();
-    return { sessionId: session.id, missionId: MISSION_06.id, challengeId: M06_CHALLENGES[session.challengeIndex].id, itemId: item.id, position: [session.challengeIndex, session.itemIndex, ...(session.replayNo ? [`r${session.replayNo}`] : []), ...(item.asks ? [`a${item.asks}`] : [])].join('.'), ...(session.retrying || session.feedback?.retried ? { phase: 'retry' } : {}), miniGame: MECHANICS[session.challengeIndex], primaryObjective: itemObjective(item, session.challengeIndex), target: itemTarget(item) };
+    return { sessionId: session.id, missionId: MISSION_06.id, challengeId: M06_CHALLENGES[session.challengeIndex].id, itemId: item.id, ...(review ? { review: true } : {}), position: [...(review ? ['rev', session.review.index] : []), session.challengeIndex, session.itemIndex, ...(session.replayNo ? [`r${session.replayNo}`] : []), ...(item.asks ? [`a${item.asks}`] : [])].join('.'), ...(session.retrying || session.feedback?.retried ? { phase: 'retry' } : {}), miniGame: MECHANICS[session.challengeIndex], primaryObjective: itemObjective(item, session.challengeIndex), target: itemTarget(item) };
   };
   const leave = () => { if (session && !session.completed) tracker?.leave(session); };
   const play = next => { if (!next) return; session = next; persist(); show('m6game'); };
@@ -97,7 +99,7 @@ export function createParkGame(hooks) {
     if (session.retrying) { answerRetry(correct, response); return; }
     const item = current(), index = session.challengeIndex, before = m06Pieces(getProfile()).length;
     const context = itemContext(), traced = tracker?.answered(session, context) || {};
-    if (!answerM06(getProfile(), session, correct, { interpretable })) return;
+    if (review ? !recordM05Result(session, correct, { interpretable }) : !answerM06(getProfile(), session, correct, { interpretable })) return;
     justAwarded = m06Pieces(getProfile()).length > before; justAnswered = true;
     session.feedback.response = response;
     if (correct) session.lit[session.itemIndex] = true;
@@ -111,7 +113,7 @@ export function createParkGame(hooks) {
       level: session.level, runKey: session.runKey, target, expected: path || (item.target ? [...item.target] : item.answer) || (images || options && item.kind !== 'order' ? item.answers : item.text), response: item.kind === 'order' ? `${response.join(' ')}.` : response,
       options: stones?.map(row => row.join(' / ')) || tiles || images || options || (item.answer ? words : []), correct, firstCorrect: correct, interpretable, help: !!item.guided, nearModel,
       mode: index === 4 ? 'parent_oral' : index < 3 ? 'auto_oral_prompt' : 'auto_silent_target', validation: index === 4 ? 'parent' : 'automatic', displayCase: getCase(), correctionShown: true, solutionRevealedBeforeResponse: !!item.guided,
-      readingEvidence: null, ...answerDetails(item, index, { response, correct, input: session.input, modelled: session.modelled }), ...traced,
+      readingEvidence: null, ...answerDetails(item, index, { response, correct, input: session.input, modelled: session.modelled }), ...traced, ...review?.entry(session),
     });
     if (interpretable) session.previousTargets.push(...worked);
     // Le mot du chemin est dit puis montré : le relire ensuite n'est plus autonome.
@@ -121,6 +123,7 @@ export function createParkGame(hooks) {
     persist(); rerender();
   };
   const next = () => {
+    if (review) { review.next(); return; }
     const before = m06Pieces(getProfile()).length;
     if (!continueM06(getProfile(), session)) return;
     justAwarded = !session.completed && m06Pieces(getProfile()).length > before;
@@ -152,10 +155,10 @@ export function createParkGame(hooks) {
       const note = help ? { text: help.adult } : done && item.word ? pathWordNote(item) : adultNote(item, session);
       content = `<details class="parent-note" open><summary>Pour l’adulte</summary><p>${note.text}</p></details>${challengeHtml(item, session, { done, locked: false })}`;
       if (!done && ACTIONS[index]) content += `<button class="primary visual-validate park-check" data-park-check ${readyResponse(item, session.input) ? '' : 'disabled'}>${ACTIONS[index]}</button>`;
-      if (done) content += feedbackHtml({ feedback, item, prefix: 'park', helpHtml: help?.html, replayLater: !session.challengeCorrect && session.itemIndex === session.questions.length - 1 && !pieces.includes(M06_CHALLENGES[index].id) });
+      if (done) content += feedbackHtml({ feedback, item, prefix: 'park', helpHtml: help?.html, replayLater: !review && !session.challengeCorrect && session.itemIndex === session.questions.length - 1 && !pieces.includes(M06_CHALLENGES[index].id) });
     }
     const wins = Object.keys(session.chaseWins).length, mood = done ? feedback.correct ? 'success' : 'try' : 'neutral';
-    return `<main class="game-shell m2-shell zoo-shell island-shell${caseClass(true)}"><header class="game-top"><button class="icon-btn" id="leave" data-park-home aria-label="Quitter">⌂</button><span class="exercise-count">${session.replay ? `${session.replayCount - session.queue.length}/${session.replayCount}` : `${index + 1}/${TOTAL}`}</span><span class="piece-live">🧩 ${pieces.length}/${TOTAL}</span><div class="chase"><span class="start-point">Départ</span><div class="road"></div>${miloPose('run', { className: 'chase-milo', style: `left:${Math.round(wins / (session.chaseTotal || TOTAL) * 76)}%` })}<span class="zoo-goal">🐾</span></div><button class="icon-btn" id="parent" data-park-parent aria-label="Espace parent">👨‍👩‍👧</button>${caseToggle(true)}</header><aside class="exercise-milo ${mood}">${miloPose(mood)}</aside><section class="challenge zoo-challenge park-scene ${done ? feedback.correct ? 'park-success' : 'park-answered' : ''}" data-park-step="${index + 1}" style="--lit:${session.lit.filter(Boolean).length}"><h2 class="zoo-title">${esc(M06_CHALLENGES[index].title)}</h2>${content}</section></main>`;
+    return `<main class="game-shell m2-shell zoo-shell island-shell${caseClass(true)}">${review ? review.header(session) : `<header class="game-top"><button class="icon-btn" id="leave" data-park-home aria-label="Quitter">⌂</button><span class="exercise-count">${session.replay ? `${session.replayCount - session.queue.length}/${session.replayCount}` : `${index + 1}/${TOTAL}`}</span><span class="piece-live">🧩 ${pieces.length}/${TOTAL}</span><div class="chase"><span class="start-point">Départ</span><div class="road"></div>${miloPose('run', { className: 'chase-milo', style: `left:${Math.round(wins / (session.chaseTotal || TOTAL) * 76)}%` })}<span class="zoo-goal">🐾</span></div><button class="icon-btn" id="parent" data-park-parent aria-label="Espace parent">👨‍👩‍👧</button>${caseToggle(true)}</header>`}<aside class="exercise-milo ${mood}">${miloPose(mood)}</aside><section class="challenge zoo-challenge park-scene ${done ? feedback.correct ? 'park-success' : 'park-answered' : ''}" data-park-step="${index + 1}" style="--lit:${session.lit.filter(Boolean).length}"><h2 class="zoo-title">${esc(M06_CHALLENGES[index].title)}</h2>${content}</section></main>`;
   }
 
   /* Milo saute de pierre en pierre, une fois, après un chemin réussi. */
@@ -175,8 +178,8 @@ export function createParkGame(hooks) {
     const root = document.querySelector('#app'), on = (selector, fn) => root.querySelectorAll(selector).forEach(el => el.addEventListener('click', () => fn(el)));
     if (!session) return;
     const showing = !session.completed && (session.needsIntro || !!demo());
-    on('[data-park-home]', () => { leave(); show('home'); });
-    on('[data-park-parent]', () => { leave(); show('dashboard'); });
+    on('[data-park-home]', () => exit('home'));
+    on('[data-park-parent]', () => exit('dashboard'));
     on('[data-case]', el => toggleCase(el.dataset.case));
     if (tracker && !session.completed) {
       if (!session.feedback && !session.retrying && !showing) tracker.show(session, itemContext());
@@ -217,5 +220,5 @@ export function createParkGame(hooks) {
     on('[data-park-skip]', () => answer(false, null, false));
     on('[data-park-check]', () => { const response = readyResponse(item, input); if (response) answer(isRight(item, response), response); });
   }
-  return { start, view, bind, replay, replayOffer: () => m06ReplayOffer(getProfile()) };
+  return { start, open: next => { session = next; justAwarded = justAnswered = false; }, view, bind, replay, replayOffer: () => m06ReplayOffer(getProfile()) };
 }

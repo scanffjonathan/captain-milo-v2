@@ -99,7 +99,7 @@ export function createMiloTracker({ getProfile, save, clock = createItemClock(),
    correspond à une page fermée pendant l'exercice. */
 export function recoverMiloInterruptions(profile) {
   let found = 0;
-  for (const key of Object.keys(profile).filter(k => /^m\d+Progress$/.test(k))) {
+  for (const key of Object.keys(profile).filter(k => /^(m\d+|review)Progress$/.test(k))) {
     const shown = profile[key]?.shown;
     if (!shown || profile[key].completed || shown.done || shown.interrupted) continue;
     shown.interrupted = true;

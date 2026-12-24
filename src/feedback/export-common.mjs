@@ -18,6 +18,9 @@ export const STATUSES = Object.freeze({
 export const EVALUATED = ['reussite_autonome', 'reussite_plusieurs_tentatives', 'reussite_avec_aide', 'reussite_conditions_inconnues', 'echec'];
 export const isEvaluated = item => EVALUATED.includes(item.statut);
 
+/* Mission de révision : pourquoi l'exercice a été choisi. */
+export const REVIEW_ROLES = { difficulty: 'difficulté récente', known: 'réussi il y a longtemps', demanding: 'exigeant déjà réussi' };
+
 /* Aide donnée avant ou pendant la réponse : l'emporte sur le nombre d'essais.
    La correction montrée avant un nouvel essai est signalée à part. */
 export function statusOf({ demo = false, interrupted = false, interpretable = true, finalCorrect, firstCorrect, helped, attempts = 1 }) {

@@ -1,6 +1,6 @@
 import { MISSION_05 } from './mission-05.mjs';
 import { startM05, presentM05, answerM05, continueM05, replayM05, m05ReplayOffer, missedM05Challenges, shuffleM05Item } from './mission-05-engine.mjs';
-import { retryM05Item, recordM05Retry, askM05Again } from './mission-05-session.mjs';
+import { recordM05Result, retryM05Item, recordM05Retry, askM05Again } from './mission-05-session.mjs';
 import { errorHelp, feedbackHtml, replayLabel } from './error-help.mjs';
 import { victoryHtml } from '../victory.mjs';
 import { playPieceAward } from '../piece-award.mjs';
@@ -27,14 +27,16 @@ export function stadiumImageArt(name){
 
 // Les activités et leur historique sont raccordés à la session persistante.
 export function createStadiumGame(hooks){
- const {getProfile,save,record,setDiscovery,setScreen,rerender,caseToggle,caseClass,toggleCase,getCase,openPuzzle,miloPose,tracker,mountObservation}=hooks;
+ const {getProfile,save,record,setDiscovery,setScreen,rerender,caseToggle,caseClass,toggleCase,getCase,openPuzzle,miloPose,tracker,mountObservation,review=null}=hooks;
+ // `review` : écran prêté à la mission de révision, une question à la fois et sans pièce.
  let session=null,justAwarded=false;
  const pieceCount=()=>getProfile().rewards?.missions?.m05?.pieces?.length||0;
- const persist=()=>{getProfile().m05Progress=session;save(getProfile());};
+ const persist=()=>{if(!review)getProfile().m05Progress=session;save(getProfile());};
+ const exit=screen=>{leave();if(review)review.quit(screen);else show(screen);};
  const show=screen=>{setScreen(screen);rerender();};
  const current=()=>session.questions[session.itemIndex];
  // Contexte de l'exercice affiché, pour le suivi et les observations du parent.
- const itemContext=()=>{const item=current();return {sessionId:session.id,missionId:MISSION_05.id,challengeId:MISSION_05.challenges[session.challengeIndex].id,itemId:item?.id||null,position:[session.challengeIndex,session.itemIndex,...(session.replayNo?[`r${session.replayNo}`]:[]),...(item?.asks?[`a${item.asks}`]:[])].join('.'),...(session.retrying||session.feedback?.retried?{phase:'retry'}:{}),miniGame:item?.mechanic||null,primaryObjective:item?.objective||null,target:item?.target||null};};
+ const itemContext=()=>{const item=current();return {sessionId:session.id,missionId:MISSION_05.id,challengeId:MISSION_05.challenges[session.challengeIndex].id,itemId:item?.id||null,...(review?{review:true}:{}),position:[...(review?['rev',session.review.index]:[]),session.challengeIndex,session.itemIndex,...(session.replayNo?[`r${session.replayNo}`]:[]),...(item?.asks?[`a${item.asks}`]:[])].join('.'),...(session.retrying||session.feedback?.retried?{phase:'retry'}:{}),miniGame:item?.mechanic||null,primaryObjective:item?.objective||null,target:item?.target||null};};
  const leave=()=>{if(session&&!session.completed)tracker?.leave(session);};
  const choiceClass=(item,value)=>{
   if(!session.feedback)return session.selected.includes(value)?'selected':'';
@@ -60,18 +62,19 @@ export function createStadiumGame(hooks){
   if(session.retrying){answerRetry(correct,response);return;}
   const item=current(),corrected=(session.modelled||[]).includes(item.target);
   const before=pieceCount();
-  if(!answerM05(getProfile(),session,correct,{interpretable}))return;
+  if(review){if(!recordM05Result(session,correct,{interpretable}))return;if(interpretable&&!correct)session.modelled.push(item.target);}
+  else if(!answerM05(getProfile(),session,correct,{interpretable}))return;
   justAwarded=pieceCount()>before;
   session.feedback.response=response;
   const evidence=item.isWord?({build:'word_build',read:'oral',wordChoice:'word_choice',comprehension:'word_to_image'}[item.type]):null;
   const nearModel=!!item.guided || corrected || !!(session.novelty && session.presented && session.previousTargets.length===1 && item.target.toLowerCase().includes(session.novelty));
   const syllable=!item.isWord && /^SYL_(READ|ENC)\./.test(item.objective)?[`syl.${item.target.toLowerCase()}.${item.objective.startsWith('SYL_READ')?'read':'encode'}`]:[];
   const prefixResults=item.type==='prefix'?{omissions:item.expected.filter(value=>!response.includes(value)),falsePositives:response.filter(value=>!item.expected.includes(value))}:{};
-  const entry=record(getProfile(),{sessionId:session.id,missionId:MISSION_05.id,challengeId:MISSION_05.challenges[session.challengeIndex].id,itemId:item.id,miniGame:item.mechanic,primaryObjective:item.objective,secondaryNotions:syllable,target:item.target,expected:item.expected??null,response,options:item.choices||item.tiles||item.images||[],correct,firstCorrect:correct,interpretable,help:!!item.guided,nearModel,mode:item.mode,validation:item.type==='read'?'parent':'automatic',displayCase:getCase(),correctionShown:true,solutionRevealedBeforeResponse:!!item.guided,readingEvidence:evidence?{kind:evidence,word:item.target}:null,...prefixResults,...tracker?.answered(session,itemContext())});
+  const entry=record(getProfile(),{sessionId:session.id,missionId:MISSION_05.id,challengeId:MISSION_05.challenges[session.challengeIndex].id,itemId:item.id,miniGame:item.mechanic,primaryObjective:item.objective,secondaryNotions:syllable,target:item.target,expected:item.expected??null,response,options:item.choices||item.tiles||item.images||[],correct,firstCorrect:correct,interpretable,help:!!item.guided,nearModel,mode:item.mode,validation:item.type==='read'?'parent':'automatic',displayCase:getCase(),correctionShown:true,solutionRevealedBeforeResponse:!!item.guided,readingEvidence:evidence?{kind:evidence,word:item.target}:null,...prefixResults,...tracker?.answered(session,itemContext()),...review?.entry(session)});
   tracker?.recorded(session,entry);session.entryId=entry.id;
   persist();rerender();
  };
- const next=()=>{const before=pieceCount();if(!continueM05(getProfile(),session))return;justAwarded=pieceCount()>before;session.selected=[];session.tileIds=[];persist();show(session.completed?'m5complete':'m5game');};
+ const next=()=>{if(review){review.next();return;}const before=pieceCount();if(!continueM05(getProfile(),session))return;justAwarded=pieceCount()>before;session.selected=[];session.tileIds=[];persist();show(session.completed?'m5complete':'m5game');};
  function view(){
   if(!session)return '';
   if(session.completed){
@@ -94,14 +97,14 @@ export function createStadiumGame(hooks){
   const canCheck=item&&!done&&!locked&&item.type!=='read'&&(item.type==='build'?session.tileIds.length===item.expected.length:session.selected.length>0);
   const action=['Envoyer au but ⚽','Ouvrir les portiques','Accrocher le maillot','Ouvrir le casier','','Livrer sur le chariot'][session.challengeIndex];
   if(!session.deferred&&item&&!done&&item.type!=='read')content+=`<button class="primary visual-validate stadium-action" data-stadium-check ${canCheck?'':'disabled'}>${esc(action)}</button>`;
-  if(done)content+=feedbackHtml({feedback:session.feedback,item,prefix:'stadium',replayLater:!session.challengeCorrect&&session.itemIndex===session.questions.length-1&&!r.includes(MISSION_05.challenges[session.challengeIndex].id)});
+  if(done)content+=feedbackHtml({feedback:session.feedback,item,prefix:'stadium',replayLater:!review&&!session.challengeCorrect&&session.itemIndex===session.questions.length-1&&!r.includes(MISSION_05.challenges[session.challengeIndex].id)});
   const wins=Object.keys(session.chaseWins).length,chaseTotal=session.chaseTotal||total;
-  return `<main class="game-shell m2-shell zoo-shell island-shell${caseClass(true)}"><header class="game-top"><button class="icon-btn" id="leave" data-stadium-home aria-label="Quitter">⌂</button><span class="exercise-count">${session.replay?`${session.replayCount-session.queue.length}/${session.replayCount}`:`${session.challengeIndex+1}/${total}`}</span><span class="piece-live">🧩 ${r.length}/${total}</span><div class="chase"><span class="start-point">Départ</span><div class="road"></div>${miloPose('run',{className:'chase-milo',style:`left:${Math.round(wins/chaseTotal*76)}%`})}<span class="zoo-goal">⚽</span></div><button class="icon-btn" id="parent" data-stadium-parent aria-label="Espace parent">👨‍👩‍👧</button>${caseToggle(true)}</header><aside class="exercise-milo ${done?(session.feedback.correct?'success':'try'):'neutral'}">${miloPose(done?(session.feedback.correct?'success':'try'):'neutral')}</aside><section class="challenge zoo-challenge stadium-scene ${done&&session.feedback.correct?'stadium-success':''}" data-stadium-step="${session.challengeIndex}"><h2 class="zoo-title">${esc(MISSION_05.challenges[session.challengeIndex].title)}</h2>${intro}${content}</section></main>`;
+  return `<main class="game-shell m2-shell zoo-shell island-shell${caseClass(true)}">${review?review.header(session):`<header class="game-top"><button class="icon-btn" id="leave" data-stadium-home aria-label="Quitter">⌂</button><span class="exercise-count">${session.replay?`${session.replayCount-session.queue.length}/${session.replayCount}`:`${session.challengeIndex+1}/${total}`}</span><span class="piece-live">🧩 ${r.length}/${total}</span><div class="chase"><span class="start-point">Départ</span><div class="road"></div>${miloPose('run',{className:'chase-milo',style:`left:${Math.round(wins/chaseTotal*76)}%`})}<span class="zoo-goal">⚽</span></div><button class="icon-btn" id="parent" data-stadium-parent aria-label="Espace parent">👨‍👩‍👧</button>${caseToggle(true)}</header>`}<aside class="exercise-milo ${done?(session.feedback.correct?'success':'try'):'neutral'}">${miloPose(done?(session.feedback.correct?'success':'try'):'neutral')}</aside><section class="challenge zoo-challenge stadium-scene ${done&&session.feedback.correct?'stadium-success':''}" data-stadium-step="${session.challengeIndex}"><h2 class="zoo-title">${esc(MISSION_05.challenges[session.challengeIndex].title)}</h2>${intro}${content}</section></main>`;
  }
  function bind(){
   const on=(selector,fn)=>document.querySelector(selector)?.addEventListener('click',fn);
-  on('[data-stadium-home]',()=>{leave();show('home');});
-  on('[data-stadium-parent]',()=>{leave();show('dashboard');});
+  on('[data-stadium-home]',()=>exit('home'));
+  on('[data-stadium-parent]',()=>exit('dashboard'));
   if(tracker&&session&&!session.completed){
    if(!session.feedback&&!session.retrying&&!session.needsIntro&&!session.deferred&&current())tracker.show(session,itemContext());
    mountObservation?.({clock:tracker.clock,label:`Défi ${session.challengeIndex+1} : ${MISSION_05.challenges[session.challengeIndex].title}`,save:input=>tracker.observe(session,itemContext(),input)});
@@ -123,5 +126,5 @@ export function createStadiumGame(hooks){
   on('[data-stadium-skip]',()=>answer(false,null,false));
   on('[data-stadium-check]',()=>{const item=current();if(item.type==='build'){const response=session.tileIds.map(id=>item.tiles.find(tile=>tile.id===id).value);if(response.length===item.expected.length)answer(response.join('')===item.expected.join(''),response);return;}if(!session.selected.length)return;if(item.type==='prefix'){const expected=[...item.expected].sort(),response=[...session.selected].sort();answer(JSON.stringify(response)===JSON.stringify(expected),response);}else if(item.type==='comprehension')answer(session.selected[0]===item.answer,session.selected[0]==='captain_milo'?'MILO':session.selected[0].toUpperCase());else answer(session.selected[0]===item.expected,session.selected[0]);});
  }
- return {start,view,bind,replay,replayOffer:()=>m05ReplayOffer(getProfile(),STADIUM_DELIVERY_IMAGES)};
+ return {start,open:next=>{session=next;justAwarded=false;},view,bind,replay,replayOffer:()=>m05ReplayOffer(getProfile(),STADIUM_DELIVERY_IMAGES)};
 }

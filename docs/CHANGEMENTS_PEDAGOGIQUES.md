@@ -20,6 +20,17 @@ Destiné à la conversation pédagogique (ChatGPT), à Claude et à Codex. État
 
 **Pour les deux :** aucun résultat réel d'enfant n'a encore servi à régler la difficulté. L'export pédagogique de l'espace parent est la donnée à fournir en priorité.
 
+## 24 décembre 2026 — Captain Milo : mission de révision « L'os enterré » (fiche v1.0)
+
+- Mission volontaire, ouverte dès que le chien est gagné : 8 exercices, avec les seuls jeux des missions 5 et 6. Aucun son nouveau.
+- **On révise des mots, pas des exercices :** un mot réussi revient de préférence dans un autre jeu que la dernière fois.
+- **Choix :** jusqu'à 3 difficultés récentes (une syllabe manquée est reprise dans un mot), 2 exercices exigeants déjà réussis, dont une phrase, et le reste en mots réussis non vus depuis longtemps.
+- **Règles :** au moins deux lectures à voix haute, jamais plus de deux fois le même jeu, début facile, phrase à la fin dès qu'une phrase a été réussie.
+- **Adaptation :** après deux erreurs de suite, la même chose revient plus facile.
+- **Récompense :** un os par jour, même avec des erreurs. Ni pièce ni gadget.
+- **Suivi :** les réponses comptent dans les acquis et la bibliothèque, marquées « révision ». Elles ne changent pas les niveaux de la mission 6.
+- **À relire :** la répartition 3, 2 et 3 est une estimation. Les 37 mots disponibles reviendront souvent : la mission 7 doit en apporter de nouveaux.
+
 ## 24 décembre 2026 — Wonder Mila : mission de révision « La carotte enchantée » (fiche v1.0)
 
 - Mission volontaire, ouverte dès que la licorne est gagnée : 8 exercices déjà connus, pris dans les missions 1 à 6. Aucune notion nouvelle.

@@ -1,0 +1,16 @@
+/* Révision de Milo « L'os enterré ». Le bouton de l'accueil et le jardin viennent de mila.css (`review-`). */
+.bone-open{background:#dff4ff;border-color:#ffd23f}
+.bone-open svg{width:80%}
+.bone-open:not(.is-ready){background:#c9d6e6;border-color:#8fa6c4;box-shadow:0 5px 0 #4b6485}
+.buried-bone{display:block;width:100%;height:auto;overflow:visible}
+.game-top .review-garden .buried-bone{position:absolute;left:0;bottom:0;width:calc(100% - 78px);height:100%}
+.review-garden.just-grown .buried-bone{animation:bone-dig .6s ease-out}
+@keyframes bone-dig{0%,100%{transform:none}25%{transform:translateX(-4px) rotate(-.5deg)}60%{transform:translateX(4px) rotate(.5deg)}}
+.bone-scene{position:relative;align-self:center;width:100%;aspect-ratio:4/3;border-radius:26px;overflow:hidden;background:linear-gradient(#bfe9ff 0 58%,#8fd873 58%)}
+.bone-scene .milo-figure{position:absolute;left:8%;bottom:17%;height:76%;width:auto;margin:0}
+.bone-scene>img{position:absolute;right:7%;bottom:17%;height:54%;width:auto}
+.bone-scene .buried-bone{position:absolute;left:4%;bottom:3%;width:92%}
+/* La hauteur suit la largeur de la colonne, sinon les gadgets se décrochent de Milo. */
+.bone-end .victory-hero{container-type:size}
+.bone-end .victory-hero>.milo-figure{height:min(100%,130cqw);width:auto;max-width:none;margin:0}
+@media(prefers-reduced-motion:reduce){.review-garden .buried-bone{animation:none!important}}

@@ -2,13 +2,12 @@
 // Ne lit jamais les données de Captain Milo ; le prénom n'est jamais exporté.
 import { computeNotionStates, itemModality, presentedOf } from '../mila/mila-engine.mjs';
 import { MILA_DOMAINS, notionDomain, canonicalNotion } from '../mila/mila-notions.mjs';
-import { statusOf, missingFields, exportObservations, isEvaluated } from './export-common.mjs';
+import { statusOf, missingFields, exportObservations, REVIEW_ROLES, isEvaluated } from './export-common.mjs';
 
 export const MILA_NOTION_LABELS = { 'gra.size.recognize': 'Reconnaître grand / petit', 'esp.on': 'Dessus (sur)', 'esp.under': 'Dessous (sous)', 'esp.front': 'Devant', 'esp.behind': 'Derrière', 'esp.inside': 'Dedans (à l’intérieur)', 'esp.outside': 'Dehors (à l’extérieur)', 'mot.continue': 'Continuer une suite', 'num.count': 'Reconnaître ou dénombrer une quantité', 'num.make': 'Constituer une quantité', 'num.one_to_one': 'Donner un objet à chacun', 'num.compare.more': 'Comparer : le plus', 'num.compare.less': 'Comparer : le moins', 'num.compare.equal': 'Comparer : autant', 'for.recognize': 'Reconnaître une forme', 'tem.before': 'Avant', 'tem.after': 'Après', 'tri.color': 'Trier par couleur', 'log.match_identical': 'Retrouver l’objet identique', 'tri.two_criteria': 'Choisir selon la forme et la couleur', 'log.intruder': 'Trouver l’intrus', 'esp.next_to': 'À côté', 'lan.instruction.two': 'Suivre une consigne double', 'gra.size.order': 'Ordre de tailles', 'gra.length': 'Long / court', 'gra.height': 'Haut / bas', 'num.add': 'Ajouter des objets', 'num.remove': 'Enlever des objets', 'esp.between': 'Entre', 'mot.complete_gap': 'Compléter un trou dans une suite', 'tem.order': 'Ranger une histoire en images', 'esp.path': 'Suivre ou prévoir un trajet', 'log.clues': 'Déduire à partir d’indices', 'mot.copy': 'Refaire une suite de mémoire' };
 export const milaNotionLabel = id => MILA_NOTION_LABELS[id] || id || 'Notion non enregistrée';
 
 const REVIEW_ID = 'mila-revision';
-const REVIEW_ROLES = { difficulty: 'difficulté récente', known: 'réussi il y a longtemps', demanding: 'exigeant déjà réussi' };
 
 const WORDS = { front: 'devant', behind: 'derrière', on: 'sur', under: 'sous', next: 'à côté', rug: 'sur le tapis', between: 'entre', over: 'sur le lapin', left: 'à gauche', right: 'à droite', inside: 'dedans', outside: 'dehors', avant: 'avant', apres: 'après', G: 'tête à gauche', D: 'tête à droite' };
 const GENERIC = new Set(['image', 'groupe', 'boîte', 'fanion', 'chaussette']);

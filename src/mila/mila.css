@@ -398,7 +398,7 @@ button.m06-cell{cursor:pointer}
 
 /* ---------- Révision « La carotte enchantée » ---------- */
 /* Bouton posé dans la colonne de Mila, à côté de la licorne ; elle reste elle-même un bouton. */
-.with-review .mila-col,.with-review .review-open{grid-area:1/1}
+.with-review .home-milo-col,.with-review .review-open{grid-area:1/1}
 .with-review .home-main{grid-area:1/2}
 .review-open{position:sticky;z-index:6;align-self:start;justify-self:start;top:calc(100vh - 56px - min(17vh,calc(var(--milo-col)*.4)));top:calc(100dvh - 56px - min(17vh,calc(var(--milo-col)*.4)));width:min(17vh,calc(var(--milo-col)*.4));aspect-ratio:1;margin-left:min(16px,1.2vw);padding:0;display:grid;place-items:center;border-radius:50%;background:#fff3cf;border:5px solid #ffd23f;box-shadow:0 5px 0 #b8860b,0 10px 16px #0005}
 .review-open svg{width:88%;transform:rotate(-28deg)}

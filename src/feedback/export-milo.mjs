@@ -3,7 +3,7 @@
 import { DEFAULT_SIMPLE_SOUNDS } from '../default-sounds.mjs';
 import { getReadWords } from '../reading-library.mjs';
 import { getSucceededSyllables } from '../syllable-observations.mjs';
-import { statusOf, missingFields, exportObservations, isEvaluated } from './export-common.mjs';
+import { statusOf, missingFields, exportObservations, REVIEW_ROLES, isEvaluated } from './export-common.mjs';
 
 const OBJECTIVE_LABELS = [
   [/^SYL_ENC\.CV/, 'Reconnaître ou construire une syllabe entendue'], [/^SYL_READ\.CV/, 'Lire une syllabe'],
@@ -92,6 +92,8 @@ export function miloItem(group, interruptions = []) {
     aides: { aide_parent_signalee: parentHelp, aide_du_parcours: help && (!parentHelp || first.solutionRevealedBeforeResponse === true), modele_recent: known ? !!first.nearModel : null, correction_montree_avant_reessai: group.length > 1 || Number(last.attempts) > 1 ? last.solutionRevealedBeforeResponse ?? null : false },
     correction_montree: first.correctionShown ?? null, validation: oral ? 'parentale' : 'automatique',
     ...(oral ? { note_reponse: 'Réponse orale non enregistrée : seul le jugement du parent est connu.' } : {}),
+    // Essai fait pendant la révision : la mission indiquée reste celle d'origine de l'exercice.
+    ...(first.review ? { revision: true, motif_revision: REVIEW_ROLES[first.reviewRole] || null } : {}),
     temps_reponse_ms: first.trace?.responseMs ?? null, repris_apres_interruption: first.trace ? !!first.trace.resumed : null,
     interruptions: interruptions.filter(i => i.runId && i.runId === runId).length, casse_affichee: first.displayCase ?? null
   };
@@ -105,6 +107,7 @@ function interruptedItem(i) {
     type_mini_jeu: i.miniGame ?? null, item_id: i.itemId ?? null, version_contenu: null, notion_principale: i.primaryObjective ?? null, notions_secondaires: [], difficulte: null, consigne: { enfant: null, adulte: null },
     cible: i.target ?? null, propositions: null, reponse_attendue: null, tentatives: [], reussite_premier_essai: null, nombre_tentatives: 0, resultat_final: null, statut: 'interrompu',
     details_selection: null, sequence_assemblee: null, aides: { aide_parent_signalee: !!i.parentHelp }, correction_montree: null, validation: null, temps_reponse_ms: null,
+    ...(i.review ? { revision: true } : {}),
     motif_interruption: i.reason === 'closed' ? 'page_fermee' : 'exercice_quitte'
   };
   item.indisponible = missingFields(item);
@@ -145,7 +148,7 @@ export function miloSource(profile, { missions = [], objectives = [] } = {}) {
       mots_reussis: getReadWords(history).map(w => w.word)
     },
     missions: missions.map(m => ({ mission_id: m.id, titre: m.title, defis: m.challenges.map(c => ({ defi_id: c.id, titre: c.title })), pieces_gagnees: profile.rewards?.missions?.[m.key]?.pieces?.length || 0, pieces_total: m.challenges.length, sessions: (profile.sessions || []).filter(s => s.missionId === m.id).length })),
-    sessions: (profile.sessions || []).map(s => ({ session_id: s.id, mission_id: s.missionId ?? null, debut: s.startedAt ?? null, fin: s.finishedAt ?? null, terminee: s.finishedAt ? true : null })),
+    sessions: (profile.sessions || []).map(s => ({ session_id: s.id, mission_id: s.missionId ?? null, debut: s.startedAt ?? null, fin: s.finishedAt ?? null, terminee: s.finishedAt ? true : null, ...(s.missionId === 'milo-revision' ? { revision: true } : {}) })),
     items, observations: exportObservations(profile),
     coverage: selected => {
       const evaluated = selected.filter(isEvaluated);
