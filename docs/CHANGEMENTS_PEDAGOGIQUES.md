@@ -20,6 +20,16 @@ Destiné à la conversation pédagogique (ChatGPT), à Claude et à Codex. État
 
 **Pour les deux :** aucun résultat réel d'enfant n'a encore servi à régler la difficulté. L'export pédagogique de l'espace parent est la donnée à fournir en priorité.
 
+## 24 décembre 2026 — Wonder Mila : mission de révision « La carotte enchantée » (fiche v1.0)
+
+- Mission volontaire, ouverte dès que la licorne est gagnée : 8 exercices déjà connus, pris dans les missions 1 à 6. Aucune notion nouvelle.
+- **Choix :** jusqu'à 3 difficultés récentes, 2 exercices exigeants déjà réussis, et au moins 3 acquis non vus depuis longtemps. Un acquis est pris à son plus haut niveau réussi.
+- **Adaptation :** une erreur isolée garde le niveau ; deux de suite ramènent la notion plus facile ; une réussite facile rouvre le niveau de départ.
+- **Ordre :** la partie commence et finit par une réussite probable ; deux difficultés ne se suivent jamais.
+- **Récompense :** une carotte par jour, même avec des erreurs, donnée à la licorne. Ni pièce ni gadget.
+- **Suivi :** les réponses comptent dans les acquis et sont marquées « révision » dans l'export, avec la raison du choix.
+- **À relire :** la répartition 3, 2 et 3 est une estimation, à ajuster avec un export réel.
+
 ## 24 décembre 2026 — Captain Milo, mission 6, défi 1 : dire le mot entier (fiche v1.3)
 
 - L'adulte dit « Écris le mot TUBA » au lieu de dicter TU puis BA. L'enfant découpe le mot et choisit ses syllabes.

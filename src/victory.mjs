@@ -2,7 +2,7 @@
 // réellement été gagné dans la partie : gadget (présenté en grand), pièces, ou
 // simplement la mission terminée. La chorégraphie (`victory-show.mjs`) est jouée à
 // chaque fin de mission, même sans pièce gagnée. Puzzle complet : lien en image vers le puzzle.
-const HEROES={
+export const HEROES={
  milo:{name:'Milo',confetti:['#ffd84a','#25c3b8','#ff6b6b','#7cc7ff','#ffffff']},
  mila:{name:'Mila',confetti:['#ffd23f','#ff6ec7','#c9a7ff','#7fd6ff','#ffffff']},
 };
@@ -11,7 +11,7 @@ export function victoryLevel({gained=0,pieces=0,total}){
  if(!gained)return 'end';
  return pieces>=total?'gadget':'mission';
 }
-const confetti=(count,colors)=>`<div class="victory-confetti" aria-hidden="true">${Array.from({length:count},(_,i)=>`<i style="left:${(i*37+5)%100}%;background:${colors[i%colors.length]};animation-delay:${(i*7%12)/10}s;--drift:${(i*53%120)-60}px"></i>`).join('')}</div>`;
+export const confetti=(count,colors)=>`<div class="victory-confetti" aria-hidden="true">${Array.from({length:count},(_,i)=>`<i style="left:${(i*37+5)%100}%;background:${colors[i%colors.length]};animation-delay:${(i*7%12)/10}s;--drift:${(i*53%120)-60}px"></i>`).join('')}</div>`;
 const pieceRow=(pieces,gained,total)=>`<div class="victory-pieces" role="img" aria-label="${pieces} pièces sur ${total}, dont ${gained} gagnées dans cette partie">${Array.from({length:total},(_,i)=>i>=pieces?'<span class="missing">🧩</span>':i>=pieces-gained?`<span class="new" style="animation-delay:${.35+(i-pieces+gained)*.15}s">🧩</span>`:'<span>🧩</span>').join('')}</div>`;
 const puzzleLink=({image,attribute,completed})=>`<button class="victory-puzzle" ${attribute}><img src="${image}" alt=""/><span>🧩 ${completed?'Revoir le puzzle':'Faire le puzzle'} ➜</span></button>`;
 

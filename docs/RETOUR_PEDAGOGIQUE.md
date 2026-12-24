@@ -40,3 +40,7 @@ Changer la structure des fichiers exportés impose d'augmenter `EXPORT_VERSION`.
 - Le temps de réponse n'est pas mesuré quand un exercice de Milo est repris après une interruption.
 - Tout reste dans `localStorage`, dont la capacité est limitée (environ 5 Mo selon le navigateur). Un item occupe environ 1 à 1,5 Ko.
 - `docs/exemples-export/` contient des exports fictifs, produits par un parcours automatisé.
+
+## Mission de révision de Mila
+
+Un exercice fait pendant « La carotte enchantée » garde sa mission d'origine dans l'export. Il porte en plus `revision: true` et `motif_revision` (difficulté récente, réussi il y a longtemps, exigeant déjà réussi). Sa session a pour mission `mila-revision`. Le rapport Markdown en fait une section à part, déjà comptée dans le bilan des missions.

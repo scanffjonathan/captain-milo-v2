@@ -1,6 +1,6 @@
 # Compagnons : le chien de Milo et la licorne de Mila
 
-État au 23 décembre 2026 : lots 1 à 4 terminés, et les deux missions 6 (lot 5) publiées : la licorne et le chien se gagnent. Décisions du créateur, sauf mention « proposé ».
+État au 24 décembre 2026 : lots 1 à 5 terminés, et la révision de Mila (lot 6) publiée. Il reste la révision de Milo. Décisions du créateur, sauf mention « proposé ».
 
 ## Règles
 
@@ -38,7 +38,7 @@ Dans `rewards.companion` du profil de son héros ; absent tant que l'animal n'es
 | Lot | À faire |
 |---|---|
 | 5 | Mission 6 de Mila (`mila-m06`) : faite. Mission 6 de Milo (`m06`) : faite. Le chien reste gagnable avec tout profil (fiche, §3.1, vérifié par test) |
-| 6 | Révision de Milo, puis de Mila : `isReviewOpen`, puis `earnTreat` en terminant. Fiche pédagogique nécessaire ; réponses marquées comme révision dans l'historique et l'export |
+| 6 | Révision de Mila : faite (`mila-review.mjs`, étape 9 de `MILA_IMPLEMENTATION_STATUS.md`). Révision de Milo : à faire, fiche pédagogique nécessaire. Réutilisables : `isReviewOpen`, `earnTreat`, `playTreat` (scène donnée hors du repaire), le bouton de l'accueil, la carotte qui pousse (à remplacer par un os) et la règle de choix 3, 2 et 3. Le choix des exercices est propre à chaque univers |
 | 7 | Premier gadget d'animal |
 
 Chez Milo, il reste à appeler `unlockCompanionIfComplete` quand une pièce de `m06` est gagnée et dans `rewardState`. Pour l'écran de fin, reprendre l'exemple de Mila (`mila-mission-ui.mjs`, `reward`) : `victoryHtml` reçoit l'image de l'animal et `rewardText` (`won`, `had`, `place`), ce qui affiche « Nouveau compagnon ! ».

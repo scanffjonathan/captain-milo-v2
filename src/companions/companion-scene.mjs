@@ -6,7 +6,7 @@ import './companions.css';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const BONE = '<svg viewBox="-68 -40 136 80" aria-hidden="true"><g fill="#fff6df" stroke="#15151b" stroke-width="11"><rect x="-40" y="-11" width="80" height="22"/><circle cx="-44" cy="-13" r="17"/><circle cx="-44" cy="13" r="17"/><circle cx="44" cy="-13" r="17"/><circle cx="44" cy="13" r="17"/></g><g fill="#fff6df"><rect x="-44" y="-11" width="88" height="22"/><circle cx="-44" cy="-13" r="15"/><circle cx="-44" cy="13" r="15"/><circle cx="44" cy="-13" r="15"/><circle cx="44" cy="13" r="15"/></g></svg>';
-const CARROT = '<svg viewBox="-92 -40 164 80" aria-hidden="true"><g stroke="#15151b" stroke-width="5" stroke-linejoin="round"><g fill="#19c9c4"><ellipse cx="-24" rx="25" ry="10" transform="translate(-34) rotate(-29)"/><ellipse cx="-24" rx="25" ry="10" transform="translate(-34) rotate(29)"/></g><ellipse cx="-58" rx="25" ry="10" fill="#5ce6c4"/><path d="M-36-20Q-46 0-36 20 10 22 62 2 64 0 62-2 10-22-36-20Z" fill="#ff8a1f"/></g></svg>';
+export const CARROT = '<svg viewBox="-92 -40 164 80" aria-hidden="true"><g stroke="#15151b" stroke-width="5" stroke-linejoin="round"><g fill="#19c9c4"><ellipse cx="-24" rx="25" ry="10" transform="translate(-34) rotate(-29)"/><ellipse cx="-24" rx="25" ry="10" transform="translate(-34) rotate(29)"/></g><ellipse cx="-58" rx="25" ry="10" fill="#5ce6c4"/><path d="M-36-20Q-46 0-36 20 10 22 62 2 64 0 62-2 10-22-36-20Z" fill="#ff8a1f"/></g></svg>';
 /* Où l'animal se place : une nouvelle mission qui garde ces zones l'affiche sans rien ajouter. */
 const SPOTS = '.home-milo-col,.exercise-milo,.victory-hero,.milo-display';
 
@@ -61,7 +61,7 @@ async function paintHero(figure) {
 
 /* Joue la chorégraphie en plein écran. Répond `true` si elle est allée au bout ;
    fermée avant la fin, ou images introuvables, la friandise reste en réserve. */
-async function playTreat(id, figure) {
+export async function playTreat(id, figure) {
   const show = SHOWS[id], images = {}, folder = `./companions/${id}/`;
   try {
     const poses = await Promise.all([paintHero(figure), ...show.images.map(name => loadImage(`${folder}${name}.webp`))]);

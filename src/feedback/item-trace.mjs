@@ -118,7 +118,7 @@ export function milaInterruption(state, item, reason) {
   cur.interruptionLogged = true;
   return {
     reason, runId: cur.runId || null, sessionId: state.sessionId, missionId: state.missionId, challengeId: state.challenge?.id || null,
-    itemId: item.item_id, contentVersion: item.content_version, shownAt: cur.shownAt || null, answerPhase: cur.phase,
+    itemId: item.item_id, contentVersion: item.content_version, shownAt: cur.shownAt || null, answerPhase: cur.phase, ...(state.review ? { review: true } : {}),
     answers: cur.answers.map(a => ({ answer: a.answer, correct: a.correct, ms: a.ms ?? null })),
     optionOrder: cur.optionOrder || null, revealingHelp: !!cur.revealingHelp, parentHelp: !!cur.parentHelp,
     ...(cur.instruction ? { instruction: cur.instruction } : {}), ...(reason === 'closed' ? { endUnknown: true } : {})

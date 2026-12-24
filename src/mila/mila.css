@@ -395,3 +395,27 @@ button.m06-cell{cursor:pointer}
 @keyframes m06-leave{to{opacity:0;visibility:hidden}}
 @keyframes m06-come{from{opacity:0;visibility:hidden}}
 @keyframes m06-point{50%{transform:scale(1.18)}}
+
+/* ---------- Révision « La carotte enchantée » ---------- */
+/* Bouton posé dans la colonne de Mila, à côté de la licorne ; elle reste elle-même un bouton. */
+.with-review .mila-col,.with-review .review-open{grid-area:1/1}
+.with-review .home-main{grid-area:1/2}
+.review-open{position:sticky;z-index:6;align-self:start;justify-self:start;top:calc(100vh - 56px - min(17vh,calc(var(--milo-col)*.4)));top:calc(100dvh - 56px - min(17vh,calc(var(--milo-col)*.4)));width:min(17vh,calc(var(--milo-col)*.4));aspect-ratio:1;margin-left:min(16px,1.2vw);padding:0;display:grid;place-items:center;border-radius:50%;background:#fff3cf;border:5px solid #ffd23f;box-shadow:0 5px 0 #b8860b,0 10px 16px #0005}
+.review-open svg{width:88%;transform:rotate(-28deg)}
+.review-open.is-ready{animation:review-invite 2.4s ease-in-out infinite}
+.review-open:not(.is-ready){background:#eadcf0;border-color:#b79ac8;box-shadow:0 5px 0 #6d4a80}
+@keyframes review-invite{0%,70%,100%{transform:none}80%{transform:scale(1.08) rotate(-4deg)}90%{transform:scale(1.04) rotate(4deg)}}
+.review-carrot{display:block;width:100%;height:auto;overflow:visible}
+.game-top .review-garden{display:block!important}
+.game-top .review-garden .review-carrot{position:absolute;left:0;bottom:0;width:calc(100% - 78px);height:100%}
+.game-top .review-garden .review-waiting{position:absolute;right:0;left:auto;bottom:0;width:74px;height:74px;object-fit:contain}
+.review-garden.just-grown .review-carrot{animation:review-grow .7s ease-out}
+@keyframes review-grow{0%{transform:scale(1)}40%{transform:scale(1.05,1.14)}100%{transform:scale(1)}}
+.review-scene{position:relative;display:block;width:100%;aspect-ratio:16/11;margin:0;border-radius:26px;overflow:hidden;background:linear-gradient(#bfe9ff 0 58%,#8fd873 58%)}
+.review-scene .review-mila{position:absolute;left:10%;bottom:20%;height:72%;width:auto}
+.review-scene>img{position:absolute;right:7%;bottom:18%;width:auto;height:58%;border:0;box-shadow:none;border-radius:0}
+.review-scene .review-carrot{position:absolute;left:4%;bottom:3%;width:92%}
+.review-harvest{width:min(300px,30vw);margin:10px auto}
+.review-harvest svg{width:100%;filter:drop-shadow(0 0 16px #ffe98a)}
+.review-end .victory-actions{margin-top:16px}
+@media(prefers-reduced-motion:reduce){.review-open,.review-garden .review-carrot{animation:none!important}}

@@ -221,7 +221,7 @@ export function pickItem(state, mission, { rng = Math.random, perChallenge = 3 }
 /* Éléments mélangés à chaque présentation (M06) ; `cardOrder` est conservé dans la tentative. */
 const NEW_ORDERS = { place_many: item => item.pieces, distribute_kinds: item => item.kinds, sequence: item => item.cards };
 
-function beginItem(state, item, rng) {
+export function beginItem(state, item, rng) {
   const optionOrder = item.mechanic_id === 'select_one' ? arrangeOptions(item, { rng, previousCorrectIndex: state.prevCorrectIndex }) : null;
   state.current = { itemId: item.item_id, demo: item.mode === 'discovery', optionOrder, ...(item.mechanic_id === 'order' ? { cardOrder: arrangeCards(item, { rng }) } : NEW_ORDERS[item.mechanic_id] ? { cardOrder: arrangeIds(NEW_ORDERS[item.mechanic_id](item), rng) } : {}), answers: [], revealingHelp: false, revealingHelpBeforeFirst: false, phase: 'first' };
   return state.current;
@@ -264,7 +264,7 @@ export function retryCurrent(state) {
   return true;
 }
 
-function attemptFor(state, mission, outcome, now) {
+export function attemptFor(state, mission, outcome, now) {
   const cur = state.current, item = findItem(mission, cur.itemId);
   const run = { item, context: { sessionId: state.sessionId, missionId: mission.id, challengeId: state.challenge.id, levelCode: item.level_code, profileId: null }, optionOrder: cur.optionOrder || cur.cardOrder || null, answers: cur.answers, revealingHelp: cur.revealingHelp, revealingHelpBeforeFirst: cur.revealingHelpBeforeFirst };
   return { item, attempt: { ...finishItemRun(run, { outcome, now }), ...traceOf(cur, item) } };

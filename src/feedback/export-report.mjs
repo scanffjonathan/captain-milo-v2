@@ -38,6 +38,8 @@ export function buildMarkdown(data) {
   add('Ces taux décrivent les exercices de la sélection. Ils ne mesurent pas la maîtrise, présentée plus bas selon les règles de l’application. Avec moins de 5 items, un pourcentage est très instable.');
   add('## Bilan par mission');
   add(table(['Mission', 'Sessions', ...head], played.map(([id, list]) => [missionTitle(id), new Set(list.map(i => i.session_id)).size, ...statRow(list)])));
+  const reviewed = items.filter(i => i.revision);
+  if (reviewed.length) { add('## Mission de révision'); add('Exercices refaits pendant la révision, déjà comptés dans le bilan de leur mission d’origine.'); add(table(['Choisis parce que', ...head], [...groupBy(reviewed, i => i.motif_revision)].map(([why, list]) => [why, ...statRow(list)]))); }
   add('## Bilan par défi');
   add(table(['Mission', 'Défi', ...head], byChallenge.map(([key, list]) => { const [m, d, old] = JSON.parse(key); return [missionTitle(m), challengeTitle(m, d, old), ...statRow(list)]; })));
   add('## Bilan par notion');

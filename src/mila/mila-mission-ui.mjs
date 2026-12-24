@@ -11,14 +11,17 @@ import { addInterruption, addObservation, newId, PARENT_HELP } from '../feedback
 import { mountObservationButton } from '../feedback/observation-ui.mjs';
 import { awardMilaPiece, missionRewards, MILA_GADGETS } from './mila-rewards.mjs';
 import { BOWL_MAX } from './mila-mechanics-m06.mjs';
-import { COMPANIONS, getCompanion } from '../companions/companion.mjs';
+import { COMPANIONS, getCompanion, earnTreat, giveTreat } from '../companions/companion.mjs';
+import { playTreat } from '../companions/companion-scene.mjs';
+import { REVIEW_ID, startReview, completeReviewItem, reviewMission } from './mila-review.mjs';
+import { reviewIntro, reviewHeader, reviewEnd } from './mila-review-view.mjs';
 import { reducedMotion } from '../stage.mjs';
 import { victoryHtml } from '../victory.mjs';
 import { playPieceAward } from '../piece-award.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-export function createMissionScreens({ getProfile, save, show, rerender, milaFigure, openPuzzle }) {
+export function createMissionScreens({ getProfile, save, show, rerender, milaFigure, openPuzzle, missions }) {
   let mission = null, state = null, ui = { justAwarded: false, gained: 0 };
   /* Répartition en cours (distribute) : rien n'est enregistré avant la coche. */
   let work = { itemId: null, counts: {}, selected: null };
@@ -26,6 +29,10 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
   let pair = { itemId: null, placements: {}, selected: null };
   /* Trajet (path) ou bols (distribute_kinds) en cours, M06 : idem. */
   let trip = { itemId: null, cells: [], arrows: [], bowls: {}, selected: null };
+  /* Révision « La carotte enchantée » : mêmes écrans de jeu ; `mission` est alors la
+     mission d'origine de l'exercice affiché. `review` : ce que montre l'écran de fin. */
+  let review = null;
+  const HERO = 'wonder-mila';
   const per = () => ({ perChallenge: mission.itemsPerChallenge });
   const itemsNow = () => itemsFor(mission.challenges[state.challengeIndex], mission.itemsPerChallenge);
 
@@ -39,24 +46,37 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     clock.stop();
     const interruption = state?.current && milaInterruption(state, findItem(mission, state.current.itemId), 'quit');
     if (interruption) { addInterruption(profile, interruption); save(); }
-    if (mission && profile.progress?.[mission.id]) { delete profile.progress[mission.id]; save(); }
+    const key = review ? REVIEW_ID : mission?.id;
+    if (key && profile.progress?.[key]) { delete profile.progress[key]; save(); }
     state = null;
   }
 
   function open(m) {
-    mission = m; state = null; ui = { justAwarded: false, gained: 0 };
+    mission = m; review = null; state = null; ui = { justAwarded: false, gained: 0 };
+    show('mila-intro');
+  }
+
+  function openReview() {
+    mission = null; review = { earned: false, given: false }; state = null; ui = { justAwarded: false, gained: 0 };
     show('mila-intro');
   }
 
   function begin() {
-    state = startMissionSession(getProfile(), mission);
     work.itemId = null; pair.itemId = null; trip.itemId = null;
-    ensureCurrent(state, mission, per());
+    if (review) {
+      review = { earned: false, given: false };
+      state = startReview(getProfile(), missions);
+      mission = reviewMission(state, missions);
+    } else {
+      state = startMissionSession(getProfile(), mission);
+      ensureCurrent(state, mission, per());
+    }
     save(); resetUi(); ui.gained = 0;
     show('mila-game');
   }
 
   function introView() {
+    if (review) return reviewIntro({ profile: getProfile(), esc, milaFigure });
     const art = mission.view.introArt(esc);
     return `<main class="mila-play mila-intro mila-theme"><button class="quiet-btn" data-mila-home>← Missions</button><div class="mila-intro-grid"><figure>${art}${mission.view.introProvisional?.() ? '<figcaption class="small">Illustration provisoire, à remplacer.</figcaption>' : ''}</figure><section><p class="eyebrow">Mission ${esc(mission.number)}</p><h1>${esc(mission.title)}</h1><p class="mila-adult-text"><b>À lire à l’enfant :</b> ${esc(mission.text.intro)}</p><div class="mila-intro-actions"><button class="primary huge" data-m01-begin>C’est parti !</button></div></section></div></main>`;
   }
@@ -135,7 +155,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
   /* L'item résolu est-il le dernier du défi ? La pièce est alors gagnée tout de
      suite (défi terminé, même après correction), comme l'animation de Milo. */
   function awardIfChallengeDone(cur) {
-    if (cur.demo || !['success', 'final'].includes(cur.phase)) return;
+    if (review || cur.demo || !['success', 'final'].includes(cur.phase)) return;
     if (state.challenge.evaluated.length + 1 < itemsNow()) return;
     const profile = getProfile();
     // Gadget gagné mais pas porté : l'enfant l'équipe elle-même dans le repaire (choix du créateur).
@@ -144,6 +164,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
   }
 
   function header() {
+    if (review) return reviewHeader(state);
     const total = mission.challenges.length;
     const pieces = missionRewards(getProfile(), mission.id).pieces.length;
     const cur = state.current;
@@ -166,6 +187,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
 
   function completeView() {
     const profile = getProfile();
+    if (review) return reviewEnd({ profile, review, esc, milaFigure });
     const r = missionRewards(profile, mission.id), total = mission.challenges.length;
     const gadget = MILA_GADGETS[mission.gadget], animal = mission.companion && COMPANIONS[mission.companion];
     const name = animal && getCompanion(profile, mission.companion)?.name;
@@ -221,7 +243,28 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     save(); rerender();
   }
 
+  function nextReview() {
+    const profile = getProfile(), result = completeReviewItem(state, profile, missions);
+    if (!result) return;
+    work.itemId = null; pair.itemId = null; trip.itemId = null;
+    if (result.finished) {
+      review.earned = earnTreat(profile, HERO);
+      delete profile.progress[REVIEW_ID]; save(); show('mila-complete');
+      return;
+    }
+    mission = reviewMission(state, missions);
+    save(); rerender();
+  }
+  /* La licorne mange sa carotte, comme au repaire : fermée avant la fin, la carotte reste en réserve. */
+  async function giveCarrot(button) {
+    button.disabled = true;
+    const profile = getProfile();
+    if (await playTreat(COMPANIONS[HERO].id, document.querySelector('.victory-hero .mila-figure')) && giveTreat(profile, HERO)) { review.given = true; save(); }
+    rerender();
+  }
+
   function next() {
+    if (review) { nextReview(); return; }
     const result = completeCurrent(state, getProfile(), mission, per());
     if (!result) return;
     resetUi();
@@ -468,6 +511,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     const on = (sel, fn) => document.querySelectorAll(sel).forEach(el => el.addEventListener('click', e => fn(el, e)));
     if (screen === 'mila-intro' || (screen === 'mila-game' && !state)) { on('[data-m01-begin]', () => begin()); return; }
     if (screen === 'mila-complete') {
+      on('[data-review-give]', el => giveCarrot(el));
       on('[data-m01-puzzle]', () => openPuzzle(mission.id));
       on('[data-m01-replay]', () => begin());
       return;
@@ -493,6 +537,6 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
 
   /* Un écran de jeu sans partie (rechargement de page) renvoie à l'introduction. */
   const handles = screen => ['mila-intro', 'mila-game', 'mila-complete'].includes(screen);
-  const view = screen => !mission ? '' : screen === 'mila-intro' || (screen === 'mila-game' && !state) ? introView() : screen === 'mila-game' ? gameView() : completeView();
-  return { open, handles, view, bind, current: () => mission, leave: drop };
+  const view = screen => !mission && !review ? '' : screen === 'mila-intro' || (screen === 'mila-game' && !state) ? introView() : screen === 'mila-game' ? gameView() : completeView();
+  return { open, openReview, handles, view, bind, current: () => mission || review, leave: drop };
 }

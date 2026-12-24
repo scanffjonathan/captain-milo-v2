@@ -8,7 +8,8 @@ import { MILA_NOTION_LABELS } from '../feedback/export-mila.mjs';
 import { recoverMilaInterruptions } from '../feedback/item-trace.mjs';
 import { bindPuzzlePieces } from '../puzzle-drag.mjs';
 import { missionCard } from '../mission-card.mjs';
-import { needsCompanionName } from '../companions/companion.mjs';
+import { needsCompanionName, isReviewOpen } from '../companions/companion.mjs';
+import { reviewButton } from './mila-review-view.mjs';
 import { createCompanionPanel } from '../companions/companion-ui.mjs';
 import './mila.css';
 
@@ -37,7 +38,7 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
   // Animal gagné mais pas encore nommé : la question précède l'accueil des missions.
   const naming = screen => screen === 'mila-home' && needsCompanionName(profile, 'wonder-mila');
   const owned = () => Object.keys(MILA_GADGETS).filter(id => rewards().equipment[id]);
-  const screens = createMissionScreens({ getProfile: () => profile, save, show, rerender, milaFigure: (...a) => milaFigure(...a), openPuzzle: id => openPuzzle(id) });
+  const screens = createMissionScreens({ getProfile: () => profile, save, show, rerender, milaFigure: (...a) => milaFigure(...a), openPuzzle: id => openPuzzle(id), missions });
   const startMission = id => { const mission = missions.find(m => m.id === id); if (mission) screens.open(mission); };
 
   /* Poses : 'standing' (neutre), 'success' (saute, bras levé), 'try' (regard
@@ -56,7 +57,7 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
     return missionCard({ number: mission.number, title: mission.title, image: mission.puzzleImage, pieces: r.pieces.length, total, puzzleCompleted: r.puzzleCompleted, playAttr: `data-mila-play="${esc(mission.id)}"`, puzzleAttr: `data-mila-puzzle="${esc(mission.id)}"` });
   }
 
-  const homeView = () => `<main class="home hub home-split mila-theme"><button class="hero-home home-milo-col mila-col" id="mila-lair" aria-label="Repaire de Wonder Mila : voir son équipement">${milaFigure('home-milo-figure')}<span class="small hero-tip">Touche Mila pour entrer dans son repaire.</span></button><div class="home-main"><nav><button class="quiet-btn" data-portal>← Héros</button><span class="brand">★ Wonder Mila</span><button class="quiet-btn" data-mila-parent>Espace parent</button></nav><section class="hub-intro"><div class="hub-copy"><h1>Wonder Mila</h1><p>${profile.child.firstName ? `Bonjour ${esc(profile.child.firstName)} ! ` : ''}Une petite super-héroïne qui part à l’aventure avec toi !</p></div></section><section class="mission-list ${missions.length ? 'mission-grid' : ''}">${missions.length ? missions.map(missionEntry).join('') : '<article class="mission-entry mila-soon"><span class="mila-soon-star" aria-hidden="true">★</span><div><p class="eyebrow">Bientôt</p><h2>Les missions de Mila arrivent</h2><p>Wonder Mila prépare ses premières aventures. Reviens bientôt !</p></div></article>'}</section></div></main>`;
+  const homeView = () => `<main class="home hub home-split mila-theme ${isReviewOpen(profile, 'wonder-mila') ? 'with-review' : ''}"><button class="hero-home home-milo-col mila-col" id="mila-lair" aria-label="Repaire de Wonder Mila : voir son équipement">${milaFigure('home-milo-figure')}<span class="small hero-tip">Touche Mila pour entrer dans son repaire.</span></button>${isReviewOpen(profile, 'wonder-mila') ? reviewButton(profile) : ''}<div class="home-main"><nav><button class="quiet-btn" data-portal>← Héros</button><span class="brand">★ Wonder Mila</span><button class="quiet-btn" data-mila-parent>Espace parent</button></nav><section class="hub-intro"><div class="hub-copy"><h1>Wonder Mila</h1><p>${profile.child.firstName ? `Bonjour ${esc(profile.child.firstName)} ! ` : ''}Une petite super-héroïne qui part à l’aventure avec toi !</p></div></section><section class="mission-list ${missions.length ? 'mission-grid' : ''}">${missions.length ? missions.map(missionEntry).join('') : '<article class="mission-entry mila-soon"><span class="mila-soon-star" aria-hidden="true">★</span><div><p class="eyebrow">Bientôt</p><h2>Les missions de Mila arrivent</h2><p>Wonder Mila prépare ses premières aventures. Reviens bientôt !</p></div></article>'}</section></div></main>`;
 
   function lairView() {
     const gadgetButton = id => { const g = MILA_GADGETS[id]; return `<button class="closet-gadget ${rewards().equipped[id] ? 'equipped' : ''}" data-mila-gadget="${id}" aria-pressed="${!!rewards().equipped[id]}">${g.closetArt || g.art}<span>${esc(g.name)}</span></button>`; };
@@ -131,6 +132,7 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
       screens.leave(); profile = freshMilaProfile(); save(); parentNotice = 'Profil de Wonder Mila réinitialisé.'; show('mila-parent');
     });
     on('[data-mila-play]', el => startMission(el.dataset.milaPlay));
+    on('[data-mila-review]', () => screens.openReview());
     on('[data-mila-puzzle]', el => openPuzzle(el.dataset.milaPuzzle));
     on('[data-mila-gadget]', el => { toggleMilaGadget(profile, el.dataset.milaGadget); save(); rerender(); });
     if (screen !== 'mila-puzzle' || !puzzle) return;

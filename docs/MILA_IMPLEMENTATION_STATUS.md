@@ -127,6 +127,15 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_06_La_licorne_timide_v1_0.md` 
 - Illustrations fournies par le créateur : introduction, puzzle recadré à 1672 × 929, trois planches découpées en 19 images (`public/mila/m06/`).
 - Vérifié : 279 tests (dont 12 M06), build ; mission jouée en entier sur la version construite à 1024 × 768 et 1280 × 800, avec de vrais glissés et des erreurs, nom de la licorne, accueil, puzzle ouvert et nouvelle partie. Pas d'essai sur tablette réelle ni par l'enfant.
 
+## Étape 9 — Mission de révision « La carotte enchantée » (2026-12-24, Claude)
+Référence : `docs/pedagogie/Wonder_Mila_Mission_revision_La_carotte_enchantee_v1_0.md`.
+- `src/mila/mila-review.mjs` : choix des 8 exercices (`selectReview`) et partie (`startReview`, `completeReviewItem`), sans affichage. Une nouvelle mission y entre seule : les groupes viennent de `skills` ou, pour M01 à M03, de `level_code`.
+- `src/mila/mila-review-view.mjs` : bouton de l'accueil, introduction, carotte qui pousse, récolte. Les exercices gardent la vue et la classe CSS de leur mission : dans `mila-mission-ui.mjs`, `mission` devient la mission d'origine de l'exercice affiché et `review` signale la révision.
+- État dans `progress['mila-revision']`, effacé à la fin ou en quittant. Tentatives : `mission_id` d'origine, plus `review: true` et `review_role`. Session : `missionId: 'mila-revision'`. Aucune migration.
+- Export : `revision` et `motif_revision` sur chaque exercice, section « Mission de révision » du rapport.
+- Correction au passage : à la fin des missions, sur écran étroit, la couronne et la baguette se décrochaient de Mila (figure écrasée en largeur). Réglé pour toutes les missions dans `style.css`.
+- Vérifié : 304 tests (dont 7 révision), build ; révision jouée deux fois de suite à 1024 × 768, 1280 × 800 et 1880 × 850, avec erreurs, carotte donnée, seconde partie sans carotte et partie quittée. Pas d'essai sur tablette réelle ni par l'enfant.
+
 ## Choix techniques à faire valider
 - Correspondance libellés déclarés → identifiants (ex. « Formes simples » → `for.recognize` seulement ; « Lettres » → `ecr.letter.recognize` et `ecr.letter.name`).
 - Alias : `col.sort` → `tri.color`, `for.sort` → `tri.shape`.

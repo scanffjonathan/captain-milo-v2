@@ -7,6 +7,9 @@ import { statusOf, missingFields, exportObservations, isEvaluated } from './expo
 export const MILA_NOTION_LABELS = { 'gra.size.recognize': 'Reconnaître grand / petit', 'esp.on': 'Dessus (sur)', 'esp.under': 'Dessous (sous)', 'esp.front': 'Devant', 'esp.behind': 'Derrière', 'esp.inside': 'Dedans (à l’intérieur)', 'esp.outside': 'Dehors (à l’extérieur)', 'mot.continue': 'Continuer une suite', 'num.count': 'Reconnaître ou dénombrer une quantité', 'num.make': 'Constituer une quantité', 'num.one_to_one': 'Donner un objet à chacun', 'num.compare.more': 'Comparer : le plus', 'num.compare.less': 'Comparer : le moins', 'num.compare.equal': 'Comparer : autant', 'for.recognize': 'Reconnaître une forme', 'tem.before': 'Avant', 'tem.after': 'Après', 'tri.color': 'Trier par couleur', 'log.match_identical': 'Retrouver l’objet identique', 'tri.two_criteria': 'Choisir selon la forme et la couleur', 'log.intruder': 'Trouver l’intrus', 'esp.next_to': 'À côté', 'lan.instruction.two': 'Suivre une consigne double', 'gra.size.order': 'Ordre de tailles', 'gra.length': 'Long / court', 'gra.height': 'Haut / bas', 'num.add': 'Ajouter des objets', 'num.remove': 'Enlever des objets', 'esp.between': 'Entre', 'mot.complete_gap': 'Compléter un trou dans une suite', 'tem.order': 'Ranger une histoire en images', 'esp.path': 'Suivre ou prévoir un trajet', 'log.clues': 'Déduire à partir d’indices', 'mot.copy': 'Refaire une suite de mémoire' };
 export const milaNotionLabel = id => MILA_NOTION_LABELS[id] || id || 'Notion non enregistrée';
 
+const REVIEW_ID = 'mila-revision';
+const REVIEW_ROLES = { difficulty: 'difficulté récente', known: 'réussi il y a longtemps', demanding: 'exigeant déjà réussi' };
+
 const WORDS = { front: 'devant', behind: 'derrière', on: 'sur', under: 'sous', next: 'à côté', rug: 'sur le tapis', between: 'entre', over: 'sur le lapin', left: 'à gauche', right: 'à droite', inside: 'dedans', outside: 'dehors', avant: 'avant', apres: 'après', G: 'tête à gauche', D: 'tête à droite' };
 const GENERIC = new Set(['image', 'groupe', 'boîte', 'fanion', 'chaussette']);
 export function describeOption(option) {
@@ -55,6 +58,8 @@ export function milaItem(attempt, bank, interruptions = []) {
     details_selection: attempt.first_relations?.some(r => 'error' in r) ? { parties_premier_essai: attempt.first_relations.map(({ object, ref, correct, error }) => ({ objet: pieceName(object), endroit: pieceName(ref), correcte: correct, erreur: error })) } : attempt.first_relations ? { relations_premier_essai: attempt.first_relations.map(({ object, relation, ref, correct }) => ({ objet: object, relation: WORDS[relation] || relation, repere: ref, correcte: correct })) } : null, sequence_assemblee: null,
     aides: { aide_parent_signalee: parentHelp, aide_du_parcours: !!attempt.revealing_help_before_first, modele_recent: null, correction_montree_avant_reessai: answers.length > 1 ? !!attempt.revealing_help : false },
     correction_montree: attempt.first_correct === false, validation: oral ? 'parentale' : 'automatique',
+    // Essai fait pendant la mission de révision : la mission indiquée reste celle d'origine de l'exercice.
+    ...(attempt.review ? { revision: true, motif_revision: REVIEW_ROLES[attempt.review_role] || null } : {}),
     ...(oral ? { note_reponse: 'Réponse orale non enregistrée : seul le jugement du parent est connu.' } : {}),
     temps_reponse_ms: attempt.response_ms?.[0] ?? null, interruptions: interruptions.filter(i => i.runId && i.runId === attempt.run_id).length,
     ...(d.fromBank ? { description_issue_de_la_banque: 'Consigne, propositions et réponse attendue lues dans la fiche de même version ; elles n’avaient pas été enregistrées avec la tentative.' } : {})
@@ -71,6 +76,7 @@ function interruptedItem(i, bank) {
     run_id: i.runId || i.id, at: i.reason === 'closed' ? i.shownAt || i.at : i.at, session_id: i.sessionId, mission_id: i.missionId, challenge_id: i.challengeId, item_id: i.itemId, content_version: i.contentVersion,
     mechanic_id: bank?.mechanic_id, mode: bank?.mode, notion: bank ? canonicalNotion(bank.primary_objective) : null, target: bank?.target, level: bank?.level, level_code: bank?.level_code, fallback: bank?.fallback, modality: bank ? itemModality(bank) : null,
     first_answer: i.answers[0]?.answer ?? null, first_correct: i.answers[0]?.correct ?? null, later_answers: i.answers.slice(1).map(a => a.answer), final_correct: i.answers.at(-1)?.correct ?? null,
+    ...(i.review ? { review: true } : {}),
     response_ms: i.answers.map(a => a.ms), option_order: i.optionOrder, revealing_help: i.revealingHelp, parent_help: i.parentHelp, outcome: done ? 'completed' : 'abandoned'
   };
   return { ...milaItem(attempt, bank), motif_interruption: i.reason === 'closed' ? 'page_fermee' : 'exercice_quitte', ...(done ? { quitte_apres_la_reponse: true } : {}), pris_en_compte_dans_la_maitrise: false };
@@ -94,7 +100,7 @@ export function milaSource(profile, { missions = [] } = {}) {
     appStats: { taux_recent_par_notion: states.map(s => ({ notion: s.notion, cible: s.target || null, modalite: s.modality, taux_reussite_autonome_recent: s.recentSuccessRate === null ? null : Math.round(s.recentSuccessRate * 100), essais_autonomes: s.autonomous })) },
     libraries: null,
     missions: missions.map(m => ({ mission_id: m.id, titre: m.title, defis: m.challenges.map(c => ({ defi_id: c.id, titre: c.title })), pieces_gagnees: profile.rewards?.missions?.[m.id]?.pieces?.length || 0, pieces_total: m.challenges.length, sessions: (profile.history?.sessions || []).filter(s => missionOf(s) === m.id).length })),
-    sessions: (profile.history?.sessions || []).map(s => ({ session_id: s.id, mission_id: missionOf(s), debut: s.startedAt ?? null, fin: s.finishedAt ?? null, terminee: s.finishedAt ? true : null })),
+    sessions: (profile.history?.sessions || []).map(s => ({ session_id: s.id, mission_id: missionOf(s), debut: s.startedAt ?? null, fin: s.finishedAt ?? null, terminee: s.finishedAt ? true : null, ...(s.missionId === REVIEW_ID ? { revision: true } : {}) })),
     items: [...attempts.map(a => milaItem(a, find(a.mission_id, a.item_id), interruptions)), ...interruptions.map(i => interruptedItem(i, find(i.missionId, i.itemId)))],
     observations: exportObservations(profile, scrub),
     coverage: selected => {
