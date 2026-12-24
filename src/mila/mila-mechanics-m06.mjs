@@ -6,6 +6,7 @@
 // Une consigne à plusieurs parties renvoie `relations` : une ligne par partie, avec
 // `error` (forme, couleur, quantité, place, oubli…). `correct: null` = partie oubliée,
 // donc pas une erreur de la notion ; la réponse entière reste non réussie.
+import { variantOf } from './mila-mechanics-m07.mjs';
 const no = { evaluable: false, correct: null };
 const isObject = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const unique = list => new Set(list).size === list.length && list.every(id => typeof id === 'string' && id);
@@ -21,9 +22,11 @@ const placeMany = {
     if (zones.length < 2 || !unique(zones)) out.push('places manquantes ou en double');
     if (!expected.length || expected.some(([z, kind]) => !zones.includes(z) || !item.pieces?.some(p => p.kind === kind))) out.push('réponse attendue impossible');
     for (const kind of new Set(expected.map(e => e[1]))) if (item.pieces?.filter(p => p.kind === kind).length < expected.filter(e => e[1] === kind).length) out.push(`pas assez de pièces ${kind}`);
+    if (!out.length && variantOf(item)) out.push(...variantOf(item).validate(item));
     return out;
   },
   evaluate(item, answer) {
+    if (variantOf(item)) return variantOf(item).evaluate(item, answer);
     if (!isObject(answer)) return no;
     const placed = Object.entries(answer).filter(([, zone]) => zone);
     if (placed.some(([piece, zone]) => !ids(item.pieces).includes(piece) || !ids(item.zones).includes(zone)) || !unique(placed.map(p => p[1]).concat('·'))) return no;
@@ -48,7 +51,7 @@ const distributeKinds = {
     if (!bowls.length || !unique(bowls)) out.push('destinations manquantes ou en double');
     const all = bowls.flatMap(b => Object.entries(item.expected?.[b] || {}));
     if (!all.length || all.some(([k, n]) => !kinds.includes(k) || !Number.isInteger(n) || n < 1)) out.push('quantité attendue invalide');
-    if (bowls.some(b => Object.values(item.expected?.[b] || {}).reduce((x, y) => x + y, 0) > 5)) out.push('plus de cinq objets dans une destination');
+    if (bowls.some(b => Object.values(item.expected?.[b] || {}).reduce((x, y) => x + y, 0) > (item.recipe ? BOWL_MAX : 5))) out.push('trop d’objets dans une destination');
     return out;
   },
   evaluate(item, answer) {
@@ -70,16 +73,18 @@ const xy = id => ['ABCDE'.indexOf(id[0]), +id[1] - 1];
 const inside = (item, id) => { if (typeof id !== 'string' || !/^[A-E][1-5]$/.test(id)) return false; const [x, y] = xy(id); return x < item.grid[0] && y < item.grid[1]; };
 const near = (a, b) => { const [x, y] = xy(a), [u, v] = xy(b); return Math.abs(x - u) + Math.abs(y - v) === 1; };
 const path = {
-  presented: item => (item.path_mode === 'follow' ? item.arrows : [`départ ${item.start}`, `licorne ${item.goal}`, ...item.mud.map(m => `flaque ${m}`)]).map((label, i) => ({ id: `p${i}`, label })),
+  presented: item => (item.path_mode === 'follow' ? item.arrows : [`départ ${item.start}`, `${item.stops ? 'porte' : 'licorne'} ${item.goal}`, ...(item.stops || []).map((c, i) => `${item.stop_names[i]} ${c}`), ...item.mud.map(m => `flaque ${m}`)]).map((label, i) => ({ id: `p${i}`, label })),
   validate(item) {
     const out = [];
     if (!['walk', 'follow', 'build'].includes(item.path_mode)) out.push('type de trajet inconnu');
     if (!Array.isArray(item.grid) || !inside(item, item.start)) return [...out, 'quadrillage ou départ invalide'];
     if (item.path_mode === 'follow' ? !item.arrows?.length : !inside(item, item.goal) || item.goal === item.start || item.mud.some(m => !inside(item, m) || m === item.goal || m === item.start)) out.push('trajet incomplet');
     if (!item.expected?.length) out.push('aucun trajet possible');
+    if (!out.length && variantOf(item)) out.push(...variantOf(item).validate(item));
     return out;
   },
   evaluate(item, answer) {
+    if (variantOf(item)) return variantOf(item).evaluate(item, answer);
     if (!Array.isArray(answer)) return no;
     if (item.path_mode !== 'build') {
       if (answer[0] !== item.start || answer.length < 2 || answer.some((c, i) => !inside(item, c) || (i && !near(c, answer[i - 1])))) return no;

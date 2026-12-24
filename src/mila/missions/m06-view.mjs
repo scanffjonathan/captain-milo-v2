@@ -12,7 +12,7 @@ const mila = './wonder-mila-standing.webp';
 
 /* Correction en deux temps : la réponse de l'enfant, puis la bonne. Sans cela,
    l'écran ne montre que la bonne réponse et l'on croit avoir réussi. */
-const twoSteps = (mine, right) => `<div class="m06-two"><div class="m06-two-mine"><p class="m06-two-label">Ta réponse</p>${mine}</div><div class="m06-two-right"><p class="m06-two-label">La bonne réponse</p>${right}</div></div>`;
+export const twoSteps = (mine, right) => `<div class="m06-two"><div class="m06-two-mine"><p class="m06-two-label">Ta réponse</p>${mine}</div><div class="m06-two-right"><p class="m06-two-label">La bonne réponse</p>${right}</div></div>`;
 
 /* Phrase de correction : ce qui n'allait pas dans la réponse, partie par partie. */
 function bridgeCorrection(item, { answer, relations }) {

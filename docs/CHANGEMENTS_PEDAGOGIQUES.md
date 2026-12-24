@@ -1,6 +1,6 @@
 # Changements pédagogiques
 
-Destiné à la conversation pédagogique (ChatGPT), à Claude et à Codex. État au 24 décembre 2026, changements du plus récent au plus ancien depuis le 22 décembre. Les règles complètes sont dans les documents permanents : Captain Milo version 1.7, Wonder Mila version 1.7. En cas d'écart, ces documents priment sur ce résumé.
+Destiné à Claude et à Codex. État au 24 décembre 2026, changements du plus récent au plus ancien depuis le 22 décembre. Les règles complètes sont dans les documents permanents : Captain Milo version 1.7, Wonder Mila version 1.7. En cas d'écart, ces documents priment sur ce résumé.
 
 ## À retenir avant de concevoir la suite
 
@@ -14,11 +14,23 @@ Destiné à la conversation pédagogique (ChatGPT), à Claude et à Codex. État
 
 **Wonder Mila**
 
-- Six missions sont publiées. Les missions 5 et 6 ont été conçues par Claude, la 6 avec le créateur : leurs fiches restent à relire.
+- Sept missions sont publiées. Les missions 5, 6 et 7 ont été conçues par Claude, les 6 et 7 avec le créateur : leurs banques restent à relire.
+- Refusés par le créateur pour la mission 7 : formes à placer dans un trou (trop simple), silhouette à recomposer (trop dur).
+- Les chiffres écrits commencent en mission 7, de 1 à 5, seulement dans la recette de la cuisine.
 - Garder l'esthétique sobre jusqu'à demande explicite du créateur.
 - Pour les quantités, trois propositions par défaut (règles v1.7). La mission 2 en montre encore souvent deux ; elle ne sera corrigée que sur demande.
 
 **Pour les deux :** aucun résultat réel d'enfant n'a encore servi à régler la difficulté. L'export pédagogique de l'espace parent est la donnée à fournir en priorité.
+
+## 24 décembre 2026 — Wonder Mila : mission 7 « Le château endormi » (fiche v1.0, référentiel 1.2)
+
+- **Six défis, 171 exercices :** flèches avec une étape (clé, puis porte) ; personnages aux mêmes fenêtres que le modèle, à l'identique, puis de mémoire ; recette en chiffres écrits ; lits à attribuer selon des indices, dont « ne… pas » ; syllabes à la baguette ; erreur à trouver dans une guirlande.
+- **Chiffres :** avec des points, l'enfant peut compter ; seul le chiffre sans points prouve le lien entre chiffre et quantité.
+- **Syllabes :** carrés visibles au début, puis un carré par coup, puis plus rien (demande du créateur). Le premier niveau donne la réponse : il ouvre le suivant, mais ne compte jamais comme une réussite autonome.
+- **Fenêtres :** un placement en miroir est noté à part.
+- **Notions ajoutées :** `esp.grid` et `mot.find_error`.
+- **Récompense :** collier à grelot doré pour la licorne, à attacher au repaire.
+- **À observer :** passage aux chiffres sans points, « ne… pas », découpage des mots dits normalement.
 
 ## 24 décembre 2026 — Captain Milo : mission de révision « L'os enterré » (fiche v1.0)
 

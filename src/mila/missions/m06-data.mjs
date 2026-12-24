@@ -80,6 +80,7 @@ const D1_SKILLS = {
 
 /* ---------- D2 — Le goûter ---------- */
 const FOODS = { fraise: true, pomme: true, banane: true, poire: true, carotte: true, oeuf: false };
+export const isFeminineFood = food => FOODS[food];
 export const foodName = food => (food === 'oeuf' ? 'œuf' : food);
 export const foods = (food, n) => `${numberWord(n, FOODS[food])} ${foodName(food)}${n > 1 ? 's' : ''}`;
 const bowl = content => Object.entries(content).map(([food, n]) => foods(food, n));

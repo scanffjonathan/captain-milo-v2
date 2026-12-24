@@ -33,12 +33,19 @@ Dans `rewards.companion` du profil de son héros ; absent tant que l'animal n'es
 - `public/companions/` : six poses par animal, canevas 640 × 640, pieds au point (320, 600). Chien C1 à C6 : assis, yeux énormes, bond, museau levé, mâche, saut. Licorne L1 à L6 : debout, yeux énormes, bond, mâche, vol sans queue, galop. La queue en hélice et la roue des pattes sont dessinées par le code. Les effets sont calés sur ces images : si une pose change, vérifier la scène.
 - Tests : `tests/companion.test.mjs`, `tests/backup.test.mjs`.
 
+## Gadgets de l'animal (`companion-gadgets.mjs`)
+
+- Une mission déclare `companionGadget` au lieu de `gadget`. Le gadget est rendu dès que toutes les pièces sont là (`unlockCompanionGadgets`), aussi à la lecture du profil ; si l'animal n'est pas encore gagné, le gadget l'attend.
+- Jamais porté automatiquement : il s'attache au repaire, sur la dernière étagère, au nom de l'animal.
+- Le dessin est tracé dans le repère 640 × 640 de chaque pose (`poses`), pour la page (`companionPicture`) et pour les scènes (`paintCompanionGadgets`). Tout nouveau gadget ou toute pose modifiée demande ses tracés.
+- Afficher l'animal avec `companionPicture`, jamais avec son image seule, sinon ses gadgets disparaissent.
+
 ## Suite
 
 | Lot | À faire |
 |---|---|
 | 5 | Mission 6 de Mila (`mila-m06`) : faite. Mission 6 de Milo (`m06`) : faite. Le chien reste gagnable avec tout profil (fiche, §3.1, vérifié par test) |
 | 6 | Révision de Mila : faite (`mila-review.mjs`, étape 9 de `MILA_IMPLEMENTATION_STATUS.md`). Révision de Milo : faite (`src/missions/milo-review.mjs`, `milo-review-ui.mjs`). Choix par mot dans les banques des missions 5 et 6 ; les écrans `park-game` et `stadium-game` sont ouverts avec `review` : en-tête, suite et sortie fournis par la révision, aucune pièce. Partie affichée dans `reviewProgress`, effacée à la fin ou en quittant |
-| 7 | Premier gadget d'animal |
+| 7 | Premier gadget d'animal : collier à grelot de la licorne (mission 7 de Mila). Fait le 24 décembre 2026 |
 
 Chez Milo, il reste à appeler `unlockCompanionIfComplete` quand une pièce de `m06` est gagnée et dans `rewardState`. Pour l'écran de fin, reprendre l'exemple de Mila (`mila-mission-ui.mjs`, `reward`) : `victoryHtml` reçoit l'image de l'animal et `rewardText` (`won`, `had`, `place`), ce qui affiche « Nouveau compagnon ! ».

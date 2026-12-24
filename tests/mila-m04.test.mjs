@@ -274,7 +274,7 @@ test('récompenses : six pièces sans doublon, bracelet gagné mais non porté, 
   assert.ok(!p.rewards.equipped.fairyBracelet);
   assert.equal(toggleMilaGadget(p, 'fairyBracelet'), true);
   assert.ok(!p.rewards.equipment.tiara && !p.rewards.equipment.wand && !p.rewards.equipment.starCape);
-  assert.equal(new Set(MILA_MISSIONS.map(m => m.gadget)).size, MILA_MISSIONS.length);
+  assert.equal(new Set(MILA_MISSIONS.map(m => m.gadget || m.companionGadget || m.companion)).size, MILA_MISSIONS.length);
 });
 
 test('consigne double : une tentative, état exact et relations dans l’historique et l’export', () => {

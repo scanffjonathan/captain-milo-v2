@@ -8,7 +8,8 @@ import { MILA_NOTION_LABELS } from '../feedback/export-mila.mjs';
 import { recoverMilaInterruptions } from '../feedback/item-trace.mjs';
 import { bindPuzzlePieces } from '../puzzle-drag.mjs';
 import { missionCard } from '../mission-card.mjs';
-import { needsCompanionName, isReviewOpen } from '../companions/companion.mjs';
+import { needsCompanionName, isReviewOpen, getCompanion } from '../companions/companion.mjs';
+import { COMPANION_GADGETS, ownedCompanionGadgets, wornCompanionGadgets, toggleCompanionGadget } from '../companions/companion-gadgets.mjs';
 import { reviewButton } from './mila-review-view.mjs';
 import { createCompanionPanel } from '../companions/companion-ui.mjs';
 import './mila.css';
@@ -62,9 +63,12 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
   function lairView() {
     const gadgetButton = id => { const g = MILA_GADGETS[id]; return `<button class="closet-gadget ${rewards().equipped[id] ? 'equipped' : ''}" data-mila-gadget="${id}" aria-pressed="${!!rewards().equipped[id]}">${g.closetArt || g.art}<span>${esc(g.name)}</span></button>`; };
     const shelves = MILA_SHELVES.map(shelf => `<div class="closet-shelf" data-shelf="${shelf}">${owned().filter(id => MILA_GADGETS[id].shelf === shelf).map(gadgetButton).join('')}</div>`).join('');
+    // Dernière étagère : les gadgets de la licorne.
+    const pet = getCompanion(profile, 'wonder-mila'), petWorn = wornCompanionGadgets(profile, 'wonder-mila'), petOwned = ownedCompanionGadgets(profile, 'wonder-mila');
+    const petShelf = petOwned.length ? `<div class="closet-shelf" data-shelf="companion"><p class="closet-owner">Pour ${esc(pet.name || 'la licorne')}</p>${petOwned.map(id => `<button class="closet-gadget ${petWorn.includes(id) ? 'equipped' : ''}" data-companion-gadget="${id}" aria-pressed="${petWorn.includes(id)}">${COMPANION_GADGETS[id].closetArt}<span>${esc(COMPANION_GADGETS[id].name)}</span></button>`).join('')}</div>` : '';
     const done = missions.filter(m => missionRewards(profile, m.id).puzzleCompleted);
     const gallery = done.length ? `<section class="puzzle-gallery"><h2>Histoires retrouvées</h2>${done.map(m => `<button class="memory-card" data-mila-puzzle="${esc(m.id)}"><img src="${esc(m.puzzleImage)}" alt="${esc(m.puzzleAlt || m.title)}"/><span>Mission ${esc(m.number || '')} — ${esc(m.title)}</span></button>`).join('')}</section>` : '';
-    return `<main class="equipment mila-theme"><button class="quiet-btn" data-mila-home>← Missions</button><h1>Le repaire de Mila</h1><p class="small">${owned().length ? 'Touche un gadget gagné pour équiper Mila.' : 'Les gadgets gagnés pendant les missions apparaîtront dans l’armoire.'}</p><div class="lair-layout"><div class="milo-display">${milaFigure()}</div><div class="secret-closet milo-closet"><h2>Armoire secrète</h2>${shelves}</div></div>${gallery}</main>`;
+    return `<main class="equipment mila-theme"><button class="quiet-btn" data-mila-home>← Missions</button><h1>Le repaire de Mila</h1><p class="small">${owned().length + petOwned.length ? 'Touche un gadget gagné pour équiper Mila' + (petOwned.length ? ' ou sa licorne.' : '.') : 'Les gadgets gagnés pendant les missions apparaîtront dans l’armoire.'}</p><div class="lair-layout"><div class="milo-display">${milaFigure()}</div><div class="secret-closet milo-closet"><h2>Armoire secrète</h2>${shelves}${petShelf}</div></div>${gallery}</main>`;
   }
 
   /* Réglages parent : prénom facultatif et profil déclaré, séparé des observations. */
@@ -135,6 +139,7 @@ export function createMilaSpace({ setScreen, rerender, puzzleShapes, miloFigure,
     on('[data-mila-review]', () => screens.openReview());
     on('[data-mila-puzzle]', el => openPuzzle(el.dataset.milaPuzzle));
     on('[data-mila-gadget]', el => { toggleMilaGadget(profile, el.dataset.milaGadget); save(); rerender(); });
+    on('[data-companion-gadget]', el => { toggleCompanionGadget(profile, 'wonder-mila', el.dataset.companionGadget); save(); rerender(); });
     if (screen !== 'mila-puzzle' || !puzzle) return;
     on('[data-mila-replay]', () => openPuzzle(puzzle.mission.id, true));
     const place = (id, slot) => {

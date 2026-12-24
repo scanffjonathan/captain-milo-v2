@@ -36,7 +36,7 @@ test('banques M03 conformes à la fiche : valides, 6 défis de 3 items, identifi
   assert.ok(allM03Items().every(i => i.item_id.startsWith('M03-') && !i.fixture && i.content_version === 1));
   assert.ok(MILA_MISSIONS.includes(MILA_M03));
   assert.equal(MILA_M03.gadget, 'starCape');
-  assert.equal(new Set(MILA_MISSIONS.map(m => m.gadget)).size, MILA_MISSIONS.length);
+  assert.equal(new Set(MILA_MISSIONS.map(m => m.gadget || m.companionGadget || m.companion)).size, MILA_MISSIONS.length);
   assert.equal(MILA_M02.gadget, 'wand'); // la baguette reste à M02
   // Aucune consigne ne contient de chiffre écrit.
   assert.ok(allM03Items().every(i => !/\d/.test(i.parent_instruction)));

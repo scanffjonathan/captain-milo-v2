@@ -2,9 +2,9 @@
 
 Référence : `docs/pedagogie/Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` §7.
 
-## En bref (23 décembre 2026)
+## En bref (24 décembre 2026)
 
-Six missions publiées. M01 à M03 choisissent la difficulté dans la partie en cours ; M04 à M06 relisent la progression d'une partie à l'autre (`mila-ladder.mjs`, à utiliser pour la suite). Mécaniques disponibles : `select_one`, `place`, `distribute`, `place_two`, `order`, et depuis M06 `place_many`, `distribute_kinds`, `path`, `sequence`. Les étapes ci-dessous décrivent l'état à leur date, avec les choix qui restent valables. Les images citées sont désormais en `.webp`.
+Sept missions publiées. M01 à M03 choisissent la difficulté dans la partie en cours ; M04 à M07 relisent la progression d'une partie à l'autre (`mila-ladder.mjs`, à utiliser pour la suite). Mécaniques disponibles : `select_one`, `place`, `distribute`, `place_two`, `order`, et depuis M06 `place_many`, `distribute_kinds`, `path`, `sequence`, et depuis M07 `taps`, `fix_pattern`. Les étapes ci-dessous décrivent l'état à leur date, avec les choix qui restent valables. Les images citées sont désormais en `.webp`.
 
 ## Règles permanentes V1.5 (2026-12-21)
 
@@ -135,6 +135,17 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_revision_La_carotte_enchantee_
 - Export : `revision` et `motif_revision` sur chaque exercice, section « Mission de révision » du rapport.
 - Correction au passage : à la fin des missions, sur écran étroit, la couronne et la baguette se décrochaient de Mila (figure écrasée en largeur). Réglé pour toutes les missions dans `style.css`.
 - Vérifié : 304 tests (dont 7 révision), build ; révision jouée deux fois de suite à 1024 × 768, 1280 × 800 et 1880 × 850, avec erreurs, carotte donnée, seconde partie sans carotte et partie quittée. Pas d'essai sur tablette réelle ni par l'enfant.
+
+## Étape 10 — Mission 07 « Le château endormi » (2026-12-24, Claude)
+Référence : `docs/pedagogie/Wonder_Mila_Mission_07_Le_chateau_endormi_v1_0.md` (v1.0, conçue avec le créateur, banques à relire).
+- Données : `m07-data.mjs`, 171 items (`M07-Dx-nn`) et 9 démonstrations, comparés à la fiche par `tests/mila-m07.test.mjs`, qui recalcule trajets, ordres des lits et corrections de guirlande.
+- `mila-mechanics-m07.mjs` : mécaniques `taps` (nombre de coups) et `fix_pattern` (`{ place, choice }`, place et remplacement jugés à part). Variantes des mécaniques de M06, choisies par l'item (`variantOf`) : `path` avec `stops` (étapes dans l'ordre), `place_many` avec `scene: 'windows'` (même place que le modèle, miroir noté à part) ou `scene: 'beds'` (indices ; un ordre et son inverse sont justes).
+- Item `guided` (D5, S1) : l'écran donne la réponse. La réussite fait avancer le palier, mais la tentative est enregistrée `guided`, jamais autonome.
+- `view.instruction` (facultatif) remplace la phrase de l'adulte selon l'étape de l'exercice (D6).
+- Récompense : `companionGadget: 'bell'` au lieu de `gadget`. Voir `docs/COMPAGNONS.md`.
+- Illustrations du créateur : introduction, puzzle recadré à 1344 × 747, trois planches découpées en 18 images (`public/mila/m07/`). Le reste est dessiné dans `m07-art.mjs`.
+- L'accueil a une troisième rangée de cartes : il faut faire défiler pour voir la mission 7 en entier.
+- Vérifié : 326 tests (dont 14 M07), build ; mission jouée en entier sur la version construite à 1024 × 768, 1280 × 800 et 1880 × 850, à plusieurs niveaux, avec de vrais glissés et des erreurs ; repaire, scène de la carotte avec le collier, puzzle et révision ouverts. Pas d'essai sur tablette réelle ni par l'enfant.
 
 ## Choix techniques à faire valider
 - Correspondance libellés déclarés → identifiants (ex. « Formes simples » → `for.recognize` seulement ; « Lettres » → `ecr.letter.recognize` et `ecr.letter.name`).

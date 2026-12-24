@@ -1,6 +1,7 @@
 // Chorégraphies des compagnons : chaque image est une fonction pure du temps `t`
 // (secondes depuis le toucher de la friandise ; t < 0 = attente). Aucun son.
 // Repère : hauteur 800, largeur W variable, sol à GROUND. Sprites 640 × 640, sol en (320, 600).
+import { paintCompanionGadgets } from './companion-gadgets.mjs';
 const H = 800, GROUND = 650, TAU = Math.PI * 2, INK = '#15151b';
 // Bas des pieds, en fraction de la hauteur de l'image du héros.
 const FEET = { milo: 0.8867, mila: 0.8916 };
@@ -20,7 +21,7 @@ export const SHOWS = {
 };
 export const treatSpot = W => ({ x: W / 2 + 70, y: 738 });
 
-export function drawShow(ctx, kind, t, { W, images, clock = 0, reduced = false }) {
+export function drawShow(ctx, kind, t, { W, images, clock = 0, reduced = false, worn = [] }) {
   const show = SHOWS[kind], K = show.scale, homeX = W / 2 + 70, treat0 = treatSpot(W), heroX = W / 2 - 250;
 
   const shadow = (x, w, lift = 0) => { const k = 1 / (1 + lift / 160); ctx.save(); ctx.globalAlpha *= .28 * k; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(x, GROUND + 2, w * (.6 + .4 * k), 15 * (.6 + .4 * k), 0, 0, TAU); ctx.fill(); ctx.restore(); };
@@ -29,7 +30,7 @@ export function drawShow(ctx, kind, t, { W, images, clock = 0, reduced = false }
   const sprite = (name, x, y, { q = 0, rot = 0, flip = 1, k = 1, alpha = 1, before, after } = {}) => {
     ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y); ctx.scale(K * k * flip * (1 + q), K * k * (1 - q));
     if (rot) { ctx.translate(0, -180); ctx.rotate(rot); ctx.translate(0, 180); }
-    ctx.translate(-320, -600); before?.(); ctx.drawImage(images[name], 0, 0, 640, 640); after?.(); ctx.restore();
+    ctx.translate(-320, -600); before?.(); ctx.drawImage(images[name], 0, 0, 640, 640); if (worn.length) paintCompanionGadgets(ctx, name, worn); after?.(); ctx.restore();
   };
   // Position à l'écran d'un point (u, v) d'une pose.
   const at = (x, y, u, v, rot = 0, q = 0) => { let a = u - 320, b = v - 420; const c = Math.cos(rot), s = Math.sin(rot); [a, b] = [a * c - b * s, a * s + b * c]; return { x: x + a * K * (1 + q), y: y + (b - 180) * K * (1 - q) }; };

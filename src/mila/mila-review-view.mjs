@@ -2,6 +2,7 @@
 // introduction, carotte qui pousse en haut des exercices, récolte à la fin.
 // Les exercices eux-mêmes gardent le rendu de leur mission (mila-mission-ui.mjs).
 import { COMPANIONS, getCompanion, canEarnTreat } from '../companions/companion.mjs';
+import { companionPicture } from '../companions/companion-gadgets.mjs';
 import { CARROT } from '../companions/companion-scene.mjs';
 import { HEROES, confetti } from '../victory.mjs';
 import { REVIEW_TITLE } from './mila-review.mjs';
@@ -21,15 +22,15 @@ export function growingCarrot(grown) {
   return `<svg class="review-carrot" viewBox="0 0 450 74" aria-hidden="true"><rect x="2" y="16" width="446" height="56" rx="20" fill="#7a4a26" stroke="#4d2c14" stroke-width="4"/><path d="M8 24q12-14 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 20 0" fill="none" stroke="#6ccf4f" stroke-width="7" stroke-linecap="round"/><g fill="#5c3518"><circle cx="120" cy="62" r="3"/><circle cx="214" cy="60" r="4"/><circle cx="322" cy="63" r="3"/><circle cx="402" cy="58" r="4"/></g>${body}</svg>`;
 }
 
-export function reviewHeader(state) {
+export function reviewHeader(state, profile) {
   const total = state.plan.length, answered = ['success', 'final'].includes(state.current?.phase), done = state.index + (answered ? 1 : 0);
-  return `<header class="game-top"><button class="icon-btn" id="leave" data-m01-leave aria-label="Quitter">⌂</button><span class="exercise-count">${state.index + 1}/${total}</span><div class="chase review-garden ${answered ? 'just-grown' : ''}" role="img" aria-label="La carotte a poussé : ${done} sur ${total}">${growingCarrot(done / total)}<img class="review-waiting" src="${UNICORN.image}" alt=""/></div><button class="icon-btn" id="parent" data-m01-parent aria-label="Espace parent">👨‍👩‍👧</button></header>`;
+  return `<header class="game-top"><button class="icon-btn" id="leave" data-m01-leave aria-label="Quitter">⌂</button><span class="exercise-count">${state.index + 1}/${total}</span><div class="chase review-garden ${answered ? 'just-grown' : ''}" role="img" aria-label="La carotte a poussé : ${done} sur ${total}">${growingCarrot(done / total)}${companionPicture(profile, HERO, 'review-waiting')}</div><button class="icon-btn" id="parent" data-m01-parent aria-label="Espace parent">👨‍👩‍👧</button></header>`;
 }
 
 export function reviewIntro({ profile, esc, milaFigure }) {
   const name = esc(getCompanion(profile, HERO)?.name || UNICORN.the), today = canEarnTreat(profile, HERO);
   const text = today ? `${name} a très envie d’une carotte enchantée ! Aide Mila à la faire pousser : à chaque jeu, la carotte grandit.` : `La carotte d’aujourd’hui est déjà gagnée. On peut quand même jouer pour le plaisir. Demain, Mila plantera une nouvelle graine.`;
-  return `<main class="mila-play mila-intro mila-theme review-intro"><button class="quiet-btn" data-mila-home>← Missions</button><div class="mila-intro-grid"><figure class="review-scene">${milaFigure('review-mila')}<img src="${UNICORN.image}" alt=""/>${growingCarrot(0)}</figure><section><p class="eyebrow">Révision</p><h1>${REVIEW_TITLE}</h1><p class="mila-adult-text"><b>À lire à l’enfant :</b> ${text}</p><div class="mila-intro-actions"><button class="primary huge" data-m01-begin>C’est parti !</button></div></section></div></main>`;
+  return `<main class="mila-play mila-intro mila-theme review-intro"><button class="quiet-btn" data-mila-home>← Missions</button><div class="mila-intro-grid"><figure class="review-scene">${milaFigure('review-mila')}${companionPicture(profile, HERO, 'review-pet')}${growingCarrot(0)}</figure><section><p class="eyebrow">Révision</p><h1>${REVIEW_TITLE}</h1><p class="mila-adult-text"><b>À lire à l’enfant :</b> ${text}</p><div class="mila-intro-actions"><button class="primary huge" data-m01-begin>C’est parti !</button></div></section></div></main>`;
 }
 
 /* Récolte. La scène de la licorne remplace la danse de Mila : pas de `data-celebrate`. */

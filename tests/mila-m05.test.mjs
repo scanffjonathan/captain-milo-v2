@@ -205,7 +205,7 @@ test('récompenses : six pièces sans doublon, collier gagné mais non porté', 
   assert.ok(p.rewards.equipment.pearlNecklace && !p.rewards.equipped.pearlNecklace);
   assert.equal(toggleMilaGadget(p, 'pearlNecklace'), true);
   assert.deepEqual(Object.keys(p.rewards.equipment).filter(k => p.rewards.equipment[k]), ['pearlNecklace']);
-  assert.equal(new Set(MILA_MISSIONS.map(m => m.gadget)).size, MILA_MISSIONS.length);
+  assert.equal(new Set(MILA_MISSIONS.map(m => m.gadget || m.companionGadget || m.companion)).size, MILA_MISSIONS.length);
 });
 
 test('export : rangement et collection de départ lisibles', () => {

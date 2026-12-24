@@ -1,5 +1,5 @@
 // Espace Wonder Mila : données séparées du profil de Captain Milo.
-// Missions déclarées dans MILA_MISSIONS (M01 depuis le 2026-12-20, M02 et M03 le 2026-12-21, M04 et M05 le 2026-12-22, M06 le 2026-12-23). Une pièce
+// Missions déclarées dans MILA_MISSIONS (M01 depuis le 2026-12-20, M02 et M03 le 2026-12-21, M04 et M05 le 2026-12-22, M06 le 2026-12-23, M07 le 2026-12-24). Une pièce
 // par défi terminé (choix créateur fiche M01 §9.2), sans doublon ; gadget par cumul.
 
 import { MILA_M01 } from './missions/m01.mjs';
@@ -8,7 +8,9 @@ import { MILA_M03 } from './missions/m03.mjs';
 import { MILA_M04 } from './missions/m04.mjs';
 import { MILA_M05 } from './missions/m05.mjs';
 import { MILA_M06 } from './missions/m06.mjs';
+import { MILA_M07 } from './missions/m07.mjs';
 import { unlockCompanionIfComplete } from '../companions/companion.mjs';
+import { unlockCompanionGadgets } from '../companions/companion-gadgets.mjs';
 import { MILA_STORAGE_KEY, freshMilaProfile, normalizeMilaProfile, loadMilaProfile as loadStoredProfile, saveMilaProfile } from './mila-profile.mjs';
 
 // Ré-export pour les modules existants : le profil vit dans mila-profile.mjs.
@@ -32,9 +34,10 @@ export const MILA_GADGETS = {
 /* Missions de Wonder Mila. Format attendu (une entrée par mission) :
    { id, number, title, summary, challenges: [{ id, title }], puzzleImage,
      puzzleAlt, gadget: 'tiara' | 'wand' | 'starCape' | … }
-   La mission 6 n'a pas de gadget : elle fait gagner l'animal (`companion`).
+   La mission 6 n'a pas de gadget : elle fait gagner l'animal (`companion`) ;
+   la mission 7 fait gagner un gadget pour lui (`companionGadget`).
    Le nombre de pièces du puzzle est toujours égal au nombre de défis. */
-export const MILA_MISSIONS = [MILA_M01, MILA_M02, MILA_M03, MILA_M04, MILA_M05, MILA_M06];
+export const MILA_MISSIONS = [MILA_M01, MILA_M02, MILA_M03, MILA_M04, MILA_M05, MILA_M06, MILA_M07];
 
 export function missionRewards(profile, missionId) {
   const missions = normalizeMilaProfile(profile).rewards.missions;
@@ -74,6 +77,7 @@ export function awardMilaPiece(profile, mission, challengeId) {
   reward.pieces.push(challengeId);
   unlockMilaGadgets(profile, [mission]);
   unlockCompanionIfComplete(profile, 'wonder-mila', mission);
+  unlockCompanionGadgets(profile, 'wonder-mila', MILA_MISSIONS);
   return true;
 }
 
@@ -93,6 +97,7 @@ export function completeMilaPuzzle(profile, mission) {
 export function loadMilaProfile(storage = globalThis.localStorage) {
   return loadStoredProfile(storage, profile => {
     const gadgets = unlockMilaGadgets(profile).length > 0;
-    return MILA_MISSIONS.some(mission => unlockCompanionIfComplete(profile, 'wonder-mila', mission)) || gadgets;
+    const animal = MILA_MISSIONS.some(mission => unlockCompanionIfComplete(profile, 'wonder-mila', mission));
+    return unlockCompanionGadgets(profile, 'wonder-mila', MILA_MISSIONS).length > 0 || animal || gadgets;
   });
 }

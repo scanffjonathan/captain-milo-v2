@@ -6,13 +6,13 @@ export const MILA_TRACK = 'wonder-mila';
 
 export const MILA_DOMAINS = {
   GRA: { label: 'Grandeurs', notions: ['gra.size.recognize', 'gra.size.order', 'gra.height', 'gra.length'] },
-  ESP: { label: 'Espace', notions: ['esp.on', 'esp.under', 'esp.above', 'esp.below', 'esp.front', 'esp.behind', 'esp.inside', 'esp.outside', 'esp.next_to', 'esp.between', 'esp.path'] },
+  ESP: { label: 'Espace', notions: ['esp.on', 'esp.under', 'esp.above', 'esp.below', 'esp.front', 'esp.behind', 'esp.inside', 'esp.outside', 'esp.next_to', 'esp.between', 'esp.path', 'esp.grid'] },
   NUM: { label: 'Quantités', notions: ['num.recite', 'num.instant', 'num.count', 'num.make', 'num.one_to_one', 'num.compare.more', 'num.compare.less', 'num.compare.equal', 'num.digit.recognize', 'num.digit.quantity', 'num.add', 'num.remove'] },
   COL: { label: 'Couleurs', notions: ['col.recognize', 'col.name'] },
   FOR: { label: 'Formes', notions: ['for.recognize', 'for.name', 'for.match', 'for.compose'] },
   TRI: { label: 'Tri', notions: ['tri.color', 'tri.shape', 'tri.size', 'tri.category', 'tri.two_criteria'] },
   LOG: { label: 'Logique', notions: ['log.match_identical', 'log.different', 'log.match_function', 'log.intruder', 'log.missing_detail', 'log.clues'] },
-  MOT: { label: 'Motifs', notions: ['mot.copy', 'mot.continue', 'mot.complete_gap'] },
+  MOT: { label: 'Motifs', notions: ['mot.copy', 'mot.continue', 'mot.complete_gap', 'mot.find_error'] },
   TEM: { label: 'Chronologie', notions: ['tem.before', 'tem.after', 'tem.order', 'tem.day'] },
   LAN: { label: 'Langage', notions: ['lan.object', 'lan.action', 'lan.body', 'lan.opposites', 'lan.instruction.one', 'lan.instruction.two', 'lan.expression'] },
   ECR: { label: 'Éveil à l’écrit', notions: ['ecr.name.match', 'ecr.name.recognize', 'ecr.letter.match', 'ecr.letter.recognize', 'ecr.letter.name', 'ecr.syllable.segment', 'ecr.sound.similar'] }

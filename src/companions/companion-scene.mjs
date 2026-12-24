@@ -1,6 +1,7 @@
 // L'animal aux côtés de son héros sur tous les écrans, et la friandise donnée au repaire.
 import { COMPANIONS, getCompanion, giveTreat } from './companion.mjs';
 import { SHOWS, drawShow } from './companion-show.mjs';
+import { companionPicture, wornCompanionGadgets } from './companion-gadgets.mjs';
 import { playStage, reducedMotion } from '../stage.mjs';
 import './companions.css';
 
@@ -18,7 +19,7 @@ export function decorateCompanions({ root, profiles, save, rerender }) {
     const kind = COMPANIONS[hero], portal = root.querySelector(hero === 'captain-milo' ? '.portal-milo' : '.portal-mila');
     const spots = portal ? [portal] : root.querySelectorAll(SPOTS);
     // Immobile pendant les exercices : la même image, quelle que soit la réponse.
-    spots.forEach(spot => spot.insertAdjacentHTML('beforeend', `<img class="companion-beside companion-${kind.id}" src="${kind.image}" alt=""/>`));
+    spots.forEach(spot => spot.insertAdjacentHTML('beforeend', companionPicture(profile, hero, `companion-beside companion-${kind.id}`)));
     const lair = root.querySelector('.lair-layout');
     if (!lair || portal) continue;
     if (companion.name) lair.querySelector('.milo-display').insertAdjacentHTML('beforeend', `<span class="companion-label ${kind.childReads ? 'companion-read' : ''}">${esc(companion.name)}</span>`);
@@ -27,7 +28,7 @@ export function decorateCompanions({ root, profiles, save, rerender }) {
     lair.insertAdjacentHTML('afterend', `<button type="button" class="companion-give" data-companion-give>${kind.id === 'dog' ? BONE : CARROT}<span>Donner ${kind.id === 'dog' ? 'un os' : 'une carotte'} à ${esc(companion.name || kind.the)}</span><b aria-label="${available} en réserve">${available}</b></button>`);
     root.querySelector('[data-companion-give]').addEventListener('click', async event => {
       event.currentTarget.disabled = true;
-      const eaten = await playTreat(kind.id, lair.querySelector('.milo-figure,.mila-figure'));
+      const eaten = await playTreat(kind.id, lair.querySelector('.milo-figure,.mila-figure'), wornCompanionGadgets(profile, hero));
       if (eaten && giveTreat(profile, hero)) save(hero);
       rerender();
     });
@@ -61,7 +62,7 @@ async function paintHero(figure) {
 
 /* Joue la chorégraphie en plein écran. Répond `true` si elle est allée au bout ;
    fermée avant la fin, ou images introuvables, la friandise reste en réserve. */
-export async function playTreat(id, figure) {
+export async function playTreat(id, figure, worn = []) {
   const show = SHOWS[id], images = {}, folder = `./companions/${id}/`;
   try {
     const poses = await Promise.all([paintHero(figure), ...show.images.map(name => loadImage(`${folder}${name}.webp`))]);
@@ -72,6 +73,6 @@ export async function playTreat(id, figure) {
   return playStage({
     label: dog ? 'Le chien mange son os' : 'La licorne mange sa carotte enchantée', closeText: 'Fermer',
     colors: dog ? ['#2a72b8', '#0b2856', '#123a70'] : ['#a83c93', '#3d1055', '#5c1a70'], floor: 612, duration: reduced ? 4.4 : show.duration,
-    draw: (ctx, t, W) => drawShow(ctx, id, t, { W, images, clock: t, reduced }),
+    draw: (ctx, t, W) => drawShow(ctx, id, t, { W, images, clock: t, reduced, worn }),
   });
 }

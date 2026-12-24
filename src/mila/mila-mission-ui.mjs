@@ -11,7 +11,9 @@ import { addInterruption, addObservation, newId, PARENT_HELP } from '../feedback
 import { mountObservationButton } from '../feedback/observation-ui.mjs';
 import { awardMilaPiece, missionRewards, MILA_GADGETS } from './mila-rewards.mjs';
 import { BOWL_MAX } from './mila-mechanics-m06.mjs';
+import { TAPS_MAX } from './mila-mechanics-m07.mjs';
 import { COMPANIONS, getCompanion, earnTreat, giveTreat } from '../companions/companion.mjs';
+import { COMPANION_GADGETS, wornCompanionGadgets } from '../companions/companion-gadgets.mjs';
 import { playTreat } from '../companions/companion-scene.mjs';
 import { REVIEW_ID, startReview, completeReviewItem, reviewMission } from './mila-review.mjs';
 import { reviewIntro, reviewHeader, reviewEnd } from './mila-review-view.mjs';
@@ -27,8 +29,9 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
   let work = { itemId: null, counts: {}, selected: null };
   /* Consigne double (place_two) ou rangement (order) en cours : idem, positions modifiables à volonté. */
   let pair = { itemId: null, placements: {}, selected: null };
-  /* Trajet (path) ou bols (distribute_kinds) en cours, M06 : idem. */
-  let trip = { itemId: null, cells: [], arrows: [], bowls: {}, selected: null };
+  /* Trajet (path), bols (distribute_kinds), coups de baguette (taps) ou guirlande
+     (fix_pattern) en cours : idem. `tapped` : le rendu suit un coup, pour l'animer. */
+  let trip = { itemId: null, taps: 0, tapped: false, place: null, cells: [], arrows: [], bowls: {}, selected: null };
   /* Révision « La carotte enchantée » : mêmes écrans de jeu ; `mission` est alors la
      mission d'origine de l'exercice affiché. `review` : ce que montre l'écran de fin. */
   let review = null;
@@ -135,12 +138,13 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     if (pair.itemId !== item.item_id) freshPlaces(item);
     return item.mechanic_id === 'sequence' ? mission.view.sequence(item, cur, ctx({ work: pair, row: rowOf(item), slotId })) : mission.view.placeMany(item, cur, ctx({ work: pair }));
   }
-  function freshTrip(item) { trip = { itemId: item.item_id, cells: [item.start], arrows: Array(item.slots || 0).fill(null), bowls: Object.fromEntries((item.destinations || []).map(d => [d.id, {}])), selected: null }; }
+  function freshTrip(item) { trip = { itemId: item.item_id, taps: 0, tapped: false, place: null, cells: [item.start], arrows: Array(item.slots || 0).fill(null), bowls: Object.fromEntries((item.destinations || []).map(d => [d.id, {}])), selected: null }; }
+  const TRIP_VIEWS = { path: 'path', distribute_kinds: 'distributeKinds', taps: 'taps', fix_pattern: 'fixPattern' };
   function tripView(item, cur) {
     if (trip.itemId !== item.item_id) freshTrip(item);
-    return mission.view[item.mechanic_id === 'path' ? 'path' : 'distributeKinds'](item, cur, ctx({ work: trip }));
+    return mission.view[TRIP_VIEWS[item.mechanic_id]](item, cur, ctx({ work: trip }));
   }
-  const NEW_VIEWS = { place_many: placesView, sequence: placesView, path: tripView, distribute_kinds: tripView };
+  const NEW_VIEWS = { place_many: placesView, sequence: placesView, path: tripView, distribute_kinds: tripView, taps: tripView, fix_pattern: tripView };
 
   const parentNote = html => `<details class="parent-note" open><summary>👨‍👩‍👧 Pour l’adulte</summary>${html}</details>`;
 
@@ -164,7 +168,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
   }
 
   function header() {
-    if (review) return reviewHeader(state);
+    if (review) return reviewHeader(state, getProfile());
     const total = mission.challenges.length;
     const pieces = missionRewards(getProfile(), mission.id).pieces.length;
     const cur = state.current;
@@ -180,7 +184,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     const challenge = mission.challenges[state.challengeIndex];
     const mood = cur.phase === 'success' ? 'success' : ['correction', 'final'].includes(cur.phase) ? 'try' : 'neutral';
     /* Pour l'adulte : seulement la phrase à dire, repli compris (choix du créateur, 2026-12-21). */
-    const notes = `<p>« ${esc(item.parent_instruction)} »</p>`;
+    const notes = `<p>« ${esc(mission.view.instruction?.(item, cur, trip) || item.parent_instruction)} »</p>`;
     const body = NEW_VIEWS[item.mechanic_id] ? NEW_VIEWS[item.mechanic_id](item, cur) : item.mechanic_id === 'place' ? placeView(item, cur) : item.mechanic_id === 'distribute' ? distributeView(item, cur) : item.mechanic_id === 'place_two' ? placeTwoView(item, cur) : item.mechanic_id === 'order' ? orderView(item, cur) : selectOneView(item, cur);
     return `<main class="game-shell m2-shell zoo-shell island-shell mila-shell ${esc(mission.id)}">${header()}<aside class="exercise-milo exercise-mila ${mood}">${milaFigure('m01-side-mila', mood === 'neutral' ? 'standing' : mood)}</aside><section class="challenge zoo-challenge mila-challenge"><h2 class="zoo-title">${esc(challenge.title)}</h2>${parentNote(notes)}<div class="m01-stage-wrap">${body}</div><div class="m01-feedback">${feedback(item, cur)}</div></section></main>`;
   }
@@ -192,7 +196,9 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     const gadget = MILA_GADGETS[mission.gadget], animal = mission.companion && COMPANIONS[mission.companion];
     const name = animal && getCompanion(profile, mission.companion)?.name;
     // Mission 6 : l'animal remplace le gadget ; son nom est choisi au retour aux missions.
-    const reward = animal ? { reward: esc(name || animal.the), rewardArt: `<img src="${animal.image}" alt=""/>`, rewardText: { won: 'Nouveau compagnon !', had: 'Compagnon déjà gagné', place: name ? 'Elle accompagne Mila partout.' : 'Tu choisiras son nom en revenant aux missions.' } } : { reward: esc(gadget.name), rewardArt: gadget.closetArt || gadget.art };
+    const collar = COMPANION_GADGETS[mission.companionGadget], pet = collar && getCompanion(profile, collar.hero);
+    // Mission 7 : un gadget pour l'animal ; il l'attend si l'animal n'est pas encore gagné.
+    const reward = collar ? { reward: esc(collar.name), rewardArt: collar.closetArt, rewardText: { place: pet ? `Pour ${esc(pet.name || COMPANIONS[collar.hero].the)} : attache-le dans le repaire.` : 'Il attend la licorne, à gagner dans la mission 6.' } } : animal ? { reward: esc(name || animal.the), rewardArt: `<img src="${animal.image}" alt=""/>`, rewardText: { won: 'Nouveau compagnon !', had: 'Compagnon déjà gagné', place: name ? 'Elle accompagne Mila partout.' : 'Tu choisiras son nom en revenant aux missions.' } } : { reward: esc(gadget.name), rewardArt: gadget.closetArt || gadget.art };
     return victoryHtml({
       hero: 'mila', figure: milaFigure('', 'success'), title: 'Mission terminée !',
       text: `<p class="mila-adult-text"><b>À lire à l’enfant :</b> ${esc(mission.text.end)}</p>`,
@@ -239,7 +245,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     if (item.mechanic_id === 'place_two') freshPair(item);
     if (item.mechanic_id === 'order') freshOrder(item);
     if (['place_many', 'sequence'].includes(item.mechanic_id)) freshPlaces(item);
-    if (['path', 'distribute_kinds'].includes(item.mechanic_id)) freshTrip(item);
+    if (TRIP_VIEWS[item.mechanic_id]) freshTrip(item);
     save(); rerender();
   }
 
@@ -259,7 +265,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
   async function giveCarrot(button) {
     button.disabled = true;
     const profile = getProfile();
-    if (await playTreat(COMPANIONS[HERO].id, document.querySelector('.victory-hero .mila-figure')) && giveTreat(profile, HERO)) { review.given = true; save(); }
+    if (await playTreat(COMPANIONS[HERO].id, document.querySelector('.victory-hero .mila-figure'), wornCompanionGadgets(profile, HERO)) && giveTreat(profile, HERO)) { review.given = true; save(); }
     rerender();
   }
 
@@ -496,7 +502,37 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
       frames.push({ transform, time }); time += 170;
     }
     const total = frames.at(-1).time || 1;
+    animateStops(walker, frames, total);
     walker.animate(frames.map(f => ({ transform: f.transform, offset: f.time / total })), { duration: total, easing: 'linear' });
+  }
+  /* Jardin (M07) : la clé et la fleur disparaissent au passage de Mila, dans l'ordre ;
+     la porte s'ouvre à l'arrivée. Tout revient en place avant le bon chemin. */
+  function animateStops(walker, frames, total) {
+    const stops = [...document.querySelectorAll('.m07-stop')].sort((a, b) => a.dataset.m07Stop - b.dataset.m07Stop), door = document.querySelector('[data-m07-door]');
+    if (!stops.length) return;
+    const ids = walker.dataset.m06Run.split(' '), cellOf = el => el.closest('[data-m06-at]').dataset.m06At, shown = new Map([...stops, door].map(el => [el, [[0, 1]]]));
+    let taken = 0, f = 0;
+    for (const id of ids) {
+      if (id === '-') { const at = frames[f++].time; taken = 0; shown.forEach(list => list.push([at - 1, list.at(-1)[1]], [at, 1])); continue; }
+      const at = frames[f].time; f += 2;
+      const el = taken < stops.length ? stops[taken] : door;
+      if (cellOf(el) === id) { shown.get(el).push([at, 1], [Math.min(at + 160, total), el === door ? 0 : .15]); taken++; }
+    }
+    shown.forEach((list, el) => el.animate([...list, [total, list.at(-1)[1]]].map(([at, opacity]) => ({ opacity, offset: Math.min(1, at / total) })), { duration: total, easing: 'linear' }));
+  }
+  /* M07 : coups de baguette et guirlande. */
+  function bindMagic() {
+    const on = (sel, fn) => document.querySelectorAll(sel).forEach(el => el.addEventListener('click', () => fn(el)));
+    // Au toucher, pas au relâcher : deux coups rapprochés comptent bien deux fois.
+    document.querySelector('[data-m07-tap]')?.addEventListener('pointerdown', e => { e.preventDefault(); if (trip.taps >= TAPS_MAX) return; trip.taps++; trip.tapped = true; rerender(); trip.tapped = false; });
+    on('[data-m07-clear]', () => { trip.taps = 0; rerender(); });
+    on('[data-m07-check]', () => answer(trip.taps));
+    on('[data-m07-flag]', el => {
+      const item = findItem(mission, state.current.itemId), place = +el.dataset.m07Flag;
+      if (place !== item.expected.place || item.automatic) answer({ place, choice: null });
+      else { trip.place = place; rerender(); }
+    });
+    on('[data-m07-choice]', el => answer({ place: trip.place, choice: el.dataset.m07Choice }));
   }
   function bindPath() {
     document.querySelectorAll('[data-m06-cell]').forEach(el => el.addEventListener('click', () => touchCell(el.dataset.m06Cell)));
@@ -533,6 +569,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     bindPlaceTwo();
     bindBowls();
     bindPath();
+    bindMagic();
   }
 
   /* Un écran de jeu sans partie (rechargement de page) renvoie à l'introduction. */

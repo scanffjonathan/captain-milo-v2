@@ -10,6 +10,8 @@
 //  - reserve : palier de repli seulement, jamais proposé d'emblée ;
 //  - last : extension facultative, au plus une, en dernier, sans erreur avant ;
 //  - evidence : essais d'autres missions qui prouvent la même chose (un ou plusieurs) ;
+//  - item `guided` : l'écran donne la réponse (M07 S1) ; sa réussite fait avancer le
+//    palier, sans jamais être une preuve autonome pour la maîtrise ;
 //  - demo : démonstration avant la première réussite (redemo : aussi après blocage ;
 //    ownDemo : seules les réussites de cette mission en dispensent).
 // Un défi `skipReview` ne commence pas par la révision d'un palier déjà réussi.
@@ -29,6 +31,7 @@ export function computeSkills(profile, mission, challenge) {
   const defs = challenge.skills, ids = Object.keys(defs);
   const skills = Object.fromEntries(ids.map(id => [id, fresh()]));
   const skillOf = Object.fromEntries(challenge.bank.map(i => [i.item_id, i.skill]));
+  const guided = new Set(challenge.bank.filter(i => i.guided).map(i => i.item_id));
   const plays = {}, demoProof = {};
   const apply = (id, ok) => {
     const s = skills[id];
@@ -47,7 +50,8 @@ export function computeSkills(profile, mission, challenge) {
     const own = a.mission_id === mission.id;
     if (own && skillOf[a.item_id]) plays[a.item_id] = (plays[a.item_id] || 0) + 1;
     // Une réussite aidée n'est pas une preuve ; une erreur reste une difficulté.
-    if (a.first_correct && (a.status !== 'autonomous' || a.parent_help || (!own && a.fallback))) continue;
+    const unaided = a.status === 'autonomous' || (own && guided.has(a.item_id) && !a.revealing_help_before_first);
+    if (a.first_correct && (!unaided || a.parent_help || (!own && a.fallback))) continue;
     if (a.first_correct) for (const d of challenge.demo || []) if (proves(a, d.evidence)) demoProof[d.item_id] = true;
     if (own) { const id = skillOf[a.item_id]; if (id) { apply(id, a.first_correct); if (a.first_correct) skills[id].own++; } }
     else for (const id of ids) if (proves(a, defs[id].evidence)) apply(id, a.first_correct);

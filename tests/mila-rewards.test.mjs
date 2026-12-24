@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { COMPANION_GADGETS } from '../src/companions/companion-gadgets.mjs';
 import { freshMilaProfile, awardMilaPiece, toggleMilaGadget, completeMilaPuzzle, loadMilaProfile, saveMilaProfile, MILA_STORAGE_KEY, MILA_GADGETS, MILA_SHELVES, MILA_MISSIONS } from '../src/mila/mila-rewards.mjs';
 
 const mission = { id: 'mila.test', challenges: [{ id: 'A' }, { id: 'B' }, { id: 'C' }], gadget: 'tiara' };
@@ -46,8 +47,9 @@ test('le profil de Mila est séparé et résiste à une sauvegarde absente ou co
 
 test('les missions déclarées utilisent des gadgets connus et des défis uniques', () => {
   for (const m of MILA_MISSIONS) {
-    // La mission 6 fait gagner la licorne, pas un gadget.
-    assert.ok(m.companion ? !m.gadget : MILA_GADGETS[m.gadget], m.id);
+    // La mission 6 fait gagner la licorne, la 7 un gadget pour elle : une seule récompense par mission.
+    assert.equal([m.gadget, m.companion, m.companionGadget].filter(Boolean).length, 1, m.id);
+    assert.ok(m.companion || MILA_GADGETS[m.gadget] || COMPANION_GADGETS[m.companionGadget], m.id);
     assert.equal(new Set(m.challenges.map(c => c.id)).size, m.challenges.length);
   }
 });

@@ -396,6 +396,100 @@ button.m06-cell{cursor:pointer}
 @keyframes m06-come{from{opacity:0;visibility:hidden}}
 @keyframes m06-point{50%{transform:scale(1.18)}}
 
+/* ---------- Mission 07 « Le château endormi » ---------- */
+.m07-top{display:flex;align-items:center;justify-content:center;gap:16px}
+.m07-top.is-empty{visibility:hidden}
+.m06-two .m07-top{display:none}
+/* D1 : clé, fleur et porte dans le quadrillage de M06. */
+.m07-stop,.m07-door,.m07-door i{position:absolute;inset:7%;display:block;pointer-events:none}
+.m07-door i{inset:0;opacity:0}
+.m07-stop svg,.m07-door svg{display:block;width:100%;height:100%}
+.m07-stop.is-taken{opacity:.15}
+.m07-door~.m06-walker{left:-12%;width:80%;top:14%}
+/* D2 : deux façades identiques, le modèle à gauche. */
+.m07-facades{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,16px);--win:min(10vw,128px,calc((100vh - 500px) / 2.1));--piece:min(8vw,84px,calc((100vh - 500px) / 3.3))}
+.m07-facades.cols-3{--win:min(8.6vw,128px,calc((100vh - 500px) / 2.1))}
+.m07-facades.rows-3{--win:min(8.6vw,110px,calc((100vh - 490px) / 3.1))}
+.m07-pair{display:flex;align-items:flex-end;justify-content:center;gap:clamp(18px,3vw,44px)}
+.m07-castle{position:relative;margin-top:22px;padding:12px 14px 14px;border:5px solid #15151b;border-radius:8px 8px 16px 16px;background:#e6cfa6}
+.m07-castle::before{content:'';position:absolute;left:-5px;right:-5px;bottom:100%;height:18px;background:repeating-linear-gradient(90deg,#15151b 0 5px,#e6cfa6 5px 25px,#15151b 25px 30px,transparent 30px 44px);border-bottom:0}
+.m07-castle.is-model{background:#d9c8ee}.m07-castle.is-model::before{background:repeating-linear-gradient(90deg,#15151b 0 5px,#d9c8ee 5px 25px,#15151b 25px 30px,transparent 30px 44px)}
+.m07-castle.is-touchable{cursor:pointer;box-shadow:0 0 0 6px #ffe066}
+.m07-windows{display:grid;grid-template-columns:repeat(var(--cols),var(--win));gap:8px}
+.m07-window{position:relative;box-sizing:border-box;height:var(--win);padding:6px 5px 0;border:4px solid #15151b;border-radius:44% 44% 8px 8px;background:#3b4c8f;overflow:hidden}
+.m07-window[data-m04-zone]{cursor:pointer}
+.m07-window>*{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom}
+.m07-window .m06-piece img{object-position:bottom}
+.m07-window .m04-moved{animation:m02-pulse 1.1s ease-in-out 3 3s;filter:drop-shadow(0 0 5px #ff4fa8) drop-shadow(0 0 5px #fff)}
+.is-shut .m07-window::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(50% - 2px),#15151b 0 calc(50% + 2px),transparent 0),repeating-linear-gradient(#b97842 0 9px,#8a5a2a 9px 12px);animation:m07-shut .4s ease-out}
+@keyframes m07-shut{from{transform:scaleX(0)}}
+.is-done .m07-castle.is-mine,.is-done .m07-beds,.is-done .m07-string{animation:m01-hop .6s ease-in-out 2}
+.m07-facades>.m01-star,.m07-rooms>.m01-star,.m07-magic>.m01-star,.m07-garland>.m01-star{top:-6px;right:2%;z-index:4}
+/* D3 : la recette du cuisinier et la marmite. */
+.m07-recipe{display:flex;flex-direction:column;gap:8px;padding:14px 20px;border:4px solid #b98a5c;border-radius:16px;background:#fffaf0}
+.m07-line{display:flex;align-items:center;justify-content:center;gap:14px}
+.m07-line b{font:700 min(9vw,92px,12vh)/1 'Lecture Milo','Baloo 2',sans-serif;color:#15151b;min-width:.7em;text-align:center}
+.m07-line img{width:min(7vw,76px,10vh);aspect-ratio:1;object-fit:contain}
+.m07-dots{display:grid;grid-template-columns:repeat(3,16px);gap:6px}
+.m07-dots.n-4{grid-template-columns:16px 16px}
+.m07-dots i{width:16px;height:16px;border-radius:50%;background:#15151b}
+.m07-pot{width:min(27vw,330px,calc((100vh - 400px) * .95))}
+.m07-pot-img{display:block;width:100%;pointer-events:none}
+.m07-pot .m06-content{left:14%;right:14%;bottom:calc(100% - var(--food) * 1.55 - 14%)}
+/* D4 : une rangée de lits. */
+.m07-rooms{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.4vh,26px);--bed:min(18vw,220px,calc((100vh - 470px) * .72));--piece:min(9vw,96px,calc((100vh - 470px) / 3))}
+.m07-rooms.count-4{--bed:min(15.6vw,210px,calc((100vh - 470px) * .72))}
+.m07-beds{display:flex;gap:clamp(8px,1.4vw,20px);padding:10px 14px;border-radius:20px;background:#ffffff1f}
+.m07-bed{position:relative;width:var(--bed);aspect-ratio:120/150;border-radius:18px}
+.m07-bed[data-m04-zone]{cursor:pointer}
+.m07-bed>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.m07-bed .m07-blanket{z-index:2}
+.m07-sleeper{position:absolute;z-index:1;left:14%;right:14%;top:12%;height:64%}
+.m07-sleeper .m06-piece img{object-position:bottom}
+.m07-bed.is-named{box-shadow:0 0 0 6px #ff6ec7,0 0 18px #fff}
+/* D5 : la baguette et les carrés. */
+.m07-magic{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.4vh,24px)}
+.m07-word{position:relative;box-sizing:border-box;display:block;width:min(38vw,460px,calc((100vh - 450px) * 1.4));aspect-ratio:1.4;padding:16px 74px 16px 24px;border:0;border-radius:30px;background:#fff;box-shadow:0 7px 0 #d9b4d4,0 12px 20px #0003;touch-action:manipulation}
+button.m07-word{cursor:pointer}
+.m07-word>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.m07-wand{position:absolute;right:2%;top:8%;height:58%;width:auto;transform:rotate(-24deg);transform-origin:50% 100%;pointer-events:none}
+.m07-word.is-tapped .m07-wand{animation:m07-tap .32s ease-out}
+.m07-word.is-tapped>img{animation:m07-word .32s ease-out}
+@keyframes m07-tap{40%{transform:rotate(-68deg)}}
+@keyframes m07-word{40%{transform:scale(1.05)}}
+.m07-spark{position:absolute;left:44%;top:30%;color:#ffd23f;font-size:min(9vw,96px);line-height:1;-webkit-text-stroke:2px #5c1f4a;pointer-events:none;animation:m07-spark .5s ease-out forwards}
+@keyframes m07-spark{from{transform:scale(.3);opacity:1}60%{transform:scale(1.2) rotate(30deg);opacity:1}to{transform:scale(1.4) rotate(45deg);opacity:0}}
+.m07-magic-side{display:flex;flex-direction:column;align-items:center;gap:18px}
+.m07-clear{width:62px;height:62px;border:0;border-radius:50%;background:#ffffff33;color:#fff;font-size:2rem;font-weight:900;cursor:pointer}
+.m07-clear:disabled{opacity:.35;cursor:default}
+.m07-squares-place{min-height:min(8vw,78px,11vh);display:grid;place-items:center}
+.m07-squares{display:flex;justify-content:center;gap:12px}
+.m07-squares i{box-sizing:border-box;width:min(7vw,68px,9.5vh);aspect-ratio:1;border:5px dashed #ffffffbb;border-radius:14px;background:#ffffff1f}
+.m07-squares i.is-lit{border:5px solid #15151b;background:#ffd23f}
+.m07-squares i.is-new{animation:m01-drop .3s ease-out}
+.m07-compare{display:grid;grid-template-columns:auto auto;align-items:center;justify-items:start;gap:8px 16px}
+.m07-compare .m07-squares i{width:min(5vw,46px,6.6vh);border-width:4px}
+.m07-compare .is-mine i.is-lit{background:#d8c9e6}
+.m07-compare .is-right{background:#ffe066}
+.m07-magic:has(.m07-compare) .m07-word{width:min(30vw,360px,calc((100vh - 520px) * 1.4))}
+/* D6 : la guirlande. */
+.m07-garland{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,4vh,40px);--flag:min(calc(66vw / var(--n)),104px)}
+.m07-string{position:relative;display:flex;padding:14px 10px 0}
+.m07-string::before{content:'';position:absolute;left:0;right:0;top:12px;height:7px;border-radius:4px;background:#fff3cf;box-shadow:0 0 0 2px #15151b}
+.m07-flag{position:relative;box-sizing:border-box;display:block;width:var(--flag);height:calc(var(--flag) * 1.15);padding:6px 4px 0;border:0;border-radius:14px;background:none}
+button.m07-flag{cursor:pointer}
+.m07-flag svg{display:block;width:100%;height:auto;pointer-events:none}
+.m07-flag.is-found{transform:translateY(14px) rotate(9deg);opacity:.45;box-shadow:0 0 0 5px #ffe066}
+.m07-flag.is-marked{box-shadow:0 0 0 5px #fff}
+.m07-flag.is-mended svg{animation:m02-pulse 1.1s ease-in-out 3;filter:drop-shadow(0 0 5px #ff4fa8) drop-shadow(0 0 5px #fff)}
+.m06-two-right .m07-flag.is-mended svg{animation-delay:3s}
+.m07-choices{display:flex;justify-content:center;gap:clamp(14px,2.4vw,30px);min-height:min(12vw,128px,18vh)}
+.m07-choices .m01-option{width:min(12vw,128px,18vh);aspect-ratio:1;padding:14px;animation:m01-drop .4s ease-out}
+.m06-two .m07-choices{display:none}
+.m07-only{display:flex;flex-direction:column;align-items:center;gap:6px}
+/* Repaire : étagère de la licorne. */
+.closet-shelf .closet-owner{flex:0 0 100%;margin:0;text-align:center;font-weight:800}
+
 /* ---------- Révision « La carotte enchantée » ---------- */
 /* Bouton posé dans la colonne de Mila, à côté de la licorne ; elle reste elle-même un bouton. */
 .with-review .home-milo-col,.with-review .review-open{grid-area:1/1}
@@ -413,7 +507,7 @@ button.m06-cell{cursor:pointer}
 @keyframes review-grow{0%{transform:scale(1)}40%{transform:scale(1.05,1.14)}100%{transform:scale(1)}}
 .review-scene{position:relative;display:block;width:100%;aspect-ratio:16/11;margin:0;border-radius:26px;overflow:hidden;background:linear-gradient(#bfe9ff 0 58%,#8fd873 58%)}
 .review-scene .review-mila{position:absolute;left:10%;bottom:20%;height:72%;width:auto}
-.review-scene>img{position:absolute;right:7%;bottom:18%;width:auto;height:58%;border:0;box-shadow:none;border-radius:0}
+.review-scene>.review-pet{position:absolute;right:7%;bottom:18%;width:auto;height:58%;border:0;box-shadow:none;border-radius:0}
 .review-scene .review-carrot{position:absolute;left:4%;bottom:3%;width:92%}
 .review-harvest{width:min(300px,30vw);margin:10px auto}
 .review-harvest svg{width:100%;filter:drop-shadow(0 0 16px #ffe98a)}

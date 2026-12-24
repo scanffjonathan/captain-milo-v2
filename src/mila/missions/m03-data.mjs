@@ -26,7 +26,7 @@ export const OBJECTS = {
   fraise: { f: true, one: 'fraise', many: 'fraises', de: 'de fraises' },
   biscuit: { f: false, one: 'biscuit', many: 'biscuits', de: 'de biscuits' }
 };
-const NUM_M = { 0: 'zéro', 1: 'un', 2: 'deux', 3: 'trois', 4: 'quatre', 5: 'cinq' };
+const NUM_M = { 0: 'zéro', 1: 'un', 2: 'deux', 3: 'trois', 4: 'quatre', 5: 'cinq', 6: 'six', 7: 'sept', 8: 'huit', 9: 'neuf' };
 export const numberWord = (n, f = false) => (n === 1 ? (f ? 'une' : 'un') : NUM_M[n]);
 export const quantity = (obj, n) => `${numberWord(n, OBJECTS[obj].f)} ${n > 1 ? OBJECTS[obj].many : OBJECTS[obj].one}`;
 const counting = (obj, n) => Array.from({ length: n }, (_, i) => numberWord(i + 1, OBJECTS[obj].f)).join(', ');
