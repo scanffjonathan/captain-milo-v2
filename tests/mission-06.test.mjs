@@ -11,6 +11,7 @@ import { startM06, presentM06, answerM06, continueM06, replayM06, missedM06, m06
 import { itemObjective, itemTarget, answerDetails } from '../src/missions/park-game.mjs';
 import { readyResponse, isRight } from '../src/missions/park-view.mjs';
 import { adultNote, parkHelp, clueText, clueAccepts, sceneCaption, parseScene, isReversal } from '../src/missions/park-help.mjs';
+import { markAutonomy, markRunAutonomy } from '../src/missions/autonomy.mjs';
 import { getCompanion, setCompanionName } from '../src/companions/companion.mjs';
 import { getReadWords } from '../src/reading-library.mjs';
 import { getSucceededSyllables } from '../src/syllable-observations.mjs';
@@ -129,6 +130,8 @@ test('niveaux : départ, montée, descente, défi abandonné', () => {
   assert.deepEqual([0, 1, 2, 3, 4, 5].map(i => m06Level(profile, i)), Array(6).fill('N1'));
   const session = startM06(profile, id);
   for (let i = 0; i < 3; i++) playQuestion(profile, session, true);
+  assert.equal(m06Level(profile, 0), 'N1', 'sans confirmation du parent, le niveau reste le même');
+  markRunAutonomy(profile, profile.history.at(-1).runKey, 'alone');
   assert.equal(m06Level(profile, 0), 'N2');
   playQuestion(profile, session, true);
   assert.equal(m06Level(profile, 1), 'N1');
@@ -137,6 +140,25 @@ test('niveaux : départ, montée, descente, défi abandonné', () => {
   const reader = freshProfile();
   ['PAPA', 'PAPI', 'LAMA', 'PUMA', 'TUBA'].forEach(word => record(reader, { sessionId: 'a', target: word, primaryObjective: 'WORD_READ.2syl', correct: true, validation: 'parent', nearModel: false, solutionRevealedBeforeResponse: false, readingEvidence: { kind: 'oral', word } }));
   assert.deepEqual([1, 2, 3, 4, 5].map(i => m06Level(reader, i)), ['N2', 'N2', 'N2', 'N2', 'N1']);
+});
+
+test('« avec aide » ou une aide signalée garde le niveau et la pièce ; le secours remonte sans confirmation', () => {
+  const profile = freshProfile(), session = startM06(profile, id);
+  for (let i = 0; i < 3; i++) playQuestion(profile, session, true);
+  const { runKey } = profile.history[0];
+  markRunAutonomy(profile, runKey, 'helped');
+  assert.equal(m06Level(profile, 0), 'N1');
+  assert.ok(profile.history.every(entry => entry.help && entry.parentHelp && entry.alone === false));
+  assert.deepEqual(profile.rewards.missions.m06.pieces, [M06_CHALLENGES[0].id]);
+  profile.history.forEach(entry => { entry.help = false; entry.alone = true; });
+  assert.equal(m06Level(profile, 0), 'N2');
+  profile.history[1].help = true;
+  assert.equal(m06Level(profile, 0), 'N1', 'une aide sur une seule question suffit');
+  profile.history.forEach(entry => { entry.level = 'S'; });
+  assert.equal(m06Level(profile, 0), 'N1');
+  // Lecture : chaque réponse porte son propre jugement.
+  markAutonomy(profile, profile.history[0], null);
+  assert.equal(profile.history[0].alone, true);
 });
 
 test('questions variées : pas de cible répétée ni de transformation inverse, les vues passent après', () => {

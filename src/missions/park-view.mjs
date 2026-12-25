@@ -2,6 +2,7 @@
 // `done` (réponse donnée) ; `locked` empêche de jouer pendant une présentation.
 import { esc, sceneCaption, parseScene } from './park-help.mjs';
 import { stadiumImageArt } from './stadium-game.mjs';
+import { oralJudgeHtml } from './autonomy.mjs';
 
 const ROOT = './mission-06/';
 const OWN_ART = new Set(['tutu', 'tipi', 'tatami', 'radar', 'vis', 'radis']);
@@ -49,10 +50,10 @@ function bagView(item, { input }, done, locked, feedback) {
   return `<p class="child-copy">${item.level === 'S' ? 'Lis ce morceau. Quel objet commence comme cela ?' : 'Lis la liste et remplis le sac.'}</p><div class="park-bag-layout"><div class="park-bag ${done && feedback.correct ? 'closed' : ''}">${listCard(item)}<div class="park-bag-art"><img src="${ROOT}sac.webp" alt="Le sac de Milo"/><div class="park-inside-row">${inside}</div></div></div><div class="park-objects park-objects-${item.images.length}">${objects}</div></div>`;
 }
 
-function readView(item, session, done, locked) {
+function readView(item, session, done) {
   const lamps = session.questions.map((_, i) => `<img class="${session.lit[i] ? 'lit' : ''}" src="${ROOT}lampe-${session.lit[i] ? 'allumee' : 'eteinte'}.webp" alt="${session.lit[i] ? 'Lampe allumée' : 'Lampe éteinte'}"/>`).join('');
   const size = item.text.length > 9 ? 'long' : item.text.length > 4 ? 'medium' : 'short';
-  const judge = done ? '' : `<div class="parent-validation"><button data-park-oral="true" ${off(locked)}>✓ Correct</button><button data-park-oral="false" ${off(locked)}>↻ À revoir</button>${session.retrying ? '' : `<button data-park-skip ${off(locked)}>Pas interprétable</button>`}</div>`;
+  const judge = done ? '' : oralJudgeHtml('park', session.retrying);
   return `<div class="park-tunnel"><img class="park-shadow" src="./companions/dog/C1.webp" alt=""/><div class="park-lamps">${lamps}</div></div><div class="park-sign park-sign-${size}"><span class="case-text">${esc(item.text)}</span></div><p class="child-copy">Lis la pancarte pour allumer la lampe.</p>${judge}`;
 }
 

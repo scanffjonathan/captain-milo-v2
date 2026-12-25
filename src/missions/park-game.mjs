@@ -6,6 +6,7 @@ import { recordM05Result, retryM05Item, recordM05Retry } from './mission-05-sess
 import { feedbackHtml, replayLabel } from './error-help.mjs';
 import { esc, adultNote, pathWordNote, parkHelp, changedPlaces, isReversal } from './park-help.mjs';
 import { challengeHtml, demoHtml, readyResponse, isRight, machineLetters } from './park-view.mjs';
+import { autonomyHtml, toggleAutonomy, markAutonomy, markRunAutonomy } from './autonomy.mjs';
 import { victoryHtml } from '../victory.mjs';
 import { playPieceAward } from '../piece-award.mjs';
 import { R17_SOUNDS } from './r17-content.mjs';
@@ -95,7 +96,7 @@ export function createParkGame(hooks) {
     if (entry) entry.retry = { attempts: 2, timestamp: new Date().toISOString(), correct, response, solutionRevealedBeforeResponse: true, trace: { responseMs: tracker?.clock.elapsed(`retry-${session.entryId}`) ?? null } };
     tracker?.clock.stop(); justAnswered = true; persist(); rerender();
   };
-  const answer = (correct, response, interpretable = true) => {
+  const answer = (correct, response, interpretable = true, autonomy = null) => {
     if (session.retrying) { answerRetry(correct, response); return; }
     const item = current(), index = session.challengeIndex, before = m06Pieces(getProfile()).length;
     const context = itemContext(), traced = tracker?.answered(session, context) || {};
@@ -115,6 +116,7 @@ export function createParkGame(hooks) {
       mode: index === 4 ? 'parent_oral' : index < 3 ? 'auto_oral_prompt' : 'auto_silent_target', validation: index === 4 ? 'parent' : 'automatic', displayCase: getCase(), correctionShown: true, solutionRevealedBeforeResponse: !!item.guided,
       readingEvidence: null, ...answerDetails(item, index, { response, correct, input: session.input, modelled: session.modelled }), ...traced, ...review?.entry(session),
     });
+    markAutonomy(getProfile(), entry, autonomy);
     if (interpretable) session.previousTargets.push(...worked);
     // Le mot du chemin est dit puis montré : le relire ensuite n'est plus autonome.
     if (item.word) { const words = item.word.split(' '); session.previousTargets.push(...words); session.modelled.push(...words); }
@@ -122,9 +124,13 @@ export function createParkGame(hooks) {
     tracker?.recorded(session, entry); session.entryId = entry.id;
     persist(); rerender();
   };
+  /* Défi réussi sans lecture à voix haute : une touche facultative du parent. */
+  const asksAutonomy = () => !review && session.challengeIndex !== 4 && session.itemIndex === session.questions.length - 1 && session.challengeCorrect && !!session.feedback?.correct;
   const next = () => {
     if (review) { review.next(); return; }
     const before = m06Pieces(getProfile()).length;
+    if (asksAutonomy()) markRunAutonomy(getProfile(), session.runKey, session.autonomy);
+    session.autonomy = null;
     if (!continueM06(getProfile(), session)) return;
     justAwarded = !session.completed && m06Pieces(getProfile()).length > before;
     persist(); show(session.completed ? 'm6complete' : 'm6game');
@@ -157,6 +163,7 @@ export function createParkGame(hooks) {
       if (!done && ACTIONS[index]) content += `<button class="primary visual-validate park-check" data-park-check ${readyResponse(item, session.input) ? '' : 'disabled'}>${ACTIONS[index]}</button>`;
       if (done) content += feedbackHtml({ feedback, item, prefix: 'park', helpHtml: help?.html, replayLater: !review && !session.challengeCorrect && session.itemIndex === session.questions.length - 1 && !pieces.includes(M06_CHALLENGES[index].id) });
     }
+    if (done && asksAutonomy()) content += autonomyHtml('park', session.autonomy);
     const wins = Object.keys(session.chaseWins).length, mood = done ? feedback.correct ? 'success' : 'try' : 'neutral';
     return `<main class="game-shell m2-shell zoo-shell island-shell${caseClass(true)}">${review ? review.header(session) : `<header class="game-top"><button class="icon-btn" id="leave" data-park-home aria-label="Quitter">⌂</button><span class="exercise-count">${session.replay ? `${session.replayCount - session.queue.length}/${session.replayCount}` : `${index + 1}/${TOTAL}`}</span><span class="piece-live">🧩 ${pieces.length}/${TOTAL}</span><div class="chase"><span class="start-point">Départ</span><div class="road"></div>${miloPose('run', { className: 'chase-milo', style: `left:${Math.round(wins / (session.chaseTotal || TOTAL) * 76)}%` })}<span class="zoo-goal">🐾</span></div><button class="icon-btn" id="parent" data-park-parent aria-label="Espace parent">👨‍👩‍👧</button>${caseToggle(true)}</header>`}<aside class="exercise-milo ${mood}">${miloPose(mood)}</aside><section class="challenge zoo-challenge park-scene ${done ? feedback.correct ? 'park-success' : 'park-answered' : ''}" data-park-step="${index + 1}" style="--lit:${session.lit.filter(Boolean).length}"><h2 class="zoo-title">${esc(M06_CHALLENGES[index].title)}</h2>${content}</section></main>`;
   }
@@ -192,6 +199,7 @@ export function createParkGame(hooks) {
     on('[data-park-next]', next);
     on('[data-park-retry]', retry);
     on('[data-park-again]', askAgain);
+    on('[data-park-autonomy]', el => { session.autonomy = toggleAutonomy(root, 'park', session.autonomy, el); persist(); });
     on('[data-park-present]', () => { if (presentM06(getProfile(), session)) { setDiscovery(getProfile(), `gp.${session.novelty}.${session.novelty}`); persist(); rerender(); } });
     on('[data-park-demo]', () => { (getProfile().m06Demos ||= {})[demo()] = new Date().toISOString(); persist(); rerender(); });
     if (session.completed || session.feedback || showing) return;
@@ -216,7 +224,8 @@ export function createParkGame(hooks) {
     on('[data-park-scene]', act(el => { const id = el.dataset.parkScene; input.chosen = item.kind === 'pair' ? toggle(input.chosen, id).slice(0, 2) : input.chosen.includes(id) ? [] : [id]; }));
     on('[data-park-word]', act(el => { if (!readyResponse(item, input)) input.chosen.push(Number(el.dataset.parkWord)); }));
     on('[data-park-unplace]', act(el => { input.chosen.splice(Number(el.dataset.parkUnplace), 1); }));
-    on('[data-park-oral]', el => answer(el.dataset.parkOral === 'true', null));
+    on('[data-park-oral]', el => { const value = el.dataset.parkOral; answer(value !== 'false', null, true, value); });
+
     on('[data-park-skip]', () => answer(false, null, false));
     on('[data-park-check]', () => { const response = readyResponse(item, input); if (response) answer(isRight(item, response), response); });
   }

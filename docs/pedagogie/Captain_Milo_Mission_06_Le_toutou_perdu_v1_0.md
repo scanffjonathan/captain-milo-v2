@@ -1,5 +1,5 @@
 # Captain Milo — Mission 06 : Le toutou perdu
-Version 1.3 — 24 décembre 2026 — conçue par Claude avec le créateur, qui a validé l'histoire, les six défis et les premières phrases. Banques détaillées à relire. Programmée le 23 décembre 2026 ; précisions de la version 1.1 au §12. Version 1.2, après le premier essai du créateur : les chemins de D1 forment de vrais mots, la consigne de l'adulte reste toujours ouverte, « élimine » remplace « ferme » dans D3 (§13). Version 1.3 : dans D1, l'adulte dit le mot entier (§14).
+Version 1.4 — 25 décembre 2026 — conçue par Claude avec le créateur, qui a validé l'histoire, les six défis et les premières phrases. Banques détaillées à relire. Programmée le 23 décembre 2026 ; précisions de la version 1.1 au §12. Version 1.2, après le premier essai du créateur : les chemins de D1 forment de vrais mots, la consigne de l'adulte reste toujours ouverte, « élimine » remplace « ferme » dans D3 (§13). Version 1.3 : dans D1, l'adulte dit le mot entier (§14). Version 1.4 : le niveau ne monte que si le parent confirme « seul » (§3.2).
 
 ## 0. Références et périmètre
 Captain Milo uniquement. Règles permanentes v1.6, référentiel et cahier des charges v2.1, fiche M05. Ne modifie ni Wonder Mila, ni les missions, données ou récompenses antérieures. Conçue sans export de résultats : la difficulté réelle est à observer.
@@ -62,7 +62,7 @@ Six défis × 3 questions = 18 questions, sauf reprises. Environ 10 minutes, en 
 ### 3.2 Niveaux
 - Le niveau est propre à chaque défi et conservé d'une partie à l'autre, déduit de l'historique.
 - Départ : N1. Pour D1, départ en N2 si au moins quatre des cinq dernières constructions ou reconnaissances autonomes de syllabes sont réussies. Pour D2 à D5, départ en N2 si la bibliothèque contient au moins cinq mots. D6 commence toujours en N1.
-- Défi réussi sans erreur : niveau suivant à la prochaine partie. Défi manqué : niveau inférieur.
+- Défi réussi sans erreur et confirmé « seul » par le parent : niveau suivant à la prochaine partie. Réussi avec aide, ou sans confirmation : même niveau. Les niveaux de secours (S guidé, S) remontent sans confirmation. Défi manqué : niveau inférieur. La pièce est gagnée dans tous les cas de réussite.
 - Les questions déjà vues passent après les autres. Positions mélangées à chaque présentation.
 - **Démonstration de la consonne finale**, une fois, hors score, avant la première question qui en contient une : l'adulte lit SU, ajoute R, lit SUR. SUR n'est dans aucune banque.
 - **Démonstration de la phrase**, une fois, hors score, avant D6 en N1 : l'adulte lit « PAPA A RI. » en suivant du doigt.

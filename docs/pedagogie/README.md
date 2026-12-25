@@ -6,7 +6,7 @@ Pour Claude Code, Codex et le créateur. État au 25 décembre 2026. Tout ce qui
 
 | | Captain Milo (lecture, 5 ans) | Wonder Mila (éveil, 3 ans et demi) |
 |---|---|---|
-| 1. Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.12) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.8) |
+| 1. Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.13) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.8) |
 | 2. Fiche de la mission | `Captain_Milo_Mission_….md` | `Wonder_Mila_Mission_….md` |
 | 3. Référentiel : notions, prérequis, seuils | `Captain_Milo_Referentiel_pedagogique_v2.md` (2.1) | `Wonder_Mila_Referentiel_pedagogique_v1.md` (1.2) |
 | 4. Cahier des charges : moteur, suivi | `Captain_Milo_Cahier_des_charges_pedagogique_v2.md` (2.1) | `Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` (1.1) |
@@ -50,7 +50,7 @@ Toutes sont publiées, sauf la mission 7 de Milo. Les missions 1 à 4 de Milo ut
 **Captain Milo**
 
 - La mission 7 doit apporter de nouveaux mots : les missions 5 et 6 ne font lire que 37 mots entiers, qui reviennent souvent en révision.
-- **Missions 7, 8 et 9 : consolider, sans aucun son nouveau** (décision du créateur, 25 décembre 2026) : lire davantage de syllabes et surtout les enchaîner. Le son OU vient après ces trois missions.
+- **Missions 7, 8 et 9 : consolider, sans aucun son nouveau** (décision du créateur, 25 décembre 2026) : lire davantage de syllabes et surtout les enchaîner. Le son OU vient après ces trois missions. Même niveau pour les trois : mots de deux syllabes, cinq défis courts et variés, deux défis de lecture à voix haute, quelques prénoms inventés présentés comme tels. Pas de cache dans l'appli : l'adulte cache les syllabes à la main (refus du créateur). Pas de défi consacré à une paire de lettres : les baisses viennent de l'attention.
 - Son complexe (OU, CH, C, G…) : mission dédiée, beaucoup de répétitions, défis faciles intercalés (règles permanentes, section 4).
 - Ordre décidé par le créateur : sons sans variante d'abord, comme OU et CH ; puis le E final muet ; puis la lettre C en trois missions : CA/CO/CU, puis CE/CI avec une opposition franche, puis les deux mélangés (même section).
 - Indiquer les syllabes à faire lire pour ouvrir chaque nouveau mot.
@@ -70,7 +70,6 @@ Toutes sont publiées, sauf la mission 7 de Milo. Les missions 1 à 4 de Milo ut
 ## Points ouverts
 
 - Aucun résultat réel d'enfant n'a encore servi à régler la difficulté des missions. L'export pédagogique est la donnée la plus utile à fournir.
-- Milo, mission 6 : le niveau monte après un défi réussi même si l'aide du parent est signalée (`m06Runs` et `m06Level` ne lisent pas `help`). Une aide non signalée est aussi comptée comme une réussite autonome. Correction proposée, à valider : ne monter que si le parent a confirmé « seul ».
 - À relire par le créateur : les banques des missions 5, 6 et 7 de Mila et de la mission 6 de Milo (sens de TIPI, TATAMI et RADAR, compréhension de IL pour désigner le chien).
 - À observer : dans la mission 6 de Mila, les consignes longues et « ne pas » ; dans la mission 7, les chiffres sans points et le découpage en syllabes des mots dits normalement.
 - Répartition des révisions (3 difficultés, 2 exigeants, 3 acquis anciens) : estimation à ajuster avec un export.
@@ -81,13 +80,6 @@ Toutes sont publiées, sauf la mission 7 de Milo. Les missions 1 à 4 de Milo ut
 ## Idées à reprendre
 
 Rien n'est décidé ici. Ajouter une ligne par idée, avec sa date ; la retirer quand elle est faite ou refusée.
-
-- Milo, missions 7 à 9, proposition en attente de validation (25 décembre 2026) :
-  - un cache qui montre la première syllabe, puis la seconde, puis le mot entier, et qui s'efface d'une mission à l'autre ;
-  - mission 7, « Le petit train » : le tunnel sert de cache, un wagon par syllabe ; mission 8 : le cache seulement sur demande ; mission 9 : mots de trois syllabes et petites phrases ;
-  - des oppositions de consonnes proches, une paire principale par mission, choisie d'après l'export ;
-  - une validation « lu seul / lu avec aide », qui donne la pièce dans les deux cas ;
-  - des prénoms inventés, présentés comme tels, pour vérifier que l'enfant déchiffre au lieu de reconnaître le mot.
 
 - Milo, labyrinthe des sons (idée du créateur, 24 décembre 2026) : suivre le chemin des mots qui ont le même son, par exemple [k] : CAR, CARTON…
   - *À régler dans la fiche :* si seuls les mots du bon chemin ont un C, l'enfant suit la lettre sans lire. Le labyrinthe convient donc surtout quand CA/CO/CU et CE/CI s'opposent (missions 2 et 3 de la lettre C). Les mots doivent être déchiffrables : CAR convient, CARTON demande aussi ON.

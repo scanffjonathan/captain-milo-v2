@@ -2,6 +2,11 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
+## 25 décembre 2026 — Captain Milo : « lu seul » ou « lu avec aide » (règles v1.13, fiche M06 v1.4)
+
+- Avant, un défi réussi de la mission 6 montait toujours de niveau, même avec une aide signalée. Désormais, il ne monte que si le parent confirme « seul ». Sans réponse, le niveau reste le même.
+- La pièce est gagnée dans tous les cas. Les réussites déjà enregistrées ne sont pas modifiées : comme personne ne les a confirmées, les niveaux restent ceux déjà joués.
+
 ## 25 décembre 2026 — Captain Milo : trois missions de consolidation avant le son OU (règles v1.12, section 4)
 
 - Décidé par le créateur : les missions 7, 8 et 9 n'introduisent aucun son. Elles consolident la lecture des syllabes et leur enchaînement. Le son OU, prévu en mission 7, vient ensuite.

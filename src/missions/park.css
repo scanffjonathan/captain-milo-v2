@@ -128,6 +128,12 @@
 .park-line .park-word{background:#fff;box-shadow:0 0 0 3px #00a590}
 .park-line .park-word.empty{background:#fffdf4b0;box-shadow:none;border:3px dashed #7a8bab}
 
+/* « Fait seul / avec aide » : petite question facultative pour l'adulte. */
+/* Sous Milo, pour ne rien enlever à l'exercice. */
+.autonomy-row{position:fixed;left:14px;bottom:14px;z-index:5;max-width:300px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;padding:8px 12px;border-radius:14px;background:#fffdf4e0;color:#102d53;font-size:.95rem;font-weight:700}
+.autonomy-row button{min-height:44px;padding:4px 16px;border-radius:12px;background:#fff;color:#102d53;border:2px solid #7a8bab;font-weight:800}
+.autonomy-row button[aria-pressed=true]{background:#d5faf2;border-color:#00a590}
+
 /* Démonstrations et présentation d'un son. */
 .park-demo{margin:auto;display:grid;justify-items:center;gap:14px;background:#fffdf4f0;border-radius:24px;padding:20px 26px;max-width:640px}
 .park-demo-art{display:flex;align-items:center;gap:18px;color:#102d53;font-size:clamp(3rem,7vw,5rem);line-height:1.1}
@@ -144,5 +150,5 @@
 .park-scene[data-park-step="6"] .error-chip{padding:3px 10px 4px}.park-scene[data-park-step="6"] .error-chip b{font-size:1.2rem}
 .park-answered .park-album{gap:8px 14px}.park-answered .park-album.wide img{height:clamp(86px,13.5vh,130px)}
 .park-answered .park-tunnel{height:min(20vh,160px)}
-@media(max-width:900px){.park-scene{height:calc(100dvh - 78px)}}
+@media(max-width:900px){.autonomy-row{position:static;margin:0 auto 8px}.park-scene{height:calc(100dvh - 78px)}}
 @media(prefers-reduced-motion:reduce){.park-scene *{animation:none!important}}

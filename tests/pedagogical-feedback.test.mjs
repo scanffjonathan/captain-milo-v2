@@ -186,7 +186,7 @@ test('export : lecture seule, profils séparés, prénom retiré, effectifs avec
   const md = buildMarkdown(data);
   assert.equal(JSON.stringify(milo), frozen);
   assert.equal(data.items[0].observations.length, 1);
-  assert.equal(data.version_format, '1.0');
+  assert.equal(data.version_format, '1.1');
   assert.match(md, /100 % \(1\/1\)/);
   assert.match(md, /Trop difficile/);
   assert.doesNotMatch(md, /undefined|NaN|\[object/);

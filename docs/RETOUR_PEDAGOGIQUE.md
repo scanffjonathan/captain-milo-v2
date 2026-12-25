@@ -19,6 +19,10 @@ Les interruptions sont hors de l'historique, car celui-ci sert à l'adaptation. 
 
 Une aide signalée rend l'essai non autonome, avec la règle déjà appliquée aux essais guidés. La réponse, la pièce et les seuils ne changent pas. Chez Mila, la série de montée ou de repli de la partie en cours n'est pas modifiée (M01 à M03) ; à partir de M04, une réussite aidée ne fait pas monter de palier. Les autres motifs n'ont aucun effet.
 
+## « Seul » ou « avec aide » chez Captain Milo
+
+Depuis le 25 décembre 2026, à partir de la mission 6 (et dans la révision) : après une lecture à voix haute, le parent choisit « Lu seul », « Lu avec aide », « À revoir » ou « Pas interprétable ». Après un autre défi réussi, une ligne facultative demande « seul » ou « avec aide ». Le choix est rangé dans `alone` (true, false, ou absent si le parent n'a rien dit) et exporté dans `aides.confirme_seul`. « Avec aide » équivaut à une aide signalée. La pièce est toujours gagnée. Code : `src/missions/autonomy.mjs`.
+
 ## Nouvel essai chez Captain Milo
 
 Depuis le 23 décembre 2026, le second essai est rangé dans `retry` de la première réponse, au lieu de créer une entrée : les calculs de maîtrise, d'adaptation, de syllabes et de mots ne lisent que la première réponse. L'export le présente comme deuxième tentative (`correction_montree_avant_reessai: true`, statut `reussite_plusieurs_tentatives` ou `echec`). Une aide du parent signalée pendant ce second essai est notée sans modifier la première réponse. Une lecture « Pas interprétable » suivie de « Relire » donne deux entrées, la seconde étant un vrai premier essai.

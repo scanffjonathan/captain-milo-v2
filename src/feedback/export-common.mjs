@@ -3,7 +3,7 @@
 import { reasonLabel, PARENT_HELP } from './observations.mjs';
 
 export const EXPORT_FORMAT = 'captain-milo.export-pedagogique';
-export const EXPORT_VERSION = '1.0';
+export const EXPORT_VERSION = '1.1';
 
 export const STATUSES = Object.freeze({
   reussite_autonome: 'Réussite autonome au premier essai',

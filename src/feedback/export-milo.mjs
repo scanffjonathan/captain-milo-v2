@@ -89,7 +89,7 @@ export function miloItem(group, interruptions = []) {
     resultat_final: !interpretable ? null : last.correct ? 'reussi' : 'echec',
     statut: statusOf({ interpretable, finalCorrect: !!last.correct, firstCorrect: !!firstCorrect, helped, attempts: Number(last.attempts) || 1 }),
     details_selection: details, ...(first.itemDetails ? { precisions: first.itemDetails } : {}), sequence_assemblee: build && Array.isArray(first.response) ? first.response : null,
-    aides: { aide_parent_signalee: parentHelp, aide_du_parcours: help && (!parentHelp || first.solutionRevealedBeforeResponse === true), modele_recent: known ? !!first.nearModel : null, correction_montree_avant_reessai: group.length > 1 || Number(last.attempts) > 1 ? last.solutionRevealedBeforeResponse ?? null : false },
+    aides: { aide_parent_signalee: parentHelp, confirme_seul: first.alone ?? null, aide_du_parcours: help && (!parentHelp || first.solutionRevealedBeforeResponse === true), modele_recent: known ? !!first.nearModel : null, correction_montree_avant_reessai: group.length > 1 || Number(last.attempts) > 1 ? last.solutionRevealedBeforeResponse ?? null : false },
     correction_montree: first.correctionShown ?? null, validation: oral ? 'parentale' : 'automatique',
     ...(oral ? { note_reponse: 'Réponse orale non enregistrée : seul le jugement du parent est connu.' } : {}),
     // Essai fait pendant la révision : la mission indiquée reste celle d'origine de l'exercice.

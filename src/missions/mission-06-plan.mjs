@@ -4,6 +4,7 @@ import { planR17Session } from './r17-plan.mjs';
 import { R17_WORDS } from './r17-content.mjs';
 import { M05_OPENABLE_WORDS } from './mission-05-plan.mjs';
 import { openingSyllables, recentWordUse } from './word-opening.mjs';
+import { confirmedAlone } from './autonomy.mjs';
 import { syllableReadiness } from './readiness.mjs';
 import { getReadWords } from '../reading-library.mjs';
 import { MISSION_06, M06_CHALLENGES } from './mission-06.mjs';
@@ -48,12 +49,13 @@ export function m06Runs(profile, index) {
   const runs = new Map();
   for (const entry of profile.history || []) {
     if (entry.missionId !== MISSION_06.id || entry.challengeId !== M06_CHALLENGES[index].id || !entry.runKey) continue;
-    const run = runs.get(entry.runKey) || { level: entry.level, items: new Set(), judged: false, failed: false };
+    const run = runs.get(entry.runKey) || { level: entry.level, items: new Set(), entries: [], judged: false, failed: false };
+    run.entries.push(entry);
     run.items.add(entry.itemId);
     if (entry.interpretable !== false) { run.judged = true; if (!entry.correct) run.failed = true; }
     runs.set(entry.runKey, run);
   }
-  return [...runs.values()].map(run => ({ level: run.level, failed: run.failed, won: !run.failed && run.judged && run.items.size >= PER_CHALLENGE })).filter(run => run.failed || run.won);
+  return [...runs.values()].map(run => ({ level: run.level, failed: run.failed, alone: confirmedAlone(run.entries), won: !run.failed && run.judged && run.items.size >= PER_CHALLENGE })).filter(run => run.failed || run.won);
 }
 
 export function m06StartLevel(profile, index) {
@@ -63,12 +65,13 @@ export function m06StartLevel(profile, index) {
   return recent.length === 5 && recent.filter(entry => entry.correct).length >= 4 ? 'N2' : 'N1';
 }
 
-/* Réussi : niveau suivant. Manqué : niveau inférieur. Deux échecs de suite, dont un au
+/* Réussi : niveau suivant, sauf qu'on ne quitte N1 ou N2 que si le parent a confirmé
+   « seul » ; sans cette confirmation, le niveau reste le même. Manqué : niveau inférieur. Deux échecs de suite, dont un au
    niveau S : questions guidées, qui donnent aussi la pièce. */
 export function m06Level(profile, index) {
   const runs = m06Runs(profile, index), last = runs.at(-1);
   if (!last) return m06StartLevel(profile, index);
-  if (last.won) return step(last.level, 1);
+  if (last.won) return last.alone || ['SG', 'S'].includes(last.level) ? step(last.level, 1) : last.level;
   if (last.level === 'SG' || last.level === 'S' && runs.at(-2)?.failed) return 'SG';
   return last.level === 'S' ? 'S' : step(last.level, -1);
 }
