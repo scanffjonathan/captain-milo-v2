@@ -40,8 +40,11 @@ export function createExportPanel({ sources }) {
     else if (form.type === 'periode' && form.du && form.au && form.du > form.au) error = 'La date de début est après la date de fin.';
     else {
       const s = source(), profile = s.getProfile();
-      const data = buildExport(s.read(profile), { filter: { ...form, missionId: form.missionId || s.missions[0]?.id }, lastExportAt: profile.lastPedagogicalExportAt || null });
-      prepared = { data, source: s, json: JSON.stringify(data, null, 2), md: buildMarkdown(data) };
+      // Un échec doit se voir : sans message, le bouton semble seulement inactif.
+      try {
+        const data = buildExport(s.read(profile), { filter: { ...form, missionId: form.missionId || s.missions[0]?.id }, lastExportAt: profile.lastPedagogicalExportAt || null });
+        prepared = { data, source: s, json: JSON.stringify(data, null, 2), md: buildMarkdown(data) };
+      } catch (e) { console.error(e); error = `L’export n’a pas pu être préparé. Les données de l’enfant sont intactes. Détail à transmettre : ${e.message}`; }
     }
     refresh();
   }

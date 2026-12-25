@@ -88,11 +88,11 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les missions 1 �
 
 Les trois plus récentes ; les précédentes sont dans `docs/JOURNAL.md`.
 
+- 2026-12-25 — Claude : export pédagogique de Mila réparé. Il plantait sans message dès qu'un exercice en plusieurs parties (M04 à M07 : `place_two`, `place_many`, `distribute_kinds`, `fix_pattern`) était manqué au premier essai. `export-common.mjs` (`confusionsOf` : une ligne par partie manquée), `export-ui.mjs` (un échec affiche un message), nouveau test `mila-export-errors.test.mjs` (une erreur sur chaque mécanique de chaque mission). Aucune donnée ni règle de jeu modifiée. Build et 329 tests réussis ; export JSON et Markdown téléchargés dans Chromium avec un profil fictif. Pas de tablette physique ni de profil réel.
+
 - 2026-12-24 — Claude : à la demande du créateur, accès direct au repaire depuis le bilan de toutes les missions de Milo et Mila, pour équiper le héros aussitôt. `victory.mjs` (bouton `data-lair`), `main.js` (branchement unique dans `render`), `park-game.mjs` (un seul bouton jaune), test ajouté. Fins des deux révisions inchangées. Aucune donnée modifiée. Build et 327 tests réussis ; bilans des 13 missions affichés avec et sans gadget gagné à 1024 × 768 et 1280 × 800 (fin de partie provoquée, missions non jouées en entier), repaire ouvert et gadget équipé. Pas de tablette physique.
 
 - 2026-12-24 — Claude : remarques et décisions du créateur notées pour les prochaines missions de Milo : mission dédiée par son complexe et ordre des sons (règles v1.11, section 4) ; idée du labyrinthe des sons et questions ouvertes dans `docs/pedagogie/README.md`. Documents seulement, rien de programmé. 326 tests réussis.
-
-- 2026-12-24 — Claude : à la demande du créateur, pédagogie centralisée dans `docs/pedagogie/` pour Claude Code et Codex : page d'entrée `README.md`, journal pédagogique déplacé au même endroit, rôles ChatGPT / Codex remplacés (règles v1.8 des deux héros, cahiers, référentiel Milo), documents en retard corrigés, historique de Mila M01 à M03 archivé. Fiches non déplacées : des tests les lisent. Dans l'application, une seule phrase change (« Export pédagogique »). Liens entre documents vérifiés, build et 326 tests réussis ; écran non rejoué.
 
 ## Points fragiles
 

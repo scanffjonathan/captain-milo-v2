@@ -85,7 +85,12 @@ export function confusionsOf(item) {
   if (!isEvaluated(item) || item.reussite_premier_essai !== false) return [];
   const d = item.details_selection;
   if (d?.classements) return d.classements.filter(c => c.reponse !== c.attendu).map(c => ({ type: 'classement', cible: c.mot, attendu: c.attendu, donne: c.reponse }));
-  if (d && (d.oubliees.length || d.en_trop.length)) return [...d.oubliees.map(x => ({ type: 'oubli', cible: item.cible, attendu: x, donne: 'non sélectionné' })), ...d.en_trop.map(x => ({ type: 'choix en trop', cible: item.cible, attendu: 'à ne pas choisir', donne: x }))];
+  // Consignes en plusieurs parties de Mila (M04 et suivantes) : une ligne par partie manquée.
+  const partial = (d?.relations_premier_essai || d?.parties_premier_essai || []).filter(r => r.correcte !== true);
+  if (partial.length) return partial.map(r => d.relations_premier_essai
+    ? { type: 'placement', cible: r.objet, attendu: [r.relation, r.repere].filter(Boolean).join(' '), donne: item.tentatives[0]?.reponse?.[r.objet] ?? 'non posé' }
+    : { type: 'partie', cible: r.objet, attendu: r.erreur === 'en trop' ? 'à ne pas mettre' : showValue(r.endroit), donne: r.erreur === 'place' ? 'autre place' : r.erreur || 'non respecté' });
+  if (d?.oubliees?.length || d?.en_trop?.length) return [...(d.oubliees || []).map(x => ({ type: 'oubli', cible: item.cible, attendu: x, donne: 'non sélectionné' })), ...(d.en_trop || []).map(x => ({ type: 'choix en trop', cible: item.cible, attendu: 'à ne pas choisir', donne: x }))];
   const first = item.tentatives[0]?.reponse;
   if (first === null || first === undefined) return [];
   const flat = v => Array.isArray(v) ? v.join('') : showValue(v);
