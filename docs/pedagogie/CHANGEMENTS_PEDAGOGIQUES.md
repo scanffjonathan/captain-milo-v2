@@ -2,6 +2,15 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
+## 25 décembre 2026 — Wonder Mila : mission 8 « Le spectacle des étoiles » (fiche v1.0, règles v1.9, référentiel 1.3)
+
+- Demandes du créateur : consolider les suites de couleurs et le tableau à deux critères, arrêter les exercices à deux propositions, distribuer plus d'objets avec un vrai reste, choisir une autre histoire que celles de Milo.
+- **Six défis, 159 exercices :** tapis de couleurs à copier puis à continuer ; goûter à partager ; costumes à ranger par couleur et par sorte ; défilé par taille ; artiste disparu derrière le rideau ; guirlande de lampions à compléter.
+- Montée après une seule réussite pour le goûter, le défilé et le rideau ; après deux pour les suites et le tableau.
+- **Notion ajoutée :** `log.recall`.
+- **Récompense :** sifflet magique, porté au cou, sans son.
+- **À ajuster :** niveaux de départ, avec un export fait après la mission 7.
+
 ## 25 décembre 2026 — Captain Milo : missions 7, 8 et 9 (fiche commune v1.0)
 
 - « Le petit train », « Le restaurant toqué », « La fusée farceuse » : cinq défis de trois questions chacune, mots de deux syllabes, aucun son nouveau, même niveau. 173 questions en réserve.

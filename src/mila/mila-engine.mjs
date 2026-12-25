@@ -1,24 +1,25 @@
 // Moteur minimal Wonder Mila : contrat des items, validation des banques,
 // mécanique select_one, voie de validation parentale orale, enregistrement
 // des tentatives et suivi des notions (référentiel Mila §4, cahier §4–5).
-// Mécaniques implémentées : select_one, place (M01), distribute (M03), place_two (M04), order (M05), place_many, distribute_kinds, path, sequence (M06), taps, fix_pattern (M07) et la voie parent_oral.
+// Mécaniques implémentées : select_one, place (M01), distribute (M03), place_two (M04), order (M05), place_many, distribute_kinds, path, sequence (M06), taps, fix_pattern (M07), fill_row, insert, vanish (M08) et la voie parent_oral.
 // Aucun item de production n'est défini ici : les banques viennent des fiches.
 import { MILA_TRACK, isMilaNotion, canonicalNotion } from './mila-notions.mjs';
 import { normalizeMilaProfile } from './mila-profile.mjs';
 import { M06_MECHANICS } from './mila-mechanics-m06.mjs';
 import { M07_MECHANICS } from './mila-mechanics-m07.mjs';
+import { M08_MECHANICS } from './mila-mechanics-m08.mjs';
 
-const MODULES = { ...M06_MECHANICS, ...M07_MECHANICS };
+const MODULES = { ...M06_MECHANICS, ...M07_MECHANICS, ...M08_MECHANICS };
 
 export const ITEM_MODES = ['discovery', 'independent_action', 'parent_oral'];
 export const MODALITIES = ['recognition', 'manipulation', 'oral', 'reproduction'];
 /* Les huit moteurs du cahier §3. Seuls ceux de IMPLEMENTED_MECHANICS sont
    acceptés ; les autres attendent la fiche de mission qui les requiert. */
-export const PLANNED_MECHANICS = ['select_one', 'select_many', 'sort', 'match', 'place', 'place_two', 'distribute', 'order', 'place_many', 'distribute_kinds', 'path', 'sequence', 'taps', 'fix_pattern', 'complete'];
-export const IMPLEMENTED_MECHANICS = ['select_one', 'place', 'place_two', 'distribute', 'order', 'place_many', 'distribute_kinds', 'path', 'sequence', 'taps', 'fix_pattern', 'parent_oral'];
+export const PLANNED_MECHANICS = ['select_one', 'select_many', 'sort', 'match', 'place', 'place_two', 'distribute', 'order', 'place_many', 'distribute_kinds', 'path', 'sequence', 'taps', 'fix_pattern', 'fill_row', 'insert', 'vanish', 'complete'];
+export const IMPLEMENTED_MECHANICS = ['select_one', 'place', 'place_two', 'distribute', 'order', 'place_many', 'distribute_kinds', 'path', 'sequence', 'taps', 'fix_pattern', 'fill_row', 'insert', 'vanish', 'parent_oral'];
 export const PARENT_VERDICTS = ['correct', 'to_review', 'not_evaluable'];
 export const OUTCOMES = ['completed', 'abandoned', 'not_evaluable'];
-const DEFAULT_MODALITY = { select_one: 'recognition', place: 'manipulation', place_two: 'manipulation', distribute: 'manipulation', order: 'manipulation', place_many: 'manipulation', distribute_kinds: 'manipulation', path: 'manipulation', sequence: 'reproduction', taps: 'manipulation', fix_pattern: 'recognition', parent_oral: 'oral' };
+const DEFAULT_MODALITY = { select_one: 'recognition', place: 'manipulation', place_two: 'manipulation', distribute: 'manipulation', order: 'manipulation', place_many: 'manipulation', distribute_kinds: 'manipulation', path: 'manipulation', sequence: 'reproduction', taps: 'manipulation', fix_pattern: 'recognition', fill_row: 'manipulation', insert: 'manipulation', vanish: 'recognition', parent_oral: 'oral' };
 
 /* Repères du référentiel §4, paramétrables et indépendants de Captain Milo. */
 export const MILA_MASTERY_DEFAULTS = Object.freeze({ minDistinctItems: 5, minSessions: 2, window: 10, minWindow: 5, successRate: 0.8, consolidationDelayDays: 7, consolidationSuccesses: 2, reviewWindow: 3, reviewErrors: 2 });
@@ -164,7 +165,11 @@ export function evaluateDistribute(item, answer) {
   if (entries.reduce((a, [, n]) => a + n, 0) > item.reserve) return { evaluable: false, correct: null };
   // Collection de départ inchangée (M05) : rien n'a été fait, ce n'est pas une réponse.
   if (item.initial && ids.every(id => (answer[id] || 0) === (item.initial[id] || 0))) return { evaluable: false, correct: null };
-  return { evaluable: true, correct: ids.every(id => (answer[id] || 0) === item.expected[id]) };
+  const correct = ids.every(id => (answer[id] || 0) === item.expected[id]);
+  if (!item.parts) return { evaluable: true, correct };
+  // `parts` (M08) : chaque assiette est jugée à part ; une assiette oubliée n'est pas une erreur de la notion.
+  const relations = ids.map(id => { const n = answer[id] || 0, want = item.expected[id], error = n === want ? null : !n ? 'oubli' : n > want ? `${n} données, trop` : `${n} données, pas assez`; return { object: id, relation: 'in', ref: `quantité ${want}`, count: n, correct: error === null ? true : n ? false : null, error }; });
+  return { evaluable: true, correct, relations };
 }
 
 /* Rangement (M05) : la liste des objets, place par place. Incomplet, ou premier

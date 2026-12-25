@@ -11,7 +11,7 @@ export const MILA_DOMAINS = {
   COL: { label: 'Couleurs', notions: ['col.recognize', 'col.name'] },
   FOR: { label: 'Formes', notions: ['for.recognize', 'for.name', 'for.match', 'for.compose'] },
   TRI: { label: 'Tri', notions: ['tri.color', 'tri.shape', 'tri.size', 'tri.category', 'tri.two_criteria'] },
-  LOG: { label: 'Logique', notions: ['log.match_identical', 'log.different', 'log.match_function', 'log.intruder', 'log.missing_detail', 'log.clues'] },
+  LOG: { label: 'Logique', notions: ['log.match_identical', 'log.different', 'log.match_function', 'log.intruder', 'log.missing_detail', 'log.clues', 'log.recall'] },
   MOT: { label: 'Motifs', notions: ['mot.copy', 'mot.continue', 'mot.complete_gap', 'mot.find_error'] },
   TEM: { label: 'Chronologie', notions: ['tem.before', 'tem.after', 'tem.order', 'tem.day'] },
   LAN: { label: 'Langage', notions: ['lan.object', 'lan.action', 'lan.body', 'lan.opposites', 'lan.instruction.one', 'lan.instruction.two', 'lan.expression'] },

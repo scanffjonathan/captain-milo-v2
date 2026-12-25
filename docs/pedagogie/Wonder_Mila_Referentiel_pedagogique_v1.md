@@ -1,5 +1,5 @@
 # Wonder Mila — Référentiel pédagogique
-Version 1.2 — 24 décembre 2026 (ajout de esp.grid et mot.find_error pour la mission 7 ; en 1.1 : esp.path et log.clues pour la mission 6)
+Version 1.3 — 25 décembre 2026 (ajout de log.recall pour la mission 8 ; en 1.2 : esp.grid et mot.find_error pour la mission 7 ; en 1.1 : esp.path et log.clues pour la mission 6)
 
 ## 1. Profil initial déclaré
 Enfant de 3 ans et demi, petite section. Pas de lecture autonome attendue. Ne pas transformer les déclarations parentales en mesures observées.
@@ -31,7 +31,7 @@ Les identifiants sont des conventions stables proposées pour le moteur ; préfi
 | Couleurs (COL) | col.recognize, col.name, col.sort | Reconnaître/nommer puis trier ; varier objets, positions et nuances non ambiguës ; préciser les couleurs travaillées (rouge, bleu, jaune, vert, puis autres selon profil). Nommer = oral. |
 | Formes (FOR) | for.recognize, for.name, for.match, for.sort, for.compose | Rond, carré, triangle, rectangle allongé ; varier orientation, couleur et dimension ; composer avec modèle après identification. Ne pas créditer le nom de la forme lors d'un appariement. |
 | Tri (TRI) | tri.color, tri.shape, tri.size, tri.category, tri.two_criteria | Classer selon un attribut, puis catégories (habits, fruits, animaux, etc.), puis deux critères accessibles. Pour tri couleur, un seul ID primaire entre col.sort et tri.color (alias à mapper, sans double comptage). Même principe pour for.sort / tri.shape. |
-| Logique (LOG) | log.match_identical, log.different, log.match_function, log.intruder, log.missing_detail, log.clues | Comparer, associer par fonction explicite, trouver un intrus selon règle unique, repérer un détail manquant. Éviter des discriminations minuscules. log.clues : trouver la seule réponse qui respecte plusieurs indices ; « ne pas » est suivi à part. |
+| Logique (LOG) | log.match_identical, log.different, log.match_function, log.intruder, log.missing_detail, log.clues, log.recall | Comparer, associer par fonction explicite, trouver un intrus selon règle unique, repérer un détail manquant. Éviter des discriminations minuscules. log.clues : trouver la seule réponse qui respecte plusieurs indices ; « ne pas » est suivi à part. log.recall : se souvenir d'un groupe et dire qui a disparu, un puis deux absents. |
 | Motifs (MOT) | mot.copy, mot.continue, mot.complete_gap, mot.find_error (trouver et corriger l'erreur) | Reproduire modèle, continuer AB, puis AAB/ABB, ABC, compléter un manque. Varier couleurs, formes, objets et gestes. Niveau lié à la structure et à la modalité. |
 | Chronologie (TEM) | tem.before, tem.after, tem.order, tem.day | Deux scènes successives d'une action familière -> trois -> quatre, étape manquante, moments de journée. Ne pas imposer un ordre culturel/arbitraire non enseigné. |
 | Langage (LAN) | lan.object, lan.action, lan.body, lan.opposites, lan.instruction.one, lan.instruction.two, lan.expression | Comprendre et/ou nommer (modalités séparées), exécuter consigne simple puis double. Verbalisation libre validée par parent. |

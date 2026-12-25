@@ -79,6 +79,16 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_07_Le_chateau_endormi_v1_0.md`
 - L'accueil a une troisième rangée de cartes : il faut faire défiler pour voir la mission 7 en entier.
 - Vérifié : 326 tests (dont 14 M07), build ; mission jouée en entier sur la version construite à 1024 × 768, 1280 × 800 et 1880 × 850, à plusieurs niveaux, avec de vrais glissés et des erreurs ; repaire, scène de la carotte avec le collier, puzzle et révision ouverts. Pas d'essai sur tablette réelle ni par l'enfant.
 
+## Étape 11 — Mission 08 « Le spectacle des étoiles » (2026-12-25, Claude)
+Référence : `docs/pedagogie/Wonder_Mila_Mission_08_Le_spectacle_des_etoiles_v1_0.md` (v1.0, banques à relire par le créateur).
+- Données : `m08-data.mjs`, 159 items (`M08-Dx-nn`) et leurs démonstrations, vérifiés par `tests/mila-m08.test.mjs`.
+- `mila-mechanics-m08.mjs` : `fill_row` (places vides d'une suite, cartes inépuisables ; l'erreur distingue un élément absent de la suite d'un autre élément de la suite), `insert` (glisser un objet à sa place dans un rang), `vanish` (regarder, fermer le rideau, dire qui a disparu). Variante `wardrobe` de `place_many` : tableau couleur × costume, erreur de couleur ou de sorte notée à part. Gestes dans `mila-gestures-m08.mjs`, glisser ou toucher.
+- `climbAfter` (champ facultatif du défi, lu par `mila-ladder.mjs`) : nombre de réussites pour monter. Vaut 1 pour D2, D4 et D5 ; les autres défis et missions gardent 2.
+- Niveaux de départ : à ajuster avec un export fait après la mission 7 (section 10 de la fiche).
+- Récompense : gadget `magicWhistle`, étagère du corps, emplacement du cou. Il remplace le collier de perles. Aucun son.
+- Illustrations du créateur : introduction, puzzle et planches découpées en 14 images (`public/mila/m08/`). Le reste est dessiné dans `m08-art.mjs`.
+- Vérifié : tests et build ; mission jouée en entier à 1024 × 768 et 1280 × 800, niveaux bas et hauts, avec de vrais glissés et des erreurs ; repaire, échange avec le collier, carotte, puzzle et ouverture d'une révision avec des exercices de M08 à 1024 × 768. Pas d'essai sur tablette réelle ni par l'enfant.
+
 ## Choix techniques à faire valider
 - Correspondance libellés déclarés → identifiants (ex. « Formes simples » → `for.recognize` seulement ; « Lettres » → `ecr.letter.recognize` et `ecr.letter.name`).
 - Alias : `col.sort` → `tri.color`, `for.sort` → `tri.shape`.

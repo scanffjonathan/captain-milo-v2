@@ -6,9 +6,9 @@ Pour Claude Code, Codex et le créateur. État au 25 décembre 2026. Tout ce qui
 
 | | Captain Milo (lecture, 5 ans) | Wonder Mila (éveil, 3 ans et demi) |
 |---|---|---|
-| 1. Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.13) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.8) |
+| 1. Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.13) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.9) |
 | 2. Fiche de la mission | `Captain_Milo_Mission_….md` | `Wonder_Mila_Mission_….md` |
-| 3. Référentiel : notions, prérequis, seuils | `Captain_Milo_Referentiel_pedagogique_v2.md` (2.1) | `Wonder_Mila_Referentiel_pedagogique_v1.md` (1.2) |
+| 3. Référentiel : notions, prérequis, seuils | `Captain_Milo_Referentiel_pedagogique_v2.md` (2.1) | `Wonder_Mila_Referentiel_pedagogique_v1.md` (1.3) |
 | 4. Cahier des charges : moteur, suivi | `Captain_Milo_Cahier_des_charges_pedagogique_v2.md` (2.1) | `Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` (1.1) |
 
 - **Concevoir une mission :** les quatre documents du héros, plus la fiche de sa mission précédente comme modèle.
@@ -65,14 +65,16 @@ Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Ca
 - Le créateur observe que les exercices simples sont devenus trop faciles (23 décembre 2026).
 - Refusés par le créateur pour la mission 7 : formes à placer dans un trou (trop simple), silhouette à recomposer (trop dur).
 - Les chiffres écrits commencent en mission 7, de 1 à 5, seulement dans la recette de la cuisine.
+- À partir de la mission 8 (demandes du créateur, 25 décembre 2026) : trois propositions au moins, davantage d'objets à distribuer avec un vrai reste, et une histoire différente de celles de Milo.
 - Garder l'esthétique sobre jusqu'à demande explicite du créateur.
 - Pour les quantités, trois propositions par défaut. La mission 2 en montre encore souvent deux ; elle ne sera corrigée que sur demande.
 
 ## Points ouverts
 
 - Aucun résultat réel d'enfant n'a encore servi à régler la difficulté des missions. L'export pédagogique est la donnée la plus utile à fournir.
-- À relire par le créateur : les banques des missions 5, 6 et 7 de Mila et de la mission 6 de Milo (sens de TIPI, TATAMI et RADAR, compréhension de IL pour désigner le chien).
+- À relire par le créateur : les banques des missions 5, 6, 7 et 8 de Mila et de la mission 6 de Milo (sens de TIPI, TATAMI et RADAR, compréhension de IL pour désigner le chien).
 - À observer : dans la mission 6 de Mila, les consignes longues et « ne pas » ; dans la mission 7, les chiffres sans points et le découpage en syllabes des mots dits normalement.
+- Mission 8 de Mila : niveaux de départ à ajuster avec un export fait après la mission 7. À observer : le tableau couleur et costume, le reste au goûter, la montée après une seule réussite.
 - Missions 7 à 9 de Milo : relire les banques ; observer les prénoms inventés, PITA, SAMU et RAVI.
 - Répartition des révisions (3 difficultés, 2 exigeants, 3 acquis anciens) : estimation à ajuster avec un export.
 - Milo : les syllabes de structure VC, CVC et CCV demandent une fiche pour aller plus loin que la mission 6.

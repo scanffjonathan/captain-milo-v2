@@ -219,7 +219,7 @@ export function pickItem(state, mission, { rng = Math.random, perChallenge = 3 }
 }
 
 /* Éléments mélangés à chaque présentation (M06) ; `cardOrder` est conservé dans la tentative. */
-const NEW_ORDERS = { place_many: item => item.pieces, distribute_kinds: item => item.kinds, sequence: item => item.cards, fix_pattern: item => item.choices };
+const NEW_ORDERS = { place_many: item => item.pieces, distribute_kinds: item => item.kinds, sequence: item => item.cards, fix_pattern: item => item.choices, fill_row: item => item.cards, insert: item => item.cards.filter(c => item.late.includes(c.id)), vanish: item => item.options };
 
 export function beginItem(state, item, rng) {
   const optionOrder = item.mechanic_id === 'select_one' ? arrangeOptions(item, { rng, previousCorrectIndex: state.prevCorrectIndex }) : null;

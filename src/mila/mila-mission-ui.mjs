@@ -12,6 +12,7 @@ import { mountObservationButton } from '../feedback/observation-ui.mjs';
 import { awardMilaPiece, missionRewards, MILA_GADGETS } from './mila-rewards.mjs';
 import { BOWL_MAX } from './mila-mechanics-m06.mjs';
 import { TAPS_MAX } from './mila-mechanics-m07.mjs';
+import { M08_GESTURES } from './mila-gestures-m08.mjs';
 import { COMPANIONS, getCompanion, earnTreat, giveTreat } from '../companions/companion.mjs';
 import { COMPANION_GADGETS, wornCompanionGadgets } from '../companions/companion-gadgets.mjs';
 import { playTreat } from '../companions/companion-scene.mjs';
@@ -30,7 +31,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
   /* Consigne double (place_two) ou rangement (order) en cours : idem, positions modifiables à volonté. */
   let pair = { itemId: null, placements: {}, selected: null };
   /* Trajet (path), bols (distribute_kinds), coups de baguette (taps) ou guirlande
-     (fix_pattern) en cours : idem. `tapped` : le rendu suit un coup, pour l'animer. */
+     (fix_pattern) en cours : idem ; suite (fill_row), défilé (insert) et rideau (vanish) aussi. `tapped` : le rendu suit un coup, pour l'animer. */
   let trip = { itemId: null, taps: 0, tapped: false, place: null, cells: [], arrows: [], bowls: {}, selected: null };
   /* Révision « La carotte enchantée » : mêmes écrans de jeu ; `mission` est alors la
      mission d'origine de l'exercice affiché. `review` : ce que montre l'écran de fin. */
@@ -138,13 +139,13 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     if (pair.itemId !== item.item_id) freshPlaces(item);
     return item.mechanic_id === 'sequence' ? mission.view.sequence(item, cur, ctx({ work: pair, row: rowOf(item), slotId })) : mission.view.placeMany(item, cur, ctx({ work: pair }));
   }
-  function freshTrip(item) { trip = { itemId: item.item_id, taps: 0, tapped: false, place: null, cells: [item.start], arrows: Array(item.slots || 0).fill(null), bowls: Object.fromEntries((item.destinations || []).map(d => [d.id, {}])), selected: null }; }
-  const TRIP_VIEWS = { path: 'path', distribute_kinds: 'distributeKinds', taps: 'taps', fix_pattern: 'fixPattern' };
+  function freshTrip(item) { trip = { itemId: item.item_id, taps: 0, tapped: false, place: null, cells: [item.start], arrows: Array(item.slots || 0).fill(null), bowls: Object.fromEntries((item.destinations || []).map(d => [d.id, {}])), selected: null, fill: item.mechanic_id === 'fill_row' ? item.expected.map(() => null) : [], order: item.mechanic_id === 'insert' ? [...item.row] : [], hidden: false, opening: false, picked: [] }; }
+  const TRIP_VIEWS = { path: 'path', distribute_kinds: 'distributeKinds', taps: 'taps', fix_pattern: 'fixPattern', fill_row: 'fillRow', insert: 'insert', vanish: 'vanish' };
   function tripView(item, cur) {
     if (trip.itemId !== item.item_id) freshTrip(item);
     return mission.view[TRIP_VIEWS[item.mechanic_id]](item, cur, ctx({ work: trip }));
   }
-  const NEW_VIEWS = { place_many: placesView, sequence: placesView, path: tripView, distribute_kinds: tripView, taps: tripView, fix_pattern: tripView };
+  const NEW_VIEWS = { place_many: placesView, sequence: placesView, path: tripView, distribute_kinds: tripView, taps: tripView, fix_pattern: tripView, fill_row: tripView, insert: tripView, vanish: tripView };
 
   const parentNote = html => `<details class="parent-note" open><summary>👨‍👩‍👧 Pour l’adulte</summary>${html}</details>`;
 
@@ -368,7 +369,11 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     });
     document.querySelectorAll('[data-m03-dest]').forEach(dest => dest.addEventListener('click', () => {
       if (blocked() || work.selected !== 'reserve') return;
-      moveObject('reserve', dest.dataset.m03Dest); rerender();
+      moveObject('reserve', dest.dataset.m03Dest);
+      // Beaucoup d'objets à donner (M08) : l'objet reste choisi, trois touchers en posent trois.
+      const item = findItem(mission, state.current.itemId);
+      if (item.parts && Object.values(work.counts).reduce((a, b) => a + b, 0) < item.reserve) work.selected = 'reserve';
+      rerender();
     }));
     document.querySelector('[data-m03-check]').addEventListener('click', e => {
       e.stopPropagation();
@@ -543,6 +548,12 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     playRun();
   }
 
+  /* M08 : gestes dans mila-gestures-m08.mjs. */
+  function bindShow() {
+    const item = findItem(mission, state.current.itemId);
+    if (!locked(state.current)) M08_GESTURES[item.mechanic_id]?.({ item, work: trip, rerender, answer, dragGhost, calm: reducedMotion() });
+  }
+
   function bind(screen) {
     const on = (sel, fn) => document.querySelectorAll(sel).forEach(el => el.addEventListener('click', e => fn(el, e)));
     if (screen === 'mila-intro' || (screen === 'mila-game' && !state)) { on('[data-m01-begin]', () => begin()); return; }
@@ -570,6 +581,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     bindBowls();
     bindPath();
     bindMagic();
+    bindShow();
   }
 
   /* Un écran de jeu sans partie (rechargement de page) renvoie à l'introduction. */

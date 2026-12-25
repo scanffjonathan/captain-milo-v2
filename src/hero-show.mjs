@@ -164,6 +164,11 @@ export function drawHero(ctx, hero, pose, { cx, gadgets = {}, clock = 0, k = 1 }
       const o = chest([0, 258, 74]); solid([oriented(decal(Mc, o, disc(68, 28)))], '#ffc91a', C.ink, 13);
       solid([oriented(decal(Mc, o, C.bolt ? BOLT : starPoints(50)))], C.bolt ? C.suit : C.glove, C.ink, C.bolt ? 8 : 4);
       if (has('pearlNecklace')) { const beads = [[-100, 383, 0], [-84, 366, 1], [-64, 353, 0], [-43, 344, 2], [-22, 338, 0], [22, 338, 0], [43, 344, 2], [64, 353, 0], [84, 366, 1], [100, 383, 0]]; for (const [x, y, c] of beads) solid([ball(chest([x, y, 70 - Math.max(0, y - 355)]), 12)], ['#fff', '#ff6ec7', '#7fd6ff'][c], '#5c1f4a', 5); solid([oriented(decal(Mc, chest([0, 332, 86]), starPoints(36)))], '#ffd23f', '#5c1f4a', 6); }
+      if (has('magicWhistle')) { // au bout d'un long cordon, sous l'emblème
+        const side = x => [[x * 100, 383], [x * 78, 300], [x * 42, 215], [0, 165]].map(([a, y]) => chest([a, y, 78])), w = chest([0, 128, 88]);
+        for (const x of [-1, 1]) solid(tube(side(x), 5), '#a45be0', '#5c1f4a', 5);
+        solid([oriented(decal(Mc, w, [[-80, 34], [8, 34], [-40, 2], [-80, 2]])), oriented(decal(Mc, w, disc(42).map(([a, b]) => [a + 6, b - 8])))], '#ffd23f', '#5c1f4a', 7); solid([oriented(decal(Mc, add(w, app(Mc, [6, -8, 4])), starPoints(28)))], '#fff', '#5c1f4a', 4);
+      }
     }
   });
   if (has('binoculars')) { // rangées à la ceinture : les deux mains restent libres

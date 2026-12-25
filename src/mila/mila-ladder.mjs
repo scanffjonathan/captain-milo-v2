@@ -14,6 +14,7 @@
 //    palier, sans jamais être une preuve autonome pour la maîtrise ;
 //  - demo : démonstration avant la première réussite (redemo : aussi après blocage ;
 //    ownDemo : seules les réussites de cette mission en dispensent).
+// Un défi `climbAfter` règle le nombre de réussites pour monter (1 en M08, D2, D4 et D5).
 // Un défi `skipReview` ne commence pas par la révision d'un palier déjà réussi.
 // Ces paliers règlent la difficulté ; la maîtrise reste calculée par computeNotionStates.
 import { canonicalNotion } from './mila-notions.mjs';
@@ -28,7 +29,7 @@ const fresh = () => ({ ok: 0, errors: 0, successes: 0, own: 0, seen: 0, function
 /* État de chaque palier d'un défi, rejoué depuis l'historique (sérialisable). */
 export function computeSkills(profile, mission, challenge) {
   const p = normalizeMilaProfile(profile);
-  const defs = challenge.skills, ids = Object.keys(defs);
+  const defs = challenge.skills, ids = Object.keys(defs), climb = challenge.climbAfter || CLIMB_AFTER;
   const skills = Object.fromEntries(ids.map(id => [id, fresh()]));
   const skillOf = Object.fromEntries(challenge.bank.map(i => [i.item_id, i.skill]));
   const guided = new Set(challenge.bank.filter(i => i.guided).map(i => i.item_id));
@@ -42,7 +43,7 @@ export function computeSkills(profile, mission, challenge) {
       return;
     }
     s.successes++; s.errors = 0; s.blocked = false;
-    if (++s.ok >= CLIMB_AFTER) s.functional = true;
+    if (++s.ok >= climb) s.functional = true;
     for (const other of ids) if (skills[other].blocked && (defs[other].fallback || []).includes(id)) { skills[other].blocked = false; skills[other].errors = 0; }
   };
   for (const a of p.history.attempts) {

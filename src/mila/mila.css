@@ -487,6 +487,111 @@ button.m07-flag{cursor:pointer}
 .m07-choices .m01-option{width:min(12vw,128px,18vh);aspect-ratio:1;padding:14px;animation:m01-drop .4s ease-out}
 .m06-two .m07-choices{display:none}
 .m07-only{display:flex;flex-direction:column;align-items:center;gap:6px}
+/* ---------- Mission 08 « Le spectacle des étoiles » ---------- */
+/* Sifflet : même place dans les trois poses, sous le collier. */
+.worn-mila-whistle{position:absolute;inset:0;z-index:2}
+.worn-mila-whistle svg{display:block;width:100%;height:100%}
+.m08-ghost{position:fixed!important;z-index:50;transform:translate(-50%,-50%);pointer-events:none;box-shadow:none!important}
+.m08-suite,.m08-snack,.m08-parade,.m08-theatre{position:relative;display:flex;flex-direction:column;align-items:center}
+.m08-suite>.m01-star,.m08-snack>.m01-star,.m08-parade>.m01-star,.m08-theatre>.m01-star,.m08-rail>.m01-star{top:-6px;right:2%;z-index:4}
+.is-done .m08-row.is-own,.is-done .m08-dests,.is-done .m08-street,.is-done .m08-artists{animation:m01-hop .6s ease-in-out 2}
+/* D1 et D6 : la suite. */
+.m08-suite{gap:clamp(12px,2.6vh,28px);--cell:min(calc(66vw / var(--n)),104px,14vh)}
+.m08-row{display:flex;align-items:center;justify-content:center}
+.m08-cell{position:relative;box-sizing:border-box;display:block;flex:none;width:var(--cell);height:var(--cell);padding:3px;margin:0;border:0;background:none}
+.is-carpet .m08-row{padding:8px 0 8px 12px;border:4px solid #8a1f4d;border-radius:14px;background:#c23a6e}
+.is-carpet .m08-row.is-model{background:#7d5aa6;border-color:#4a2a7a}
+.m08-tile{display:block;box-sizing:border-box;width:100%;height:100%;border:4px solid #15151b;border-radius:10px;pointer-events:none}
+.m08-podium{display:block;flex:none;width:calc(var(--cell) * 1.25);height:calc(var(--cell) * 1.25);margin:0 8px}
+.m08-slot{cursor:pointer}
+.m08-slot::before{content:'';position:absolute;inset:5px;border:4px dashed #ffffffd0;border-radius:12px;background:#ffffff30}
+.m08-slot.is-full::before{display:none}
+.m08-cell [data-m08-drag]{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.m08-cell svg,.m08-pot svg,.m08-ghost svg{display:block;width:100%;height:100%;pointer-events:none}
+.m08-cell .dragging,.m08-walker.dragging{opacity:.3}
+.m08-cell.is-off{border-radius:14px;box-shadow:0 0 0 5px #fff,0 0 0 8px #15151b;z-index:1}
+.m08-cell.is-mended{border-radius:14px;box-shadow:0 0 0 5px #ffe066;z-index:1}
+.m08-beat{animation:m08-beat .6s ease-in-out calc(3.1s + var(--g) * .75s) 1}
+@keyframes m08-beat{50%{transform:translateY(-12px) scale(1.1)}}
+.is-lanterns{--cell:min(calc(66vw / var(--n)),108px,15vh)}
+.is-lanterns .m08-row{position:relative;padding:10px 12px 0}
+.is-lanterns .m08-row::before{content:'';position:absolute;left:0;right:0;top:8px;height:6px;border-radius:4px;background:#fff3cf;box-shadow:0 0 0 2px #15151b}
+.is-lanterns .m08-cell{height:calc(var(--cell) * 1.2)}
+.is-lanterns .m08-slot::before{inset:16% 5px 8%;border-radius:50%}
+.m08-tools,.m08-late{display:flex;align-items:center;justify-content:center;gap:22px;min-height:84px}
+.m08-tools.is-empty,.m08-late.is-empty{visibility:hidden}
+.m08-pots{display:flex;gap:14px;min-height:min(9vw,92px);min-width:200px}
+.m08-pot{width:min(9vw,92px);height:min(9vw,92px);padding:9px;border:0;border-radius:18px;background:#fff;box-shadow:0 5px 0 #d9b4d4;touch-action:none;cursor:grab}
+.m08-pot.selected{box-shadow:0 0 0 5px #ff6ec7,0 0 18px #fff}
+.m08-pot.m08-ghost{background:none}
+.m06-two .m08-tools,.m06-two .m08-late{display:none}
+/* D2 : le plateau et les assiettes. */
+.m08-snack{gap:10px;width:100%}
+.m08-tray{gap:4px 8px;min-height:64px;width:min(62vw,640px);padding:8px 14px}
+.m08-tray .m03-obj{width:min(6.2vw,60px,7.4vh);height:min(6.2vw,60px,7.4vh)}
+.m08-dests{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,1.6vw,26px)}
+.m08-dest{width:min(17.5vw,210px)}
+.m08-guest{display:block;height:min(20vh,170px);max-width:100%;object-fit:contain;pointer-events:none}
+.m08-plate{position:relative;width:100%;margin-top:8px}
+.m08-plate>img{display:block;width:100%;pointer-events:none}
+.m08-served{position:absolute;left:3%;right:3%;bottom:32%;display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:2px;--food:min(5vw,56px)}
+.m08-served.n-many{--food:min(3.3vw,36px)}.m08-served.n-lots{--food:min(2.5vw,27px)}
+.m08-served .m03-obj{width:var(--food);height:var(--food)}
+.m08-served .m03-obj img{filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)}
+.m08-dest.is-named{box-shadow:0 0 0 5px #ffe066;background:#ffffff1f}
+.m06-two-right .m08-served .m03-added{animation-delay:3s}
+/* D3 : le portant, sur l'étagère de M06 ; ligne puis colonne éclairées. */
+.m08-rail{--case:min(11.4vw,124px,calc((100vh - 400px) / 3.4))}
+.m08-rail .m06-shelf{background:#5b4a86;box-shadow:inset 0 0 0 5px #2f2352}
+.m08-rail .m06-case{background:#fffaf3}
+.m08-rail .m06-choices{grid-template-columns:repeat(2,min(10.6vw,118px,calc((100vh - 400px) / 3.3)))}
+.m08-rail .m06-case.lit-line,.m08-rail .m06-head.lit-line{animation:m08-lit 2.6s .1s ease-out both}
+.m08-rail .m06-case.lit-column,.m08-rail .m06-head.lit-column{animation:m08-lit 1.8s .9s ease-out both}
+.m08-rail .m06-case.lit-line.lit-column{animation:m08-lit 2.6s .1s ease-out both,m08-cross .5s 1.6s ease-in-out 3}
+.m06-two-right .m08-rail .lit-line{animation-delay:3s}.m06-two-right .m08-rail .lit-column{animation-delay:3.8s}.m06-two-right .m08-rail .m06-case.lit-line.lit-column{animation-delay:3s,4.6s}
+@keyframes m08-lit{0%,100%{box-shadow:0 0 0 0 #ffe06600}20%,80%{box-shadow:0 0 0 5px #ffe066,0 0 16px #ffe066}}
+@keyframes m08-cross{50%{transform:scale(1.07)}}
+.m08-rail .m06-shelf.m08-single{grid-template-columns:repeat(var(--cols),calc(var(--case) * 1.15))}
+.m08-single .m06-case{cursor:pointer;height:calc(var(--case) * 1.15)}
+.m08-single .m06-case>*,.m08-rail .m06-case>img{pointer-events:none}
+.m08-rail>.m01-reserve{width:min(13vw,140px)}
+/* D4 : tous les pieds sur la même ligne, tailles exactes. */
+.m08-parade{gap:clamp(10px,2.4vh,24px);width:100%;--h:min(calc((66vw - 80px) / var(--sum) / var(--ratio)),calc((100vh - 400px) * .5),210px)}
+.m08-bench{display:flex;align-items:flex-end;justify-content:center;gap:16px;box-sizing:border-box;min-width:min(24vw,260px);height:calc(var(--h) + 20px);padding:10px 16px;border-radius:24px;border:4px dashed #ffffff88;background:#ffffff1a}
+.m08-street{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:8px;box-sizing:border-box;width:min(68vw,900px);height:calc(var(--h) + 34px);padding:10px 14px 16px;border-radius:20px;background:linear-gradient(transparent calc(100% - 26px),#c98a52 0);border-bottom:5px solid #6b3d1d}
+.m08-walker{display:block;flex:none;box-sizing:content-box;width:calc(var(--h) * var(--s) * var(--ratio));height:calc(var(--h) * var(--s));padding:0;margin:0;border:0;background:none;border-radius:14px}
+.m08-walker img{display:block;width:100%;height:100%;pointer-events:none}
+.m08-walker.is-late{touch-action:none;cursor:grab;background:#ffffff40}
+.m08-walker.selected{box-shadow:0 0 0 5px #ff6ec7,0 0 18px #fff}
+.m08-walker.m08-ghost{background:none}
+.m08-walker.is-off{box-shadow:0 0 0 5px #fff,0 0 0 8px #15151b}
+.m06-two-right .m08-walker.m04-moved{animation-delay:3s}
+.m08-gap{position:absolute;top:8px;bottom:14px;width:8px;margin-left:-4px;border-radius:6px;background:#ff6ec7;box-shadow:0 0 0 3px #fff;pointer-events:none}
+/* D5 : la scène et ses deux pans de rideau. */
+.m08-theatre{gap:clamp(12px,2.4vh,24px);--art:min(calc((66vw - 200px) / var(--n,5)),15vw,24vh,150px)}
+.m08-stage{position:relative;box-sizing:border-box;width:min(66vw,860px);height:min(31vh,250px);overflow:hidden;border:6px solid #6b3d1d;border-radius:22px 22px 8px 8px;background:linear-gradient(#3b2a6b 74%,#c98a52 74%)}
+.m08-artists{position:absolute;left:88px;right:88px;bottom:5%;display:flex;align-items:flex-end;justify-content:space-around}
+.m08-artist{display:block;width:min(calc((66vw - 200px) / var(--n)),130px);height:min(22vh,150px)}
+.m08-artist img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom;pointer-events:none}
+.m08-curtain{position:absolute;z-index:2;top:0;bottom:0;width:80px;padding:0;border:0;background:repeating-linear-gradient(90deg,#c22f6a 0 12px,#e0457f 12px 26px,#a3225a 26px 30px);transition:width .6s ease-in-out}
+.m08-curtain.is-left{left:0;border-right:4px solid #5c1f4a;border-radius:0 0 34px 0}.m08-curtain.is-right{right:0;border-left:4px solid #5c1f4a;border-radius:0 0 0 34px}
+button.m08-curtain{cursor:pointer}
+.is-looking .m08-curtain{animation:m08-invite 2.4s ease-in-out 2s infinite}
+@keyframes m08-invite{0%,70%,100%{filter:none}85%{filter:brightness(1.35)}}
+.m08-stage.is-closing .m08-curtain{width:50.5%;border-radius:0;animation:none}
+.m08-stage.is-opening .m08-curtain{animation:m08-open .7s .15s ease-in-out both}
+@keyframes m08-open{from{width:50.5%;border-radius:0}}
+.m08-artist.is-found{border-radius:16px;box-shadow:0 0 0 5px #ffe066;background:#ffe06633;animation:m06-point 1.1s ease-in-out 3s 3}
+.m08-choices{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,22px)}
+.m08-choices.is-empty{visibility:hidden}
+.m08-choices .m01-option{box-sizing:border-box;width:min(11.4vw,132px,18vh);height:min(11.4vw,132px,18vh);padding:10px;border:0}
+.m08-choices.count-5 .m01-option{width:min(9.6vw,124px,18vh);height:min(9.6vw,124px,18vh);padding:8px}
+.m08-choices.count-5{gap:clamp(7px,1vw,18px)}
+.m08-choices .m01-option img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.m08-choices .m01-option.is-picked{box-shadow:0 0 0 6px #ff6ec7,0 0 18px #fff}
+.m08-choices .m01-option.is-tried{opacity:1;box-shadow:0 0 0 5px #fff,0 0 0 8px #15151b}
+@media(prefers-reduced-motion:reduce){.m08-beat,.is-looking .m08-curtain,.m08-stage .m08-curtain,.lit-line,.lit-column{animation:none!important;transition:none!important}.m08-rail .lit-line,.m08-rail .lit-column{box-shadow:0 0 0 4px #ffe066}}
+
 /* Repaire : étagère de la licorne. */
 
 /* ---------- Révision « La carotte enchantée » ---------- */

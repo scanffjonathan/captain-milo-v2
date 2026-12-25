@@ -1,5 +1,5 @@
 // L'export de Mila doit aboutir quelle que soit l'erreur : une consigne en
-// plusieurs parties (M04 à M07) manquée au premier essai le bloquait.
+// plusieurs parties (M04 et suivantes) manquée au premier essai le bloquait.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MILA_MISSIONS } from '../src/mila/mila-rewards.mjs';
@@ -19,6 +19,9 @@ const guesses = {
   distribute: i => [Object.fromEntries(Object.entries(i.expected).map(([k, n]) => [k, n + 1]))],
   order: i => [[...i.expected].reverse()],
   sequence: i => [[...i.expected].reverse()],
+  fill_row: i => i.cards.map(c => i.expected.map(() => c.id)),
+  insert: i => [[...i.late, ...i.row], [...i.row, ...i.late]],
+  vanish: i => [i.options.map(o => o.id).filter(id => !i.gone.includes(id)).slice(0, i.gone.length)],
   taps: i => [i.expected + 1],
   fix_pattern: i => [1, 2].map(place => ({ place, choice: null })),
   path: i => [i.expected.slice(0, -1), ...['↑', '←', '→', '↓'].map(a => Array(i.slots || 1).fill(a))],

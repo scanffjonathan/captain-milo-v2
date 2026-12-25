@@ -1,5 +1,5 @@
 # Wonder Mila — Règles permanentes de conception
-Version 1.8 — 24 décembre 2026 (section 6 : répartition des rôles, sans changement pédagogique ; v1.7 du 22 décembre 2026)
+Version 1.9 — 25 décembre 2026 (section 7.4 : difficulté à partir de la mission 8 ; v1.8 du 24 décembre 2026, section 6 : répartition des rôles, sans changement pédagogique ; v1.7 du 22 décembre 2026)
 
 ## 1. Périmètre et priorité
 Ce document s'applique exclusivement à Wonder Mila, parcours indépendant dans le même site que Captain Milo. Enfant initialement âgée de 3 ans et demi, en petite section. Objectif : développer les premières notions mathématiques, le repérage spatial et temporel, le raisonnement, le langage et l'éveil à l'écrit, en jouant avec un parent.
@@ -75,3 +75,10 @@ Décisions du créateur du 21 décembre 2026, à appliquer dès les prochaines m
 - Les fiches de mission fournissent des banques d'items exactes et des replis. Progression à partir de deux réussites autonomes consécutives pertinentes au niveau courant et de prérequis accessibles, seulement si le niveau suivant est documenté. Deux erreurs autonomes consécutives pertinentes autorisent le retour au niveau précédent ; une erreur isolée donne une correction sans baisse automatique. Une réussite après correction ne compte pas comme un premier essai autonome. Ces règles ne modifient pas les seuils de maîtrise du référentiel.
 - Ne pas forcer une augmentation de quantité ou une relation nouvelle pour augmenter la difficulté ; complexifier d'abord les distracteurs ou la consigne lorsque les notions de base sont accessibles. Les modes simples restent disponibles. Les niveaux de complexité ne sont pas des objectifs obligatoires par âge ou par numéro de mission.
 - Pour les missions existantes, ne modifier que les familles d'exercices explicitement concernées par une demande de correction ; conserver scénario, récompenses, esthétique, autres défis et historique. Ne pas toucher à Captain Milo. Ne pas réinterpréter rétroactivement les résultats anciens ; attribuer le niveau uniquement aux nouvelles tentatives selon la mécanique réellement présentée.
+
+### 7.4. Difficulté à partir de la mission 8 (v1.9, 25 décembre 2026)
+Demandes du créateur : les exercices à deux propositions laissent trop peu de doute, et une distribution qui vide presque la réserve ne fait pas réfléchir. Les missions 1 à 7 ne changent pas.
+- Proposer trois réponses au moins dans un exercice évalué. Seule une démonstration peut en montrer deux. Cette règle prime sur les « 2–3 choix » de la section 3.
+- Dans une distribution, prévoir nettement plus d'objets que nécessaire : il en reste toujours plusieurs à la fin, et la réserve vide ne signale pas la fin.
+- Dans une suite, proposer aussi un élément absent de la suite, et noter cette erreur à part.
+- Une fiche peut prévoir la montée après une seule réussite autonome, défi par défi, pour des notions déjà réussies. Les suites et le tableau à deux critères, en consolidation, gardent deux réussites. Ce choix de Claude est à confirmer à l'usage.

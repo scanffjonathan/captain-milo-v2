@@ -1,6 +1,6 @@
 # Captain Milo et Wonder Mila
 
-Application web locale pour deux enfants accompagnés d'un adulte, sur tablette. Captain Milo apprend à lire (six missions : **La ville dans le noir**, **L’atelier des robots en panne**, **Les animaux se sont échappés**, **L’île aux trésors**, **Le stade en folie**, **Le toutou perdu**). Wonder Mila, 3 ans et demi, découvre les quantités, l'espace, les formes et la logique (sept missions : **La chambre sens dessus dessous**, **Les animaux cachés**, **L'anniversaire enchanté**, **L'atelier des fées**, **Le collier de la sirène**, **La licorne timide**, **Le château endormi**).
+Application web locale pour deux enfants accompagnés d'un adulte, sur tablette. Captain Milo apprend à lire (six missions : **La ville dans le noir**, **L’atelier des robots en panne**, **Les animaux se sont échappés**, **L’île aux trésors**, **Le stade en folie**, **Le toutou perdu**). Wonder Mila, 3 ans et demi, découvre les quantités, l'espace, les formes et la logique (huit missions : **La chambre sens dessus dessous**, **Les animaux cachés**, **L'anniversaire enchanté**, **L'atelier des fées**, **Le collier de la sirène**, **La licorne timide**, **Le château endormi**, **Le spectacle des étoiles**).
 
 Les règles de travail communes à Claude et Codex sont dans `AGENTS.md`.
 
