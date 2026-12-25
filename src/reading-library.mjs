@@ -1,3 +1,5 @@
+import { FIRST_NAMES } from './missions/syllable-missions.mjs';
+
 // La bibliothèque contient les mots entiers réussis, sans leur attribuer de maîtrise.
 // Une simple exposition ou la copie d'une solution déjà révélée ne suffit pas.
 const normalizeWord = value => {
@@ -42,12 +44,20 @@ function wordsOfList(entry) {
   return (entry.readingEvidence.words || []).map(normalizeWord).filter(word => word && chosen.has(word));
 }
 
+/* Mots reliés à leur image (missions 8 et 9) : seuls ceux bien reliés comptent. */
+function wordsOfMatch(entry) {
+  if (entry.readingEvidence?.kind !== 'word_match' || entry.interpretable === false || entry.help || entry.solutionRevealedBeforeResponse !== false) return [];
+  return (entry.readingEvidence.words || []).filter(word => entry.wordResults?.[word] === true).map(normalizeWord).filter(Boolean);
+}
+const NAMES = new Set(['milo', ...FIRST_NAMES]);
+const shown = word => NAMES.has(word) ? word[0].toLocaleUpperCase('fr') + word.slice(1) : word;
+
 export function getReadWords(history = []) {
   const words = new Set();
   for (const entry of history) {
     const word = successfulWord(entry);
     if (word) words.add(word);
-    for (const listed of wordsOfList(entry)) words.add(listed);
+    for (const listed of [...wordsOfList(entry), ...wordsOfMatch(entry)]) words.add(listed);
   }
-  return [...words].sort((a,b)=>a.localeCompare(b,'fr')).map(word=>({word:word==='milo'?'Milo':word}));
+  return [...words].sort((a,b)=>a.localeCompare(b,'fr')).map(word=>({word:shown(word)}));
 }

@@ -37,7 +37,7 @@ Dans `rewards.companion` du profil de son héros ; absent tant que l'animal n'es
 
 - Une mission déclare `companionGadget` au lieu de `gadget`. Le gadget est rendu dès que toutes les pièces sont là (`unlockCompanionGadgets`), aussi à la lecture du profil ; si l'animal n'est pas encore gagné, le gadget l'attend.
 - Jamais porté automatiquement : il s'attache au repaire, sur la dernière étagère, au nom de l'animal.
-- Le dessin est tracé dans le repère 640 × 640 de chaque pose (`poses`), pour la page (`companionPicture`) et pour les scènes (`paintCompanionGadgets`). Tout nouveau gadget ou toute pose modifiée demande ses tracés.
+- Le dessin est tracé dans le repère 640 × 640 de chaque pose (`poses`), pour la page (`companionPicture`) et pour les scènes (`paintCompanionGadgets`). Tout nouveau gadget ou toute pose modifiée demande ses tracés. Le chien a une fusée dorsale (`rocketPack`, mission 7) et des bottes (`dogBoots`, mission 9) : chaque gadget déclare `drawn(pose)`, des groupes de tracés dont certains passent derrière l'animal (`behind`), et `slot`, l'endroit du corps.
 - Afficher l'animal avec `companionPicture`, jamais avec son image seule, sinon ses gadgets disparaissent.
 
 ## Suite
@@ -46,6 +46,7 @@ Dans `rewards.companion` du profil de son héros ; absent tant que l'animal n'es
 |---|---|
 | 5 | Mission 6 de Mila (`mila-m06`) : faite. Mission 6 de Milo (`m06`) : faite. Le chien reste gagnable avec tout profil (fiche, §3.1, vérifié par test) |
 | 6 | Révision de Mila : faite (`mila-review.mjs`, étape 9 de `MILA_IMPLEMENTATION_STATUS.md`). Révision de Milo : faite (`src/missions/milo-review.mjs`, `milo-review-ui.mjs`). Choix par mot dans les banques des missions 5 et 6 ; les écrans `park-game` et `stadium-game` sont ouverts avec `review` : en-tête, suite et sortie fournis par la révision, aucune pièce. Partie affichée dans `reviewProgress`, effacée à la fin ou en quittant |
+| 8 | Gadgets du chien : fusée dorsale (mission 7 de Milo) et bottes (mission 9). Faits le 25 décembre 2026, gagnés par `unlockSyllableGadgets` |
 | 7 | Premier gadget d'animal : collier à grelot de la licorne (mission 7 de Mila). Fait le 24 décembre 2026 |
 
 Chez Milo, le chien est gagné par `unlockDog` (`mission-06-engine.mjs`), avec la même règle de cumul.

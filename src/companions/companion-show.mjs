@@ -30,7 +30,7 @@ export function drawShow(ctx, kind, t, { W, images, clock = 0, reduced = false, 
   const sprite = (name, x, y, { q = 0, rot = 0, flip = 1, k = 1, alpha = 1, before, after } = {}) => {
     ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y); ctx.scale(K * k * flip * (1 + q), K * k * (1 - q));
     if (rot) { ctx.translate(0, -180); ctx.rotate(rot); ctx.translate(0, 180); }
-    ctx.translate(-320, -600); before?.(); ctx.drawImage(images[name], 0, 0, 640, 640); if (worn.length) paintCompanionGadgets(ctx, name, worn); after?.(); ctx.restore();
+    ctx.translate(-320, -600); before?.(); if (worn.length) paintCompanionGadgets(ctx, name, worn, true); ctx.drawImage(images[name], 0, 0, 640, 640); if (worn.length) paintCompanionGadgets(ctx, name, worn); after?.(); ctx.restore();
   };
   // Position à l'écran d'un point (u, v) d'une pose.
   const at = (x, y, u, v, rot = 0, q = 0) => { let a = u - 320, b = v - 420; const c = Math.cos(rot), s = Math.sin(rot); [a, b] = [a * c - b * s, a * s + b * c]; return { x: x + a * K * (1 + q), y: y + (b - 180) * K * (1 - q) }; };

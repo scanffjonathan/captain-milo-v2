@@ -31,10 +31,12 @@ Ne pas renommer ni déplacer les fiches : des tests les lisent et comparent leur
 | 4 | L'île aux trésors (fiche historique) | L'atelier des fées |
 | 5 | Le stade en folie | Le collier de la sirène |
 | 6 | Le toutou perdu | La licorne timide |
-| 7 | À concevoir | Le château endormi |
+| 7 | Le petit train | Le château endormi |
+| 8 | Le restaurant toqué | |
+| 9 | La fusée farceuse | |
 | Révision | L'os enterré | La carotte enchantée |
 
-Toutes sont publiées, sauf la mission 7 de Milo. Les missions 1 à 4 de Milo utilisent aujourd'hui les 17 correspondances simples (R17) : le code et le cadrage de `AGENTS.md` priment sur les fiches 3 et 4.
+Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Captain_Milo_Missions_07_08_09_Consolidation_v1_0.md`. Les missions 1 à 4 de Milo utilisent aujourd'hui les 17 correspondances simples (R17) : le code et le cadrage de `AGENTS.md` priment sur les fiches 3 et 4.
 
 ## Méthode pour une nouvelle mission
 
@@ -49,8 +51,7 @@ Toutes sont publiées, sauf la mission 7 de Milo. Les missions 1 à 4 de Milo ut
 
 **Captain Milo**
 
-- La mission 7 doit apporter de nouveaux mots : les missions 5 et 6 ne font lire que 37 mots entiers, qui reviennent souvent en révision.
-- **Missions 7, 8 et 9 : consolider, sans aucun son nouveau** (décision du créateur, 25 décembre 2026) : lire davantage de syllabes et surtout les enchaîner. Le son OU vient après ces trois missions. Même niveau pour les trois : mots de deux syllabes, cinq défis courts et variés, deux défis de lecture à voix haute, quelques prénoms inventés présentés comme tels. Pas de cache dans l'appli : l'adulte cache les syllabes à la main (refus du créateur). Pas de défi consacré à une paire de lettres : les baisses viennent de l'attention.
+- **Missions 7, 8 et 9 : consolider, sans aucun son nouveau** (décision du créateur, 25 décembre 2026) : lire davantage de syllabes et surtout les enchaîner. Le son OU vient après, en mission 10. Même niveau pour les trois : mots de deux syllabes, cinq défis courts et variés, deux défis de lecture à voix haute, quelques prénoms inventés présentés comme tels. Pas de cache dans l'appli : l'adulte cache les syllabes à la main (refus du créateur). Pas de défi consacré à une paire de lettres : les baisses viennent de l'attention.
 - Son complexe (OU, CH, C, G…) : mission dédiée, beaucoup de répétitions, défis faciles intercalés (règles permanentes, section 4).
 - Ordre décidé par le créateur : sons sans variante d'abord, comme OU et CH ; puis le E final muet ; puis la lettre C en trois missions : CA/CO/CU, puis CE/CI avec une opposition franche, puis les deux mélangés (même section).
 - Indiquer les syllabes à faire lire pour ouvrir chaque nouveau mot.
@@ -72,6 +73,7 @@ Toutes sont publiées, sauf la mission 7 de Milo. Les missions 1 à 4 de Milo ut
 - Aucun résultat réel d'enfant n'a encore servi à régler la difficulté des missions. L'export pédagogique est la donnée la plus utile à fournir.
 - À relire par le créateur : les banques des missions 5, 6 et 7 de Mila et de la mission 6 de Milo (sens de TIPI, TATAMI et RADAR, compréhension de IL pour désigner le chien).
 - À observer : dans la mission 6 de Mila, les consignes longues et « ne pas » ; dans la mission 7, les chiffres sans points et le découpage en syllabes des mots dits normalement.
+- Missions 7 à 9 de Milo : relire les banques ; observer les prénoms inventés, PITA, SAMU et RAVI.
 - Répartition des révisions (3 difficultés, 2 exigeants, 3 acquis anciens) : estimation à ajuster avec un export.
 - Milo : les syllabes de structure VC, CVC et CCV demandent une fiche pour aller plus loin que la mission 6.
 

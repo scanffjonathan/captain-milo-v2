@@ -170,6 +170,11 @@ export function drawHero(ctx, hero, pose, { cx, gadgets = {}, clock = 0, k = 1 }
     const o = fromPelvis([-128, -8, 60]), Mb = mul(B, ry(-28)); put(app(Mb, [0, 0, 1])[2] > -.2 ? o[2] + 10 : -60, () => { const f = pts => [oriented(decal(Mb, o, pts, .95))]; solid(f([[-34, 58], [-8, 58], [-8, 26], [8, 26], [8, 58], [34, 58], [58, -6], [-58, -6]]), '#25bdc3', '#15346d', 7); for (const x of [-38, 38]) { const c = disc(29).map(([a, b]) => [a + x, b - 24]), e = disc(15).map(([a, b]) => [a + x, b - 24]); solid(f(c), '#ffd44d', '#15346d', 7); solid(f(e), '#3279b7', '#15346d', 5); } });
   }
 
+  if (has('lasso')) { // enroulé à la ceinture, à la place des jumelles
+    const o = fromPelvis([-128, -20, 60]), Mb = mul(B, ry(-28)), loop = (r, y = 0) => Array.from({ length: 21 }, (_, i) => add(o, app(Mb, [Math.sin(i / 20 * TAU) * r, Math.cos(i / 20 * TAU) * r + y, 0])));
+    put(app(Mb, [0, 0, 1])[2] > -.2 ? o[2] + 10 : -60, () => { for (const r of [58, 38]) solid(tube(loop(r), 9), '#e8b45a', '#5a3413', 7); solid([oriented(decal(Mb, o, [[-15, -24], [15, -24], [15, -66], [-15, -66]]))], '#e5383b', '#5a3413', 6); });
+  }
+
   /* Cape : un tissu en grille, qui se soulève avec `capeUp` et s'évase quand on tourne */
   if (has('cape') || has('starCape')) {
     const red = has('cape'), cols = 12, rows = 8, len = red ? 560 : 580, grid = [], facingUp = B[4], X = app(Mc, [1, 0, 0]), Z = app(Mc, [0, 0, 1]); let mid = chest([0, 362, -78]);

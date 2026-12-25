@@ -9,7 +9,7 @@ const OBJECTIVE_LABELS = [
   [/^SYL_ENC\.CV/, 'Reconnaître ou construire une syllabe entendue'], [/^SYL_READ\.CV/, 'Lire une syllabe'],
   [/^SYL_MAN\.replace_vowel/, 'Transformer une syllabe : changer la voyelle'], [/^SYL_MAN\.replace_consonant/, 'Transformer une syllabe : changer la consonne'],
   [/^SYL_MAN\.add/, 'Transformer une syllabe : ajouter une lettre'], [/^SYL_SEQ/, 'Reconnaître une suite de deux syllabes'], [/^WORD_PREFIX/, 'Retrouver des mots par leur début'], [/^WORD_RECOG/, 'Reconnaître un mot écrit entendu'],
-  [/^WORD_BUILD/, 'Construire un mot'], [/^WORD_READ/, 'Lire un mot'], [/^WORD_CLUES/, 'Analyser les sons de mots écrits pour en écarter'], [/^WORD_COMP\.functional_list/, 'Lire une liste et trouver les objets'], [/^WORD_COMP/, 'Lire un mot et choisir l’image'], [/^SENT_READ/, 'Lire une phrase courte'], [/^SENT_COMP\.role_reversal/, 'Comprendre qui fait quoi dans une phrase'], [/^SENT_COMP/, 'Comprendre une phrase courte'], [/^READ_INIT\.image\.syllable/, 'Lire une syllabe et trouver l’objet'], [/^READ_INIT/, 'Lire une lettre et trouver les images'],
+  [/^WORD_BUILD\.missing_syllable/, 'Compléter un mot avec la syllabe entendue'], [/^WORD_BUILD/, 'Construire un mot'], [/^WORD_READ\.invented/, 'Lire un prénom inventé'], [/^WORD_READ/, 'Lire un mot'], [/^WORD_CLUES/, 'Analyser les sons de mots écrits pour en écarter'], [/^WORD_COMP\.functional_list/, 'Lire une liste et trouver les objets'], [/^WORD_COMP/, 'Lire un mot et choisir l’image'], [/^SENT_READ/, 'Lire une phrase courte'], [/^SENT_COMP\.role_reversal/, 'Comprendre qui fait quoi dans une phrase'], [/^SENT_COMP/, 'Comprendre une phrase courte'], [/^READ_INIT\.image\.syllable/, 'Lire une syllabe et trouver l’objet'], [/^READ_INIT/, 'Lire une lettre et trouver les images'],
   [/^gp\./, 'Correspondance lettre-son'], [/^GP_ENC/, 'Du son à la lettre'], [/^GP_DEC/, 'De la lettre au son'], [/^initial_map/, 'Relier le premier son à sa lettre'],
   [/^PH_INIT/, 'Repérer le premier son'], [/^PH_POS/, 'Repérer la place d’un son'], [/^OR_SYL_INIT/, 'Repérer la première syllabe entendue'], [/^OR_SYL/, 'Compter les syllabes orales'], [/^FUS/, 'Fusionner des sons'], [/^VIS/, 'Reconnaître visuellement une lettre']
 ];
@@ -20,11 +20,11 @@ export const miloNotionLabel = id => {
 };
 
 /* Compétences exercées par les parcours actuels, pour signaler celles peu vues. */
-const TRACKED = ['SYL_ENC.CV', 'SYL_READ.CV', 'SYL_MAN.replace_vowel', 'SYL_MAN.replace_consonant', 'SYL_MAN.add', 'SYL_SEQ.two_CV', 'READ_INIT.image.phoneme', 'WORD_PREFIX.initial', 'WORD_RECOG.heard', 'WORD_BUILD.2syl', 'WORD_BUILD.3plus', 'WORD_READ.1syl', 'WORD_READ.2syl', 'WORD_READ.3plus', 'WORD_COMP.same_initial', 'WORD_COMP.distinct_images', 'WORD_COMP.functional_list', 'WORD_CLUES', 'SENT_READ.short', 'SENT_COMP.action', 'SENT_COMP.role_reversal'];
+const TRACKED = ['SYL_ENC.CV', 'SYL_READ.CV', 'SYL_MAN.replace_vowel', 'SYL_MAN.replace_consonant', 'SYL_MAN.add', 'SYL_SEQ.two_CV', 'READ_INIT.image.phoneme', 'WORD_PREFIX.initial', 'WORD_RECOG.heard', 'WORD_BUILD.missing_syllable', 'WORD_BUILD.2syl', 'WORD_BUILD.3plus', 'WORD_READ.1syl', 'WORD_READ.2syl', 'WORD_READ.3plus', 'WORD_READ.invented', 'WORD_COMP.same_initial', 'WORD_COMP.distinct_images', 'WORD_COMP.functional_list', 'WORD_CLUES', 'SENT_READ.short', 'SENT_COMP.action', 'SENT_COMP.role_reversal'];
 
 /* Le parcours migré enregistre toujours un motif de sélection ; sans lui, une
    entrée des missions 1 à 4 vient de l'ancienne version de ces défis. */
-const generationOf = entry => ['mission.05.stadium', 'mission.06.park'].includes(entry.missionId) || 'selectionReason' in entry ? 'actuelle' : 'ancienne_version';
+const generationOf = entry => /^mission\.0[5-9]\./.test(entry.missionId || '') || 'selectionReason' in entry ? 'actuelle' : 'ancienne_version';
 
 /* Un nouvel essai ancien était une entrée séparée : il rejoint le premier.
    Depuis le 23 décembre 2026, il est rangé dans `retry` de la première réponse. */
@@ -73,7 +73,7 @@ export function miloItem(group, interruptions = []) {
   const known = first.nearModel !== undefined && first.nearModel !== null;
   const help = first.help === true || last.help === true && group.length === 1;
   const helped = help || parentHelp || first.nearModel === true ? true : known ? false : null;
-  const build = /builder|transform|build|word_machine|stone_path/.test(first.miniGame || '');
+  const build = /builder|transform|build|word_machine|stone_path|syllable_blocks|syllable_change/.test(first.miniGame || '');
   const oral = first.validation === 'parent';
   const firstCorrect = first.interpretable === false ? null : !!first.correct && Number(first.attempts || 1) === 1;
   const item = {

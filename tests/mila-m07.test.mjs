@@ -224,7 +224,7 @@ test('collier : gagné une fois, jamais porté tout seul, gardé si la licorne a
   // Ancienne sauvegarde : rendu à la lecture.
   delete early.rewards.companion.equipment.bell; saveMilaProfile(early, s);
   assert.equal(loadMilaProfile(s).rewards.companion.equipment.bell, true);
-  for (const g of Object.values(COMPANION_GADGETS)) assert.deepEqual(Object.keys(g.poses), ['L1', 'L2', 'L3', 'L4', 'L5', 'L6']);
+  for (const g of Object.values(COMPANION_GADGETS).filter(gadget => gadget.hero === 'wonder-mila')) assert.deepEqual(Object.keys(g.poses), ['L1', 'L2', 'L3', 'L4', 'L5', 'L6']);
 });
 
 test('révision et export : exercices de M07 repris et lisibles', () => {

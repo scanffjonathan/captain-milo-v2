@@ -6,6 +6,8 @@ import { BONE, playTreat } from '../companions/companion-scene.mjs';
 import { HEROES, confetti } from '../victory.mjs';
 import { createStadiumGame, STADIUM_DELIVERY_IMAGES } from './stadium-game.mjs';
 import { createParkGame } from './park-game.mjs';
+import { SYLLABLE_MISSIONS } from './syllable-missions.mjs';
+import { createSyllableGame } from './syllable-game.mjs';
 import { REVIEW_TITLE, startMiloReview, openReviewStep, advanceMiloReview } from './milo-review.mjs';
 import { esc } from './park-help.mjs';
 
@@ -26,7 +28,7 @@ export function buriedBone(dug) {
 
 function header(session, { caseToggle }) {
   const { index, total } = session.review, answered = !!session.feedback, done = index + (answered ? 1 : 0);
-  return `<header class="game-top"><button class="icon-btn" id="leave" data-park-home data-stadium-home aria-label="Quitter">⌂</button><span class="exercise-count">${index + 1}/${total}</span><div class="chase review-garden ${answered ? 'just-grown' : ''}" role="img" aria-label="L’os est sorti de terre : ${done} sur ${total}">${buriedBone(done / total)}<img class="review-waiting" src="${DOG.image}" alt=""/></div><button class="icon-btn" id="parent" data-park-parent data-stadium-parent aria-label="Espace parent">👨‍👩‍👧</button>${caseToggle(true)}</header>`;
+  return `<header class="game-top"><button class="icon-btn" id="leave" data-park-home data-stadium-home data-syl-home aria-label="Quitter">⌂</button><span class="exercise-count">${index + 1}/${total}</span><div class="chase review-garden ${answered ? 'just-grown' : ''}" role="img" aria-label="L’os est sorti de terre : ${done} sur ${total}">${buriedBone(done / total)}<img class="review-waiting" src="${DOG.image}" alt=""/></div><button class="icon-btn" id="parent" data-park-parent data-stadium-parent data-syl-parent aria-label="Espace parent">👨‍👩‍👧</button>${caseToggle(true)}</header>`;
 }
 
 /* `figure` : Milo debout avec ses gadgets portés, comme au repaire. */
@@ -48,7 +50,7 @@ export function createMiloReview({ figure, ...hooks }) {
     // Une révision quittée se recommence.
     quit(screen) { delete getProfile().reviewProgress; state = null; save(getProfile()); show(screen); },
   };
-  const games = { park: createParkGame({ ...hooks, review }), stadium: createStadiumGame({ ...hooks, review }) };
+  const games = { park: createParkGame({ ...hooks, review }), stadium: createStadiumGame({ ...hooks, review }), ...Object.fromEntries(SYLLABLE_MISSIONS.map(mission => [mission.key, createSyllableGame(mission, { ...hooks, review })])) };
   const game = () => games[state.plan[state.index].source];
   function open() {
     const session = openReviewStep(state);

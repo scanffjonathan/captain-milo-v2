@@ -2,6 +2,13 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
+## 25 décembre 2026 — Captain Milo : missions 7, 8 et 9 (fiche commune v1.0)
+
+- « Le petit train », « Le restaurant toqué », « La fusée farceuse » : cinq défis de trois questions chacune, mots de deux syllabes, aucun son nouveau, même niveau. 173 questions en réserve.
+- Deux lectures à voix haute par mission, dont une avec des prénoms inventés, qui ne se devinent pas. Ils restent hors de la bibliothèque et de la révision.
+- La révision « L'os enterré » reprend aussi les mots de ces missions, une fois rencontrés.
+- Récompenses choisies par le créateur : fusée dorsale du chien, lasso de Milo, bottes du chien.
+
 ## 25 décembre 2026 — Captain Milo : « lu seul » ou « lu avec aide » (règles v1.13, fiche M06 v1.4)
 
 - Avant, un défi réussi de la mission 6 montait toujours de niveau, même avec une aide signalée. Désormais, il ne monte que si le parent confirme « seul ». Sans réponse, le niveau reste le même.

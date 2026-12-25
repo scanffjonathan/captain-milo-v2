@@ -1,4 +1,4 @@
-// Mission de révision de Captain Milo, « L'os enterré » : 8 exercices des missions 5 et 6.
+// Mission de révision de Captain Milo, « L'os enterré » : 8 exercices des missions 5 à 9.
 // On révise des mots, pas des exercices : un mot réussi revient dans un autre jeu.
 // Choix : 3 difficultés au plus, 2 exigeants réussis, le reste en acquis anciens.
 // Fiche : docs/pedagogie/Captain_Milo_Mission_revision_L_os_enterre_v1_0.md.
@@ -10,6 +10,8 @@ import { MISSION_06, M06_CHALLENGES } from './mission-06.mjs';
 import { M06_BANK } from './mission-06-data.mjs';
 import { M06_LEVELS, endsWithConsonant, m06Sounds, planM06Challenge, syllablesOf, writtenTexts } from './mission-06-plan.mjs';
 import { emptyInput, shuffleM06Item } from './mission-06-engine.mjs';
+import { SYLLABLE_MISSIONS, SYLLABLE_MECHANICS } from './syllable-missions.mjs';
+import { easierItem, shuffleItem, writtenIn, emptyInput as emptySyllableInput } from './syllable-engine.mjs';
 
 export const REVIEW_ID = 'milo-revision';
 export const REVIEW_TITLE = 'L’os enterré';
@@ -52,6 +54,12 @@ export function reviewOutcomes(entry) {
     const touched = index === 1 && ok ? (entry.secondaryNotions || []).map(id => id.split('.')[1]?.toUpperCase()).filter(code => code?.length === 2 && code !== target).map(code => [syllable(code), true]) : [];
     return [[(isSyllable ? syllable : word)(target), ok], ...touched];
   }
+  // Missions 7 à 9 : un prénom inventé n'est pas un mot à revoir.
+  if (SYLLABLE_MISSIONS.some(mission => mission.id === entry.missionId)) {
+    if (objective === 'WORD_READ.invented') return [];
+    if (entry.wordResults) return Object.entries(entry.wordResults).map(([w, right]) => [word(w), right]);
+    return [[(objective === 'SYL_READ.CV' ? syllable : word)(target), ok]];
+  }
   if (objective.startsWith('WORD_PREFIX')) return [[`debut|${target}`, ok]];
   if (!/^[A-Z]{2,}$/.test(target)) return [];
   if (/^WORD_(READ|BUILD|RECOG|COMP)/.test(objective)) return [[word(target), ok]];
@@ -88,9 +96,13 @@ const park = (item, index) => ({
 });
 const stadium = (item, index) => item && { source: 'stadium', index, item, game: item.mechanic, rank: 1, words: item.isWord ? [item.target] : [], onWord: !!item.isWord || item.type === 'prefix' };
 
+/* Missions 7 à 9 : `source` est la clé de la mission, qui prête son écran. */
+const syllableGame = (item, index, source) => ({ source, index, item, game: SYLLABLE_MECHANICS[item.kind], rank: 1, words: [item.word || item.text], onWord: true });
+
 /* Moins de propositions, sans rien inventer : la réponse et un ou deux pièges de la fiche. */
 function eased({ item, ...rest }) {
   const less = (list, wanted, extra) => { const keep = list.filter(x => wanted.includes(x)); return [...keep, ...list.filter(x => !wanted.includes(x)).slice(0, extra)]; };
+  if (item.kind && SYLLABLE_MISSIONS.some(mission => mission.key === rest.source)) return { ...rest, item: { ...easierItem(item), eased: true } };
   const next = { ...item, eased: true };
   if (item.stones) next.stones = item.stones.map((row, i) => less(row, [item.path[i]], 1));
   else if (item.from && item.target) next.tiles = less(item.tiles, [...item.target].filter((letter, i) => letter !== item.from[i]), 1);
@@ -99,19 +111,22 @@ function eased({ item, ...rest }) {
   else if (item.type === 'wordChoice') next.choices = less(item.choices, [item.target], 2);
   return { ...rest, item: next };
 }
-const CAN_EASE = ['stone_path', 'word_machine', 'word_image_match', 'written_word_recognition', 'written_list'];
+const CAN_EASE = ['stone_path', 'word_machine', 'word_image_match', 'written_word_recognition', 'written_list', 'missing_syllable', 'syllable_blocks', 'syllable_change'];
 
 function catalogue(profile, images, { units, plays, won }) {
   const sounds = new Set(m06Sounds(profile).known);
   const readable = item => writtenTexts(item).every(text => [...text.toLowerCase()].every(letter => sounds.has(letter)));
   // Jamais au-dessus du niveau déjà réussi dans ce défi, sauf une question déjà rencontrée.
   const all = M06_BANK.flatMap((items, index) => items.filter(item => readable(item) && (rank(item) <= Math.max(1, won[index]) || plays.has(item.id) || index === 4 && units.has(word(item.text)))).map(item => park(item, index)));
+  // Seulement les missions déjà jouées ; relier trois mots d'un coup ne cible pas un mot, donc n'y figure pas.
+  const played = new Set((profile.history || []).map(entry => entry.missionId));
+  const later = SYLLABLE_MISSIONS.filter(mission => played.has(mission.id)).flatMap(mission => mission.challenges.flatMap(({ kind, bank }, index) => kind === 'match' ? [] : bank.filter(item => !item.invented && writtenIn(item).every(text => [...text.toLowerCase()].every(letter => sounds.has(letter)))).map(item => syllableGame(item, index, mission.key))));
   const deliveries = m05DeliveryItems(profile, images);
   // Un mot déjà réussi se lit à voix haute sans attendre une preuve de chaque syllabe (règle de la mission 6).
   const read = w => m05WordBlocks(w) && [...w.toLowerCase()].every(letter => sounds.has(letter)) ? { id: `M05.D05.${w}.read`, type: 'read', mechanic: 'parent_read', objective: m05WordBlocks(w).length > 2 ? 'WORD_READ.3plus' : 'WORD_READ.2syl', target: w, mode: 'parent_oral', isWord: true } : null;
   const forWord = w => {
-    const mine = all.filter(c => c.onWord && !c.sentence && c.words.length && c.words.length === 1 && c.words[0] === w);
-    return [...mine, stadium(m05BuildWord(profile, w), 2), stadium(m05LockerOptions(profile, w), 3), stadium(deliveries.find(d => d.target === w), 5), mine.some(c => c.game === 'parent_read') ? null : stadium(read(w), 4)].filter(Boolean);
+    const mine = all.filter(c => c.onWord && !c.sentence && c.words.length && c.words.length === 1 && c.words[0] === w), added = later.filter(c => c.words[0] === w);
+    return [...mine, ...added, stadium(m05BuildWord(profile, w), 2), stadium(m05LockerOptions(profile, w), 3), stadium(deliveries.find(d => d.target === w), 5), [...mine, ...added].some(c => c.game === 'parent_read') ? null : stadium(read(w), 4)].filter(Boolean);
   };
   // Une syllabe manquée est reprise dans un mot quand c'est possible.
   const forSyllable = code => {
@@ -248,11 +263,11 @@ export function selectMiloReview(profile, { images = [], rng = Math.random } = {
 /* ---------- Partie ---------- */
 /* Une question à la fois, dans la forme attendue par l'écran de sa mission. */
 export function openReviewStep(state) {
-  const { source, index, item, role } = state.plan[state.index], isPark = source === 'park';
+  const { source, index, item, role } = state.plan[state.index], isPark = source === 'park', mission = SYLLABLE_MISSIONS.find(m => m.key === source);
   return {
-    id: state.id, missionId: (isPark ? MISSION_06 : MISSION_05).id, startedAt: state.startedAt, challengeIndex: index, itemIndex: 0, questions: [(isPark ? shuffleM06Item : shuffleM05Item)(item)],
+    id: state.id, missionId: (mission || (isPark ? MISSION_06 : MISSION_05)).id, startedAt: state.startedAt, challengeIndex: index, itemIndex: 0, questions: [(mission ? shuffleItem : isPark ? shuffleM06Item : shuffleM05Item)(item)],
     answeredItems: [], challengeCorrect: true, hadAnswer: false, feedback: null, retrying: false, needsIntro: false, novelty: null, presented: false, deferred: false, completed: false,
-    input: emptyInput(), lit: [], selected: [], tileIds: [], chaseWins: {}, previousTargets: [], modelled: state.modelled, review: { index: state.index, total: state.plan.length, role },
+    input: mission ? emptySyllableInput() : emptyInput(), lit: [], selected: [], tileIds: [], chaseWins: {}, previousTargets: [], modelled: state.modelled, review: { index: state.index, total: state.plan.length, role },
   };
 }
 export function startMiloReview(profile, makeId, { now = new Date(), ...options } = {}) {
