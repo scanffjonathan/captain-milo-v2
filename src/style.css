@@ -356,6 +356,12 @@ body:has(.game-shell .game-top) .compact #fullscreen-toggle svg{padding:4px;widt
 .mission-tile-puzzle{flex:none;display:grid;place-items:center;width:64px;height:48px;padding:0;border-radius:14px;background:#b5fbdc;color:#0b5650}
 .mission-tile-puzzle svg{width:34px;height:34px}
 .mission-tile-puzzle:disabled{background:#e8edf5;color:#a3b0c4;cursor:default}
+.mission-tile-locked{background:#dfe5ef;color:#4a5875}
+.mission-tile-locked .mission-tile-play{position:relative;opacity:1;cursor:default}
+.mission-tile-locked .mission-tile-play img,.mission-tile-locked .mission-tile-play:hover img{filter:grayscale(1) brightness(.8)}
+.mission-tile-locked .mission-tile-foot{font-size:clamp(1rem,1.25vw,1.35rem)}
+.mission-tile-lock{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:#fff;color:#0f2556;box-shadow:0 5px 14px #0005}
+.mission-tile-lock svg{width:44px;height:44px}
 @media(max-width:760px){.mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.mission-grid{grid-template-columns:1fr}}
 /* Erreur expliquée et défis manqués (missions de Milo). */

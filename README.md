@@ -78,6 +78,7 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 | `src/mila/` | Univers Wonder Mila complet (voir plus bas). |
 | `src/feedback/`, `src/backup/` | Suivi détaillé et export ; sauvegarde des profils. |
 | `src/mission-card.mjs`, `puzzle-drag.mjs`, `fullscreen.mjs` | Cartes de mission, puzzles et plein écran, communs aux deux héros. |
+| `src/mission-lock.mjs` | Ferme chaque mission tant que la précédente n'est pas terminée, pour les deux héros. |
 | `tests/` | Tests automatiques ; `tests/helpers/milo-simulation.mjs` simule des parties de Milo. |
 
 `src/main.js`, `src/missions/zoo-ui.mjs` et `zoo-plan.mjs` contiennent encore les anciens exercices des missions 1 à 3, remplacés par le contrôleur commun. Leurs écrans de puzzle servent toujours.
@@ -107,7 +108,7 @@ Chaque mission peut utiliser l’écran narratif partagé : ajouter son titre, s
 
 1. Partir d'une fiche validée. Ajouter les items, leurs prérequis et leurs objectifs stables dans une banque versionnée, sans mot ni réponse inventés.
 2. Décrire chaque défi par sa mécanique, son mode de validation et ses objectifs. Ne créditer que l'objectif réellement mesuré.
-3. Réutiliser un contrôleur existant (`stadium-game.mjs` pour les objets intégrés au décor) avec `feedbackHtml`, `errorHelp`, la reprise des défis manqués et `word-opening.mjs`. Ajouter la mission à `MILO_EXPORT_MISSIONS` et utiliser `src/mission-card.mjs` pour sa carte.
+3. Réutiliser un contrôleur existant (`stadium-game.mjs` pour les objets intégrés au décor) avec `feedbackHtml`, `errorHelp`, la reprise des défis manqués et `word-opening.mjs`. Ajouter la mission à `MILO_EXPORT_MISSIONS`, dans l'ordre (cette liste sert aussi à fermer les missions suivantes), enregistrer `finishedAt` dans la session à la fin de la partie et utiliser `src/mission-card.mjs` pour sa carte.
 4. Ajouter les illustrations converties (voir « Illustrations ») et indiquer l'étagère du gadget dans l'armoire.
 5. Vérifier les prérequis, la correction, le nouvel essai, la reprise après rechargement, l'export et la variante sans prérequis.
 

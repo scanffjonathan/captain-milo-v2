@@ -8,7 +8,7 @@ import { markMiloParentHelp } from '../feedback/observations.mjs';
 export const oralJudgeHtml = (prefix, retrying) => `<div class="parent-validation">${retrying ? `<button data-${prefix}-oral="true">✓ Correct</button>` : `<button data-${prefix}-oral="alone">✓ Lu seul</button><button data-${prefix}-oral="helped">✓ Lu avec aide</button>`}<button data-${prefix}-oral="false">↻ À revoir</button>${retrying ? '' : `<button data-${prefix}-skip>Pas interprétable</button>`}</div>`;
 
 /* Question facultative, après un défi réussi sans lecture à voix haute. */
-export const autonomyHtml = (prefix, choice) => `<div class="autonomy-row" role="group" aria-label="Pour l’adulte : a-t-il fait ce défi seul ?"><span>Pour l’adulte : fait</span>${[['alone', 'seul'], ['helped', 'avec aide']].map(([value, label]) => `<button data-${prefix}-autonomy="${value}" aria-pressed="${choice === value}">${label}</button>`).join('')}</div>`;
+export const autonomyHtml = (prefix, choice) => `<div class="autonomy-row" role="group" aria-label="Pour l’adulte : a-t-il fait ce défi seul ?"><span>Pour l’adulte : a-t-il réussi…</span>${[['alone', 'seul'], ['helped', 'avec aide']].map(([value, label]) => `<button data-${prefix}-autonomy="${value}" aria-pressed="${choice === value}">${label}</button>`).join('')}</div>`;
 
 /* Change le choix sans redessiner l'écran : l'animation de réussite n'est pas rejouée. */
 export function toggleAutonomy(root, prefix, current, button) {

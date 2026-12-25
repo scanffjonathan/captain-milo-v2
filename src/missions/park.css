@@ -130,7 +130,8 @@
 
 /* « Fait seul / avec aide » : petite question facultative pour l'adulte. */
 /* Sous Milo, pour ne rien enlever à l'exercice. */
-.autonomy-row{position:fixed;left:14px;bottom:14px;z-index:5;max-width:300px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;padding:8px 12px;border-radius:14px;background:#fffdf4e0;color:#102d53;font-size:.95rem;font-weight:700}
+.autonomy-row{position:fixed;left:14px;bottom:14px;z-index:5;max-width:300px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;padding:8px 12px 10px;border-radius:14px;background:#fffdf4e0;color:#102d53;font-size:.95rem;font-weight:700}
+.autonomy-row span{flex:1 0 100%;text-align:center}
 .autonomy-row button{min-height:44px;padding:4px 16px;border-radius:12px;background:#fff;color:#102d53;border:2px solid #7a8bab;font-weight:800}
 .autonomy-row button[aria-pressed=true]{background:#d5faf2;border-color:#00a590}
 
