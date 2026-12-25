@@ -109,7 +109,7 @@ Chaque mission peut utiliser l’écran narratif partagé : ajouter son titre, s
 1. Partir d'une fiche validée. Ajouter les items, leurs prérequis et leurs objectifs stables dans une banque versionnée, sans mot ni réponse inventés.
 2. Décrire chaque défi par sa mécanique, son mode de validation et ses objectifs. Ne créditer que l'objectif réellement mesuré.
 3. Réutiliser un contrôleur existant (`stadium-game.mjs` pour les objets intégrés au décor) avec `feedbackHtml`, `errorHelp`, la reprise des défis manqués et `word-opening.mjs`. Ajouter la mission à `MILO_EXPORT_MISSIONS`, dans l'ordre (cette liste sert aussi à fermer les missions suivantes), enregistrer `finishedAt` dans la session à la fin de la partie et utiliser `src/mission-card.mjs` pour sa carte.
-4. Ajouter les illustrations converties (voir « Illustrations ») et indiquer l'étagère du gadget dans l'armoire.
+4. Ajouter les illustrations converties (voir « Illustrations ») et indiquer l'étagère du gadget dans l'armoire et son endroit du corps (`slot`, `src/gadget-slots.mjs`).
 5. Vérifier les prérequis, la correction, le nouvel essai, la reprise après rechargement, l'export et la variante sans prérequis.
 
 Chaque écran d'exercice doit proposer A/a, y compris lorsque les mots n'apparaissent qu'en correction. Le bouton change uniquement les lettres, syllabes et mots de l'activité et de sa correction ; il ne change ni les consignes ni les données de réponse, et ne doit pas effacer une sélection. Une activité qui compare volontairement les majuscules et les minuscules doit masquer ce bouton et neutraliser tout choix précédent ; les variantes futures du zoo peuvent déclarer `caseSensitive: true`.

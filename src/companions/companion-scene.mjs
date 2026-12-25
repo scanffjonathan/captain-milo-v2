@@ -1,7 +1,8 @@
 // L'animal aux côtés de son héros sur tous les écrans, et la friandise donnée au repaire.
 import { COMPANIONS, getCompanion, giveTreat } from './companion.mjs';
 import { SHOWS, drawShow } from './companion-show.mjs';
-import { companionPicture, wornCompanionGadgets } from './companion-gadgets.mjs';
+import { companionPicture, toggleCompanionGadget, wornCompanionGadgets } from './companion-gadgets.mjs';
+import { companionClosetHtml } from './companion-closet.mjs';
 import { playStage, reducedMotion } from '../stage.mjs';
 import './companions.css';
 
@@ -23,6 +24,9 @@ export function decorateCompanions({ root, profiles, save, rerender }) {
     const lair = root.querySelector('.lair-layout');
     if (!lair || portal) continue;
     if (companion.name) lair.querySelector('.milo-display').insertAdjacentHTML('beforeend', `<span class="companion-label ${kind.childReads ? 'companion-read' : ''}">${esc(companion.name)}</span>`);
+    lair.classList.add('with-companion');
+    lair.insertAdjacentHTML('beforeend', companionClosetHtml(profile, hero));
+    lair.querySelectorAll('[data-companion-gadget]').forEach(b => b.addEventListener('click', () => { toggleCompanionGadget(profile, hero, b.dataset.companionGadget); save(hero); rerender(); }));
     const { available } = companion.treats;
     if (!available) continue;
     lair.insertAdjacentHTML('afterend', `<button type="button" class="companion-give" data-companion-give>${kind.id === 'dog' ? BONE : CARROT}<span>Donner ${kind.id === 'dog' ? 'un os' : 'une carotte'} à ${esc(companion.name || kind.the)}</span><b aria-label="${available} en réserve">${available}</b></button>`);

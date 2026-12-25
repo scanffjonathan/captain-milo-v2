@@ -36,7 +36,8 @@ Dans `rewards.companion` du profil de son héros ; absent tant que l'animal n'es
 ## Gadgets de l'animal (`companion-gadgets.mjs`)
 
 - Une mission déclare `companionGadget` au lieu de `gadget`. Le gadget est rendu dès que toutes les pièces sont là (`unlockCompanionGadgets`), aussi à la lecture du profil ; si l'animal n'est pas encore gagné, le gadget l'attend.
-- Jamais porté automatiquement : il s'attache au repaire, sur la dernière étagère, au nom de l'animal.
+- Jamais porté automatiquement : il s'attache au repaire, dans l'armoire de l'animal (`companion-closet.mjs`), à côté de celle du héros. Elle est visible dès que l'animal est gagné, même vide.
+- `slot` obligatoire (`src/gadget-slots.mjs`) : il choisit l'étagère (tête et cou, dos, pattes) et un seul gadget est porté par endroit. L'armoire lit `name`, `slot` et `closetArt` : aucun bouton à ajouter.
 - Le dessin est tracé dans le repère 640 × 640 de chaque pose (`poses`), pour la page (`companionPicture`) et pour les scènes (`paintCompanionGadgets`). Tout nouveau gadget ou toute pose modifiée demande ses tracés.
 - Afficher l'animal avec `companionPicture`, jamais avec son image seule, sinon ses gadgets disparaissent.
 

@@ -488,7 +488,6 @@ button.m07-flag{cursor:pointer}
 .m06-two .m07-choices{display:none}
 .m07-only{display:flex;flex-direction:column;align-items:center;gap:6px}
 /* Repaire : étagère de la licorne. */
-.closet-shelf .closet-owner{flex:0 0 100%;margin:0;text-align:center;font-weight:800}
 
 /* ---------- Révision « La carotte enchantée » ---------- */
 /* Bouton posé dans la colonne de Mila, à côté de la licorne ; elle reste elle-même un bouton. */
