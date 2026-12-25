@@ -60,7 +60,7 @@ function trips(i, keep = a => evaluateAnswer(i, a).correct) {
 
 test('banques M07 valides et identiques aux lignes de la fiche', () => {
   assert.deepEqual(validateBank(allM07Items()), []);
-  assert.equal(bank.length, 171);
+  assert.equal(bank.length, 159);
   assert.deepEqual(bank.map(i => i.item_id.slice(4)), Object.keys(rows));
   for (const i of bank) {
     const id = i.item_id.slice(4), r = rows[id], d = id.slice(0, 2);
@@ -124,12 +124,20 @@ test('fenêtres et chambres : miroir, oubli, personnage en trop, indice nommé',
   assert.equal(evaluateAnswer(i, {}).evaluable, false);
   assert.equal(evaluateAnswer(i, { chat: 'fenetre-A1' }).correct, false);
   assert.equal(errors(w9, { ...right(w9), chat: 'fenetre-A1' }).at(-1), 'en trop');
-  const beds = byId('D4-06');
+  const beds = M07_CHALLENGES.find(c => c.id === 'D4').retired.find(i => i.item_id === 'M07-D4-06');
   for (const s of beds.solutions) assert.ok(evaluateAnswer(beds, invert(s)).correct);
   const bad = { reine: 'lit-1', roi: 'lit-2', chat: 'lit-3', cuisinier: 'lit-4' }, r = evaluateAnswer(beds, bad);
   assert.deepEqual(r.relations.map(x => x.correct), [false, true]);
   assert.match(m07Correction(beds, { answer: bad, ...r }), /Le roi dort entre la reine et le cuisinier\.$/);
   assert.equal(evaluateAnswer(beds, { roi: 'lit-1' }).evaluable, false);
+});
+
+test('chambres : jamais plus de trois lits, les exercices retirés restent décrits dans l’export', () => {
+  const d4 = M07_CHALLENGES.find(c => c.id === 'D4');
+  assert.ok([...d4.bank, ...d4.demo].every(i => i.beds === 3));
+  assert.deepEqual(Object.keys(d4.skills), ['B1', 'N1', 'R']);
+  assert.equal(d4.retired.length, 12);
+  assert.ok(d4.retired.every(i => i.beds === 4 && !d4.bank.some(b => b.item_id === i.item_id)));
 });
 
 test('cuisine : le chiffre seul prouve num.digit.quantity, l’écart est dit', () => {

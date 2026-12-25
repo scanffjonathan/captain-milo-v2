@@ -64,7 +64,8 @@ Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Ca
 
 - Le créateur observe que les exercices simples sont devenus trop faciles (23 décembre 2026).
 - Refusés par le créateur pour la mission 7 : formes à placer dans un trou (trop simple), silhouette à recomposer (trop dur).
-- Les chiffres écrits commencent en mission 7, de 1 à 5, seulement dans la recette de la cuisine.
+- **Prochaines missions : continuer l'apprentissage des chiffres écrits** (décision du créateur, 25 décembre 2026). Ils commencent en mission 7, de 1 à 5, seulement dans la recette de la cuisine ; la mission 8 n'en contient pas.
+- Personnages à placer selon des indices : trois places au plus. À quatre lits et deux indices, trop dur (créateur, mission 7, 25 décembre 2026).
 - À partir de la mission 8 (demandes du créateur, 25 décembre 2026) : trois propositions au moins, davantage d'objets à distribuer avec un vrai reste, et une histoire différente de celles de Milo.
 - Garder l'esthétique sobre jusqu'à demande explicite du créateur.
 - Pour les quantités, trois propositions par défaut. La mission 2 en montre encore souvent deux ; elle ne sera corrigée que sur demande.

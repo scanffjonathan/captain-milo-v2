@@ -178,35 +178,39 @@ const D4_BANK = [
   d4('B1', 3, 3, 'cuisinier chat dragon', 'between cuisinier chat dragon'),
   d4('B1', 4, 3, 'lapin chat roi', 'between lapin chat roi'),
   d4('B1', 5, 3, 'dragon lapin roi', 'between dragon lapin roi'),
+  d4('N1', 12, 3, 'roi reine cuisinier', 'notnext roi reine'),
+  d4('N1', 13, 3, 'chat reine dragon', 'notnext chat reine'),
+  d4('N1', 14, 3, 'cuisinier chat dragon', 'notnext cuisinier chat'),
+  d4('N1', 15, 3, 'lapin chat roi', 'notnext lapin chat'),
+  d4('N1', 16, 3, 'dragon lapin roi', 'notnext dragon lapin'),
+  d4('R', 23, 3, 'chat', 'next chat roi', 'roi 1'),
+  d4('R', 24, 3, 'lapin', 'next lapin dragon', 'dragon 3'),
+  d4('R', 25, 3, 'reine', 'next reine cuisinier', 'cuisinier 1'),
+  d4('R', 26, 3, 'dragon', 'next dragon reine', 'reine 3')
+];
+/* Quatre lits : trop dur, retiré le 25 décembre 2026 (créateur : trois lits au plus).
+   Jamais proposés ; gardés pour que l'export décrive les essais déjà faits. */
+const D4_RETIRED = [
   d4('B2', 6, 4, 'roi reine cuisinier chat', 'between roi reine cuisinier ; next chat cuisinier'),
   d4('B2', 7, 4, 'chat reine dragon cuisinier', 'between chat reine dragon ; next cuisinier dragon'),
   d4('B2', 8, 4, 'cuisinier chat dragon lapin', 'between cuisinier chat dragon ; next lapin dragon'),
   d4('B2', 9, 4, 'lapin chat roi dragon', 'between lapin chat roi ; next dragon roi'),
   d4('B2', 10, 4, 'dragon lapin roi reine', 'between dragon lapin roi ; next reine roi'),
   d4('B2', 11, 4, 'reine lapin cuisinier roi', 'between reine lapin cuisinier ; next roi cuisinier'),
-  d4('N1', 12, 3, 'roi reine cuisinier', 'notnext roi reine'),
-  d4('N1', 13, 3, 'chat reine dragon', 'notnext chat reine'),
-  d4('N1', 14, 3, 'cuisinier chat dragon', 'notnext cuisinier chat'),
-  d4('N1', 15, 3, 'lapin chat roi', 'notnext lapin chat'),
-  d4('N1', 16, 3, 'dragon lapin roi', 'notnext dragon lapin'),
   d4('N2', 17, 4, 'roi reine cuisinier chat', 'ends roi reine ; notnext cuisinier reine'),
   d4('N2', 18, 4, 'chat reine dragon cuisinier', 'ends chat reine ; notnext dragon reine'),
   d4('N2', 19, 4, 'cuisinier chat dragon lapin', 'ends cuisinier chat ; notnext dragon chat'),
   d4('N2', 20, 4, 'lapin chat roi dragon', 'between lapin chat roi ; notnext dragon chat'),
   d4('N2', 21, 4, 'dragon lapin roi reine', 'between dragon lapin roi ; notnext reine lapin'),
-  d4('N2', 22, 4, 'reine lapin cuisinier roi', 'between reine lapin cuisinier ; notnext roi lapin'),
-  d4('R', 23, 3, 'chat', 'next chat roi', 'roi 1'),
-  d4('R', 24, 3, 'lapin', 'next lapin dragon', 'dragon 3'),
-  d4('R', 25, 3, 'reine', 'next reine cuisinier', 'cuisinier 1'),
-  d4('R', 26, 3, 'dragon', 'next dragon reine', 'reine 3')
+  d4('N2', 22, 4, 'reine lapin cuisinier roi', 'between reine lapin cuisinier ; notnext roi lapin')
 ];
 const D4_DEMO = [
   demo('D4-DEMO-B', d4('B1', 0, 3, 'lapin reine dragon', 'between lapin reine dragon'), { parent_instruction: 'Le lapin dort entre la reine et le dragon : il est au milieu. Couche-les tous les trois, puis touche la coche.' }),
   demo('D4-DEMO-N', d4('N1', 0, 3, 'roi dragon chat', 'notnext roi dragon'), { parent_instruction: 'Le roi ne dort pas à côté du dragon. Alors on met le chat au milieu. Couche-les, puis touche la coche.' })
 ];
 const D4_SKILLS = {
-  B1: { fallback: ['R'], demo: 'M07-D4-DEMO-B' }, B2: { requires: ['B1'], fallback: ['B1'] },
-  N1: { requires: ['B1'], fallback: ['B1'], demo: 'M07-D4-DEMO-N', ownDemo: true, redemo: true }, N2: { requires: ['B2', 'N1'], fallback: ['N1'] }, R: { reserve: true }
+  B1: { fallback: ['R'], demo: 'M07-D4-DEMO-B' },
+  N1: { requires: ['B1'], fallback: ['B1'], demo: 'M07-D4-DEMO-N', ownDemo: true, redemo: true }, R: { reserve: true }
 };
 
 /* ---------- D5 — Le mot magique ----------
@@ -282,7 +286,7 @@ export const M07_CHALLENGES = [
   { id: 'D1', title: 'Le jardin', mechanic: 'path', notions: [manipulation('esp.path')], bank: D1_BANK, demo: D1_DEMO, skills: D1_SKILLS, skipReview: true },
   { id: 'D2', title: 'Les fenêtres', mechanic: 'place_many', notions: [manipulation('esp.grid')], bank: D2_BANK, demo: D2_DEMO, skills: D2_SKILLS },
   { id: 'D3', title: 'La cuisine', mechanic: 'distribute_kinds', notions: ['num.digit.quantity', 'num.make'].map(manipulation), bank: D3_BANK, demo: D3_DEMO, skills: D3_SKILLS },
-  { id: 'D4', title: 'Les chambres', mechanic: 'place_many', notions: [manipulation('log.clues')], bank: D4_BANK, demo: D4_DEMO, skills: D4_SKILLS },
+  { id: 'D4', title: 'Les chambres', mechanic: 'place_many', notions: [manipulation('log.clues')], bank: D4_BANK, retired: D4_RETIRED, demo: D4_DEMO, skills: D4_SKILLS },
   { id: 'D5', title: 'Le mot magique', mechanic: 'taps', notions: [manipulation('ecr.syllable.segment')], bank: D5_BANK, demo: D5_DEMO, skills: D5_SKILLS },
   { id: 'D6', title: 'La guirlande du bal', mechanic: 'fix_pattern', notions: [{ notion: 'mot.find_error', modality: 'recognition' }], bank: D6_BANK, demo: D6_DEMO, skills: D6_SKILLS }
 ];

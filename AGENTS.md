@@ -91,11 +91,11 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les missions 1 �
 
 Les trois plus récentes ; les précédentes sont dans `docs/JOURNAL.md`.
 
+- 2026-12-25 — Claude : retour du créateur sur la mission 7 de Mila, défi « Les chambres » : trop dur à quatre lits, trois au plus. Les 12 exercices à quatre lits sont retirés du jeu et de la révision (`m07-data.mjs`, liste `retired`), mais restent décrits dans l'export des essais déjà faits (`export-mila.mjs`). Données et pièces inchangées, fiche M07 v1.1. Décision notée : les prochaines missions de Mila poursuivent les chiffres écrits. Build et tests réussis ; pas de nouvel essai dans un navigateur (l'écran à trois lits est inchangé) ni sur tablette.
+
 - 2026-12-25 — Claude : à la demande du créateur, fusée dorsale du chien refaite en jetpack le long du dos (`companion-gadgets.mjs`), et son observation « composer est plus facile que lire » notée dans `docs/pedagogie/README.md`, sans changement de mission. Build et tests réussis ; six poses, armoire et repaire vus dans Chromium. Pas de tablette physique.
 
 - 2026-12-25 — Claude : mission 8 de Mila « Le spectacle des étoiles » conçue, programmée et publiée à la demande du créateur, avec ses 4 images. Nouveaux `mila-mechanics-m08.mjs`, `mila-gestures-m08.mjs`, `missions/m08*.mjs`, `public/mila/m08/`, `tests/mila-m08.test.mjs` ; `mila-engine`, `mila-ladder` (`climbAfter`), `mila-mission-ui`, `mila-rewards` (sifflet magique, au cou), `hero-show`, export étendus. Règles Mila v1.9, référentiel 1.3. Aucune donnée existante modifiée. Build et tests réussis ; mission jouée en entier dans Chromium à 1024 × 768 et 1280 × 800, niveaux bas et hauts, avec erreurs ; repaire, puzzle et début de la révision vus à 1024 × 768, profils fictifs. Pas de tablette physique ni d'essai par l'enfant.
-
-- 2026-12-25 — Claude : retours du créateur sur les missions 7 à 9. Un fond et un décor différents pour chaque défi (nouveau `syllable-scenes.mjs`, `syllable.css`, `syllable-view.mjs`), personnages tirés de ses images pour les prénoms (`public/consolidation/perso-*.webp`), « Le wagon manquant » devient « Le billet déchiré ». Fusée dorsale du chien redessinée (`companion-gadgets.mjs`). Questions, réponses et données inchangées. Build et 353 tests réussis ; trois missions jouées dans Chromium à 1024 × 768 et 1280 × 800, avec et sans erreurs. Pas de tablette physique.
 
 ## Points fragiles
 

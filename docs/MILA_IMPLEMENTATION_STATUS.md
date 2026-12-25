@@ -70,7 +70,7 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_revision_La_carotte_enchantee_
 
 ## Étape 10 — Mission 07 « Le château endormi » (2026-12-24, Claude)
 Référence : `docs/pedagogie/Wonder_Mila_Mission_07_Le_chateau_endormi_v1_0.md` (v1.0, conçue avec le créateur, banques à relire).
-- Données : `m07-data.mjs`, 171 items (`M07-Dx-nn`) et 9 démonstrations, comparés à la fiche par `tests/mila-m07.test.mjs`, qui recalcule trajets, ordres des lits et corrections de guirlande.
+- Données : `m07-data.mjs`, 159 items (`M07-Dx-nn`), plus 12 retirés le 2026-12-25 (D4 à quatre lits, liste `retired`, lue seulement par l'export), et 9 démonstrations, comparés à la fiche par `tests/mila-m07.test.mjs`, qui recalcule trajets, ordres des lits et corrections de guirlande.
 - `mila-mechanics-m07.mjs` : mécaniques `taps` (nombre de coups) et `fix_pattern` (`{ place, choice }`, place et remplacement jugés à part). Variantes des mécaniques de M06, choisies par l'item (`variantOf`) : `path` avec `stops` (étapes dans l'ordre), `place_many` avec `scene: 'windows'` (même place que le modèle, miroir noté à part) ou `scene: 'beds'` (indices ; un ordre et son inverse sont justes).
 - Item `guided` (D5, S1) : l'écran donne la réponse. La réussite fait avancer le palier, mais la tentative est enregistrée `guided`, jamais autonome.
 - `view.instruction` (facultatif) remplace la phrase de l'adulte selon l'étape de l'exercice (D6).

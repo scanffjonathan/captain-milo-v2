@@ -86,7 +86,7 @@ function interruptedItem(i, bank) {
 }
 
 export function milaSource(profile, { missions = [] } = {}) {
-  const bank = new Map(missions.flatMap(m => m.challenges.flatMap(c => [...(c.demo || []), ...c.bank].map(i => [`${m.id}|${i.item_id}`, i]))));
+  const bank = new Map(missions.flatMap(m => m.challenges.flatMap(c => [...(c.demo || []), ...c.bank, ...(c.retired || [])].map(i => [`${m.id}|${i.item_id}`, i]))));
   const find = (mission, id) => bank.get(`${mission}|${id}`) || null;
   const attempts = profile.history?.attempts || [], interruptions = profile.interruptions || [];
   const states = Object.values(computeNotionStates(attempts));

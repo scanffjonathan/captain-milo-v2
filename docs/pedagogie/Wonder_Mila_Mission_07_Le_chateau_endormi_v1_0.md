@@ -1,5 +1,5 @@
 # Wonder Mila — Mission 07 : Le château endormi
-Version 1.0 — 24 décembre 2026 — conçue par Claude avec le créateur. Histoire et six défis validés ; banques détaillées à relire. Programmée le 24 décembre 2026.
+Version 1.1 — 25 décembre 2026 (D4 : trois lits au plus, à la demande du créateur ; D4-06 à D4-11 et D4-17 à D4-22 retirés, numéros non réutilisés). Version 1.0 — 24 décembre 2026 — conçue par Claude avec le créateur. Histoire et six défis validés ; banques détaillées à relire. Programmée le 24 décembre 2026.
 
 ## 0. Références et périmètre
 Wonder Mila uniquement. Règles permanentes v1.7, référentiel v1.1, cahier des charges v1.1, fiches M01 à M06. Esthétique sobre maintenue. Ne modifie ni Captain Milo, ni les missions, données ou récompenses antérieures.
@@ -178,31 +178,19 @@ Une rangée de lits. L'enfant couche chaque personnage dans un lit. Un ordre et 
 | D4-03 | B1 | 3 | Le cuisinier dort entre le chat et le dragon. | — | chat – cuisinier – dragon ou dragon – cuisinier – chat |
 | D4-04 | B1 | 3 | Le lapin dort entre le chat et le roi. | — | chat – lapin – roi ou roi – lapin – chat |
 | D4-05 | B1 | 3 | Le dragon dort entre le lapin et le roi. | — | lapin – dragon – roi ou roi – dragon – lapin |
-| D4-06 | B2 | 4 | Le roi dort entre la reine et le cuisinier. Le chat dort à côté du cuisinier. | — | reine – roi – cuisinier – chat ou chat – cuisinier – roi – reine |
-| D4-07 | B2 | 4 | Le chat dort entre la reine et le dragon. Le cuisinier dort à côté du dragon. | — | reine – chat – dragon – cuisinier ou cuisinier – dragon – chat – reine |
-| D4-08 | B2 | 4 | Le cuisinier dort entre le chat et le dragon. Le lapin dort à côté du dragon. | — | chat – cuisinier – dragon – lapin ou lapin – dragon – cuisinier – chat |
-| D4-09 | B2 | 4 | Le lapin dort entre le chat et le roi. Le dragon dort à côté du roi. | — | chat – lapin – roi – dragon ou dragon – roi – lapin – chat |
-| D4-10 | B2 | 4 | Le dragon dort entre le lapin et le roi. La reine dort à côté du roi. | — | lapin – dragon – roi – reine ou reine – roi – dragon – lapin |
-| D4-11 | B2 | 4 | La reine dort entre le lapin et le cuisinier. Le roi dort à côté du cuisinier. | — | lapin – reine – cuisinier – roi ou roi – cuisinier – reine – lapin |
 | D4-12 | N1 | 3 | Le roi ne dort pas à côté de la reine. | — | roi – cuisinier – reine ou reine – cuisinier – roi |
 | D4-13 | N1 | 3 | Le chat ne dort pas à côté de la reine. | — | chat – dragon – reine ou reine – dragon – chat |
 | D4-14 | N1 | 3 | Le cuisinier ne dort pas à côté du chat. | — | cuisinier – dragon – chat ou chat – dragon – cuisinier |
 | D4-15 | N1 | 3 | Le lapin ne dort pas à côté du chat. | — | lapin – roi – chat ou chat – roi – lapin |
 | D4-16 | N1 | 3 | Le dragon ne dort pas à côté du lapin. | — | dragon – roi – lapin ou lapin – roi – dragon |
-| D4-17 | N2 | 4 | Le roi et la reine dorment dans les lits des deux bouts. Le cuisinier ne dort pas à côté de la reine. | — | roi – cuisinier – chat – reine ou reine – chat – cuisinier – roi |
-| D4-18 | N2 | 4 | Le chat et la reine dorment dans les lits des deux bouts. Le dragon ne dort pas à côté de la reine. | — | chat – dragon – cuisinier – reine ou reine – cuisinier – dragon – chat |
-| D4-19 | N2 | 4 | Le cuisinier et le chat dorment dans les lits des deux bouts. Le dragon ne dort pas à côté du chat. | — | cuisinier – dragon – lapin – chat ou chat – lapin – dragon – cuisinier |
-| D4-20 | N2 | 4 | Le lapin dort entre le chat et le roi. Le dragon ne dort pas à côté du chat. | — | chat – lapin – roi – dragon ou dragon – roi – lapin – chat |
-| D4-21 | N2 | 4 | Le dragon dort entre le lapin et le roi. La reine ne dort pas à côté du lapin. | — | lapin – dragon – roi – reine ou reine – roi – dragon – lapin |
-| D4-22 | N2 | 4 | La reine dort entre le lapin et le cuisinier. Le roi ne dort pas à côté du lapin. | — | lapin – reine – cuisinier – roi ou roi – cuisinier – reine – lapin |
 | D4-23 | R | 3 | Le chat dort à côté du roi. | roi, lit 1 | roi – chat – (vide) |
 | D4-24 | R | 3 | Le lapin dort à côté du dragon. | dragon, lit 3 | (vide) – lapin – dragon |
 | D4-25 | R | 3 | La reine dort à côté du cuisinier. | cuisinier, lit 1 | cuisinier – reine – (vide) |
 | D4-26 | R | 3 | Le dragon dort à côté de la reine. | reine, lit 3 | (vide) – dragon – reine |
 
-B1 : trois lits, un indice « entre ». B2 : quatre lits, deux indices. N1 : trois lits, un indice « ne… pas » : le troisième dort donc au milieu. N2 : quatre lits, deux indices dont un « ne… pas ». R : deux lits libres, un seul personnage à coucher.
+B1 : trois lits, un indice « entre ». N1 : trois lits, un indice « ne… pas » : le troisième dort donc au milieu. Jamais plus de trois lits : à quatre lits et deux indices, le créateur a jugé l'exercice trop dur après essai. R : deux lits libres, un seul personnage à coucher.
 Hors R, l'ordre est unique à l'inversion près, et chaque indice est nécessaire.
-Prérequis : B2 après B1 ; N1 après B1 ; N2 après B2 et N1. Repli : N2 → N1 ; N1 → B1 ; B2 → B1 ; B1 → R. « Ne pas » est suivi à part.
+Prérequis : N1 après B1. Repli : N1 → B1 ; B1 → R. « Ne pas » est suivi à part.
 Coche active quand tout le monde est couché.
 Démonstrations : B1, « Le lapin dort entre la reine et le dragon. » ; N1, « Le roi ne dort pas à côté du dragon. Alors on met le chat au milieu. »
 Correction : les indices sont repris un par un ; celui qui n'est pas respecté est nommé et ses lits sont entourés.
@@ -299,9 +287,9 @@ Cinq images à fournir, prompt remis avec cette fiche : introduction, puzzle, pe
 
 ## 11. Critères d'acceptation
 - Six défis × 3 items, six pièces sans doublon, collier gagné une fois ; données de Milo et de M01 à M06 inchangées ; anciennes sauvegardes toujours valables.
-- Banques identiques aux tableaux (171 items, vérifié par test).
+- Banques identiques aux tableaux (159 items, vérifié par test).
 - Tests : D1, trajets recalculés et étape toujours utile ; D2, aucun modèle en double dans un niveau ; D4, ordre unique à l'inversion près et indices nécessaires ; D5, S1 jamais compté comme autonome ; D6, correction unique.
 - Collier visible sur la licorne dans ses six poses, à l'accueil, au repaire, en exercice et en fin de mission.
 - La mission de révision reprend les items de M07.
-- Glisser et toucher-toucher équivalents ; écrans sans défilement à 1024 × 768 et 1280 × 800, en particulier W9, B2 et G3 ; captures pendant le glissé.
+- Glisser et toucher-toucher équivalents ; écrans sans défilement à 1024 × 768 et 1280 × 800, en particulier W9 et G3 ; captures pendant le glissé.
 - À observer lors des premières parties : passage de C1 à C2, « ne pas » en N1, mots dits sans découpage en S2.

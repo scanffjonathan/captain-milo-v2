@@ -2,6 +2,12 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
+## 25 décembre 2026 — Wonder Mila : « Les chambres » à trois lits au plus (fiche M07 v1.1), chiffres écrits ensuite
+
+- Retour du créateur après essai : à quatre lits et deux indices, l'exercice est trop dur. Les paliers B2 et N2 (12 exercices) sont retirés, sans être remplacés. Restent « entre », « ne… pas » et le repli, à trois lits.
+- Les essais déjà faits gardent leur résultat ; ils ne pèsent plus sur la difficulté de ce défi.
+- Décision du créateur : les prochaines missions de Mila poursuivent l'apprentissage des chiffres écrits. Contenu à concevoir.
+
 ## 25 décembre 2026 — Wonder Mila : mission 8 « Le spectacle des étoiles » (fiche v1.0, règles v1.9, référentiel 1.3)
 
 - Demandes du créateur : consolider les suites de couleurs et le tableau à deux critères, arrêter les exercices à deux propositions, distribuer plus d'objets avec un vrai reste, choisir une autre histoire que celles de Milo.
