@@ -3,9 +3,8 @@
 // le collier l'attend. Jamais porté automatiquement ; il s'attache au repaire.
 // Rangé dans `rewards.companion.equipment` et `equipped`, donc copié par la sauvegarde.
 import { COMPANIONS, getCompanion } from './companion.mjs';
+import { toggleGadget } from '../gadget-slots.mjs';
 
-/* `poses` : le collier tracé dans le repère 640 × 640 de chaque pose : bande, puis
-   position du grelot. Si le dessin d'une pose change, retracer son collier. */
 const INK = '#15151b';
 /* Pièces d'un gadget dessiné par tracés : [tracé, remplissage, épaisseur du contour, couleur du contour]. */
 const ROCKET = [
@@ -26,7 +25,10 @@ const BOOTS_AT = {
   C4: [[266, 566, 0], [412, 548, 0], [348, 568, 0]], C5: [[260, 566, 0], [406, 552, 0], [337, 568, 0]], C6: [[116, 550, 45], [186, 592, 40], [522, 482, -100], [410, 566, -22]],
 };
 const place = ([x, y, angle, scale = 1], parts, behind = false) => ({ x, y, angle, scale, parts, behind });
-/* `slot` : endroit du corps. `drawn(pose)` : groupes de tracés, `behind` = sous l'animal. */
+/* `slot` : endroit du corps (`gadget-slots.mjs`), un seul gadget porté par endroit ; il
+   décide aussi de l'étagère. `poses` : le collier tracé dans le repère 640 × 640 de chaque pose : bande, puis
+   position du grelot. Si le dessin d'une pose change, retracer son collier.
+   `drawn(pose)`, à la place de `poses` : groupes de tracés, `behind` = sous l'animal. */
 export const COMPANION_GADGETS = {
   rocketPack: {
     hero: 'captain-milo', slot: 'back', name: 'Fusée dorsale', the: 'la fusée dorsale',
@@ -37,7 +39,7 @@ export const COMPANION_GADGETS = {
     drawn: pose => BOOTS_AT[pose].map(at => place(at, BOOT)),
   },
   bell: {
-    hero: 'wonder-mila', slot: 'neck', name: 'Collier à grelot doré',
+    hero: 'wonder-mila', name: 'Collier à grelot doré', slot: 'neck',
     poses: {
       L1: ['M358 362 Q384 410 440 402', 393, 407], L2: ['M346 374 Q372 420 428 414', 381, 418], L3: ['M364 358 Q392 404 450 394', 398, 402],
       L4: ['M343 388 Q370 432 442 420', 383, 427], L5: ['M384 394 Q404 442 454 438', 414, 440], L6: ['M331 400 Q348 452 398 446', 360, 444]
@@ -74,8 +76,8 @@ export function unlockCompanionGadgets(profile, hero, missions, now = new Date()
 export function toggleCompanionGadget(profile, hero, id, now = new Date()) {
   const c = getCompanion(profile, hero);
   if (!c?.equipment[id]) return false;
-  c.equipped[id] = !c.equipped[id]; c.updatedAt = now.toISOString();
-  return c.equipped[id];
+  c.updatedAt = now.toISOString();
+  return toggleGadget(c, COMPANION_GADGETS, id);
 }
 
 const gadgetSvg = (id, pose, behind = false) => {
