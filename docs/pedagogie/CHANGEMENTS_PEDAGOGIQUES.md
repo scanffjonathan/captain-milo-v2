@@ -2,6 +2,11 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
+## 25 décembre 2026 — Captain Milo : trois missions de consolidation avant le son OU (règles v1.12, section 4)
+
+- Décidé par le créateur : les missions 7, 8 et 9 n'introduisent aucun son. Elles consolident la lecture des syllabes et leur enchaînement. Le son OU, prévu en mission 7, vient ensuite.
+- L'ordre des sons complexes ne change pas. Le contenu des trois missions est à valider ; rien n'est programmé.
+
 ## 24 décembre 2026 — Captain Milo : ordre des sons complexes (règles v1.11, section 4)
 
 - Décidé par le créateur : sons sans variante d'abord, comme OU et CH ; puis le E final muet ; puis la lettre C : CA/CO/CU, puis CE/CI avec une scène d'opposition franche dès cette mission, puis une mission qui mélange les deux.

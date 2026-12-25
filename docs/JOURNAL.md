@@ -2,6 +2,8 @@
 
 Historique complet, de la plus récente à la plus ancienne. Les trois dernières interventions sont dans `AGENTS.md`. À lire seulement pour retrouver l'origine d'un choix : les règles en vigueur sont dans `AGENTS.md` et `docs/pedagogie/`. Les entrées décrivent l'état du projet à leur date ; les images citées en `.png` sont en `.webp` depuis le 23 décembre 2026.
 
+- 2026-12-24 — Claude : remarques et décisions du créateur notées pour les prochaines missions de Milo : mission dédiée par son complexe et ordre des sons (règles v1.11, section 4) ; idée du labyrinthe des sons et questions ouvertes dans `docs/pedagogie/README.md`. Documents seulement, rien de programmé. 326 tests réussis.
+
 - 2026-12-24 — Claude : à la demande du créateur, pédagogie centralisée dans `docs/pedagogie/` pour Claude Code et Codex : page d'entrée `README.md`, journal pédagogique déplacé au même endroit, rôles ChatGPT / Codex remplacés (règles v1.8 des deux héros, cahiers, référentiel Milo), documents en retard corrigés, historique de Mila M01 à M03 archivé. Fiches non déplacées : des tests les lisent. Dans l'application, une seule phrase change (« Export pédagogique »). Liens entre documents vérifiés, build et 326 tests réussis ; écran non rejoué.
 
 - 2026-12-24 — Claude : mission 7 de Mila « Le château endormi », conçue avec le créateur : six défis, 171 exercices, mécaniques `taps` et `fix_pattern`, premier gadget d'animal (collier à grelot de la licorne). Nouveaux `m07*.mjs`, `mila-mechanics-m07.mjs`, `companion-gadgets.mjs`, fiche, images et tests ; moteur, paliers (`guided`), export, repaire, scène de la licorne. Aucune migration. Build et 326 tests réussis ; mission jouée en entier, avec erreurs, à 1024 × 768, 1280 × 800 et 1880 × 850. Pas de tablette physique.
