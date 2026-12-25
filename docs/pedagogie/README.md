@@ -75,6 +75,7 @@ Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Ca
 - À relire par le créateur : les banques des missions 5, 6, 7 et 8 de Mila et de la mission 6 de Milo (sens de TIPI, TATAMI et RADAR, compréhension de IL pour désigner le chien).
 - À observer : dans la mission 6 de Mila, les consignes longues et « ne pas » ; dans la mission 7, les chiffres sans points et le découpage en syllabes des mots dits normalement.
 - Mission 8 de Mila : niveaux de départ à ajuster avec un export fait après la mission 7. À observer : le tableau couleur et costume, le reste au goûter, la montée après une seule réussite.
+- Milo, observation du parent (25 décembre 2026) : composer un mot en choisissant ses syllabes une par une (PA, puis PI) lui paraît plus facile que lire le mot entier (PAPI). Une réussite en construction ne prouve donc pas la lecture du mot. Aucune mission n'est modifiée ; la suite est à décider avec le créateur.
 - Missions 7 à 9 de Milo : relire les banques ; observer les prénoms inventés, PITA, SAMU et RAVI.
 - Répartition des révisions (3 difficultés, 2 exigeants, 3 acquis anciens) : estimation à ajuster avec un export.
 - Milo : les syllabes de structure VC, CVC et CCV demandent une fiche pour aller plus loin que la mission 6.
