@@ -2,7 +2,7 @@
 Version 1.0 — 25 décembre 2026 — conçue par Claude avec le créateur, qui a validé la consolidation, l'histoire du train, le nombre de défis, les prénoms inventés et le jugement « lu seul / lu avec aide ». Il a fourni les images et choisi les récompenses. Banques détaillées à relire. Une seule fiche : les trois missions partagent le niveau, les jeux et le code.
 
 ## 0. Décisions du créateur
-- Aucun son nouveau dans ces trois missions ; OU vient après.
+- Aucun son nouveau dans ces trois missions ; OU vient après la mission 10, consacrée à l'enchaînement des syllabes.
 - L'enfant lit lentement et assemble difficilement deux syllabes : c'est l'objectif.
 - L'adulte cache les syllabes à la main : pas de cache dans l'application.
 - Il ne confond pas les lettres ; c'est la concentration qui baisse par moments. Défis courts et variés, aucun défi consacré à une paire de lettres.

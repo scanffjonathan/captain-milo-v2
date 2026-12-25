@@ -2,6 +2,12 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
+## 25 décembre 2026 — Captain Milo : la mission 10 portera sur l'enchaînement des syllabes, avant le son OU
+
+- Observation du parent : composer un mot syllabe par syllabe est plus facile pour l'enfant que le lire en entier.
+- Décidé par le créateur : la mission 10 fait composer un mot, le relire aussitôt, puis le lire plus tard mêlé à un mot proche. Le son OU passe après.
+- Rien n'est programmé. Contenu à régler avec l'export fait après la mission 9 ; les missions 7 à 9 ne changent pas d'ici là.
+
 ## 25 décembre 2026 — Wonder Mila : « Les chambres » à trois lits au plus (fiche M07 v1.1), chiffres écrits ensuite
 
 - Retour du créateur après essai : à quatre lits et deux indices, l'exercice est trop dur. Les paliers B2 et N2 (12 exercices) sont retirés, sans être remplacés. Restent « entre », « ne… pas » et le repli, à trois lits.
