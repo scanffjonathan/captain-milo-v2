@@ -1,13 +1,27 @@
 /* Missions 7, 8 et 9 de Milo. Reprend `.park-scene` (cadre, consignes, corrections) et change
    seulement le décor et les supports des syllabes. Rien ne défile à 1024 × 768 et 1280 × 800. */
-.game-shell.island-shell .syl-scene{--block:#e5484d;background:#dff3ff}
-.game-shell.island-shell .park-scene.syl-in-train{background:url('/consolidation/gare.svg') center bottom/cover}
-.game-shell.island-shell .park-scene.syl-in-restaurant{background:url('/consolidation/cuisine.svg') center bottom/cover}
-.game-shell.island-shell .park-scene.syl-in-rocket{background:url('/consolidation/espace.svg') center/cover}
+.syl-scene{--block-w:clamp(150px,19vw,205px);--block-h:clamp(118px,18vh,150px)}
+/* Un fond par défi */
+.game-shell.island-shell .park-scene.syl-at-7-missing{background:linear-gradient(#0000 82%,#b5523f 82% 84%,#d9705a 84%),repeating-linear-gradient(90deg,#fff3d6 0 46px,#fce5b8 46px 92px)}
+.game-shell.island-shell .park-scene.syl-at-7-read{background:linear-gradient(#ffffff66,#ffffff66),url('/consolidation/fond-gare.webp') center/cover}
+.game-shell.island-shell .park-scene.syl-at-7-build{background:url('/consolidation/gare.svg') center bottom/cover}
+.game-shell.island-shell .park-scene.syl-at-7-image{background:repeating-linear-gradient(90deg,#ffd84a 0 40px,#39414f 40px 80px) 0 84%/100% 14px no-repeat,linear-gradient(#cfe0f5 83%,#9aa7ba 83%)}
+.game-shell.island-shell .park-scene.syl-at-7-names{background:linear-gradient(#ff9c5c99,#ffe0a899),url('/consolidation/gare.svg') center bottom/cover}
+.game-shell.island-shell .park-scene.syl-at-8-pick{background:url('/consolidation/cuisine.svg') center bottom/cover}
+.game-shell.island-shell .park-scene.syl-at-8-change{background:linear-gradient(#0000 80%,#39414f 80% 82%,#556277 82%),repeating-linear-gradient(0deg,#0000 0 62px,#fff6 62px 66px),repeating-linear-gradient(90deg,#c8675a 0 78px,#d9796b 78px 82px)}
+.game-shell.island-shell .park-scene.syl-at-8-names{background:linear-gradient(#ffffff4d,#ffffff4d),url('/consolidation/fond-salle.webp') center/cover}
+.game-shell.island-shell .park-scene.syl-at-8-match{background:repeating-linear-gradient(0deg,#e5534b55 0 44px,#0000 44px 88px),repeating-linear-gradient(90deg,#e5534b55 0 44px,#0000 44px 88px),#fff}
+.game-shell.island-shell .park-scene.syl-at-8-read{background:linear-gradient(#0000 84%,#8a5a35 84% 86%,#b57d4d 86%),linear-gradient(#3f8f78,#5aa98f)}
+.game-shell.island-shell .park-scene.syl-at-9-build{background:url('/consolidation/espace.svg') center/cover}
+.game-shell.island-shell .park-scene.syl-at-9-match{background:linear-gradient(#a03fb088,#5a2a9a88),url('/consolidation/espace.svg') center/cover}
+.game-shell.island-shell .park-scene.syl-at-9-names{background:radial-gradient(circle at 14% 88%,#d9743f 0 46px,#0000 47px),radial-gradient(circle at 90% 78%,#d9743f 0 32px,#0000 33px),radial-gradient(ellipse 120% 62% at 50% 108%,#f59a5c 0 99%,#0000 100%),linear-gradient(#2b2464,#7a3f8a)}
+.game-shell.island-shell .park-scene.syl-at-9-change{background:radial-gradient(ellipse 72% 34% at 50% 30%,#24306f 0 97%,#172945 97% 100%,#0000 101%),repeating-linear-gradient(90deg,#8d9ab0 0 156px,#7b889f 156px 160px)}
+.game-shell.island-shell .park-scene.syl-at-9-read{background:linear-gradient(#0c1440b3,#0c1440b3 80%,#0000 80%),url('/consolidation/espace.svg') center/cover}
 .syl-tone-0{--tone:#ef5b5b;--dark:#a52a33}.syl-tone-1{--tone:#4aa3ee;--dark:#1d5fa3}.syl-tone-2{--tone:#53bf74;--dark:#23793f}.syl-tone-3{--tone:#f7b733;--dark:#a86c06}
-.syl-scene>.syl-train{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:auto 0}
+.syl-set{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:auto 0}
+.syl-art{display:block;overflow:visible}
 /* Bloc de syllabe : la lettre est toujours sur un fond crème, quel que soit le décor. */
-.syl-block{position:relative;width:clamp(150px,19vw,210px);height:clamp(120px,19vh,160px);padding:0;background:none;color:#102d53}
+.syl-block{position:relative;width:var(--block-w);height:var(--block-h);padding:0;background:none;color:#102d53}
 .syl-block>*{position:relative;z-index:2;display:grid;place-items:center;font-size:clamp(3rem,6vw,4.4rem);font-weight:700;line-height:1}
 .syl-block::before{content:'';position:absolute;inset:0;z-index:1;background:#fffdf4;border:9px solid var(--tone);box-shadow:0 5px 0 var(--dark)}
 .syl-block>b{color:#a08f60}
@@ -15,26 +29,71 @@
 .syl-block.hole::before,.syl-block.target::before{border-style:dashed}
 .syl-block.placed::before{background:#fff3b0}
 .syl-block.good::before{border-color:#038b4d;background:#d8f7e7}.syl-block.wrong::before{border-color:#c51f31;background:#ffe1e1}
-/* Wagons */
-.park-scene.syl-in-train .syl-block{margin-bottom:26px}
-.park-scene.syl-in-train .syl-block::before{border-radius:18px 18px 8px 8px}
-.park-scene.syl-in-train .syl-block::after{content:'';position:absolute;left:10%;right:10%;bottom:-26px;height:34px;background:radial-gradient(circle at 17px 17px,#ffd84a 0 6px,#172945 7px 17px,#0000 18px) left/34px 34px no-repeat,radial-gradient(circle at 17px 17px,#ffd84a 0 6px,#172945 7px 17px,#0000 18px) right/34px 34px no-repeat;z-index:3}
-.park-scene.syl-in-train .syl-train .syl-block+.syl-block{margin-left:4px}
-/* Assiettes */
-.syl-in-restaurant .syl-block::before{border-radius:50%;border-width:14px;box-shadow:0 7px 0 var(--dark),inset 0 0 0 4px #e8dcc0}
-/* Planètes */
-.syl-in-rocket .syl-block::before{border-radius:46% 54% 50% 50%;border-width:12px;box-shadow:inset -14px -10px 0 #0000001a,0 0 22px var(--tone)}
+/* Mission 7 : billet déchiré */
+.syl-set-7-missing{gap:0;filter:drop-shadow(0 6px 3px #0004)}
+.syl-set-7-missing .syl-block{width:calc(var(--block-w)*1.1)}
+.syl-set-7-missing .syl-block::before{border:0;box-shadow:none;background:radial-gradient(circle at 0 50%,#0000 0 17px,#fff6d2 18px);clip-path:polygon(0 0,100% 0,94% 12%,100% 25%,94% 37%,100% 50%,94% 62%,100% 75%,94% 88%,100% 100%,0 100%)}
+.syl-set-7-missing .syl-block::after{content:'';position:absolute;z-index:1;inset:12px 26px;border:4px dashed #e39a3b;border-radius:10px}
+.syl-set-7-missing .syl-block:nth-child(2)::before{background:radial-gradient(circle at 100% 50%,#0000 0 17px,#ffe9b0 18px);clip-path:polygon(6% 0,100% 0,100% 100%,6% 100%,0 88%,6% 75%,0 62%,6% 50%,0 37%,6% 25%,0 12%)}
+.syl-set-7-missing .syl-block.hole::before{background:#e7d3a4}
+.syl-set-7-missing .syl-block:nth-child(2){margin-left:14px}
+.park-success .syl-set-7-missing .syl-block:nth-child(2){margin-left:-8px}
+.syl-set-7-missing .syl-block.good::before{background:#bff0d3}
+/* Mission 7 : le train */
+.syl-set-7-build{gap:6px;padding-bottom:24px}
+.syl-set-7-build .syl-block::before{border-radius:18px 18px 8px 8px}
+.syl-set-7-build .syl-block::after{content:'';position:absolute;left:10%;right:10%;bottom:-26px;height:34px;background:radial-gradient(circle at 17px 17px,#ffd84a 0 6px,#172945 7px 17px,#0000 18px) left/34px 34px no-repeat,radial-gradient(circle at 17px 17px,#ffd84a 0 6px,#172945 7px 17px,#0000 18px) right/34px 34px no-repeat;z-index:3}
+.syl-loco{height:calc(var(--block-h) + 44px);margin-bottom:-26px}
+.syl-set-7-build .syl-block{width:calc(var(--block-w)*.9)}
+/* Mission 9 : la coque de la fusée */
+.syl-set-9-build{gap:0;align-items:center}
+.syl-set-9-build .syl-block{width:calc(var(--block-w)*.92)}
+.syl-set-9-build .syl-block::before{inset:0 -3px;background:#fff3c4;border:6px solid #172945;border-width:6px 3px;box-shadow:inset 0 -14px 0 #ffd23f,inset 0 10px 0 #ffd23f}
+.syl-set-9-build .syl-block.good::before{background:#d8f7e7}.syl-set-9-build .syl-block.wrong::before{background:#ffd9d9}.syl-set-9-build .syl-block.placed::before{background:#fff}
+.syl-set-9-build .syl-block.hole::before{background:#3b4a8c;border-style:dashed;box-shadow:none}.syl-set-9-build .syl-block.hole>b{color:#dfe6ff}
+.syl-rocket-tail,.syl-rocket-nose{height:calc(var(--block-h)*1.43);width:auto;margin:0 -3px}
+/* Mission 8 : la marmite */
+.syl-set-8-change{gap:26px;width:min(94%,560px);padding:0 0 calc(var(--block-h)*.62)}
+.syl-pot{position:absolute;left:0;bottom:0;width:100%;height:calc(var(--block-h)*1.42)}
+.syl-set-8-change .syl-block{width:calc(var(--block-h)*1.05);height:calc(var(--block-h)*.92)}
+.syl-set-8-change .syl-block::before{border-radius:50%;border-width:10px;background:#fffdf4}
+.syl-set-8-change .syl-block:nth-of-type(1){transform:rotate(-5deg)}.syl-set-8-change .syl-block:nth-of-type(2){transform:rotate(5deg)}
+.syl-scene .syl-set-8-change .syl-block.good::before{background:#d8f7e7}
+/* Mission 9 : le tableau de bord */
+.syl-set-9-change{flex-wrap:wrap;gap:12px 26px;padding:16px 26px 12px;border-radius:26px;background:#46546c;border:6px solid #172945;box-shadow:0 8px 0 #2c374a}
+.syl-set-9-change .syl-block{height:calc(var(--block-h)*.88)}
+.syl-set-9-change .syl-block::before{border-radius:20px;border-width:10px;box-shadow:inset 0 0 18px #7fd6ff}
+.syl-knobs{flex-basis:100%;display:flex;justify-content:center;gap:22px}
+.syl-knobs i{width:24px;height:24px;border-radius:50%;background:#ff5a55;border:4px solid #172945}.syl-knobs i:nth-child(2){background:#ffd84a}.syl-knobs i:nth-child(3){background:#4ee07f}.syl-knobs i:nth-child(4){background:#5bc7f2}.syl-knobs i:nth-child(5){background:#c78df0}
+.syl-block.good::before{border-color:#038b4d}.syl-block.wrong::before{border-color:#c51f31}
 .syl-choices{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:8px 0;max-width:620px}
 .syl-tile{min-width:92px;height:76px;padding:0 14px;border-radius:18px;background:#ffd84a;color:#102d53;font-size:2.3rem;font-weight:700;box-shadow:0 5px 0 #b98500}
 .syl-tile.selected{background:#67e8d1;box-shadow:0 0 0 4px #fff,0 0 0 8px #218977}
 .syl-tile:disabled{opacity:.3}
 
-/* Lecture : trois amis écoutent, et sourient quand le mot est lu. */
-.syl-crowd{display:flex;justify-content:center;align-items:flex-end;gap:clamp(16px,4vw,50px);margin-top:auto}
-.syl-friend{height:clamp(104px,18vh,150px);opacity:.92}
-.syl-friend.lit{animation:syl-hop .7s ease-out}
-@keyframes syl-hop{30%{transform:translateY(-22px)}60%{transform:none}80%{transform:translateY(-8px)}}
+/* Lecture : trois objets, un par mot, au-dessus du mot */
+.syl-row{display:flex;justify-content:center;align-items:flex-end;gap:clamp(18px,4vw,46px);margin-top:auto}
+.syl-row .syl-art{height:clamp(92px,16vh,128px)}
+.syl-row .lit{animation:syl-hop .7s ease-out}
+@keyframes syl-hop{30%{transform:translateY(-18px)}60%{transform:none}80%{transform:translateY(-6px)}}
 .park-scene .syl-sign{margin:0 auto 8px;z-index:2}
+.syl-at-7-read .syl-row{margin-top:0;gap:70px}
+.syl-at-7-read .syl-sign{margin-top:auto;border:10px solid #21427a;border-radius:10px;background:#fffdf4;outline:4px solid #fff;padding:6px 60px}
+.syl-at-8-read .syl-sign{border:12px solid #fff;border-radius:6px;background:#fffdf4;outline:5px solid #c94b40;padding:4px 54px}
+.syl-at-9-read .syl-sign{align-self:flex-end;margin:0 6% 8px auto;border:0;border-left:12px solid #8a97ab;border-radius:0 22px 22px 0;padding:6px 40px;min-width:53%}
+.syl-launch{position:absolute;left:7%;bottom:35%;top:27%;width:26%;display:flex;gap:8px;align-items:flex-end;pointer-events:none}
+.syl-stages{height:92%}.syl-liftoff{height:68%;transform:translateY(calc(var(--step)*-15%));transition:transform .8s ease-out}
+.syl-at-9-read .syl-sign{margin-top:auto}
+/* Prénoms : portraits tirés des images de la mission */
+.syl-faces{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:auto}
+.syl-face{flex:none;width:clamp(76px,12vh,96px);aspect-ratio:1;overflow:hidden;border:6px solid #fff;box-shadow:0 4px 8px #0005;opacity:.75;transition:transform .3s}
+.syl-face img{display:block;width:100%;height:100%;object-fit:cover}
+.syl-face.now{width:clamp(140px,24vh,190px);opacity:1;border-width:8px}
+.syl-face.lit{border-color:#25b96c;opacity:1}.syl-face.now.lit{animation:syl-hop .7s ease-out}
+.syl-at-7-names .syl-face{border-radius:18px 18px 6px 6px}
+.syl-at-8-names .syl-face{border-radius:50%}
+.syl-at-9-names .syl-face{border-radius:50%;border-color:#8a97ab;outline:4px solid #172945}.syl-at-9-names .syl-face.lit{border-color:#25b96c}
+.syl-at-7-names .syl-sign{border-color:#21427a;border-radius:12px}.syl-at-8-names .syl-sign{border-color:#c94b40;border-radius:40px}.syl-at-9-names .syl-sign{border-color:#6b4fb3;border-radius:26px}
 .park-scene .syl-word{margin:auto auto 6px;padding:4px 34px}.park-scene .syl-word .case-text{font-size:clamp(2.8rem,6vw,4.2rem)}
 
 .syl-images{display:grid;grid-template-columns:repeat(3,minmax(0,150px));justify-content:center;gap:10px;margin:auto 0;width:100%}
@@ -54,8 +113,9 @@
 .syl-scene .park-card.selected::after{display:none}
 
 /* Après une réponse, l'explication prend de la place. */
-:is(.park-answered,.park-success).syl-scene .syl-block{height:clamp(96px,15vh,128px)}
-:is(.park-answered,.park-success).syl-scene .syl-friend{height:clamp(76px,13vh,112px)}
+:is(.park-answered,.park-success).syl-scene{--block-h:clamp(92px,14vh,122px)}
+:is(.park-answered,.park-success).syl-scene .syl-face.now{width:clamp(104px,18vh,146px)}
+:is(.park-answered,.park-success).syl-scene .syl-row .syl-art{height:clamp(74px,12vh,104px)}
 .park-answered.syl-scene .park-card{height:clamp(96px,14vh,124px)!important}
 .park-success.syl-scene .syl-images-5 .park-card{height:clamp(90px,13vh,130px)!important}
 .park-answered.syl-scene .syl-words{gap:8px}.park-answered.syl-scene .syl-words .syl-order{height:78px}

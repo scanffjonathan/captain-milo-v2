@@ -2,6 +2,8 @@
 
 Historique complet, de la plus récente à la plus ancienne. Les trois dernières interventions sont dans `AGENTS.md`. À lire seulement pour retrouver l'origine d'un choix : les règles en vigueur sont dans `AGENTS.md` et `docs/pedagogie/`. Les entrées décrivent l'état du projet à leur date ; les images citées en `.png` sont en `.webp` depuis le 23 décembre 2026.
 
+- 2026-12-25 — Claude : niveaux de la mission 6 de Milo corrigés (accord du créateur) : ils ne montent que si le parent confirme « seul ». Nouveau `autonomy.mjs` ; `mission-06-plan.mjs`, `park-game.mjs`, `park-view.mjs`, `park.css`, export 1.1 (`aides.confirme_seul`). Lecture jugée « lu seul / lu avec aide / à revoir », y compris dans la révision. Aucune donnée modifiée, pièces inchangées. Build et 330 tests réussis ; défi 1 joué et lecture jugée dans Chromium à 1024 × 768. Pas de tablette physique.
+
 - 2026-12-25 — Claude : à la demande du créateur, chaque mission reste fermée tant que la précédente n'est pas terminée, chez Milo et Mila. Nouveau `src/mission-lock.mjs`, `mission-card.mjs` (`data-mission`), `main.js` (appel unique dans `render`), `style.css` (carte grise, cadenas, « Après la mission N »), test ajouté. Rien n'est ajouté aux profils. Build et 337 tests réussis ; accueils vérifiés dans Chromium à 1024 × 768 et 1280 × 800 avec des profils fictifs (neuf, mission finie sans pièce, mission 1 de Mila sans fin enregistrée). Pas de tablette physique ni de profil réel.
 
 - 2026-12-25 — Claude : décision du créateur notée : missions 7, 8 et 9 de Milo sans son nouveau, OU ensuite (règles v1.12). Proposition de conception et défaut de la montée de niveau de la mission 6 notés dans `docs/pedagogie/README.md`. Documents seulement, rien de programmé. Tests relancés.

@@ -20,7 +20,7 @@ Les textes lus par l'adulte sont dans `src/missions/syllable-missions.mjs`.
 
 ## 2. Contenu
 - Mots de deux syllabes, écrits avec les 17 sons simples. Un seul a une syllabe d'une lettre : BOA (BO + A).
-- Cinq défis de trois questions par mission. Un jeu différent à chaque défi, jamais deux fois le même dans une mission.
+- Cinq défis de trois questions par mission. Un jeu différent à chaque défi, jamais deux fois le même dans une mission, avec son propre décor : billet, signaux, train, quai et fenêtres (7) ; commandes, marmite, clients, nappe et menu (8) ; coque de fusée, planètes, extraterrestres, tableau de bord et décollage (9).
 - Nouveaux mots : PITA, DINO, SUMO, SAMU, BOA, DADA, TOTO, TITI, TINA, TINO, LILI, LULU, MIMI, NINA, MILA, RIRI, FIFI, SARA, ZAZA, POLO, SODA…
 - **Prénoms inventés :** l'enfant ne peut pas les deviner, il doit les déchiffrer. L'adulte est prévenu à chaque fois. Ils n'entrent ni dans la bibliothèque des mots, ni dans la révision.
 - Sens à expliquer si besoin : PITA, SUMO, SAMU, RAVI, BOA, DADA, POLO, SODA. L'adulte en a une définition courte dans sa consigne quand il dit le mot.
@@ -62,7 +62,7 @@ Les textes lus par l'adulte sont dans `src/missions/syllable-missions.mjs`.
 ## 6. Banques exactes
 `tests/missions-07-09.test.mjs` compare ces tableaux au jeu : corriger les deux ensemble.
 
-### Mission 7, défi 1 : Le wagon manquant
+### Mission 7, défi 1 : Le billet déchiré
 
 | Exercice | Mot | Place | Réponse | Syllabes proposées |
 |---|---|---|---|---|

@@ -1,10 +1,11 @@
 // Dessin des questions des missions 7, 8 et 9, et textes de l'adulte. Une même mécanique
-// change de décor selon la mission : wagons, assiettes ou planètes (`syllable.css`).
+// change de décor à chaque défi (`syllable-scenes.mjs`, `syllable.css`).
 import { stadiumImageArt } from './stadium-game.mjs';
 import { objectArt } from './park-view.mjs';
 import { esc, soundOf } from './park-help.mjs';
 import { compareHtml } from './error-help.mjs';
 import { oralJudgeHtml } from './autonomy.mjs';
+import { syllableSet, readingDecor } from './syllable-scenes.mjs';
 import { splitWord, NEW_IMAGES } from './syllable-missions.mjs';
 
 const lower = value => String(value).toLowerCase();
@@ -14,21 +15,6 @@ const PARK = ['tutu', 'tipi', 'tatami', 'radar', 'vis', 'radis'];
 export const wordArt = name => NEW_IMAGES.includes(name) ? `<img class="park-object" src="./consolidation/${name}.webp" alt=""/>` : PARK.includes(name) ? objectArt(name) : stadiumImageArt(name);
 const slowly = word => word.length < 3 ? `${[...word].map(soundOf).join('… ')}… ${lower(word)}` : `${splitWord(word).map(lower).join('… ')}… ${lower(word)}`;
 
-/* Petits personnages dessinés par le code : ils tiennent la pancarte à lire. */
-const FRIENDS = [
-  ['#5aa9f2', '<circle cx="60" cy="52" r="17" fill="#fff" stroke="#172945" stroke-width="5"/><circle cx="60" cy="54" r="7" fill="#172945"/>', '<path d="M38 24 32 6M82 24 88 6" />'],
-  ['#6cc66a', '<g fill="#fff" stroke="#172945" stroke-width="4"><circle cx="44" cy="52" r="12"/><circle cx="76" cy="52" r="12"/></g><circle cx="45" cy="54" r="5"/><circle cx="75" cy="54" r="5"/>', '<path d="M34 26 24 6l22 12M86 26 96 6 74 18" fill="#ffe08a"/>'],
-  ['#ff9f43', '<circle cx="44" cy="54" r="7"/><circle cx="76" cy="54" r="7"/>', '<path d="M30 28 22 12l16 8 6-14 12 12 6-14 8 14 12-10 2 14 14-4-8 14" fill="#ff9f43"/>'],
-];
-/* Mission 9 : les extraterrestres de ses images. */
-const stalk = (x, y) => `<path d="M60 34 ${x} ${y}"/><g fill="#fff"><circle cx="${x}" cy="${y}" r="13"/></g><circle cx="${x}" cy="${y + 2}" r="4" fill="#172945"/>`;
-const ALIENS = [
-  ['#a56fd0', '', `${stalk(26, 18)}${stalk(94, 18)}${stalk(60, 14)}`],
-  ['#7ac943', FRIENDS[1][1], '<path d="M40 24 28 8M80 24 92 8"/><g fill="#7ac943"><circle cx="27" cy="8" r="7"/><circle cx="93" cy="8" r="7"/></g>'],
-  ['#ee6d9f', FRIENDS[1][1], '<path d="M20 100Q2 126 24 124T40 112Q44 132 60 124T80 112Q92 132 104 122T100 100" fill="#ee6d9f"/>'],
-];
-const friend = (i, lit, cast = FRIENDS) => { const [color, eyes, top] = cast[i % 3]; return `<svg class="syl-friend ${lit ? 'lit' : ''}" viewBox="0 0 120 130" aria-hidden="true"><g stroke="#172945" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none">${top}</g><path d="M60 18C94 18 106 46 106 78s-14 46-46 46-46-14-46-46S26 18 60 18Z" fill="${color}" stroke="#172945" stroke-width="5"/>${eyes}<path d="${lit ? 'M38 82Q60 108 82 82Z' : 'M46 90q14 8 28 0'}" fill="${lit ? '#8c2338' : 'none'}" stroke="#172945" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>`; };
-
 /* Une syllabe sur son support : wagon, assiette ou planète. */
 const holder = (code, { state = '', attribute = '', disabled = false, label = '', i = 0 } = {}) => `<button class="syl-block syl-tone-${i % 4} ${state} ${code ? '' : 'empty'}" ${attribute} ${label ? `aria-label="${esc(label)}"` : ''} ${off(disabled)}>${code ? text(code) : '<b aria-hidden="true">?</b>'}</button>`;
 const choices = (options, input, done, className = '') => `<div class="syl-choices ${className}">${options.map((code, i) => { const used = input.held === i || input.slots.includes(i); return `<button class="syl-tile ${input.held === i ? 'selected' : ''}" data-syl-tile="${i}" aria-pressed="${used}" ${off(done || input.slots.includes(i))}>${text(code)}</button>`; }).join('')}</div>`;
@@ -36,22 +22,22 @@ const choices = (options, input, done, className = '') => `<div class="syl-choic
 function missingView(item, { input }, done) {
   const parts = splitWord(item.word), chosen = item.options[input.held];
   const blocks = parts.map((code, i) => i !== item.hole ? holder(code, { disabled: true, i }) : holder(done ? item.answer : chosen, { state: done ? 'good' : 'hole', disabled: true, i, label: chosen ? `Place choisie : ${chosen}` : 'Place vide' })).join('');
-  return `<p class="child-copy">Quelle syllabe manque ?</p><div class="syl-train">${blocks}</div>${done ? '' : choices(item.options, input, done)}`;
+  return `<p class="child-copy">Quelle syllabe manque ?</p>${syllableSet(item, blocks)}${done ? '' : choices(item.options, input, done)}`;
 }
 function buildView(item, { input, feedback }, done) {
   const blocks = item.path.map((code, i) => { const given = done ? feedback.response[i] : item.options[input.slots[i]]; return holder(given, { state: done ? given === code ? 'good' : 'wrong' : given ? 'placed' : 'hole', disabled: done || !given, attribute: `data-syl-unplace="${i}"`, label: given ? `Retirer ${given}` : `Place ${i + 1}`, i }); }).join('');
-  return `<p class="child-copy">Écris le mot avec deux syllabes.</p><div class="syl-train">${blocks}</div>${done ? '' : choices(item.options, input, done)}`;
+  return `<p class="child-copy">Écris le mot avec deux syllabes.</p>${syllableSet(item, blocks)}${done ? '' : choices(item.options, input, done)}`;
 }
 function changeView(item, { input, feedback }, done) {
   const from = splitWord(item.from), shown = done ? feedback.response : changedParts(item, input);
   const blocks = shown.map((code, i) => holder(code, { state: done ? code === item.path[i] ? 'good' : 'wrong' : code !== from[i] ? 'placed' : 'target', disabled: done, attribute: `data-syl-slot="${i}"`, i })).join('');
-  return `<p class="child-copy">Change une seule syllabe.</p><div class="syl-train">${blocks}</div>${done ? '' : choices(item.options, input, done)}`;
+  return `<p class="child-copy">Change une seule syllabe.</p>${syllableSet(item, blocks)}${done ? '' : choices(item.options, input, done)}`;
 }
 export const changedParts = (item, input) => splitWord(item.from).map((code, i) => input.changed?.at === i ? item.options[input.changed.tile] : code);
 
 function readView(item, session, done) {
-  const named = item.kind === 'names', crowd = session.questions.map((_, i) => friend(i, session.lit[i], item.id.startsWith('M09') ? ALIENS : FRIENDS)).join('');
-  return `<div class="syl-crowd">${crowd}</div><div class="park-sign syl-sign ${item.text.length < 3 ? '' : 'park-sign-medium'}">${text(item.text)}</div><p class="child-copy">${named ? 'Lis ce prénom.' : item.syllable ? 'Lis cette syllabe.' : 'Lis ce mot.'}</p>${done ? '' : oralJudgeHtml('syl', session.retrying)}`;
+  const named = item.kind === 'names';
+  return `${readingDecor(item, session)}<div class="park-sign syl-sign ${item.text.length < 3 ? '' : 'park-sign-medium'}">${text(item.text)}</div><p class="child-copy">${named ? 'Lis ce prénom.' : item.syllable ? 'Lis cette syllabe.' : 'Lis ce mot.'}</p>${done ? '' : oralJudgeHtml('syl', session.retrying)}`;
 }
 const card = (name, { state, chosen, done, extra = '', attribute }) => `<button class="word-card park-card ${state}" ${attribute} aria-label="${esc(name)}" aria-pressed="${chosen}" ${off(done)}>${extra}${wordArt(name)}${done ? `<b class="shown-word case-text">${esc(name.toUpperCase())}</b>` : ''}</button>`;
 function imageView(item, { input, feedback }, done) {

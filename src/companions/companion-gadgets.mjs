@@ -8,17 +8,24 @@ import { toggleGadget } from '../gadget-slots.mjs';
 const INK = '#15151b';
 /* Pièces d'un gadget dessiné par tracés : [tracé, remplissage, épaisseur du contour, couleur du contour]. */
 const ROCKET = [
-  ['M-26 84 Q0 150 26 84Z', '#ff9f1c', 6], ['M-12 86 Q0 120 12 86Z', '#ffe36b', 0], ['M-32 40 -62 92 -26 78ZM32 40 62 92 26 78Z', '#e5383b', 7],
-  ['M0 -100 Q54 -46 34 82 H-34 Q-54 -46 0 -100Z', '#f4f7fb', 8], ['M0 -100 Q26 -76 37 -44 H-37 Q-26 -76 0 -100Z', '#e5383b', 7], ['M-15 -6a15 15 0 1 0 30 0a15 15 0 1 0 -30 0Z', '#5bc7f2', 6], ['M-39 42 H39', 'none', 9, '#25a9a4'],
+  ['M-20 74 Q-30 118 0 142 Q30 118 20 74Z', '#ff8a1f', 7], ['M-10 76 Q-14 104 0 118 Q14 104 10 76Z', '#ffe36b', 0],
+  ['M-32 18 Q-70 40 -66 92 Q-48 70 -26 72Z', '#2f7ed8', 8], ['M32 18 Q70 40 66 92 Q48 70 26 72Z', '#2f7ed8', 8],
+  ['M-26 60 H26 L20 82 H-20Z', '#5d6b80', 7],
+  ['M0 -98 C36 -72 48 -28 42 14 Q39 46 28 66 H-28 Q-39 46 -42 14 C-48 -28 -36 -72 0 -98Z', '#fff6e0', 8],
+  ['M20 -66 C40 -36 40 24 24 62 H10 C26 20 28 -30 12 -84Z', '#ecd9b0', 0],
+  ['M0 -98 C22 -82 34 -62 39 -40 Q0 -54 -39 -40 C-34 -62 -22 -82 0 -98Z', '#e5383b', 8], ['M-20 -58 Q-14 -72 -5 -80', 'none', 7, '#ff9a94'],
+  ['M-20 -8a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z', '#5bc7f2', 8], ['M-9 -12 Q-6 -19 2 -20', 'none', 5, '#fff'],
+  ['M-38 34 Q0 46 38 34', 'none', 10, '#25a9a4'],
 ];
 const BOOT = [
   ['M-42 24 Q-50 -6 -34 -16 V-34 H34 V-16 Q52 -4 45 24 Q45 34 34 34 H-32 Q-42 34 -42 24Z', '#e5383b', 7], ['M-40 -44 H40 V-24 H-40Z', '#ffd23f', 7], ['M-41 21 H44', 'none', 6], ['M4 -18 -8 2 H4 L-2 16 16 -5 H4Z', '#ffd23f', 0],
 ];
-/* Fusée : position derrière le dos, puis sangle devant. Bottes : centre et angle de chaque patte.
+/* Fusée : sangle, puis position sur le dos, devant la queue. Bottes : centre et angle de chaque patte.
    Si le dessin d'une pose change, retracer ses gadgets. */
 const ROCKET_AT = {
-  C1: [[212, 392, -14, .95], 'M268 398 Q286 470 262 548'], C2: [[232, 402, -12, .95], 'M282 420 Q300 480 280 550'], C3: [[262, 418, 62, .95], 'M300 452 Q316 510 290 548'],
-  C4: [[232, 424, -14, .95], 'M262 408 Q282 480 256 556'], C5: [[220, 424, -14, .95], 'M262 420 Q282 484 262 552'], C6: [[258, 418, 48, .95], 'M282 446 Q304 500 286 540'],
+  C1: [[196, 404, -20, .92], 'M250 404 Q290 412 306 392'], C2: [[208, 420, -18, .92], 'M262 424 Q296 430 314 412'],
+  C3: [[232, 432, 66, .92], 'M266 470 Q286 500 280 536 M206 474 Q214 508 236 532'], C4: [[212, 436, -18, .92], 'M264 428 Q290 424 300 404'],
+  C5: [[204, 440, -18, .92], 'M258 440 Q286 440 304 420'], C6: [[236, 432, 56, .92], 'M276 466 Q300 496 296 532 M218 478 Q228 512 250 536'],
 };
 const BOOTS_AT = {
   C1: [[232, 564, 0], [320, 566, 0], [408, 564, 0]], C2: [[256, 566, 0], [400, 562, 0], [337, 568, 0]], C3: [[96, 560, 52], [118, 604, 48], [520, 472, -100], [488, 510, -92]],
@@ -32,7 +39,7 @@ const place = ([x, y, angle, scale = 1], parts, behind = false) => ({ x, y, angl
 export const COMPANION_GADGETS = {
   rocketPack: {
     hero: 'captain-milo', slot: 'back', name: 'Fusée dorsale', the: 'la fusée dorsale',
-    drawn: pose => [place(ROCKET_AT[pose][0], ROCKET, true), place([0, 0, 0], [[ROCKET_AT[pose][1], 'none', 24], [ROCKET_AT[pose][1], 'none', 12, '#e5383b']])],
+    drawn: pose => [place([0, 0, 0], [[ROCKET_AT[pose][1], 'none', 24], [ROCKET_AT[pose][1], 'none', 12, '#2f7ed8']]), place(ROCKET_AT[pose][0], ROCKET)],
   },
   dogBoots: {
     hero: 'captain-milo', slot: 'feet', name: 'Bottes éclair', the: 'les bottes du chien',

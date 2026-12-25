@@ -170,3 +170,12 @@ test('révision : reprend les mots des missions 7 à 9, sans prénom inventé', 
   assert.ok(used > 0);
   assert.deepEqual(reviewOutcomes({ missionId: mission.id, primaryObjective: 'WORD_READ.invented', target: 'TOPI', correct: false }), []);
 });
+
+test('chaque défi a son propre fond', () => {
+  const css = readFileSync(new URL('../src/missions/syllable.css', import.meta.url), 'utf8');
+  for (const { number, challenges } of SYLLABLE_MISSIONS) {
+    const backgrounds = challenges.map(({ kind }) => css.match(new RegExp(`\\.syl-at-${number}-${kind}\\{background:([^}]+)\\}`))?.[1]);
+    assert.ok(backgrounds.every(Boolean));
+    assert.equal(new Set(backgrounds).size, 5);
+  }
+});

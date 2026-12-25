@@ -31,7 +31,7 @@ const bank = (mission, number, kind, text) => rows(text).map((cells, i) => ({ id
 const words = text => text.trim().split(' ').join('\n');
 
 const M07 = [
-  { title: 'Le wagon manquant', kind: 'missing', bank: `
+  { title: 'Le billet déchiré', kind: 'missing', bank: `
 TIPI | 1 | TI PI TA LI TU
 TUBA | 2 | BA DA BO PA MI
 PAPI | 2 | PI TI PO BI LU
