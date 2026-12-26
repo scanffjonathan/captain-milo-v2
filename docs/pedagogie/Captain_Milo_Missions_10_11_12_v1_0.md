@@ -6,7 +6,7 @@ Version 1.0 — 26 décembre 2026 — conçue par Claude à la demande du créat
 - L'enfant compose un mot plus facilement qu'il ne le lit : il compose, relit aussitôt, puis relit plus tard à côté d'un mot proche.
 - Jamais la solution au premier essai raté : la partie fausse est barrée. La solution vient après le second raté.
 - « Seul » ou « avec aide » est demandé à chaque problème.
-- Récompenses, dans l'ordre : casque de cosmonaute transparent du chien (toute sa tête reste visible), marteau géant de Milo, casque ouvert à grandes ailes de Milo.
+- Récompenses, dans l'ordre : casque de chevalier ouvert du chien (son visage reste visible), marteau géant de Milo, casque ouvert à grandes ailes de Milo.
 - Un décor différent pour chaque défi. Pas de cache de syllabe dans l'application.
 
 ## 1. Histoires

@@ -181,7 +181,7 @@ export const MISSION_09 = define(9, {
   done: 'La fusée est réparée !', partial: 'La fusée est presque réparée !', ending: 'Milo et les extraterrestres dansent sur la lune. Le Docteur Panne danse aussi… la tête en bas !', progress: 'Tu as aidé Captain Milo à retrouver des pièces de la fusée.', memory: 'Milo a dansé sur la lune avec les extraterrestres.',
 }, M09);
 export const MISSION_10 = define(10, {
-  place: 'fair', companionGadget: 'dogHelmet', title: 'La fête foraine', goal: '🎡', introductionAlt: 'Le manège du Docteur Panne tourne beaucoup trop vite.', puzzleTitle: 'Le puzzle de la fête foraine', puzzleAlt: 'Captain Milo et les fantômes jouent aux autos tamponneuses.',
+  place: 'fair', companionGadget: 'knightHelmet', title: 'La fête foraine', goal: '🎡', introductionAlt: 'Le manège du Docteur Panne tourne beaucoup trop vite.', puzzleTitle: 'Le puzzle de la fête foraine', puzzleAlt: 'Captain Milo et les fantômes jouent aux autos tamponneuses.',
   story: ['Le Docteur Panne rêve d’avoir le manège le plus rapide du monde.', 'Il a inventé un moteur qui accélère tout seul.', 'Mais il s’est emballé : le manège tourne, tourne, et toute la fête est sens dessus dessous !', 'Même les fantômes de la maison hantée ont la tête qui tourne.'],
   invitation: 'Aide Captain Milo à sauver la fête foraine !',
   done: 'La fête peut commencer !', partial: 'La fête est presque prête !', ending: 'Milo et les fantômes jouent aux autos tamponneuses. Le Docteur Panne, lui, est coincé dans une barbe à papa géante !', progress: 'Tu as aidé Captain Milo à remettre la fête en marche.', memory: 'Milo a sauvé la fête foraine.',

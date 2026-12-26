@@ -30,27 +30,22 @@ const BOOTS_AT = {
   C1: [[232, 564, 0], [320, 566, 0], [408, 564, 0]], C2: [[256, 566, 0], [400, 562, 0], [337, 568, 0]], C3: [[96, 560, 52], [118, 604, 48], [520, 472, -100], [488, 510, -92]],
   C4: [[266, 566, 0], [412, 548, 0], [348, 568, 0]], C5: [[260, 566, 0], [406, 552, 0], [337, 568, 0]], C6: [[116, 550, 45], [186, 592, 40], [522, 482, -100], [410, 566, -22]],
 };
-/* Casque de cosmonaute : une bulle transparente, pour que toute la tête reste visible (demande du créateur).
-   Repère : centre de la bulle, rayon 100 ; le collier du casque suit l'angle du cou. */
-const BUBBLE = 'M-100 0a100 100 0 1 0 200 0a100 100 0 1 0 -200 0Z';
-const GLASS = [[BUBBLE, '#d8f4ff30', 11], [BUBBLE, 'none', 5, '#e9fbff'], ['M-80 -22 Q-70 -62 -34 -78', 'none', 9, '#ffffff'], ['M-84 2 V4', 'none', 9, '#ffffff'], ['M58 62 Q76 44 82 18', 'none', 6, '#ffffffb0']];
-const COLLAR = [['M-72 -13 Q0 14 72 -13 Q82 -4 76 14 Q0 44 -76 14 Q-82 -4 -72 -13Z', '#f7f9fc', 8], ['M-64 4 Q0 30 64 4', 'none', 7, '#25a9a4'], ['M44 13a13 13 0 1 0 .1 0Z', '#e5383b', 6]];
-/* Par pose : bulle (x, y, rayon / 100), puis collier (x, y, angle, taille). */
-const DOG_HELMET_AT = {
-  C1: [[344, 226, 1.72], [344, 384, 0, 1]], C2: [[346, 246, 1.86], [346, 424, 6, 1]], C3: [[384, 344, 1.68], [374, 446, 22, .92]],
-  C4: [[272, 240, 1.62], [326, 384, 4, 1]], C5: [[322, 220, 1.74], [336, 384, 2, 1]], C6: [[370, 322, 1.78], [386, 468, 14, .94]],
-};
+/* Casque de chevalier ouvert (demande du créateur) : le visage reste dégagé, la visière est relevée sur le
+   front et les oreilles sortent. Repère : centre du crâne, rayon 100, museau à droite. */
+const KNIGHT = [
+  ['M-18 -100 Q-32 -150 -22 -176 Q-52 -204 -98 -182 Q-62 -224 -8 -212 Q36 -196 18 -100Z', '#e5383b', 8], ['M-4 -116 Q-10 -164 -24 -192', 'none', 5, '#a8202f'],
+  ['M-104 34 Q-114 -50 -66 -94 Q-26 -122 20 -120 Q76 -114 102 -62 L104 -40 Q40 -62 -34 -50 Q-60 -30 -62 14 Q-62 62 -26 92 Q-40 108 -58 100 Q-96 78 -104 34Z', '#c3cddc', 8],
+  ['M-84 -44 Q-70 -84 -32 -98', 'none', 9, '#fff'], ['M-84 46 h.1 M-60 80 h.1', 'none', 13, '#5d6b80'],
+  ['M-56 -48 Q-40 -88 14 -92 Q74 -94 108 -56 Q112 -44 104 -34 Q40 -58 -40 -42 Q-54 -40 -56 -48Z', '#eef2f8', 8], ['M-20 -66 Q8 -72 34 -71 M56 -69 Q74 -66 88 -58', 'none', 8, '#5d6b80'],
+  ['M-72 -46 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0Z', '#ffd23f', 7],
+];
+const KNIGHT_AT = { C1: [340, 266, 0, 1], C2: [354, 248, 2, 1.06], C3: [422, 340, -8, .76], C4: [256, 226, -70, .72], C5: [328, 264, -2, 1.12], C6: [400, 329, -8, .86] };
 const place = ([x, y, angle, scale = 1], parts, behind = false) => ({ x, y, angle, scale, parts, behind });
 /* `slot` : endroit du corps (`gadget-slots.mjs`), un seul gadget porté par endroit ; il
    décide aussi de l'étagère. `poses` : le collier tracé dans le repère 640 × 640 de chaque pose : bande, puis
    position du grelot. Si le dessin d'une pose change, retracer son collier.
    `drawn(pose)`, à la place de `poses` : groupes de tracés, `behind` = sous l'animal. */
 export const COMPANION_GADGETS = {
-  // En premier : la fusée se dessine devant la bulle.
-  dogHelmet: {
-    hero: 'captain-milo', slot: 'head', name: 'Casque de cosmonaute', the: 'le casque de cosmonaute du chien',
-    drawn: pose => { const [[x, y, scale], collar] = DOG_HELMET_AT[pose]; return [place([x, y, 0, scale], GLASS), place(collar, COLLAR)]; },
-  },
   rocketPack: {
     hero: 'captain-milo', slot: 'back', name: 'Fusée dorsale', the: 'la fusée dorsale',
     drawn: pose => [place([0, 0, 0], [[ROCKET_AT[pose][1], 'none', 24], [ROCKET_AT[pose][1], 'none', 12, '#2f7ed8']]), place(ROCKET_AT[pose][0], ROCKET)],
@@ -58,6 +53,10 @@ export const COMPANION_GADGETS = {
   dogBoots: {
     hero: 'captain-milo', slot: 'feet', name: 'Bottes éclair', the: 'les bottes du chien',
     drawn: pose => BOOTS_AT[pose].map(at => place(at, BOOT)),
+  },
+  knightHelmet: {
+    hero: 'captain-milo', slot: 'head', name: 'Casque de chevalier', the: 'le casque de chevalier du chien',
+    drawn: pose => [place(KNIGHT_AT[pose], KNIGHT)],
   },
   bell: {
     hero: 'wonder-mila', name: 'Collier à grelot doré', slot: 'neck',
@@ -72,7 +71,7 @@ const partSvg = ([d, fill, width, stroke = INK]) => `<path d="${d}" fill="${fill
 const groupSvg = ({ x, y, angle, scale, parts }) => `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})">${parts.map(partSvg).join('')}</g>`;
 COMPANION_GADGETS.rocketPack.closetArt = `<svg viewBox="-75 -96 150 244" aria-hidden="true">${ROCKET.map(partSvg).join('')}</svg>`;
 COMPANION_GADGETS.dogBoots.closetArt = `<svg viewBox="-60 -56 230 104" aria-hidden="true">${groupSvg(place([0, 0, 0], BOOT))}${groupSvg(place([112, 0, 0], BOOT))}</svg>`;
-COMPANION_GADGETS.dogHelmet.closetArt = `<svg viewBox="-112 -112 224 246" aria-hidden="true">${groupSvg(place([0, 0, 0], GLASS))}${groupSvg(place([0, 92, 0, .92], COLLAR))}</svg>`;
+COMPANION_GADGETS.knightHelmet.closetArt = `<svg viewBox="-124 -228 248 344" aria-hidden="true">${partSvg(['M-56 -50 Q40 -80 98 -44 Q96 50 -26 92Z', '#3b4660', 8])}${KNIGHT.map(partSvg).join('')}</svg>`;
 const LAYERS = [['#15151b', 23], ['#e0218a', 12]];
 const BELL_R = 19;
 
