@@ -92,11 +92,11 @@ Ces règles priment sur les anciennes fiches pédagogiques pour les missions 1 �
 
 Les trois plus récentes ; les précédentes sont dans `docs/JOURNAL.md`.
 
+- 2026-12-26 — Claude : mesure des sons qui ouvrent le plus de mots après OU, et ordre proposé, dans `docs/pedagogie/README.md` (« Idées à reprendre »). Documentation seulement ; décision du créateur attendue.
+
 - 2026-12-26 — Claude : missions 10, 11 et 12 de Milo (demande du créateur) : fête foraine, sous-marin, loup et son OU. `syllable-*.mjs`, `syllable.css`, `syllable-banks-10-12.mjs`, gadgets (`syllable-gadgets.mjs`, `companion-gadgets.mjs`, `hero-show.mjs`, `milo-pose.mjs`, `main.js`), bibliothèque, export et révision. Images du créateur découpées dans `public/`. Build et 368 tests réussis ; les trois missions jouées par un robot dans Chromium avec erreurs en 1024 × 768 et sans erreur en 1280 × 800, repaire et révision essayés en 1024 × 768. Pas de tablette physique, ni d'essai par l'enfant.
 
 - 2026-12-26 — Claude : à la demande du créateur, solution cachée au premier raté et « seul / avec aide » à chaque problème, dans toutes les missions de Milo et la révision (règles v1.14). `error-help.mjs`, `autonomy.mjs`, `card-view.mjs`, les quatre écrans de jeu, `park-help.mjs`, `park-view.mjs`, `syllable-view.mjs`, `style.css`. Le second essai s'enregistre avec `solutionRevealedBeforeResponse: false`, sans effet nouveau sur pièces, bibliothèque ou niveaux. Build et tests réussis ; les 9 missions jouées par un robot dans Chromium en 1024 × 768 et 1280 × 800, révision en 1024 × 768. Pas de tablette physique.
-
-- 2026-12-25 — Claude : décision du créateur notée (mission 10 de Milo sur l'enchaînement des syllabes, avant le son OU) dans `docs/pedagogie/README.md`, `CHANGEMENTS_PEDAGOGIQUES.md` et la fiche des missions 7 à 9. Documentation seulement, rien de programmé.
 
 ## Points fragiles
 

@@ -90,6 +90,11 @@ Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Ca
 
 ## Idées à reprendre
 
+- **Milo, suite après OU (proposition de Claude, 26 décembre 2026, en attente de la décision du créateur).** Question du créateur : quel son ouvre le plus de mots ? Mesure sur Lexique 3.83 : 5 192 noms, adjectifs et verbes de base courants, trois syllabes au plus, entièrement déchiffrables. Sous-titres de films pour adultes : l'ordre de grandeur compte, pas le chiffre exact.
+  - Avec les 17 sons et OU, en syllabes simples : 49 mots. Avec É : 83. Avec la consonne finale prononcée (JOUR, MUR, BUS), sans lettre nouvelle : 126. Les deux : 175. Puis E muet final : 297. Puis C dur : 361.
+  - Après É, consonne finale et E muet : AN/EN +45, ON +35, OI +35, CH +30. CH dès maintenant : 4 mots seulement.
+  - Ordre proposé : É, consonne finale, E muet, C dur, puis ON, AN, CH. Il déplacerait CH, prévu juste après OU.
+
 Rien n'est décidé ici. Ajouter une ligne par idée, avec sa date ; la retirer quand elle est faite ou refusée.
 
 - Milo, labyrinthe des sons (idée du créateur, 24 décembre 2026) : suivre le chemin des mots qui ont le même son, par exemple [k] : CAR, CARTON…
