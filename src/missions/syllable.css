@@ -112,6 +112,77 @@
 .syl-words .syl-number{top:50%;transform:translateY(-50%)}
 .syl-scene .park-card.selected::after{display:none}
 
+/* Missions 10 à 12 */
+.game-shell.island-shell .park-scene.syl-at-10-build{background:linear-gradient(#0000 74%,#5b4a8a 74% 76%,#7867ad 76%),radial-gradient(circle,#ffd84a 0 6px,#0000 7px) 0 0/64px 58px,linear-gradient(#3b2f6b,#6b4fa0)}
+.game-shell.island-shell .park-scene.syl-at-10-label{background:linear-gradient(#0000 86%,#7cc46a 86%),radial-gradient(ellipse at 16% 30%,#fff 0 60px,#0000 61px),radial-gradient(ellipse at 88% 44%,#fff 0 48px,#0000 49px),linear-gradient(#8fd3f7,#dff4ff)}
+.game-shell.island-shell .park-scene.syl-at-10-duo{background:linear-gradient(#0000 84%,#8a3a4e 84%),repeating-linear-gradient(90deg,#f6c9d6 0 60px,#eeb0c4 60px 120px)}
+.game-shell.island-shell .park-scene.syl-at-10-change{background:repeating-linear-gradient(90deg,#e5484d 0 70px,#fff 70px 140px) 0 0/100% 34px no-repeat,linear-gradient(#ffe7b0 72%,#a5652f 72% 75%,#c98a4b 75%)}
+.game-shell.island-shell .park-scene.syl-at-10-names{background:radial-gradient(circle at 86% 14%,#fff3b8 0 44px,#0000 45px),linear-gradient(#0000 82%,#1c2b3f 82%),linear-gradient(#22305c,#4a5f8f)}
+.game-shell.island-shell .park-scene.syl-at-11-pick{background:radial-gradient(circle at 12% 70%,#ffffff40 0 22px,#0000 23px),radial-gradient(circle at 90% 34%,#ffffff40 0 30px,#0000 31px),linear-gradient(#7fdcf5,#1f8fc9)}
+.game-shell.island-shell .park-scene.syl-at-11-build{background:linear-gradient(#0000 86%,#f0d490 86%),linear-gradient(#2aa7c9,#0f5f96)}
+.game-shell.island-shell .park-scene.syl-at-11-match{background:radial-gradient(circle at 6% 100%,#ff7d6b 0 90px,#0000 91px),radial-gradient(circle at 95% 100%,#c56be0 0 110px,#0000 111px),linear-gradient(#a5ecd9,#38b7a6)}
+.game-shell.island-shell .park-scene.syl-at-11-names{background:repeating-linear-gradient(100deg,#0000 0 90px,#ffffff14 90px 150px),linear-gradient(#0000 84%,#3d5a50 84%),linear-gradient(#1c4f8a,#122f5e)}
+.game-shell.island-shell .park-scene.syl-at-11-duo{background:radial-gradient(ellipse 90% 40% at 50% 104%,#f7dfa4 0 99%,#0000 100%),linear-gradient(#c9f3f7,#7fd3dd)}
+.game-shell.island-shell .park-scene.syl-at-12-sound{background:radial-gradient(#fff 0 2px,#0000 3px) 0 0/90px 74px,linear-gradient(#0000 86%,#16302f 86%),linear-gradient(#101c4a,#35488f)}
+.game-shell.island-shell .park-scene.syl-at-12-build{background:linear-gradient(#0000 76%,#3f9fc4 76%),linear-gradient(#bfe3c0,#7fb98a)}
+.game-shell.island-shell .park-scene.syl-at-12-label{background:linear-gradient(#0000 88%,#5a3a20 88%),repeating-linear-gradient(90deg,#24493c 0 38px,#2e5a49 38px 110px)}
+.game-shell.island-shell .park-scene.syl-at-12-image{background:repeating-linear-gradient(0deg,#d9a566 0 56px,#c08a4c 56px 60px)}
+.game-shell.island-shell .park-scene.syl-at-12-duo{background:radial-gradient(circle at 82% 12%,#fff6cf 0 54px,#0000 55px),linear-gradient(#0000 58%,#eef6ff 58%),linear-gradient(#8a7fc9,#f3b7b0)}
+/* Autos tamponneuses */
+.syl-set-10-build{gap:26px;padding-bottom:20px}
+.syl-set-10-build .syl-block::before{border-radius:46px 60px 26px 26px;border-width:12px;box-shadow:0 16px 0 -2px #172945,0 5px 0 var(--dark)}
+.syl-set-10-build .syl-block::after{content:'';position:absolute;right:20px;top:-46px;width:6px;height:50px;background:#172945;box-shadow:0 -6px 0 5px #ffd84a}
+/* Chamboule-tout */
+.syl-set-10-change{gap:10px;align-self:center;border-bottom:16px solid #8a5a35;padding:0 26px}
+.syl-set-10-change .syl-block{height:calc(var(--block-h)*1.12);width:calc(var(--block-w)*.86)}
+.syl-set-10-change .syl-block::before{border-radius:22px/14px;border-width:7px;border-top-width:20px;border-bottom-width:20px;box-shadow:none}
+/* Sous-marin */
+.syl-set-11-build{gap:22px;width:min(96%,620px);height:calc(var(--block-h)*1.9);align-items:center;padding-top:calc(var(--block-h)*.36)}
+.syl-sub{position:absolute;inset:0;width:100%;height:100%}
+.syl-set-11-build .syl-block{width:calc(var(--block-h)*1.12);height:calc(var(--block-h)*1.12)}
+.syl-set-11-build .syl-block::before{border-radius:50%;border-color:#8a97ab;border-width:11px;box-shadow:0 0 0 5px #172945}
+.syl-set-11-build .syl-block>*{font-size:clamp(2.5rem,5vw,3.6rem)}
+.syl-set-11-build .syl-block.good::before{border-color:#038b4d}.syl-set-11-build .syl-block.wrong::before{border-color:#c51f31}
+/* Rondins */
+.syl-set-12-build{gap:0;filter:drop-shadow(0 8px 0 #0003)}
+.syl-set-12-build .syl-block{width:calc(var(--block-w)*1.05)}
+.syl-set-12-build .syl-block::before{border:0;border-radius:60px;background:linear-gradient(#0000 0 14%,#fff4dc 14% 86%,#0000 86%),#9a6433;box-shadow:inset 0 0 0 6px #5a3413}
+.syl-set-12-build .syl-block.placed::before{background:linear-gradient(#0000 0 14%,#fff3b0 14% 86%,#0000 86%),#9a6433}
+.syl-set-12-build .syl-block.good::before{background:linear-gradient(#0000 0 14%,#d8f7e7 14% 86%,#0000 86%),#23793f}
+.syl-set-12-build .syl-block.wrong::before{background:linear-gradient(#0000 0 14%,#ffe1e1 14% 86%,#0000 86%),#c51f31}
+.syl-scene.syl-at-12-build .syl-block>*{font-size:clamp(2.6rem,5.2vw,3.9rem)}
+/* Image donnée, mots à choisir */
+.syl-label{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,400px);align-items:center;justify-content:center;gap:28px;margin:auto 0;width:100%}
+.syl-picture{display:grid;place-items:center;aspect-ratio:1;max-height:34vh;padding:14px;border-radius:26px;background:#fff;border:7px solid #fff;box-shadow:0 5px 12px #0004}
+.syl-picture :is(img,svg,.park-object){width:100%;height:100%;object-fit:contain}
+.syl-label .syl-orders{margin:0;gap:18px}.syl-label .syl-order{min-width:0;width:calc(50% - 9px);padding:0 6px}
+.syl-at-10-label .syl-order{height:clamp(96px,16vh,124px);border-radius:50%;border-width:8px;box-shadow:none;margin-bottom:14px}
+.syl-at-10-label .syl-order::after{content:'';position:absolute;left:50%;top:calc(100% + 6px);width:4px;height:24px;background:#5b6b82}
+.syl-at-10-label .syl-order.selected{box-shadow:0 0 0 4px #fff,0 0 0 9px #00a590}
+.syl-at-12-label .syl-order{width:100%;border-color:#8a5a35;border-radius:10px 40px 40px 10px;box-shadow:0 5px 0 #5a3413}
+.syl-at-12-label .syl-orders{flex-direction:column;flex-wrap:nowrap}.syl-at-12-label .syl-order{height:78px}
+.syl-at-12-label .syl-order.good{border-color:#038b4d}.syl-at-12-label .syl-order.wrong{border-color:#c51f31}
+/* Bulles */
+.syl-at-11-pick .syl-orders{gap:12px 20px}
+.syl-at-11-pick .syl-order{min-width:0;width:clamp(140px,19vh,172px);height:clamp(140px,19vh,172px);padding:0;border-radius:50%;border:5px solid #fff;background:radial-gradient(circle at 30% 24%,#fff 0 12px,#fffffff0 13px);box-shadow:0 0 0 4px #3aa6d8;font-size:clamp(2rem,4vw,2.7rem)}
+.syl-at-11-pick .syl-order.selected{background:#c9f7ec;box-shadow:0 0 0 9px #00a590}.syl-at-11-pick .syl-order.good{background:#d8f7e7;border-color:#038b4d}.syl-at-11-pick .syl-order.wrong{background:#ffe1e1;border-color:#c51f31}
+/* Deux mots proches */
+.syl-duo{display:flex;justify-content:center;align-items:center;gap:26px;margin:auto 0;width:100%}
+.syl-twin{display:grid;place-items:center;flex:0 1 300px;height:clamp(140px,24vh,190px);background:#fffdf4;color:#102d53;font-size:clamp(2.7rem,6vw,4.2rem);font-weight:700;line-height:1}
+.syl-at-10-duo .syl-twin{border:14px double #d99a1c;border-radius:50% 50% 24px 24px/40% 40% 24px 24px;background:linear-gradient(120deg,#fffdf4 60%,#e8f6ff)}
+.syl-at-11-duo .syl-twin{border:8px solid #e8836b;border-radius:50% 50% 40px 40px/70% 70% 40px 40px;background:#fffaf0;box-shadow:inset 0 14px 0 #ffc9b8,0 8px 0 #b85a45}
+.syl-at-12-duo .syl-twin{border:8px solid #7b8fb5;border-radius:46% 54% 48% 52%/54% 48% 52% 46%;box-shadow:0 8px 0 #5a6d93}
+.syl-duo.lit .syl-twin{border-color:#25b96c;animation:syl-hop .7s ease-out}
+/* Le cri du loup */
+.syl-howl{display:flex;justify-content:center;align-items:center;gap:24px;margin-top:auto}
+.syl-at-12-sound .syl-face.now{width:clamp(104px,18vh,146px);border-radius:50%;border-color:#fff3b8}
+.syl-model{display:flex;align-items:center;gap:12px;padding:8px 24px;border-radius:24px;background:#fffdf4;color:#102d53;font-size:2.6rem}.syl-model i{font-style:normal;font-size:1.6rem;color:#7a6fb0}
+.syl-at-12-sound .syl-orders{max-width:none}
+.syl-at-12-sound .syl-order{min-width:0;width:clamp(122px,17vh,146px);height:clamp(122px,17vh,146px);padding:0;border-radius:50%;border-color:#e8c553;background:#fff8d6;box-shadow:0 0 22px #ffe98a88}
+.syl-at-12-sound .syl-order.selected{background:#c9f7ec;box-shadow:0 0 0 4px #fff,0 0 0 9px #00a590}.syl-at-12-sound .syl-order.good{border-color:#038b4d;background:#d8f7e7}.syl-at-12-sound .syl-order.wrong{border-color:#c51f31;background:#ffe1e1}
+:is(.syl-at-10-names,.syl-at-11-names) .syl-face{border-radius:50%}
+.syl-at-10-names .syl-sign{border-color:#8a7fc9;border-radius:22px}.syl-at-11-names .syl-sign{border-color:#e39a1c;border-radius:60px}
+
 /* Après une réponse, l'explication prend de la place. */
 :is(.park-answered,.park-success).syl-scene{--block-h:clamp(92px,14vh,122px)}
 :is(.park-answered,.park-success).syl-scene .syl-face.now{width:clamp(104px,18vh,146px)}
@@ -122,6 +193,9 @@
 .syllable-puzzle-m07 .m2-puzzle-slot.filled{background:url('/mission-07-puzzle.webp') center/cover no-repeat!important}
 .syllable-puzzle-m08 .m2-puzzle-slot.filled{background:url('/mission-08-puzzle.webp') center/cover no-repeat!important}
 .syllable-puzzle-m09 .m2-puzzle-slot.filled{background:url('/mission-09-puzzle.webp') center/cover no-repeat!important}
+.syllable-puzzle-m10 .m2-puzzle-slot.filled{background:url('/mission-10-puzzle.webp') center/cover no-repeat!important}
+.syllable-puzzle-m11 .m2-puzzle-slot.filled{background:url('/mission-11-puzzle.webp') center/cover no-repeat!important}
+.syllable-puzzle-m12 .m2-puzzle-slot.filled{background:url('/mission-12-puzzle.webp') center/cover no-repeat!important}
 .complete [data-syl-replay-missed]{display:block;margin:0 auto 14px}
 
 @media(prefers-reduced-motion:reduce){.syl-scene *{animation:none!important}}

@@ -252,10 +252,18 @@ export function drawHero(ctx, hero, pose, { cx, gadgets = {}, clock = 0, k = 1 }
     const s = clamp(P.smile, 0, 1.15), curve = (y0, d, w) => Array.from({ length: 13 }, (_, i) => { const u = i / 6 - 1; return [u * w, y0 - d * (1 - u * u)]; });
     if (s < .12) stripe(curve(-92, 24, 57), C.ink, 14);
     else { const w = 57 + 8 * s, up = curve(-84, 9, w), low = curve(-84, 20 + 42 * s, w), mouth = [...up, ...low.reverse()]; patch(mouth, '#7d1d2d', 6); patch([...curve(-86, 9, w - 6), ...curve(-86, 9 + 15 * s, w - 6).reverse()], '#fff', 0); patch(disc(1, 16).map(([x, y]) => [x * 26, -84 - 18 - 36 * s + 10 + y * 9 * s]), '#ff8593', 0); }
+    if (has('snorkel')) { // la vitre laisse voir les yeux
+      const glass = [[-120, 40], [120, 40], [142, 8], [138, -44], [112, -66], [42, -66], [18, -88], [-18, -88], [-42, -66], [-112, -66], [-138, -44], [-142, 8]];
+      patch(glass, '#9fe6f755', 24, '#172945'); stripe([...glass, glass[0]], '#ffd23f', 12);
+    }
     ctx.restore();
     if (hero === 'milo') for (const side of [-1, 1]) { const e = app(Mh, [side * R, -18, -4]); if (e[2] > 45) { const g = seg(e[2], 45, 110); solid([ball(add(headC, e), 27 * g)], C.skin, C.ink, 11); } }
   };
   put(headC[2] + 45, drawHead);
+  if (has('snorkel')) { // tuba, du côté gauche de Milo
+    const at = p => add(headC, app(Mh, p)), pts = [[64, -100, 128], [132, -108, 104], [180, -70, 50], [186, 20, 16], [182, 214, 0]].map(at);
+    put(pts[2][2] > headC[2] - 20 ? headC[2] + 46 : headC[2] + 44, () => { solid(tube(pts, 12), '#ff8a1f', '#172945', 9); solid(tube([at([182, 214, 0]), at([181, 244, 0])], 12), '#ffd23f', '#172945', 9); });
+  }
   if (hero === 'mila') for (const side of [-1, 1]) { // couettes : elles s'ouvrent quand elle tourne
     const sway = P.spin * 62 + (P.lift > 5 && P.lift < 480 && !P.spin ? 14 : 0) + 3 * Math.sin(clock * 3.2 + side), at = (x, y) => { const a = side * sway * RAD, c = Math.cos(a), s = Math.sin(a), X = side * x, Y = y; return add(headC, app(Mh, [side * 150 + X * c - Y * s, 44 + X * s + Y * c, -14])); };
     const pts = [at(8, -4), at(52, -8), at(74, -62), at(70, -112), at(98, -138)], z = pts[1][2];

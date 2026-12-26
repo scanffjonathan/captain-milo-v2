@@ -1,4 +1,4 @@
-// Écran de jeu, suivi et fin des missions 7, 8 et 9.
+// Écran de jeu, suivi et fin des missions 7 à 12.
 import { createSyllableEngine, shuffleItem, emptyInput, targetsOf } from './syllable-engine.mjs';
 import { questionHtml, readyResponse, isRight, adultNote, rereadNote, errorNote, firstMissNote, showsWord } from './syllable-view.mjs';
 import { splitWord, SYLLABLE_MECHANICS } from './syllable-missions.mjs';
@@ -12,13 +12,13 @@ import { esc } from './park-help.mjs';
 import { victoryHtml } from '../victory.mjs';
 import { playPieceAward } from '../piece-award.mjs';
 
-const ACTIONS = { missing: 'Vérifier ✓', build: 'Vérifier ✓', change: 'Vérifier ✓', image: 'Vérifier ✓', pick: 'Vérifier ✓', match: 'Vérifier ✓' };
-const isOral = item => item.kind === 'read' || item.kind === 'names';
+const ACTIONS = { missing: 'Vérifier ✓', build: 'Vérifier ✓', change: 'Vérifier ✓', image: 'Vérifier ✓', pick: 'Vérifier ✓', match: 'Vérifier ✓', label: 'Vérifier ✓', sound: 'Vérifier ✓' };
+const isOral = item => ['read', 'names', 'duo'].includes(item.kind);
 export const itemTarget = item => item.words?.join(', ') || item.word || item.text;
 export function itemObjective(item) {
   if (item.kind === 'change') { const from = splitWord(item.from), i = item.path.findIndex((code, at) => code !== from[at]); return item.path[i][0] === from[i][0] ? 'SYL_MAN.replace_vowel' : 'SYL_MAN.replace_consonant'; }
   if (isOral(item)) return item.syllable ? 'SYL_READ.CV' : item.invented ? 'WORD_READ.invented' : 'WORD_READ.2syl';
-  return { missing: 'WORD_BUILD.missing_syllable', build: 'WORD_BUILD.2syl', image: 'WORD_COMP.distinct_images', pick: 'WORD_RECOG.heard', match: 'WORD_COMP.distinct_images' }[item.kind];
+  return { missing: 'WORD_BUILD.missing_syllable', build: 'WORD_BUILD.2syl', image: 'WORD_COMP.distinct_images', pick: 'WORD_RECOG.heard', match: 'WORD_COMP.distinct_images', label: 'WORD_COMP.image_to_word', sound: 'SYL_ENC.CV' }[item.kind];
 }
 /* Notions, preuve de lecture et détails joints à l'historique. Un mot déjà vu en correction
    dans la partie n'entre pas dans la bibliothèque. */
@@ -34,6 +34,9 @@ export function answerDetails(item, { response, correct, modelled = [] }) {
   if (item.kind === 'image') return evidence('word_to_image');
   if (item.kind === 'pick') return evidence('word_choice');
   if (item.kind === 'match') return { wordResults: Object.fromEntries(item.words.map(word => [word, response[word] === word.toLowerCase()])), readingEvidence: { kind: 'word_match', words: item.words.filter(fresh) } };
+  if (item.kind === 'label') return evidence('image_to_word');
+  if (item.kind === 'sound') return { secondaryNotions: [syllable(item.text, 'encode')], itemDetails: { syllabe_attendue: item.text, syllabe_choisie: response } };
+  if (item.kind === 'duo') return { wordResults: Object.fromEntries(item.words.map(word => [word, correct])), readingEvidence: { kind: 'oral_words', words: item.words.filter(fresh) } };
   if (item.syllable) return { secondaryNotions: [syllable(item.text, 'read')] };
   return item.invented ? {} : evidence('oral');
 }
@@ -78,11 +81,11 @@ export function createSyllableGame(mission, hooks) {
     justAwarded = pieces().length > before;
     session.feedback.response = response;
     if (correct) session.lit[session.itemIndex] = true;
-    const worked = targetsOf(item), expected = item.kind === 'match' ? item.words.map(word => word.toLowerCase()) : item.kind === 'missing' || item.kind === 'image' ? item.answer : item.path || item.word || item.text;
+    const worked = targetsOf(item), expected = item.kind === 'duo' ? item.words : item.kind === 'match' ? item.words.map(word => word.toLowerCase()) : item.kind === 'missing' || item.kind === 'image' ? item.answer : item.path || item.word || item.text;
     const entry = record(profile, {
       sessionId: session.id, missionId: mission.id, challengeId: context.challengeId, itemId: item.id, miniGame: context.miniGame, primaryObjective: context.primaryObjective, secondaryNotions: [],
       level: item.guided ? 'SG' : item.easy ? 'S' : 'N1', runKey: session.runKey, target: context.target, expected, response: item.kind === 'match' ? item.words.map(word => response[word]) : response, options: item.images || item.options || [],
-      correct, firstCorrect: correct, interpretable, help: !!item.guided, nearModel: !!item.guided || worked.every(word => session.modelled.includes(word)),
+      correct, firstCorrect: correct, interpretable, help: !!item.guided, nearModel: !!item.guided || !!item.model || worked.every(word => session.modelled.includes(word)),
       mode: oral ? 'parent_oral' : ['image', 'match'].includes(item.kind) ? 'auto_silent_target' : 'auto_oral_prompt', validation: oral ? 'parent' : 'automatic', displayCase: getCase(), correctionShown: correct, solutionRevealedBeforeResponse: !!item.guided,
       readingEvidence: null, ...answerDetails(item, { response, correct, modelled: session.modelled }), ...traced, ...review?.entry(session),
     });

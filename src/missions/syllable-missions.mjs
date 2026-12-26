@@ -1,13 +1,16 @@
 // Missions 7, 8 et 9 : consolider la lecture des mots de deux syllabes, sans son nouveau.
 // Banque exacte, une ligne par question, comparée à la fiche commune
 // docs/pedagogie/Captain_Milo_Missions_07_08_09_Consolidation_v1_0.md par tests/missions-07-09.test.mjs.
+// Missions 10, 11 et 12 : banques dans `syllable-banks-10-12.mjs`, même moteur.
 // Un prénom inventé est marqué d'une étoile : il n'est jamais présenté comme un mot.
+
+import { M10, M11, M12 } from './syllable-banks-10-12.mjs';
 
 const rows = text => text.trim().split('\n').map(line => line.split('|').map(cell => cell.trim()));
 const list = cell => cell.split(' ');
 
-/* Découpage en deux syllabes. Tous les mots des trois missions suivent cette règle : AMI et BOA compris. */
-export const splitWord = word => word.length === 3 && !/^[AEIOU]/.test(word) ? [word.slice(0, 2), word.slice(2)] : word.length === 3 ? [word[0], word.slice(1)] : [word.slice(0, 2), word.slice(2)];
+/* Découpage en syllabes simples ; OU est un seul son. AMI : A + MI ; BOA : BO + A ; MINOU : MI + NOU. */
+export const splitWord = word => word.match(/[^AEIOU]?(?:OU|[AEIOU])/g);
 
 const PARSERS = {
   // mot | place de la syllabe à trouver (1 ou 2) | syllabes proposées
@@ -23,11 +26,18 @@ const PARSERS = {
   match: ([words, extra]) => ({ words: list(words), images: [...list(words).map(word => word.toLowerCase()), extra] }),
   // mot entendu | mots écrits proposés
   pick: ([word, options]) => ({ word, options: list(options) }),
+  // mot dont on voit l'image | mots écrits proposés
+  label: ([word, options]) => ({ word, options: list(options) }),
+  // mot composé plus tôt dans la partie | mot proche
+  duo: ([word, near]) => ({ words: [word, near] }),
+  // syllabe entendue | syllabes écrites | mot que dit l'adulte
+  sound: ([text, options, example]) => ({ text, answer: text, options: list(options), example }),
   // mot affiché | mot demandé | syllabes proposées
   change: ([from, target, options]) => ({ from, word: target, path: splitWord(target), options: list(options) }),
 };
 
-const bank = (mission, number, kind, text) => rows(text).map((cells, i) => ({ id: `M0${mission}-D${number}-${String(i + 1).padStart(2, '0')}`, kind, ...PARSERS[kind](cells) }));
+const pad = number => String(number).padStart(2, '0');
+const bank = (mission, number, kind, text) => rows(text).map((cells, i) => ({ id: `M${pad(mission)}-D${number}-${pad(i + 1)}`, kind, ...PARSERS[kind](cells) }));
 const words = text => text.trim().split(' ').join('\n');
 
 const M07 = [
@@ -148,8 +158,8 @@ SARA | SALI | LI RI LA NI` },
 ];
 
 const define = (number, definition, challenges) => Object.freeze({
-  number, key: `m0${number}`, id: `mission.0${number}.${definition.place}`, introductionImage: `./mission-0${number}-introduction.webp`, puzzleImage: `./mission-0${number}-puzzle.webp`, ...definition,
-  challenges: Object.freeze(challenges.map(({ title, kind, bank: text }, i) => Object.freeze({ id: `M0${number}.D0${i + 1}`, title, kind, bank: Object.freeze(bank(number, i + 1, kind, text)) }))),
+  number, key: `m${pad(number)}`, id: `mission.${pad(number)}.${definition.place}`, introductionImage: `./mission-${pad(number)}-introduction.webp`, puzzleImage: `./mission-${pad(number)}-puzzle.webp`, ...definition,
+  challenges: Object.freeze(challenges.map(({ title, kind, follows, bank: text }, i) => Object.freeze({ id: `M${pad(number)}.D0${i + 1}`, title, kind, follows, bank: Object.freeze(bank(number, i + 1, kind, text)) }))),
 });
 
 export const MISSION_07 = define(7, {
@@ -170,10 +180,28 @@ export const MISSION_09 = define(9, {
   invitation: 'Aide Captain Milo à réparer la fusée !',
   done: 'La fusée est réparée !', partial: 'La fusée est presque réparée !', ending: 'Milo et les extraterrestres dansent sur la lune. Le Docteur Panne danse aussi… la tête en bas !', progress: 'Tu as aidé Captain Milo à retrouver des pièces de la fusée.', memory: 'Milo a dansé sur la lune avec les extraterrestres.',
 }, M09);
-export const SYLLABLE_MISSIONS = Object.freeze([MISSION_07, MISSION_08, MISSION_09]);
+export const MISSION_10 = define(10, {
+  place: 'fair', companionGadget: 'goggles', title: 'La fête foraine', goal: '🎡', introductionAlt: 'Le manège du Docteur Panne tourne beaucoup trop vite.', puzzleTitle: 'Le puzzle de la fête foraine', puzzleAlt: 'Captain Milo et les fantômes jouent aux autos tamponneuses.',
+  story: ['Le Docteur Panne rêve d’avoir le manège le plus rapide du monde.', 'Il a inventé un moteur qui accélère tout seul.', 'Mais il s’est emballé : le manège tourne, tourne, et toute la fête est sens dessus dessous !', 'Même les fantômes de la maison hantée ont la tête qui tourne.'],
+  invitation: 'Aide Captain Milo à sauver la fête foraine !',
+  done: 'La fête peut commencer !', partial: 'La fête est presque prête !', ending: 'Milo et les fantômes jouent aux autos tamponneuses. Le Docteur Panne, lui, est coincé dans une barbe à papa géante !', progress: 'Tu as aidé Captain Milo à remettre la fête en marche.', memory: 'Milo a sauvé la fête foraine.',
+}, M10);
+export const MISSION_11 = define(11, {
+  place: 'submarine', gadget: 'snorkel', title: 'Le sous-marin zinzin', goal: '🐙', introductionAlt: 'Le sous-marin du Docteur Panne aspire tout au fond de la mer.', puzzleTitle: 'Le puzzle du sous-marin', puzzleAlt: 'Captain Milo chevauche le sous-marin avec les poissons.',
+  story: ['Le Docteur Panne rêve d’avoir la mer la plus propre du monde.', 'Il a inventé un sous-marin qui fait le ménage tout seul.', 'Mais il s’est emballé : il aspire les coquillages, les algues et même les vieilles bottes !', 'Les petits poissons s’accrochent à leur rocher.'],
+  invitation: 'Aide Captain Milo à arrêter le sous-marin !',
+  done: 'La mer est sauvée !', partial: 'Le sous-marin est presque arrêté !', ending: 'Milo se promène à cheval sur le sous-marin. Le Docteur Panne boude dans un coquillage, une étoile de mer sur la tête !', progress: 'Tu as aidé Captain Milo à calmer le sous-marin.', memory: 'Milo a sauvé les petits poissons.',
+}, M11);
+export const MISSION_12 = define(12, {
+  place: 'wolf', companionGadget: 'bandana', title: 'Le loup sans voix', goal: '🌕', introductionAlt: 'La machine du Docteur Panne a avalé le cri du loup.', puzzleTitle: 'Le puzzle du loup', puzzleAlt: 'Captain Milo et le loup hurlent à la lune.',
+  story: ['La nuit, le petit loup chante « ouuuu » à la lune.', 'Le Docteur Panne, lui, voudrait dormir. Il a inventé une machine qui avale les bruits.', 'Mais elle s’est emballée : elle a avalé tous les « ou » !', 'Le petit loup ouvre la bouche… et plus rien ne sort.'],
+  invitation: 'Aide Captain Milo à rendre sa voix au loup !',
+  done: 'Le loup a retrouvé sa voix !', partial: 'Le loup a presque retrouvé sa voix !', ending: 'Milo et le loup chantent « ouuuu » à la lune. Le Docteur Panne se cache sous son oreiller !', progress: 'Tu as aidé Captain Milo à retrouver des « ou ».', memory: 'Milo a rendu sa voix au petit loup.',
+}, M12);
+export const SYLLABLE_MISSIONS = Object.freeze([MISSION_07, MISSION_08, MISSION_09, MISSION_10, MISSION_11, MISSION_12]);
 
 /* Prénoms réels de la banque : une majuscule dans la bibliothèque. */
 export const FIRST_NAMES = Object.freeze(SYLLABLE_MISSIONS.flatMap(mission => mission.challenges.filter(challenge => challenge.kind === 'names').flatMap(challenge => challenge.bank.filter(item => !item.invented).map(item => item.text.toLowerCase()))));
-export const NEW_IMAGES = Object.freeze(['dino', 'sumo', 'pita', 'boa', 'dada', 'bobo', 'dodo', 'samu', 'midi']);
+export const NEW_IMAGES = Object.freeze(['dino', 'sumo', 'pita', 'boa', 'dada', 'bobo', 'dodo', 'samu', 'midi', 'judo', 'sofa', 'soda', 'polo', 'papa', 'papi', 'doudou', 'toutou', 'minou', 'bijou', 'tatou', 'pou']);
 /* Nom de chaque jeu dans l'historique, l'export et la révision. */
-export const SYLLABLE_MECHANICS = Object.freeze({ missing: 'missing_syllable', build: 'syllable_blocks', change: 'syllable_change', read: 'parent_read', names: 'parent_read', image: 'word_image_match', pick: 'written_word_recognition', match: 'word_image_links' });
+export const SYLLABLE_MECHANICS = Object.freeze({ missing: 'missing_syllable', build: 'syllable_blocks', change: 'syllable_change', read: 'parent_read', names: 'parent_read', image: 'word_image_match', pick: 'written_word_recognition', match: 'word_image_links', label: 'image_word_choice', duo: 'parent_read', sound: 'syllable_choice' });

@@ -1,5 +1,4 @@
-// Déroulé des missions 7, 8 et 9. L'état d'une partie est dans `profile.m07Progress`,
-// `m08Progress` ou `m09Progress`. Un seul niveau : un défi manqué revient avec moins de choix.
+// Déroulé des missions 7 à 12. L'état d'une partie est dans `profile.m07Progress`, `m08Progress`, etc. Un seul niveau : un défi manqué revient avec moins de choix.
 import { recordM05Result } from './mission-05-session.mjs';
 import { planR17Session } from './r17-plan.mjs';
 import { R17_CODES, R17_WORDS } from './r17-content.mjs';
@@ -22,6 +21,7 @@ export const emptyInput = () => ({ chosen: [], held: null, slots: [null, null], 
 export function shuffleItem(item) {
   const next = { ...item };
   for (const field of ['options', 'images']) if (item[field]) next[field] = shuffled(item[field]);
+  if (item.kind === 'duo') next.words = shuffled(item.words);
   if (item.kind === 'build') for (let i = 0; i < next.options.length - 1; i++) if (next.options[i] === item.path[0] && next.options[i + 1] === item.path[1] && item.path[0] !== item.path[1]) [next.options[i], next.options[i + 1]] = [next.options[i + 1], next.options[i]];
   return next;
 }
@@ -34,6 +34,7 @@ export const writtenIn = item => [...targetsOf(item), ...(item.from ? [item.from
 /* Même question, avec moins de choix. */
 export function easierItem(item) {
   if (item.kind === 'read' || item.kind === 'names') return item;
+  if (item.kind === 'duo') return { ...item, words: item.words.slice(0, 1), easy: true };
   if (item.kind === 'match') return { ...item, images: item.images.slice(0, 3), easy: true };
   const field = item.images ? 'images' : 'options', keep = item.kind === 'build' ? [...item.path] : [item.answer || (item.kind === 'change' ? item.path.find((code, i) => code !== splitWord(item.from)[i]) : item.word)];
   const others = [...item[field]];
@@ -50,28 +51,32 @@ export function lastRunFailed(profile, mission, index) {
 /* Toujours trois questions : jamais vues d'abord, puis les mots les moins employés. Si un son
    n'est pas disponible, la question est guidée par l'adulte au lieu d'être retirée. */
 export function planChallenge(profile, mission, index, { previousTargets = [], sessionId = null } = {}) {
-  const { bank, kind } = mission.challenges[index], sounds = new Set(planR17Session(profile, mission.number - 1).known);
+  const { bank, kind, follows } = mission.challenges[index], sounds = new Set(planR17Session(profile, mission.number - 1).known);
   const readable = item => writtenIn(item).every(text => [...text.toLowerCase()].every(letter => sounds.has(letter)));
   const views = new Map(), uses = recentWordUse(profile, sessionId), previous = new Set(previousTargets);
   for (const entry of profile.history || []) if (entry.missionId === mission.id) views.set(entry.itemId, (views.get(entry.itemId) || 0) + 1);
+  // Mots composés plus tôt dans cette partie, à relire maintenant à côté d'un mot proche.
+  const composed = new Set(follows === undefined || !sessionId ? [] : (profile.history || []).filter(entry => entry.sessionId === sessionId && entry.challengeId === mission.challenges[follows].id).map(entry => entry.target));
   const picked = [];
   const take = (items, count) => {
     for (let n = 0; n < count; n++) {
       const inGame = new Set(picked.flatMap(targetsOf));
-      const score = item => [readable(item) ? 0 : 1, targetsOf(item).some(word => wordInDifficulty(profile, word)) ? 1 : 0, targetsOf(item).filter(word => inGame.has(word)).length, item.from && picked.some(other => other.word === item.from || other.from === item.word) ? 1 : 0, views.get(item.id) || 0, targetsOf(item).filter(word => previous.has(word)).length, Math.max(...targetsOf(item).map(uses))];
+      const score = item => [readable(item) ? 0 : 1, composed.size && !composed.has(item.words[0]) ? 1 : 0, targetsOf(item).some(word => wordInDifficulty(profile, word)) ? 1 : 0, targetsOf(item).filter(word => inGame.has(word)).length, item.from && picked.some(other => other.word === item.from || other.from === item.word) ? 1 : 0, views.get(item.id) || 0, targetsOf(item).filter(word => previous.has(word)).length, Math.max(...targetsOf(item).map(uses))];
       const [best] = items.filter(item => !picked.includes(item)).map(item => ({ item, key: [...score(item), Math.random()] })).sort((a, b) => { const i = a.key.findIndex((value, at) => value !== b.key[at]); return a.key[i] - b.key[i]; });
       if (best) picked.push(best.item);
     }
   };
-  if (kind === 'names') { take(bank.filter(item => !item.invented), 1); take(bank.filter(item => item.invented), PER_CHALLENGE - 1); }
-  else if (kind === 'read') {
-    // Tant qu'un mot des missions 1 à 5 reste fermé, la première lecture est une syllabe qui aide à l'ouvrir.
+  // Tant qu'un mot des missions 1 à 5 reste fermé, la première lecture est une syllabe qui aide à l'ouvrir.
+  // Missions 10 et 11 : elle ouvre le défi des prénoms. La mission 12 est réservée au son OU.
+  const opens = kind === 'read' || kind === 'names' && !mission.challenges.some(challenge => challenge.kind === 'read');
+  if (opens) {
     const [code] = openingSyllables(profile, [...R17_WORDS, ...M05_OPENABLE_WORDS], { canUse: graph => sounds.has(graph), exclude: previousTargets });
-    if (code && R17_CODES.some(item => item.code === code)) picked.push({ id: `M0${mission.number}-SYL-${code}`, kind: 'read', text: code, syllable: true });
-    take(bank, PER_CHALLENGE - picked.length);
-  } else take(bank, PER_CHALLENGE);
+    if (code && R17_CODES.some(item => item.code === code)) picked.push({ id: `M${String(mission.number).padStart(2, '0')}-SYL-${code}`, kind, text: code, syllable: true });
+  }
+  if (kind === 'names') { take(bank.filter(item => !item.invented), 1 - picked.length); take(bank.filter(item => item.invented), PER_CHALLENGE - 1); }
+  else take(bank, PER_CHALLENGE - picked.length);
   const easy = lastRunFailed(profile, mission, index);
-  return picked.map(item => ({ ...(easy ? easierItem(item) : item), ...(readable(item) ? {} : { guided: true }) }));
+  return picked.map((item, i) => ({ ...(easy ? easierItem(item) : item), ...(kind === 'sound' && !i ? { model: true } : {}), ...(readable(item) ? {} : { guided: true }) }));
 }
 
 /* Récompense donnée dès que les cinq pièces sont gagnées, y compris pour un ancien profil :

@@ -49,6 +49,8 @@ function wordsOfMatch(entry) {
   if (entry.readingEvidence?.kind !== 'word_match' || entry.interpretable === false || entry.help || entry.solutionRevealedBeforeResponse !== false) return [];
   return (entry.readingEvidence.words || []).filter(word => entry.wordResults?.[word] === true).map(normalizeWord).filter(Boolean);
 }
+/* Deux mots proches lus à voix haute (missions 10 à 12) : jugés ensemble. */
+const wordsOfPair = entry => entry.readingEvidence?.kind === 'oral_words' && entry.correct && entry.interpretable !== false && !entry.help && entry.validation === 'parent' && entry.solutionRevealedBeforeResponse === false ? entry.readingEvidence.words.map(normalizeWord).filter(Boolean) : [];
 const NAMES = new Set(['milo', ...FIRST_NAMES]);
 const shown = word => NAMES.has(word) ? word[0].toLocaleUpperCase('fr') + word.slice(1) : word;
 
@@ -57,7 +59,7 @@ export function getReadWords(history = []) {
   for (const entry of history) {
     const word = successfulWord(entry);
     if (word) words.add(word);
-    for (const listed of [...wordsOfList(entry), ...wordsOfMatch(entry)]) words.add(listed);
+    for (const listed of [...wordsOfList(entry), ...wordsOfMatch(entry), ...wordsOfPair(entry)]) words.add(listed);
   }
   return [...words].sort((a,b)=>a.localeCompare(b,'fr')).map(word=>({word:shown(word)}));
 }

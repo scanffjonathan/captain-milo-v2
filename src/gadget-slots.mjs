@@ -6,7 +6,7 @@ export const SLOTS = ['head', 'neck', 'back', 'rightHand', 'leftHand', 'feet'];
 /* Milo ; ceux de Mila et des animaux sont dans MILA_GADGETS et COMPANION_GADGETS. */
 export const MILO_GADGETS = {
   cape: { slot: 'back' }, shield: { slot: 'leftHand' }, islandHelmet: { slot: 'head' },
-  binoculars: { slot: 'rightHand' }, stadiumBoots: { slot: 'feet' }, lasso: { slot: 'rightHand' }
+  binoculars: { slot: 'rightHand' }, stadiumBoots: { slot: 'feet' }, lasso: { slot: 'rightHand' }, snorkel: { slot: 'head' }
 };
 
 const sameSlot = (gadgets, id, other) => other !== id && !!gadgets[id]?.slot && gadgets[id].slot === gadgets[other]?.slot;
