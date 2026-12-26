@@ -6,16 +6,18 @@ const escapeText = text => String(text).replace(/[&<>"']/g, char => ({
 
 // imageFor retourne une illustration fournie par la mission ; aucun nom n'est
 // injecté visuellement pour une carte image avant sa correction.
-export function renderCardChoices({ cards, selectedIds = [], reveal = false, imageFor, cardClass = '', dataAttribute = 'data-card-id', highlightLength = 0, feedbackLabels = false }) {
+export function renderCardChoices({ cards, selectedIds = [], reveal = false, imageFor, cardClass = '', dataAttribute = 'data-card-id', highlightLength = 0, feedbackLabels = false, firstMiss = false }) {
   const selected = new Set(selectedIds);
   return cards.map(card => {
-    const showWord = reveal || card.presentation !== 'image';
+    // Premier raté : seules les cartes choisies à tort sont signalées et nommées.
+    const intruder = !card.expected && selected.has(card.id);
+    const showWord = (firstMiss ? intruder : reveal) || card.presentation !== 'image';
     const showImage = card.presentation !== 'word';
-    const state = reveal ? (card.expected ? 'good' : selected.has(card.id) ? 'wrong' : '') : '';
+    const state = firstMiss ? (intruder ? 'wrong' : '') : reveal ? (card.expected ? 'good' : selected.has(card.id) ? 'wrong' : '') : '';
     const image = showImage ? imageFor(card.word) : '';
-    const label = reveal && card.expected && highlightLength ? `<u>${escapeText(card.word.slice(0,highlightLength))}</u>${escapeText(card.word.slice(highlightLength))}` : escapeText(card.word);
+    const label = reveal && !firstMiss && card.expected && highlightLength ? `<u>${escapeText(card.word.slice(0,highlightLength))}</u>${escapeText(card.word.slice(highlightLength))}` : escapeText(card.word);
     const word = showWord ? `<b class="shown-word">${label}</b>` : '';
-    const feedback = reveal && feedbackLabels && card.expected && !selected.has(card.id) ? '<small class="card-correction">À retrouver</small>' : reveal && feedbackLabels && !card.expected && selected.has(card.id) ? '<small class="card-correction">Intrus</small>' : '';
+    const feedback = reveal && !firstMiss && feedbackLabels && card.expected && !selected.has(card.id) ? '<small class="card-correction">À retrouver</small>' : reveal && feedbackLabels && intruder ? '<small class="card-correction">Intrus</small>' : '';
     return `<button type="button" class="word-card ${escapeText(cardClass)} ${card.presentation==='word'?'card-word-only':''} ${state} ${selected.has(card.id) ? 'selected' : ''}" ${dataAttribute}="${escapeText(card.id)}" aria-pressed="${selected.has(card.id)}">${image}${word}${feedback}</button>`;
   }).join('');
 }

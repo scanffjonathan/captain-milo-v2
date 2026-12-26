@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { errorHelp, feedbackHtml, readingBlocks, spokenBlocks } from '../src/missions/error-help.mjs';
+import { errorHelp, feedbackHtml, firstMissHelp, struck, readingBlocks, spokenBlocks } from '../src/missions/error-help.mjs';
 import { startM05, answerM05, continueM05, replayM05, m05ReplayOffer, missedM05Challenges } from '../src/missions/mission-05-engine.mjs';
 import { retryM05Item, recordM05Retry, askM05Again } from '../src/missions/mission-05-session.mjs';
 import { STADIUM_DELIVERY_IMAGES as IMAGES } from '../src/missions/stadium-game.mjs';
@@ -37,6 +37,19 @@ test('la lettre qui diffère est repérée, sans HTML injecté',()=>{
  const {html}=errorHelp({type:'choice',target:'LA'},'LI');
  assert.match(html,/L<u>I<\/u>/);assert.match(html,/L<u>A<\/u>/);
  assert.doesNotMatch(errorHelp({type:'comprehension',target:'LAMA'},'<img>').html,/<img>/i);
+});
+
+test('premier raté : seule la partie fausse est barrée, la solution attend le second',()=>{
+ assert.equal(struck('TA','TU'),'T<s>A</s>');assert.equal(struck('LAMA','LAVABO'),'<s>LAMA</s>');
+ const items=[[{type:'choice',target:'LA'},'LI'],[{type:'wordChoice',target:'PAPA'},'PAPI'],[{type:'choice',target:'MA–MI'},'MA–LI'],[{type:'build',target:'LAMA',expected:[...'LAMA']},[...'LAMI']],[{type:'transform',from:'LA',target:'LI'},[...'LU']],[{type:'comprehension',target:'LAMA'},'LAPIN'],[{type:'prefix',target:'MA',expected:['MARIN']},['LIMACE']],[{type:'cards',target:'m',cards:[{id:'a',word:'moto',expected:true},{id:'b',word:'lit'}]},['b']]];
+ for(const [item,response] of items){
+  const first=feedbackHtml({feedback:{correct:false,interpretable:true,response},item,prefix:'x'}),help=firstMissHelp(item,response);
+  assert.doesNotMatch(first,/Il fallait|wanted|MARIN|moto/,item.type);
+  if(item.target.length>1)assert.ok(!first.replace(/<[^>]*>/g,'').includes(item.target),item.type);
+  if(item.target.length>1)assert.ok(!help.adult.includes(item.target),item.type);
+  if(!['prefix','cards'].includes(item.type)){assert.match(first,/<s>/);assert.match(feedbackHtml({feedback:{correct:false,interpretable:true,retried:true,response},item,prefix:'x'}),/Il fallait/);}
+ }
+ assert.doesNotMatch(firstMissHelp({type:'comprehension',target:'LAMA'},'<img>').html,/<img>/i);
 });
 
 test('un seul nouvel essai, et aucune mention d’erreur si la lecture est non interprétable',()=>{

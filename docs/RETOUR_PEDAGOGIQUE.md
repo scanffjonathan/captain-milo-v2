@@ -21,11 +21,11 @@ Une aide signalée rend l'essai non autonome, avec la règle déjà appliquée a
 
 ## « Seul » ou « avec aide » chez Captain Milo
 
-Depuis le 25 décembre 2026, à partir de la mission 6 (et dans la révision) : après une lecture à voix haute, le parent choisit « Lu seul », « Lu avec aide », « À revoir » ou « Pas interprétable ». Après un autre défi réussi, une ligne facultative demande « seul » ou « avec aide ». Le choix est rangé dans `alone` (true, false, ou absent si le parent n'a rien dit) et exporté dans `aides.confirme_seul`. « Avec aide » équivaut à une aide signalée. La pièce est toujours gagnée. Code : `src/missions/autonomy.mjs`.
+Depuis le 26 décembre 2026, dans toutes les missions et la révision, à chaque problème (auparavant : missions 6 et suivantes, en fin de défi) : après une lecture à voix haute, le parent choisit « Lu seul », « Lu avec aide », « À revoir » ou « Pas interprétable ». Après un autre problème réussi, une ligne facultative demande « seul » ou « avec aide ». Le choix est rangé dans `alone` (true, false, ou absent si le parent n'a rien dit) et exporté dans `aides.confirme_seul`. « Avec aide » équivaut à une aide signalée. Au second essai, le choix est rangé dans `retry.alone`, sans changer la première réponse. La pièce est toujours gagnée. Code : `src/missions/autonomy.mjs`.
 
 ## Nouvel essai chez Captain Milo
 
-Depuis le 23 décembre 2026, le second essai est rangé dans `retry` de la première réponse, au lieu de créer une entrée : les calculs de maîtrise, d'adaptation, de syllabes et de mots ne lisent que la première réponse. L'export le présente comme deuxième tentative (`correction_montree_avant_reessai: true`, statut `reussite_plusieurs_tentatives` ou `echec`). Une aide du parent signalée pendant ce second essai est notée sans modifier la première réponse. Une lecture « Pas interprétable » suivie de « Relire » donne deux entrées, la seconde étant un vrai premier essai.
+Depuis le 23 décembre 2026, le second essai est rangé dans `retry` de la première réponse, au lieu de créer une entrée : les calculs de maîtrise, d'adaptation, de syllabes et de mots ne lisent que la première réponse. L'export le présente comme deuxième tentative (`correction_montree_avant_reessai: false` depuis le 26 décembre 2026, car la solution n'est plus montrée au premier raté, sauf question guidée ; `true` avant ;  statut `reussite_plusieurs_tentatives` ou `echec`). Une aide du parent signalée pendant ce second essai est notée sans modifier la première réponse. Une lecture « Pas interprétable » suivie de « Relire » donne deux entrées, la seconde étant un vrai premier essai.
 
 ## Code
 

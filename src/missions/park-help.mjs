@@ -1,6 +1,6 @@
 // Textes de la mission 6 : phrases de l'adulte, explication après une erreur, noms des scènes.
 import { R17_SOUNDS } from './r17-content.mjs';
-import { compareHtml, spokenBlocks } from './error-help.mjs';
+import { compareHtml, spokenBlocks, struckParts, struckChip, missingHtml, pickHint, HINTS } from './error-help.mjs';
 import { syllablesOf, wordsIn } from './mission-06-plan.mjs';
 
 export const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -74,7 +74,29 @@ function guidedNote(item) {
 const chip = (label, html, kind = 'wanted') => `<span class="error-chip ${kind}"><small>${label}</small><b>${html}</b></span>`;
 const underline = (word, { place, letter }) => [...word].map((char, i) => lower(char) === letter && (place === 'in' || (place === 'start' ? i === 0 : i === word.length - 1)) ? `<u>${esc(char)}</u>` : esc(char)).join('');
 
-/* `html` montre l'écart à l'enfant ; `adult` remplace la consigne de l'adulte. */
+/* Lettres de l'étiquette qui contredisent l'indice ; tout le mot si le son n'y est pas. */
+const strikeClue = (word, { place, not, letter }) => [...word].map((char, i) => (place === 'in' ? !not || lower(char) === letter : i === (place === 'start' ? 0 : word.length - 1)) ? `<s>${esc(char)}</s>` : esc(char)).join('');
+export const sentenceWords = item => item.text.replace('.', '').split(' ');
+
+/* Premier raté : `html` barre la partie fausse, `adult` s'ajoute à la consigne. Jamais la solution. */
+export function parkFirstMiss(item, response) {
+  if (item.stones) return { html: struckChip(struckParts(response, item.path, '<i>·</i>')), adult: HINTS.wrong };
+  if (item.tiles) return { html: struckChip(struckParts(response, [...item.target])), adult: HINTS.wrong };
+  if (item.clues) {
+    const clue = item.clues.find(c => !clueAccepts(c, response));
+    return { html: struckChip(strikeClue(response, clue), `✗ ${esc(clueText(clue))}`), adult: HINTS.wrong };
+  }
+  if (item.images) {
+    const missed = item.answers.some(name => !response.includes(name)), extra = response.some(name => !item.answers.includes(name));
+    // Une seule image à trouver : la croix suffit, il ne « manque » rien.
+    return item.answers.length === 1 && extra ? { html: '', adult: HINTS.wrong } : { html: missingHtml(missed), adult: pickHint(missed, extra) };
+  }
+  if (!item.options) return { html: `<div class="error-compare">${chip('Morceau par morceau', wordsIn(item.text).map(pieces).join('&ensp;'), 'given')}</div>`, adult: HINTS.read };
+  if (item.kind === 'order') return { html: struckChip(response.map((word, i) => word === sentenceWords(item)[i] ? esc(word) : `<s>${esc(word)}</s>`).join(' '), '✗ Ta phrase'), adult: HINTS.wrong };
+  return { html: '', adult: HINTS.wrong };
+}
+
+/* Second raté : `html` montre l'écart à l'enfant ; `adult` remplace la consigne de l'adulte. */
 export function parkHelp(item, response) {
   if (item.stones) {
     const wrong = item.path.map((code, i) => i).filter(i => response[i] !== item.path[i]), i = wrong[0];
@@ -93,7 +115,7 @@ export function parkHelp(item, response) {
   }
   if (!item.options) {
     const words = wordsIn(item.text);
-    return { html: `<div class="error-compare">${chip('Morceau par morceau', words.map(pieces).join('&ensp;'))}</div>`, adult: `« Lis chaque morceau, puis tout ensemble : ${words.length > 1 ? lower(item.text) : slowly(item.text)} » Ensuite, laissez-le relire seul.` };
+    return { html: `<div class="error-compare">${chip('Morceau par morceau', words.map(pieces).join('&ensp;'))}</div>`, adult: `« Lis chaque morceau, puis tout ensemble : ${words.length > 1 ? lower(item.text) : slowly(item.text)} » Ensuite, laissez-le relire.` };
   }
   if (item.kind === 'order') return { html: `<div class="error-compare">${chip('✗ Ta phrase', esc(response.join(' ')) + '.', 'given')}${chip('✓ Il fallait', esc(item.text))}</div>`, adult: `« Qui a sali l’autre sur l’image ? Lisons : ${lower(item.text)} »` };
   const at = item.answers.findIndex((id, i) => id !== response[i]);

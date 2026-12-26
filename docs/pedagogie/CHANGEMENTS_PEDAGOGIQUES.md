@@ -2,6 +2,15 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
+## 26 décembre 2026 — Captain Milo : solution cachée au premier raté, « seul / avec aide » à chaque problème (règles v1.14)
+
+- Constat du créateur : la correction du premier raté donnait la réponse du second essai, qui reprend la même question.
+- Toutes les missions et la révision : au premier raté, seule la partie fausse est barrée. La solution n'apparaît qu'au second raté du même problème. La phrase de l'adulte ne la donne pas non plus.
+- « Lu seul / avec aide » est demandé à chaque problème de chaque défi, dès la mission 1, y compris au second essai. Auparavant : missions 6 et suivantes, en fin de défi.
+- Conséquence dans la mission 6 : un niveau ne monte que si les trois problèmes du défi sont confirmés « seul ». Avant, une seule touche valait pour le défi entier.
+- Inchangé : une erreur corrigée ne donne ni pièce ni gadget, et n'ajoute pas de mot à la bibliothèque.
+- Limite : avec deux propositions, barrer la mauvaise désigne la bonne.
+
 ## 25 décembre 2026 — Captain Milo : la mission 10 portera sur l'enchaînement des syllabes, avant le son OU
 
 - Observation du parent : composer un mot syllabe par syllabe est plus facile pour l'enfant que le lire en entier.

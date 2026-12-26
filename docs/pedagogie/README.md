@@ -6,7 +6,7 @@ Pour Claude Code, Codex et le créateur. État au 25 décembre 2026. Tout ce qui
 
 | | Captain Milo (lecture, 5 ans) | Wonder Mila (éveil, 3 ans et demi) |
 |---|---|---|
-| 1. Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.13) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.9) |
+| 1. Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.14) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.9) |
 | 2. Fiche de la mission | `Captain_Milo_Mission_….md` | `Wonder_Mila_Mission_….md` |
 | 3. Référentiel : notions, prérequis, seuils | `Captain_Milo_Referentiel_pedagogique_v2.md` (2.1) | `Wonder_Mila_Referentiel_pedagogique_v1.md` (1.3) |
 | 4. Cahier des charges : moteur, suivi | `Captain_Milo_Cahier_des_charges_pedagogique_v2.md` (2.1) | `Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` (1.1) |
@@ -56,7 +56,7 @@ Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Ca
 - Son complexe (OU, CH, C, G…) : mission dédiée, beaucoup de répétitions, défis faciles intercalés (règles permanentes, section 4).
 - Ordre décidé par le créateur : sons sans variante d'abord, comme OU et CH ; puis le E final muet ; puis la lettre C en trois missions : CA/CO/CU, puis CE/CI avec une opposition franche, puis les deux mélangés (même section).
 - Indiquer les syllabes à faire lire pour ouvrir chaque nouveau mot.
-- Prévoir pour chaque exercice ce que l'enfant voit après une erreur et la phrase à dire par l'adulte.
+- Prévoir pour chaque exercice ce que l'enfant voit après une erreur et la phrase à dire par l'adulte. Chez Milo : au premier raté, la partie fausse barrée sans la solution ; la solution au second (règles v1.14, §7.1).
 - Quand des syllabes sont enchaînées, elles forment de préférence un vrai mot, que l'adulte dit en entier.
 - Ajouter les questions de la mission à la révision « L'os enterré ».
 - Ne pas refaire les missions 1 à 4 pour les différencier (décision du créateur). La variété des jeux se fait à partir de la mission 5.

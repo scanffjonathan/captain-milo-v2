@@ -441,3 +441,11 @@ body:has(.game-shell .game-top) .compact #fullscreen-toggle svg{padding:4px;widt
 .show-stage .quiet-btn{position:absolute;right:16px;top:14px;color:#fff}
 @keyframes show-stage{from{opacity:0}}
 .victory-waiting{display:none!important}
+/* Premier raté chez Milo : la partie fausse est barrée d'un trait oblique, la solution reste cachée. */
+.game-shell :is(span,b):has(>s){white-space:nowrap}
+.game-shell s{position:relative;display:inline-block;text-decoration:none}
+.game-shell s::after{content:'';position:absolute;inset:14% -4%;background:linear-gradient(to top right,#0000 calc(50% - .055em),#d3122a calc(50% - .05em) calc(50% + .05em),#0000 calc(50% + .055em));pointer-events:none}
+.first-miss :is(.word-card,.park-photo,.park-crate).wrong{position:relative}
+.first-miss :is(.word-card,.park-photo,.park-crate).wrong::before{content:'';position:absolute;inset:6%;z-index:3;pointer-events:none;background:linear-gradient(to top right,#0000 calc(50% - 5px),#d3122a calc(50% - 4px) calc(50% + 4px),#0000 calc(50% + 5px))}
+.first-miss .slot.wrong{color:#102d53;border-color:#c51f31;background:#ffe1e1}
+.first-miss .shown-word{position:relative;z-index:4}

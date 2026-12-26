@@ -41,8 +41,8 @@ Les textes lus par l'adulte sont dans `src/missions/syllable-missions.mjs`.
 2. **Rien ne bloque.** Chaque défi a toujours trois questions. Si un son n'est pas disponible, la question est guidée : l'adulte dit les sons et montre la réponse. Elle compte pour la pièce, pas comme réussite autonome.
 3. **Choix des questions :** jamais vues d'abord, puis les mots les moins employés ; un mot en difficulté récente est mis de côté.
 4. **Ouverture des mots des missions 1 à 5 :** tant qu'un mot reste fermé, la première lecture à voix haute est une syllabe utile (règles permanentes v1.5).
-5. **Erreur :** explication, un nouvel essai, pas de pièce pour cette fois ; seuls les défis manqués se rejouent (règles v1.6).
-6. **Seul ou avec aide :** jugé à chaque lecture à voix haute ; question facultative après les autres défis réussis (règles v1.13). Si l'adulte cache une syllabe avec le doigt, choisir « Lu avec aide ». Aucun effet sur la pièce ni sur le niveau de ces missions.
+5. **Erreur :** partie fausse barrée sans la solution, un nouvel essai, solution au second raté, pas de pièce pour cette fois ; seuls les défis manqués se rejouent (règles v1.14).
+6. **Seul ou avec aide :** jugé à chaque lecture à voix haute ; question facultative après chaque autre problème réussi (règles v1.14). Si l'adulte cache une syllabe avec le doigt, choisir « Lu avec aide ». Aucun effet sur la pièce ni sur le niveau de ces missions.
 7. **Images :** l'adulte peut les nommer, jamais lire le mot. Les mots apparaissent sous les images après la réponse.
 8. **Révision :** les mots de ces missions, une fois rencontrés, reviennent dans « L'os enterré ». Les trois mots à relier n'y sont pas repris : ce jeu ne cible pas un mot précis.
 

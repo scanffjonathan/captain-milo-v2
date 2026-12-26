@@ -62,7 +62,7 @@ Six défis × 3 questions = 18 questions, sauf reprises. Environ 10 minutes, en 
 ### 3.2 Niveaux
 - Le niveau est propre à chaque défi et conservé d'une partie à l'autre, déduit de l'historique.
 - Départ : N1. Pour D1, départ en N2 si au moins quatre des cinq dernières constructions ou reconnaissances autonomes de syllabes sont réussies. Pour D2 à D5, départ en N2 si la bibliothèque contient au moins cinq mots. D6 commence toujours en N1.
-- Défi réussi sans erreur et confirmé « seul » par le parent : niveau suivant à la prochaine partie. Réussi avec aide, ou sans confirmation : même niveau. Les niveaux de secours (S guidé, S) remontent sans confirmation. Défi manqué : niveau inférieur. La pièce est gagnée dans tous les cas de réussite.
+- Défi réussi sans erreur et confirmé « seul » par le parent à chaque problème : niveau suivant à la prochaine partie. Réussi avec aide, ou sans confirmation : même niveau. Les niveaux de secours (S guidé, S) remontent sans confirmation. Défi manqué : niveau inférieur. La pièce est gagnée dans tous les cas de réussite.
 - Les questions déjà vues passent après les autres. Positions mélangées à chaque présentation.
 - **Démonstration de la consonne finale**, une fois, hors score, avant la première question qui en contient une : l'adulte lit SU, ajoute R, lit SUR. SUR n'est dans aucune banque.
 - **Démonstration de la phrase**, une fois, hors score, avant D6 en N1 : l'adulte lit « PAPA A RI. » en suivant du doigt.
@@ -71,7 +71,7 @@ Six défis × 3 questions = 18 questions, sauf reprises. Environ 10 minutes, en 
 - Bouton A/a sur les six défis, bouton d'observation, textes rendus par le jeu en police « Lecture Milo ». Le geste est toujours possible en touchant, sans glisser.
 - L'adulte ne lit jamais un mot de D3, D4, D5 ou D6 avant la réponse. Il peut nommer toutes les images, sans désigner la bonne, et répéter dictées et indices sans que cela compte comme une aide.
 - Les objets à choisir ont le même aspect. Aucun indice par la couleur, la place ou la taille.
-- Erreur : explication, puis un nouvel essai de la même question, solution cachée (règle v1.6). Phrase de l'adulte indiquée pour chaque défi.
+- Erreur : partie fausse barrée sans la solution, puis un nouvel essai de la même question ; solution au second raté (règle v1.14). Les phrases de l'adulte indiquées pour chaque défi sont celles du second raté.
 - Bibliothèque : seuls les mots isolés réussis en D4 et D5 y entrent. Pas ceux de D2 (un modèle est affiché), D3 (analyse partielle) ou D6 (phrase).
 - Chaque ligne des tableaux est une question exacte, identifiant préfixé `M06-`. Rien n'est inventé en cours de jeu. S : secours ; N1 à N3 : niveaux.
 - Une question n'est admissible que si tous les sons écrits qu'elle affiche sont disponibles, sauf en S guidé. Les noms des images ne comptent pas.

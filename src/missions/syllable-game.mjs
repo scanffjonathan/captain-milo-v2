@@ -1,13 +1,13 @@
 // Écran de jeu, suivi et fin des missions 7, 8 et 9.
 import { createSyllableEngine, shuffleItem, emptyInput, targetsOf } from './syllable-engine.mjs';
-import { questionHtml, readyResponse, isRight, adultNote, rereadNote, errorNote, showsWord } from './syllable-view.mjs';
+import { questionHtml, readyResponse, isRight, adultNote, rereadNote, errorNote, firstMissNote, showsWord } from './syllable-view.mjs';
 import { splitWord, SYLLABLE_MECHANICS } from './syllable-missions.mjs';
 import { SYLLABLE_GADGETS } from './syllable-gadgets.mjs';
 import { COMPANION_GADGETS } from '../companions/companion-gadgets.mjs';
 import { getCompanion } from '../companions/companion.mjs';
 import { retryM05Item, recordM05Retry, recordM05Result } from './mission-05-session.mjs';
-import { feedbackHtml, replayLabel } from './error-help.mjs';
-import { autonomyHtml, toggleAutonomy, markAutonomy, markRunAutonomy } from './autonomy.mjs';
+import { feedbackHtml, isFirstMiss, replayLabel } from './error-help.mjs';
+import { asksAutonomy, autonomyHtml, toggleAutonomy, markAutonomy, markItemAutonomy, recordRetry } from './autonomy.mjs';
 import { esc } from './park-help.mjs';
 import { victoryHtml } from '../victory.mjs';
 import { playPieceAward } from '../piece-award.mjs';
@@ -63,16 +63,15 @@ export function createSyllableGame(mission, hooks) {
     tracker?.clock.start(`retry-${session.entryId}`);
     persist(); rerender();
   };
-  const answerRetry = (correct, response) => {
+  const answerRetry = (correct, response, autonomy) => {
     if (!recordM05Retry(session, correct)) return;
     session.feedback.response = response;
     if (correct) session.lit[session.itemIndex] = true;
-    const entry = (getProfile().history || []).find(e => e.id === session.entryId);
-    if (entry) entry.retry = { attempts: 2, timestamp: new Date().toISOString(), correct, response, solutionRevealedBeforeResponse: true, trace: { responseMs: tracker?.clock.elapsed(`retry-${session.entryId}`) ?? null } };
+    recordRetry(getProfile(), session.entryId, { correct, response, autonomy, responseMs: tracker?.clock.elapsed(`retry-${session.entryId}`) ?? null });
     tracker?.clock.stop(); persist(); rerender();
   };
   const answer = (correct, response, interpretable = true, autonomy = null) => {
-    if (session.retrying) { answerRetry(correct, response); return; }
+    if (session.retrying) { answerRetry(correct, response, autonomy); return; }
     const profile = getProfile(), item = current(), before = pieces().length, context = itemContext(), oral = isOral(item);
     const traced = tracker?.answered(session, context) || {};
     if (!(review ? recordM05Result(session, correct, { interpretable }) : engine.answer(profile, session, correct, { interpretable }))) return;
@@ -84,22 +83,21 @@ export function createSyllableGame(mission, hooks) {
       sessionId: session.id, missionId: mission.id, challengeId: context.challengeId, itemId: item.id, miniGame: context.miniGame, primaryObjective: context.primaryObjective, secondaryNotions: [],
       level: item.guided ? 'SG' : item.easy ? 'S' : 'N1', runKey: session.runKey, target: context.target, expected, response: item.kind === 'match' ? item.words.map(word => response[word]) : response, options: item.images || item.options || [],
       correct, firstCorrect: correct, interpretable, help: !!item.guided, nearModel: !!item.guided || worked.every(word => session.modelled.includes(word)),
-      mode: oral ? 'parent_oral' : ['image', 'match'].includes(item.kind) ? 'auto_silent_target' : 'auto_oral_prompt', validation: oral ? 'parent' : 'automatic', displayCase: getCase(), correctionShown: true, solutionRevealedBeforeResponse: !!item.guided,
+      mode: oral ? 'parent_oral' : ['image', 'match'].includes(item.kind) ? 'auto_silent_target' : 'auto_oral_prompt', validation: oral ? 'parent' : 'automatic', displayCase: getCase(), correctionShown: correct, solutionRevealedBeforeResponse: !!item.guided,
       readingEvidence: null, ...answerDetails(item, { response, correct, modelled: session.modelled }), ...traced, ...review?.entry(session),
     });
     markAutonomy(profile, entry, autonomy);
     if (interpretable) session.previousTargets.push(...worked);
     // Le mot écrit est montré après une construction ou une erreur : le relire n'est plus autonome.
     if (interpretable && (!correct || ['missing', 'build', 'change'].includes(item.kind))) session.modelled.push(...worked);
-    tracker?.recorded(session, entry); session.entryId = entry.id;
+    tracker?.recorded(session, entry); session.entryId = entry.id; session.autonomy = null;
     persist(); rerender();
   };
-  const asksAutonomy = () => !review && !isOral(current()) && isLast() && session.challengeCorrect && !!session.feedback?.correct;
   const next = () => {
+    if (asksAutonomy(session.feedback, isOral(current()))) markItemAutonomy(getProfile(), session.entryId, session.autonomy, session.feedback.retried);
+    session.autonomy = null;
     if (review) { review.next(); return; }
     const before = pieces().length;
-    if (asksAutonomy()) markRunAutonomy(getProfile(), session.runKey, session.autonomy);
-    session.autonomy = null;
     if (!engine.next(getProfile(), session)) return;
     justAwarded = !session.completed && pieces().length > before;
     persist(); show(session.completed ? `m${number}complete` : `m${number}game`);
@@ -119,14 +117,15 @@ export function createSyllableGame(mission, hooks) {
     if (!session) return '';
     if (session.completed) return completeView();
     const item = current(), { feedback } = session, done = !!feedback, index = session.challengeIndex, won = pieces();
-    const help = done && !feedback.correct && feedback.interpretable !== false ? errorNote(item, feedback.response) : null;
-    const note = help ? help.adult : showsWord(item, feedback) ? rereadNote(item) : adultNote(item);
+    const help = done && !feedback.correct && feedback.interpretable !== false ? (feedback.retried ? errorNote : firstMissNote)(item, feedback.response) : null;
+    // Premier raté : un conseil suit la consigne. Second raté : l'explication la remplace.
+    const note = help ? feedback.retried ? help.adult : adultNote({ ...item, guided: false }) + help.adult : showsWord(item, feedback) ? rereadNote(item) : adultNote(item);
     let content = `<details class="parent-note" open><summary>Pour l’adulte</summary><p>${note}</p></details>${questionHtml(item, session, done)}`;
     if (!done && ACTIONS[item.kind]) content += `<button class="primary visual-validate park-check" data-syl-check ${readyResponse(item, session.input) ? '' : 'disabled'}>${ACTIONS[item.kind]}</button>`;
-    if (done) content += feedbackHtml({ feedback, item, prefix: 'syl', helpHtml: help?.html, replayLater: !review && !session.challengeCorrect && isLast() && !won.includes(challenges[index].id) });
-    if (done && asksAutonomy()) content += autonomyHtml('syl', session.autonomy);
+    if (done) content += feedbackHtml({ feedback, item, prefix: 'syl', helpHtml: help?.html, oral: isOral(item), replayLater: !review && !session.challengeCorrect && isLast() && !won.includes(challenges[index].id) });
+    if (asksAutonomy(feedback, isOral(item))) content += autonomyHtml('syl', session.autonomy);
     const wins = Object.keys(session.chaseWins).length, mood = done ? feedback.correct ? 'success' : 'try' : 'neutral';
-    return `<main class="game-shell m2-shell zoo-shell island-shell${caseClass(true)}">${review ? review.header(session) : `<header class="game-top"><button class="icon-btn" id="leave" data-syl-home aria-label="Quitter">⌂</button><span class="exercise-count">${session.replay ? `${session.replayCount - session.queue.length}/${session.replayCount}` : `${index + 1}/${total}`}</span><span class="piece-live">🧩 ${won.length}/${total}</span><div class="chase"><span class="start-point">Départ</span><div class="road"></div>${miloPose('run', { className: 'chase-milo', style: `left:${Math.round(wins / (session.chaseTotal || total) * 76)}%` })}<span class="zoo-goal">${mission.goal}</span></div><button class="icon-btn" id="parent" data-syl-parent aria-label="Espace parent">👨‍👩‍👧</button>${caseToggle(true)}</header>`}<aside class="exercise-milo ${mood}">${miloPose(mood)}</aside><section class="challenge zoo-challenge park-scene syl-scene syl-at-${number}-${item.kind} ${done ? feedback.correct ? 'park-success' : 'park-answered' : ''}" data-syl-kind="${item.kind}"><h2 class="zoo-title">${esc(challenges[index].title)}</h2>${content}</section></main>`;
+    return `<main class="game-shell m2-shell zoo-shell island-shell${caseClass(true)}">${review ? review.header(session) : `<header class="game-top"><button class="icon-btn" id="leave" data-syl-home aria-label="Quitter">⌂</button><span class="exercise-count">${session.replay ? `${session.replayCount - session.queue.length}/${session.replayCount}` : `${index + 1}/${total}`}</span><span class="piece-live">🧩 ${won.length}/${total}</span><div class="chase"><span class="start-point">Départ</span><div class="road"></div>${miloPose('run', { className: 'chase-milo', style: `left:${Math.round(wins / (session.chaseTotal || total) * 76)}%` })}<span class="zoo-goal">${mission.goal}</span></div><button class="icon-btn" id="parent" data-syl-parent aria-label="Espace parent">👨‍👩‍👧</button>${caseToggle(true)}</header>`}<aside class="exercise-milo ${mood}">${miloPose(mood)}</aside><section class="challenge zoo-challenge park-scene syl-scene syl-at-${number}-${item.kind} ${done ? feedback.correct ? 'park-success' : `park-answered ${isFirstMiss(feedback) ? 'first-miss' : ''}` : ''}" data-syl-kind="${item.kind}"><h2 class="zoo-title">${esc(challenges[index].title)}</h2>${content}</section></main>`;
   }
 
   function bind() {

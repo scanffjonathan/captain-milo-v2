@@ -3,7 +3,7 @@
 import { stadiumImageArt } from './stadium-game.mjs';
 import { objectArt } from './park-view.mjs';
 import { esc, soundOf } from './park-help.mjs';
-import { compareHtml } from './error-help.mjs';
+import { compareHtml, isFirstMiss, struck, struckParts, struckChip, HINTS } from './error-help.mjs';
 import { oralJudgeHtml } from './autonomy.mjs';
 import { syllableSet, readingDecor } from './syllable-scenes.mjs';
 import { splitWord, NEW_IMAGES } from './syllable-missions.mjs';
@@ -16,21 +16,25 @@ export const wordArt = name => NEW_IMAGES.includes(name) ? `<img class="park-obj
 const slowly = word => word.length < 3 ? `${[...word].map(soundOf).join('… ')}… ${lower(word)}` : `${splitWord(word).map(lower).join('… ')}… ${lower(word)}`;
 
 /* Une syllabe sur son support : wagon, assiette ou planète. */
-const holder = (code, { state = '', attribute = '', disabled = false, label = '', i = 0 } = {}) => `<button class="syl-block syl-tone-${i % 4} ${state} ${code ? '' : 'empty'}" ${attribute} ${label ? `aria-label="${esc(label)}"` : ''} ${off(disabled)}>${code ? text(code) : '<b aria-hidden="true">?</b>'}</button>`;
+const holder = (code, { state = '', attribute = '', disabled = false, label = '', i = 0, html = null } = {}) => `<button class="syl-block syl-tone-${i % 4} ${state} ${code ? '' : 'empty'}" ${attribute} ${label ? `aria-label="${esc(label)}"` : ''} ${off(disabled)}>${html ? `<span class="case-text"><span>${html}</span></span>` : code ? text(code) : '<b aria-hidden="true">?</b>'}</button>`;
 const choices = (options, input, done, className = '') => `<div class="syl-choices ${className}">${options.map((code, i) => { const used = input.held === i || input.slots.includes(i); return `<button class="syl-tile ${input.held === i ? 'selected' : ''}" data-syl-tile="${i}" aria-pressed="${used}" ${off(done || input.slots.includes(i))}>${text(code)}</button>`; }).join('')}</div>`;
 
-function missingView(item, { input }, done) {
+/* Premier raté : lettres fausses barrées sur le support, sans rien montrer d'autre. */
+const struckOn = (first, given, wanted) => first && given !== wanted ? struck(given, wanted) : null;
+function missingView(item, { input, feedback }, done) {
+  const first = isFirstMiss(feedback);
   const parts = splitWord(item.word), chosen = item.options[input.held];
-  const blocks = parts.map((code, i) => i !== item.hole ? holder(code, { disabled: true, i }) : holder(done ? item.answer : chosen, { state: done ? 'good' : 'hole', disabled: true, i, label: chosen ? `Place choisie : ${chosen}` : 'Place vide' })).join('');
+  const blocks = parts.map((code, i) => i !== item.hole ? holder(code, { disabled: true, i }) : holder(first ? feedback.response : done ? item.answer : chosen, { html: struckOn(first, feedback?.response, item.answer), state: first ? 'wrong' : done ? 'good' : 'hole', disabled: true, i, label: chosen ? `Place choisie : ${chosen}` : 'Place vide' })).join('');
   return `<p class="child-copy">Quelle syllabe manque ?</p>${syllableSet(item, blocks)}${done ? '' : choices(item.options, input, done)}`;
 }
 function buildView(item, { input, feedback }, done) {
-  const blocks = item.path.map((code, i) => { const given = done ? feedback.response[i] : item.options[input.slots[i]]; return holder(given, { state: done ? given === code ? 'good' : 'wrong' : given ? 'placed' : 'hole', disabled: done || !given, attribute: `data-syl-unplace="${i}"`, label: given ? `Retirer ${given}` : `Place ${i + 1}`, i }); }).join('');
+  const first = isFirstMiss(feedback);
+  const blocks = item.path.map((code, i) => { const given = done ? feedback.response[i] : item.options[input.slots[i]]; return holder(given, { html: struckOn(first, given, code), state: done ? given === code ? first ? 'placed' : 'good' : 'wrong' : given ? 'placed' : 'hole', disabled: done || !given, attribute: `data-syl-unplace="${i}"`, label: given ? `Retirer ${given}` : `Place ${i + 1}`, i }); }).join('');
   return `<p class="child-copy">Écris le mot avec deux syllabes.</p>${syllableSet(item, blocks)}${done ? '' : choices(item.options, input, done)}`;
 }
 function changeView(item, { input, feedback }, done) {
-  const from = splitWord(item.from), shown = done ? feedback.response : changedParts(item, input);
-  const blocks = shown.map((code, i) => holder(code, { state: done ? code === item.path[i] ? 'good' : 'wrong' : code !== from[i] ? 'placed' : 'target', disabled: done, attribute: `data-syl-slot="${i}"`, i })).join('');
+  const first = isFirstMiss(feedback), from = splitWord(item.from), shown = done ? feedback.response : changedParts(item, input);
+  const blocks = shown.map((code, i) => holder(code, { html: struckOn(first, code, item.path[i]), state: done ? code === item.path[i] ? first ? '' : 'good' : 'wrong' : code !== from[i] ? 'placed' : 'target', disabled: done, attribute: `data-syl-slot="${i}"`, i })).join('');
   return `<p class="child-copy">Change une seule syllabe.</p>${syllableSet(item, blocks)}${done ? '' : choices(item.options, input, done)}`;
 }
 export const changedParts = (item, input) => splitWord(item.from).map((code, i) => input.changed?.at === i ? item.options[input.changed.tile] : code);
@@ -39,20 +43,22 @@ function readView(item, session, done) {
   const named = item.kind === 'names';
   return `${readingDecor(item, session)}<div class="park-sign syl-sign ${item.text.length < 3 ? '' : 'park-sign-medium'}">${text(item.text)}</div><p class="child-copy">${named ? 'Lis ce prénom.' : item.syllable ? 'Lis cette syllabe.' : 'Lis ce mot.'}</p>${done ? '' : oralJudgeHtml('syl', session.retrying)}`;
 }
-const card = (name, { state, chosen, done, extra = '', attribute }) => `<button class="word-card park-card ${state}" ${attribute} aria-label="${esc(name)}" aria-pressed="${chosen}" ${off(done)}>${extra}${wordArt(name)}${done ? `<b class="shown-word case-text">${esc(name.toUpperCase())}</b>` : ''}</button>`;
+const card = (name, { state, chosen, done, extra = '', attribute, named = done }) => `<button class="word-card park-card ${state}" ${attribute} aria-label="${esc(name)}" aria-pressed="${chosen}" ${off(done)}>${extra}${wordArt(name)}${named ? `<b class="shown-word case-text">${esc(name.toUpperCase())}</b>` : ''}</button>`;
 function imageView(item, { input, feedback }, done) {
+  const first = isFirstMiss(feedback);
   const picked = done ? feedback.response : input.chosen[0];
-  return `<div class="park-sign syl-word">${text(item.word)}</div><p class="child-copy">Lis le mot et choisis l’image.</p><div class="syl-images syl-images-${item.images.length}">${item.images.map(name => card(name, { state: done ? name === item.answer ? 'good' : name === picked ? 'wrong' : '' : name === picked ? 'selected' : '', chosen: name === picked, done, attribute: `data-syl-image="${esc(name)}"` })).join('')}</div>`;
+  return `<div class="park-sign syl-word">${text(item.word)}</div><p class="child-copy">Lis le mot et choisis l’image.</p><div class="syl-images syl-images-${item.images.length}">${item.images.map(name => card(name, { state: done ? name === item.answer ? first ? '' : 'good' : name === picked ? 'wrong' : '' : name === picked ? 'selected' : '', chosen: name === picked, done, named: done && (!first || name === picked), attribute: `data-syl-image="${esc(name)}"` })).join('')}</div>`;
 }
 function pickView(item, { input, feedback }, done) {
+  const first = isFirstMiss(feedback);
   const picked = done ? feedback.response : input.chosen[0];
-  return `<p class="child-copy">Écoute, puis choisis le mot écrit.</p><div class="syl-orders">${item.options.map((word, i) => `<button class="syl-order syl-tone-${i % 4} ${done ? word === item.word ? 'good' : word === picked ? 'wrong' : '' : word === picked ? 'selected' : ''}" data-syl-pick="${esc(word)}" aria-pressed="${word === picked}" ${off(done)}>${text(word)}</button>`).join('')}</div>`;
+  return `<p class="child-copy">Écoute, puis choisis le mot écrit.</p><div class="syl-orders">${item.options.map((word, i) => `<button class="syl-order syl-tone-${i % 4} ${done ? word === item.word ? first ? '' : 'good' : word === picked ? 'wrong' : '' : word === picked ? 'selected' : ''}" data-syl-pick="${esc(word)}" aria-pressed="${word === picked}" ${off(done)}>${first && word === picked ? `<span class="case-text">${struck(word, item.word)}</span>` : text(word)}</button>`).join('')}</div>`;
 }
 /* Relier : toucher un mot, puis son image. Le numéro du mot s'affiche sur l'image. */
 function matchView(item, { input, feedback }, done) {
-  const pairs = done ? feedback.response : input.pairs, at = name => item.words.findIndex(word => pairs[word] === name);
-  const words = item.words.map((word, i) => `<button class="syl-order syl-tone-${i} ${done ? pairs[word] === lower(word) ? 'good' : 'wrong' : input.held === word ? 'selected' : pairs[word] ? 'linked' : ''}" data-syl-word="${esc(word)}" aria-pressed="${input.held === word}" ${off(done)}><i class="syl-number">${i + 1}</i>${text(word)}</button>`).join('');
-  const images = item.images.map(name => { const i = at(name), wanted = item.words.findIndex(word => lower(word) === name), n = done ? wanted : i; return card(name, { state: done ? i >= 0 ? i === wanted ? 'good' : 'wrong' : '' : i >= 0 ? 'selected' : '', chosen: i >= 0, done, attribute: `data-syl-link="${esc(name)}"`, extra: n >= 0 ? `<i class="syl-number syl-tone-${n}">${n + 1}</i>` : '' }); }).join('');
+  const first = isFirstMiss(feedback), pairs = done ? feedback.response : input.pairs, at = name => item.words.findIndex(word => pairs[word] === name);
+  const words = item.words.map((word, i) => `<button class="syl-order syl-tone-${i} ${done ? pairs[word] === lower(word) ? first ? 'linked' : 'good' : 'wrong' : input.held === word ? 'selected' : pairs[word] ? 'linked' : ''}" data-syl-word="${esc(word)}" aria-pressed="${input.held === word}" ${off(done)}><i class="syl-number">${i + 1}</i>${text(word)}</button>`).join('');
+  const images = item.images.map(name => { const i = at(name), wanted = item.words.findIndex(word => lower(word) === name), n = done && !first ? wanted : i; return card(name, { state: done ? i >= 0 ? i === wanted ? first ? 'selected' : 'good' : 'wrong' : '' : i >= 0 ? 'selected' : '', chosen: i >= 0, done, named: done && !first, attribute: `data-syl-link="${esc(name)}"`, extra: n >= 0 ? `<i class="syl-number syl-tone-${n}">${n + 1}</i>` : '' }); }).join('');
   return `<p class="child-copy">Touche un mot, puis son image.</p><div class="syl-match"><div class="syl-words">${words}</div><div class="syl-images syl-images-${item.images.length}">${images}</div></div>`;
 }
 const VIEWS = { missing: missingView, build: buildView, change: changeView, read: readView, names: readView, image: imageView, pick: pickView, match: matchView };
@@ -96,14 +102,20 @@ export function adultNote(item) {
 const targets = item => item.words || [item.word || item.text];
 export const rereadNote = item => `Dites : « Relis le mot que tu as écrit. » Montrez les syllabes : « ${slowly(item.word)}. »`;
 
-/* Après une erreur : l'écart pour l'enfant (`html`), la phrase pour l'adulte. */
+const inPieces = (word, kind) => `<div class="error-compare"><span class="error-chip ${kind}"><small>Morceau par morceau</small><b>${(word.length < 3 ? [...word] : splitWord(word)).map(esc).join('<i>·</i>')}</b></span></div>`;
+/* Premier raté : la partie fausse barrée, et un conseil ajouté à la consigne. Jamais la solution. */
+export function firstMissNote(item, response) {
+  if (item.kind === 'read' || item.kind === 'names') return { html: inPieces(item.text, 'given'), adult: HINTS.read };
+  if (item.kind === 'match' || item.kind === 'image') return { html: '', adult: HINTS.wrong };
+  return { html: struckChip(item.kind === 'missing' ? struck(response, item.answer) : item.kind === 'pick' ? struck(response, item.word) : struckParts(response, item.path)), adult: HINTS.wrong };
+}
+/* Second raté : l'écart pour l'enfant (`html`), la phrase pour l'adulte. */
 export function errorNote(item, response) {
-  const blocks = word => `<div class="error-compare"><span class="error-chip wanted"><small>Morceau par morceau</small><b>${(word.length < 3 ? [...word] : splitWord(word)).map(esc).join('<i>·</i>')}</b></span></div>`;
-  if (item.kind === 'read' || item.kind === 'names') return { html: blocks(item.text), adult: `« Lis chaque morceau, puis tout ensemble : ${slowly(item.text)}. » Ensuite, laissez-le relire seul.` };
+  if (item.kind === 'read' || item.kind === 'names') return { html: inPieces(item.text, 'wanted'), adult: `« Lis chaque morceau, puis tout ensemble : ${slowly(item.text)}. » Ensuite, laissez-le relire.` };
   if (item.kind === 'missing') return { html: compareHtml(response, item.answer), adult: `« Avec ${lower(response)}, on lirait ${splitWord(item.word).map((code, i) => lower(i === item.hole ? response : code)).join('')}. On veut ${lower(item.word)} : ${slowly(item.word)}. Quelle lettre change ? »` };
   if (item.kind === 'match') {
     const wrong = item.words.filter(word => response[word] !== lower(word));
-    return { html: `<div class="park-list-help"><p>À relire : ${wrong.map(word => `<b>${esc(word)}</b>`).join(', ')}</p></div>`, adult: `« Relis ce mot morceau par morceau : ${slowly(wrong[0])}. » Laissez l’enfant trouver l’image.` };
+    return { html: `<div class="park-list-help"><p>À relire : ${wrong.map(word => `<b>${esc(word)}</b>`).join(', ')}</p></div>`, adult: `« Relis ce mot morceau par morceau : ${slowly(wrong[0])}. » Puis montrez son image.` };
   }
   if (item.kind === 'image') return { html: compareHtml(response.toUpperCase(), item.word), adult: `« Relis le mot : ${slowly(item.word)}. Tu as choisi ${response}. »` };
   const given = item.kind === 'pick' ? response : response.join('');

@@ -3,10 +3,10 @@ import { MISSION_06, M06_CHALLENGES } from './mission-06.mjs';
 import { startM06, presentM06, answerM06, continueM06, replayM06, m06ReplayOffer, missedM06, askM06Again, shuffleM06Item, emptyInput, m06Pieces } from './mission-06-engine.mjs';
 import { m06Demo, syllablesOf } from './mission-06-plan.mjs';
 import { recordM05Result, retryM05Item, recordM05Retry } from './mission-05-session.mjs';
-import { feedbackHtml, replayLabel } from './error-help.mjs';
-import { esc, adultNote, pathWordNote, parkHelp, changedPlaces, isReversal } from './park-help.mjs';
+import { feedbackHtml, isFirstMiss, replayLabel } from './error-help.mjs';
+import { esc, adultNote, pathWordNote, parkHelp, parkFirstMiss, changedPlaces, isReversal } from './park-help.mjs';
 import { challengeHtml, demoHtml, readyResponse, isRight, machineLetters } from './park-view.mjs';
-import { autonomyHtml, toggleAutonomy, markAutonomy, markRunAutonomy } from './autonomy.mjs';
+import { asksAutonomy, autonomyHtml, toggleAutonomy, markAutonomy, markItemAutonomy, recordRetry } from './autonomy.mjs';
 import { victoryHtml } from '../victory.mjs';
 import { playPieceAward } from '../piece-award.mjs';
 import { R17_SOUNDS } from './r17-content.mjs';
@@ -88,16 +88,15 @@ export function createParkGame(hooks) {
   const askAgain = () => { if (!askM06Again(session)) return; session.input = emptyInput(); persist(); rerender(); };
   /* Deuxième essai : gardé avec la première réponse, sans effet sur les pièces, les
      acquis, la bibliothèque ou le niveau. */
-  const answerRetry = (correct, response) => {
+  const answerRetry = (correct, response, autonomy) => {
     if (!recordM05Retry(session, correct)) return;
     session.feedback.response = response;
     if (correct) session.lit[session.itemIndex] = true;
-    const entry = (getProfile().history || []).find(e => e.id === session.entryId);
-    if (entry) entry.retry = { attempts: 2, timestamp: new Date().toISOString(), correct, response, solutionRevealedBeforeResponse: true, trace: { responseMs: tracker?.clock.elapsed(`retry-${session.entryId}`) ?? null } };
+    recordRetry(getProfile(), session.entryId, { correct, response, autonomy, responseMs: tracker?.clock.elapsed(`retry-${session.entryId}`) ?? null });
     tracker?.clock.stop(); justAnswered = true; persist(); rerender();
   };
   const answer = (correct, response, interpretable = true, autonomy = null) => {
-    if (session.retrying) { answerRetry(correct, response); return; }
+    if (session.retrying) { answerRetry(correct, response, autonomy); return; }
     const item = current(), index = session.challengeIndex, before = m06Pieces(getProfile()).length;
     const context = itemContext(), traced = tracker?.answered(session, context) || {};
     if (review ? !recordM05Result(session, correct, { interpretable }) : !answerM06(getProfile(), session, correct, { interpretable })) return;
@@ -113,7 +112,7 @@ export function createParkGame(hooks) {
       sessionId: session.id, missionId: MISSION_06.id, challengeId: context.challengeId, itemId: item.id, miniGame: context.miniGame, primaryObjective: context.primaryObjective, secondaryNotions: [],
       level: session.level, runKey: session.runKey, target, expected: path || (item.target ? [...item.target] : item.answer) || (images || options && item.kind !== 'order' ? item.answers : item.text), response: item.kind === 'order' ? `${response.join(' ')}.` : response,
       options: stones?.map(row => row.join(' / ')) || tiles || images || options || (item.answer ? words : []), correct, firstCorrect: correct, interpretable, help: !!item.guided, nearModel,
-      mode: index === 4 ? 'parent_oral' : index < 3 ? 'auto_oral_prompt' : 'auto_silent_target', validation: index === 4 ? 'parent' : 'automatic', displayCase: getCase(), correctionShown: true, solutionRevealedBeforeResponse: !!item.guided,
+      mode: index === 4 ? 'parent_oral' : index < 3 ? 'auto_oral_prompt' : 'auto_silent_target', validation: index === 4 ? 'parent' : 'automatic', displayCase: getCase(), correctionShown: correct, solutionRevealedBeforeResponse: !!item.guided,
       readingEvidence: null, ...answerDetails(item, index, { response, correct, input: session.input, modelled: session.modelled }), ...traced, ...review?.entry(session),
     });
     markAutonomy(getProfile(), entry, autonomy);
@@ -121,16 +120,14 @@ export function createParkGame(hooks) {
     // Le mot du chemin est dit puis montré : le relire ensuite n'est plus autonome.
     if (item.word) { const words = item.word.split(' '); session.previousTargets.push(...words); session.modelled.push(...words); }
     if (interpretable && !correct) session.modelled.push(...worked);
-    tracker?.recorded(session, entry); session.entryId = entry.id;
+    tracker?.recorded(session, entry); session.entryId = entry.id; session.autonomy = null;
     persist(); rerender();
   };
-  /* Défi réussi sans lecture à voix haute : une touche facultative du parent. */
-  const asksAutonomy = () => !review && session.challengeIndex !== 4 && session.itemIndex === session.questions.length - 1 && session.challengeCorrect && !!session.feedback?.correct;
   const next = () => {
+    if (asksAutonomy(session.feedback, session.challengeIndex === 4)) markItemAutonomy(getProfile(), session.entryId, session.autonomy, session.feedback.retried);
+    session.autonomy = null;
     if (review) { review.next(); return; }
     const before = m06Pieces(getProfile()).length;
-    if (asksAutonomy()) markRunAutonomy(getProfile(), session.runKey, session.autonomy);
-    session.autonomy = null;
     if (!continueM06(getProfile(), session)) return;
     justAwarded = !session.completed && m06Pieces(getProfile()).length > before;
     persist(); show(session.completed ? 'm6complete' : 'm6game');
@@ -157,15 +154,16 @@ export function createParkGame(hooks) {
     const item = current(), index = session.challengeIndex, feedback = session.feedback, done = !!feedback, pieces = m06Pieces(getProfile()), showing = session.needsIntro ? introduction() : demo() ? demoHtml(demo()) : null;
     let content = showing;
     if (!content) {
-      const help = done && !feedback.correct && feedback.interpretable !== false ? parkHelp(item, feedback.response) : null;
-      const note = help ? { text: help.adult } : done && item.word ? pathWordNote(item) : adultNote(item, session);
+      const help = done && !feedback.correct && feedback.interpretable !== false ? (feedback.retried ? parkHelp : parkFirstMiss)(item, feedback.response) : null, own = adultNote(help ? { ...item, guided: false } : item, session);
+      // Premier raté : un conseil suit la consigne. Second raté : l'explication la remplace.
+      const note = help ? { text: feedback.retried ? help.adult : own.text + help.adult } : done && item.word ? pathWordNote(item) : own;
       content = `<details class="parent-note" open><summary>Pour l’adulte</summary><p>${note.text}</p></details>${challengeHtml(item, session, { done, locked: false })}`;
       if (!done && ACTIONS[index]) content += `<button class="primary visual-validate park-check" data-park-check ${readyResponse(item, session.input) ? '' : 'disabled'}>${ACTIONS[index]}</button>`;
-      if (done) content += feedbackHtml({ feedback, item, prefix: 'park', helpHtml: help?.html, replayLater: !review && !session.challengeCorrect && session.itemIndex === session.questions.length - 1 && !pieces.includes(M06_CHALLENGES[index].id) });
+      if (done) content += feedbackHtml({ feedback, item, prefix: 'park', helpHtml: help?.html, oral: index === 4, replayLater: !review && !session.challengeCorrect && session.itemIndex === session.questions.length - 1 && !pieces.includes(M06_CHALLENGES[index].id) });
     }
-    if (done && asksAutonomy()) content += autonomyHtml('park', session.autonomy);
+    if (asksAutonomy(feedback, index === 4)) content += autonomyHtml('park', session.autonomy);
     const wins = Object.keys(session.chaseWins).length, mood = done ? feedback.correct ? 'success' : 'try' : 'neutral';
-    return `<main class="game-shell m2-shell zoo-shell island-shell${caseClass(true)}">${review ? review.header(session) : `<header class="game-top"><button class="icon-btn" id="leave" data-park-home aria-label="Quitter">⌂</button><span class="exercise-count">${session.replay ? `${session.replayCount - session.queue.length}/${session.replayCount}` : `${index + 1}/${TOTAL}`}</span><span class="piece-live">🧩 ${pieces.length}/${TOTAL}</span><div class="chase"><span class="start-point">Départ</span><div class="road"></div>${miloPose('run', { className: 'chase-milo', style: `left:${Math.round(wins / (session.chaseTotal || TOTAL) * 76)}%` })}<span class="zoo-goal">🐾</span></div><button class="icon-btn" id="parent" data-park-parent aria-label="Espace parent">👨‍👩‍👧</button>${caseToggle(true)}</header>`}<aside class="exercise-milo ${mood}">${miloPose(mood)}</aside><section class="challenge zoo-challenge park-scene ${done ? feedback.correct ? 'park-success' : 'park-answered' : ''}" data-park-step="${index + 1}" style="--lit:${session.lit.filter(Boolean).length}"><h2 class="zoo-title">${esc(M06_CHALLENGES[index].title)}</h2>${content}</section></main>`;
+    return `<main class="game-shell m2-shell zoo-shell island-shell${caseClass(true)}">${review ? review.header(session) : `<header class="game-top"><button class="icon-btn" id="leave" data-park-home aria-label="Quitter">⌂</button><span class="exercise-count">${session.replay ? `${session.replayCount - session.queue.length}/${session.replayCount}` : `${index + 1}/${TOTAL}`}</span><span class="piece-live">🧩 ${pieces.length}/${TOTAL}</span><div class="chase"><span class="start-point">Départ</span><div class="road"></div>${miloPose('run', { className: 'chase-milo', style: `left:${Math.round(wins / (session.chaseTotal || TOTAL) * 76)}%` })}<span class="zoo-goal">🐾</span></div><button class="icon-btn" id="parent" data-park-parent aria-label="Espace parent">👨‍👩‍👧</button>${caseToggle(true)}</header>`}<aside class="exercise-milo ${mood}">${miloPose(mood)}</aside><section class="challenge zoo-challenge park-scene ${done ? feedback.correct ? 'park-success' : `park-answered ${isFirstMiss(feedback) ? 'first-miss' : ''}` : ''}" data-park-step="${index + 1}" style="--lit:${session.lit.filter(Boolean).length}"><h2 class="zoo-title">${esc(M06_CHALLENGES[index].title)}</h2>${content}</section></main>`;
   }
 
   /* Milo saute de pierre en pierre, une fois, après un chemin réussi. */

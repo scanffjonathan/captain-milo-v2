@@ -7,7 +7,7 @@ import { DEFAULT_SIMPLE_SOUNDS, setParentSoundDeclaration } from '../src/default
 import { SYLLABLE_MISSIONS, SYLLABLE_MECHANICS, FIRST_NAMES, NEW_IMAGES, splitWord } from '../src/missions/syllable-missions.mjs';
 import { createSyllableEngine, easierItem, planChallenge, unlockSyllableGadgets, emptyInput, writtenIn } from '../src/missions/syllable-engine.mjs';
 import { itemTarget, itemObjective, answerDetails } from '../src/missions/syllable-game.mjs';
-import { readyResponse, isRight, adultNote, errorNote, questionHtml } from '../src/missions/syllable-view.mjs';
+import { readyResponse, isRight, adultNote, errorNote, firstMissNote, questionHtml } from '../src/missions/syllable-view.mjs';
 import { selectMiloReview, openReviewStep, reviewOutcomes } from '../src/missions/milo-review.mjs';
 import { COMPANION_GADGETS } from '../src/companions/companion-gadgets.mjs';
 import { getReadWords } from '../src/reading-library.mjs';
@@ -69,6 +69,24 @@ test('chaque question a une seule bonne réponse, sans son nouveau, et ses image
   }
   for (const name of NEW_IMAGES) assert.ok(existsSync(new URL(`../public/consolidation/${name}.webp`, import.meta.url)), name);
   for (const mission of SYLLABLE_MISSIONS) assert.equal(new Set(mission.challenges.map(challenge => challenge.kind)).size, 5, 'un jeu différent à chaque défi');
+});
+
+test('premier raté : la partie fausse est barrée, la solution n’apparaît qu’au second', () => {
+  for (const item of items) {
+    const response = respond(item, false), help = firstMissNote(item, response), oral = ['read', 'names'].includes(item.kind);
+    const session = { input: emptyInput(), questions: [item], lit: [], feedback: { correct: false, interpretable: true, response } };
+    const html = questionHtml(item, session, true);
+    assert.doesNotMatch(html + help.html, /\bgood\b|wanted|park-found|undefined|null/, item.id);
+    assert.ok(oral || !help.adult.toUpperCase().includes(item.word || item.words[0]), item.id);
+    if (oral) continue;
+    assert.match(html, /wrong/, item.id);
+    if (!['image', 'match'].includes(item.kind)) assert.match(html, /<s>/, item.id);
+    if (item.kind === 'missing') assert.ok(!html.includes(`>${item.answer}<`), item.id);
+    if (item.kind === 'image') assert.equal((html.match(/shown-word/g) || []).length, 1, item.id);
+    if (item.kind === 'match') assert.doesNotMatch(html, /shown-word/, item.id);
+    session.feedback.retried = true;
+    assert.match(questionHtml(item, session, true), /\bgood\b/, item.id);
+  }
 });
 
 test('le mot des images reste caché avant la réponse, et rien n’est validé sans réponse', () => {

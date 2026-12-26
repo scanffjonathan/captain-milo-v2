@@ -9,9 +9,9 @@ import { MISSION_06, M06_CHALLENGES } from '../src/missions/mission-06.mjs';
 import { planM06Challenge, m06Level, m06Demo, wordsIn, syllablesOf } from '../src/missions/mission-06-plan.mjs';
 import { startM06, presentM06, answerM06, continueM06, replayM06, missedM06, m06ReplayOffer, unlockDog, shuffleM06Item, askM06Again, emptyInput } from '../src/missions/mission-06-engine.mjs';
 import { itemObjective, itemTarget, answerDetails } from '../src/missions/park-game.mjs';
-import { readyResponse, isRight } from '../src/missions/park-view.mjs';
-import { adultNote, parkHelp, clueText, clueAccepts, sceneCaption, parseScene, isReversal } from '../src/missions/park-help.mjs';
-import { markAutonomy, markRunAutonomy } from '../src/missions/autonomy.mjs';
+import { readyResponse, isRight, challengeHtml } from '../src/missions/park-view.mjs';
+import { adultNote, parkHelp, parkFirstMiss, clueText, clueAccepts, sceneCaption, parseScene, isReversal } from '../src/missions/park-help.mjs';
+import { markAutonomy, markItemAutonomy, recordRetry } from '../src/missions/autonomy.mjs';
 import { getCompanion, setCompanionName } from '../src/companions/companion.mjs';
 import { getReadWords } from '../src/reading-library.mjs';
 import { getSucceededSyllables } from '../src/syllable-observations.mjs';
@@ -131,7 +131,9 @@ test('niveaux : départ, montée, descente, défi abandonné', () => {
   const session = startM06(profile, id);
   for (let i = 0; i < 3; i++) playQuestion(profile, session, true);
   assert.equal(m06Level(profile, 0), 'N1', 'sans confirmation du parent, le niveau reste le même');
-  markRunAutonomy(profile, profile.history.at(-1).runKey, 'alone');
+  profile.history.slice(0, 2).forEach(entry => markItemAutonomy(profile, entry.id, 'alone'));
+  assert.equal(m06Level(profile, 0), 'N1', 'chaque problème doit être confirmé');
+  markItemAutonomy(profile, profile.history[2].id, 'alone');
   assert.equal(m06Level(profile, 0), 'N2');
   playQuestion(profile, session, true);
   assert.equal(m06Level(profile, 1), 'N1');
@@ -145,8 +147,7 @@ test('niveaux : départ, montée, descente, défi abandonné', () => {
 test('« avec aide » ou une aide signalée garde le niveau et la pièce ; le secours remonte sans confirmation', () => {
   const profile = freshProfile(), session = startM06(profile, id);
   for (let i = 0; i < 3; i++) playQuestion(profile, session, true);
-  const { runKey } = profile.history[0];
-  markRunAutonomy(profile, runKey, 'helped');
+  profile.history.forEach(entry => markItemAutonomy(profile, entry.id, 'helped'));
   assert.equal(m06Level(profile, 0), 'N1');
   assert.ok(profile.history.every(entry => entry.help && entry.parentHelp && entry.alone === false));
   assert.deepEqual(profile.rewards.missions.m06.pieces, [M06_CHALLENGES[0].id]);
@@ -249,6 +250,26 @@ test('phrases de l’adulte et explications pour chaque question', () => {
     const help = parkHelp(item, wrong);
     assert.ok(help.html && help.adult && !/undefined|null|NaN/.test(help.html + help.adult), item.id);
   }
+  // Premier raté : la partie fausse seulement, jamais la bonne réponse (écran, message et adulte).
+  for (const [index, bank] of M06_BANK.entries()) for (const item of bank) {
+    if (index === 4) { const words = parkFirstMiss(item, null).adult.toLowerCase().split(/[^a-zà-ÿ]+/); wordsIn(item.text).filter(word => word.length > 2).forEach(word => assert.ok(!words.includes(word.toLowerCase()), item.id)); continue; }
+    const input = emptyInput();
+    let response;
+    if (item.path) response = input.path = item.path.map((code, i) => item.stones[i].find(other => other !== code));
+    else if (item.tiles) { response = [...item.from]; if (item.from.length < item.target.length) response[0] = 'Z'; }
+    else if (item.clues) { response = item.words.find(word => word !== item.answer); input.out = item.words.filter(word => word !== response); }
+    else if (item.images) response = input.chosen = item.images.filter(name => !item.answers.includes(name)).slice(0, 1);
+    else if (item.kind === 'order') { response = wordsIn(item.text).reverse(); input.chosen = response.map(word => item.options.indexOf(word)); }
+    else response = input.chosen = item.options.filter(o => !item.answers.includes(o)).slice(0, item.answers.length);
+    const session = { input, questions: [item], lit: [], feedback: { correct: false, interpretable: true, response } };
+    const html = challengeHtml(item, session, { done: true, locked: false }), help = parkFirstMiss(item, response);
+    assert.doesNotMatch(html, /\bgood\b|caisse-ouverte/, item.id);
+    assert.doesNotMatch(html + help.html, /undefined|null|Il fallait/, item.id);
+    assert.match(html + help.html, /<s>|wrong/, item.id);
+    if (item.images) assert.equal((html.match(/shown-word/g) || []).length, 1, item.id);
+    session.feedback.retried = true;
+    if (!item.tiles && item.kind !== 'order') assert.match(challengeHtml(item, session, { done: true, locked: false }), /\bgood\b/, item.id);
+  }
   // Les réponses que l'enfant doit trouver ne sont jamais dites dans les défis de lecture.
   for (const item of [...M06_BANK[3], ...M06_BANK[4]]) { const note = adultNote(item, { input: emptyInput() }).text.toLowerCase(); (item.words || wordsIn(item.text)).filter(word => word.length > 2).forEach(word => assert.ok(!note.split(/[^a-zà-ÿ]+/).includes(word.toLowerCase()), item.id)); }
   assert.equal(sceneCaption('chien-milo'), 'IL A SALI MILO');
@@ -287,4 +308,18 @@ test('suivi : bibliothèque, syllabes, détails et export', () => {
   assert.equal(exported.items[0].difficulte.code, 'N2');
   assert.equal(exported.items[0].version_du_defi, 'actuelle');
   assert.deepEqual(exported.items[0].details_selection, { choisies: ['fil', 'vis'], oubliees: ['tuba'], en_trop: ['vis'] });
+});
+
+test('second essai : jugement du parent gardé à part, solution non montrée avant', () => {
+  const profile = freshProfile(), session = startM06(profile, id);
+  playQuestion(profile, session, false);
+  const entry = profile.history[0];
+  recordRetry(profile, entry.id, { correct: true, autonomy: 'helped' });
+  assert.equal(entry.retry.alone, false);
+  assert.equal(entry.retry.solutionRevealedBeforeResponse, false);
+  assert.ok(!entry.parentHelp && entry.alone === undefined && !entry.correct, 'la première réponse ne change pas');
+  markItemAutonomy(profile, entry.id, 'alone', true);
+  assert.equal(entry.retry.alone, true);
+  recordRetry(profile, entry.id, { correct: false });
+  assert.equal(entry.correctionShown, true);
 });
