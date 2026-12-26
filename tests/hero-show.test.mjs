@@ -12,7 +12,7 @@ function fakeContext() {
     set: (o, k, v) => { if (typeof v === 'number') assert.ok(Number.isFinite(v), String(k)); o[k] = v; return true; },
   });
 }
-const GADGETS = { milo: ['cape', 'shield', 'islandHelmet', 'binoculars', 'stadiumBoots', 'lasso', 'snorkel'], mila: Object.keys(MILA_GADGETS) };
+const GADGETS = { milo: ['cape', 'shield', 'islandHelmet', 'binoculars', 'stadiumBoots', 'lasso', 'hammer', 'wingedHelmet'], mila: Object.keys(MILA_GADGETS) };
 const draw = (hero, t, gadgets = {}, extra = {}) => { const ctx = fakeContext(); drawVictory(ctx, hero, t, { W: 1000, gadgets, clock: t, ...extra }); return ctx.draws; };
 
 test('les deux chorégraphies se dessinent à chaque instant, avec et sans gadgets', () => {

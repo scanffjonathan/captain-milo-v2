@@ -1,5 +1,5 @@
 import { ISLAND_HELMET_WORN } from './missions/island-reward.mjs';
-import { LASSO, SNORKEL_WORN } from './missions/syllable-gadgets.mjs';
+import { HAMMER_WORN, LASSO, WINGED_HELMET_WORN } from './missions/syllable-gadgets.mjs';
 import { STADIUM_BOOT } from './missions/stadium-reward.mjs';
 
 export const MILO_SHIELD='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 L83 21 V49 Q82 75 50 91 Q18 75 17 49 V21 Z" fill="#41c8e5" stroke="#12346d" stroke-width="6"/><path d="M50 15 V83 Q75 68 76 48 V26 Z" fill="#3189da"/><path d="M54 26 L36 53 H49 L44 72 L65 45 H53 Z" fill="#ffdc4c" stroke="#12346d" stroke-width="2"/></svg>';
@@ -12,6 +12,6 @@ export function renderMiloPose(rewards,pose='neutral',{className='',style=''}={}
  if(!Object.hasOwn(POSES,pose))throw new RangeError('Pose Milo inconnue');
  const wearing=name=>!!rewards?.equipment?.[name] && !!rewards?.equipped?.[name];
  const layer=(name,art)=>`<span class="milo-accessory accessory-${name}" aria-hidden="true">${art}</span>`;
- const accessories=`${wearing('cape')?layer('cape',MILO_CAPE):''}<img class="milo-pose-image" src="./captain-milo-${POSES[pose]}.webp" alt="Captain Milo"/>${wearing('shield')?layer('shield',MILO_SHIELD):''}${wearing('islandHelmet')?layer('helmet',ISLAND_HELMET_WORN[pose]):''}${wearing('snorkel')?layer('helmet',SNORKEL_WORN[pose]):''}${wearing('binoculars')?layer('binoculars',MILO_BINOCULARS):''}${wearing('stadiumBoots')?`${layer('boot-left',STADIUM_BOOT)}${layer('boot-right',STADIUM_BOOT)}`:''}${wearing('lasso')?layer('binoculars accessory-lasso',LASSO):''}`;
+ const accessories=`${wearing('cape')?layer('cape',MILO_CAPE):''}${wearing('hammer')?layer('helmet accessory-behind',HAMMER_WORN[pose]):''}<img class="milo-pose-image" src="./captain-milo-${POSES[pose]}.webp" alt="Captain Milo"/>${wearing('shield')?layer('shield',MILO_SHIELD):''}${wearing('islandHelmet')?layer('helmet',ISLAND_HELMET_WORN[pose]):''}${wearing('wingedHelmet')?layer('helmet',WINGED_HELMET_WORN[pose]):''}${wearing('binoculars')?layer('binoculars',MILO_BINOCULARS):''}${wearing('stadiumBoots')?`${layer('boot-left',STADIUM_BOOT)}${layer('boot-right',STADIUM_BOOT)}`:''}${wearing('lasso')?layer('binoculars accessory-lasso',LASSO):''}`;
  return `<span class="milo-pose pose-${pose} ${className}"${style?` style="${style}"`:''}><span class="milo-pose-canvas">${accessories}</span></span>`;
 }

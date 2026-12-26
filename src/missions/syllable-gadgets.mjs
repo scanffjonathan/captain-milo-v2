@@ -1,16 +1,33 @@
-// Récompenses de Milo : lasso (mission 8), masque et tuba (mission 11). Les autres missions 7 à 12 récompensent son chien
+// Récompenses de Milo : lasso (mission 8), marteau géant (mission 11), casque ailé (mission 12).
+// Les missions 7, 9 et 10 récompensent son chien
 // (`src/companions/companion-gadgets.mjs`). Le lasso se tient dans la même main que les jumelles.
 export const LASSO = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 50 Q30 92 74 94" stroke="#5a3413" stroke-width="13"/><path d="M50 50 Q30 92 74 94" stroke="#e8b45a" stroke-width="6"/><g stroke="#5a3413" stroke-width="13"><ellipse cx="50" cy="44" rx="37" ry="34"/><ellipse cx="50" cy="46" rx="25" ry="22"/></g><g stroke="#e8b45a" stroke-width="6"><ellipse cx="50" cy="44" rx="37" ry="34"/><ellipse cx="50" cy="46" rx="25" ry="22"/></g><path d="M50 8v22M20 24l14 12M80 24 66 36" stroke="#a86f24" stroke-width="4"/></g><rect x="40" y="62" width="20" height="22" rx="5" fill="#e5383b" stroke="#5a3413" stroke-width="5"/></svg>';
-/* Mission 11 : masque et tuba, sur la tête, donc à la place du casque. Tracés dans le repère
-   de l'image de chaque pose, comme le casque (`island-reward.mjs`) : à retracer si elle change. */
+/* Marteau géant (mission 11) et casque ailé (mission 12), tracés dans le repère de l'image de
+   chaque pose, comme le casque (`island-reward.mjs`) : à retracer si elle change. */
 const INK = 'stroke="#172945" stroke-linejoin="round" stroke-linecap="round"';
-const tube = d => `<path d="${d}" fill="none" stroke-width="46" ${INK}/><path d="${d}" fill="none" stroke="#ff8a1f" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>`;
-const FRONT = `${tube('M640 474 Q752 492 764 400 V150')}<path d="M764 158v-38" fill="none" stroke="#ffd23f" stroke-width="24" stroke-linecap="round"/><path d="M366 344h20M708 344h20" fill="none" stroke-width="44" ${INK}/><path d="M366 344h20M708 344h20" stroke="#ffd23f" stroke-width="22"/><path d="M430 276H664Q704 276 704 318V364Q704 412 660 412H606Q586 412 578 432 566 452 547 452 528 452 516 432 508 412 488 412H434Q390 412 390 364V318Q390 276 430 276Z" fill="#9fe6f755" stroke="#172945" stroke-width="42" stroke-linejoin="round"/><path d="M430 276H664Q704 276 704 318V364Q704 412 660 412H606Q586 412 578 432 566 452 547 452 528 452 516 432 508 412 488 412H434Q390 412 390 364V318Q390 276 430 276Z" fill="none" stroke="#ffd23f" stroke-width="20" stroke-linejoin="round"/><path d="M424 330q4-22 26-24" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`;
-const PROFILE = `<path d="M530 372 Q640 330 760 336" fill="none" stroke-width="44" ${INK}/><path d="M530 372 Q640 330 760 336" fill="none" stroke="#ffd23f" stroke-width="22"/>${tube('M822 478 Q700 512 684 400 L664 150')}<path d="M664 156l-3-38" fill="none" stroke="#ffd23f" stroke-width="24" stroke-linecap="round"/><path d="M770 284 L872 282 Q892 340 886 396 L872 424 Q800 420 764 398 Q748 340 770 284Z" fill="#9fe6f755" stroke="#172945" stroke-width="42" stroke-linejoin="round"/><path d="M770 284 L872 282 Q892 340 886 396 L872 424 Q800 420 764 398 Q748 340 770 284Z" fill="none" stroke="#ffd23f" stroke-width="20" stroke-linejoin="round"/>`;
-const worn = (width, height, art, transform = '') => `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true"><g${transform ? ` transform="${transform}"` : ''}>${art}</g></svg>`;
-export const SNORKEL = `<svg viewBox="330 90 480 400" aria-hidden="true">${FRONT}</svg>`;
-export const SNORKEL_WORN = {
-  neutral: worn(1100, 1430, FRONT, 'translate(-9 2)'), success: worn(1100, 1430, FRONT), try: worn(1100, 1430, FRONT, 'translate(518 350) rotate(-14) scale(1.03) translate(-547 -342)'),
-  run: worn(1199, 1312, PROFILE), tuck: worn(1312, 1199, PROFILE, 'translate(627 383) rotate(39) scale(1.2) translate(-630 -408)'), fly: worn(1774, 887, PROFILE, 'translate(1047 328) scale(1.32) translate(-630 -408)'),
+const worn = (width, height, art, transform = '') => `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true" style="overflow:visible"><g${transform ? ` transform="${transform}"` : ''}>${art}</g></svg>`;
+// Origine : la main. Le manche monte jusqu'à la tête du marteau.
+const HAMMER_ART = `<path d="M0 84V-250" fill="none" stroke-width="58" ${INK}/><path d="M0 84V-250" fill="none" stroke="#a8652b" stroke-width="34" stroke-linecap="round"/><path d="M-15 40 15 22M-15-40 15-58M-15-90 15-108M-15-140 15-158" fill="none" stroke="#6b3a14" stroke-width="10" stroke-linecap="round"/><circle cy="96" r="26" fill="#ffd23f" stroke-width="14" ${INK}/><path d="M-120-418H120V-222H-120Z" fill="#93a1b8" stroke-width="16" ${INK}/><path d="M-120-418H120V-372H-120Z" fill="#b9c5d8"/><path d="M-176-412Q-176-436-152-436H-112V-204H-152Q-176-204-176-228ZM176-412Q176-436 152-436H112V-204H152Q176-204 176-228Z" fill="#d5dde9" stroke-width="16" ${INK}/><path d="M-112-436V-204M112-436V-204" fill="none" stroke-width="34" ${INK}/><path d="M-112-430V-210M112-430V-210" fill="none" stroke="#ffd23f" stroke-width="16"/><circle cy="-320" r="66" fill="#ffd23f" stroke-width="13" ${INK}/><path d="M16-374-30-312H-4L-18-266 32-332H5Z" fill="#12b3ac" stroke-width="9" ${INK}/>`;
+const held = (x, y, angle, scale) => `translate(${x} ${y}) rotate(${angle}) scale(${scale})`;
+export const HAMMER = `<svg viewBox="-190 -450 380 590" aria-hidden="true">${HAMMER_ART}</svg>`;
+/* Placé derrière Milo : son poing recouvre le manche. */
+export const HAMMER_WORN = {
+  neutral: worn(1100, 1430, HAMMER_ART, held(400, 795, -156, .9)), success: worn(1100, 1430, HAMMER_ART, held(320, 395, -54, .9)), try: worn(1100, 1430, HAMMER_ART, held(390, 895, -154, .84)),
+  run: worn(1199, 1312, HAMMER_ART, held(360, 680, -58, .86)), tuck: worn(1312, 1199, HAMMER_ART, held(715, 715, 72, .86)), fly: worn(1774, 887, HAMMER_ART, held(1540, 410, 14, .8)),
 };
-export const SYLLABLE_GADGETS = Object.freeze({ snorkel: { name: 'Masque et tuba', the: 'le masque et le tuba', art: SNORKEL }, lasso: { name: 'Lasso', the: 'le lasso', art: LASSO } });
+const feathers = d => `<path d="${d}" fill="#fff" stroke-width="16" ${INK}/>`;
+const band = d => `<path d="${d}" fill="none" stroke-width="46" ${INK}/><path d="${d}" fill="none" stroke="#ffd23f" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`;
+const SIDE = `${feathers('M398 304Q326 306 276 252 296 252 306 246 232 216 198 146 224 154 240 150 178 92 176 10 316 58 376 164 404 214 410 262Z')}<path d="M306 246Q340 256 372 256M240 150Q300 196 366 212" fill="none" stroke-width="10" ${INK}/><path d="M374 300 420 302Q404 380 428 446L398 462Q358 390 362 306Z" fill="#c3cddc" stroke-width="14" ${INK}/>`;
+const OPEN_FRONT = `${SIDE}<g transform="translate(1094) scale(-1 1)">${SIDE}</g><path d="M376 304Q372 144 547 144 722 144 718 304 632 270 547 306 462 270 376 304Z" fill="#c3cddc" stroke-width="16" ${INK}/><path d="M424 246Q436 186 492 170" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M547 146V290" fill="none" stroke-width="34" ${INK}/><path d="M547 146V290" stroke="#ffd23f" stroke-width="14"/>${band('M380 304Q462 272 547 312 632 272 714 304')}<circle cx="386" cy="294" r="28" fill="#ffd23f" stroke-width="13" ${INK}/><circle cx="708" cy="294" r="28" fill="#ffd23f" stroke-width="13" ${INK}/>`;
+const OPEN_PROFILE = `<path d="M522 392Q506 180 705 180 862 182 878 306 800 296 724 326 620 372 522 392Z" fill="#c3cddc" stroke-width="16" ${INK}/><path d="M760 214Q806 226 830 256" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M596 366 692 338Q708 420 690 486L648 474Q600 436 596 366Z" fill="#c3cddc" stroke-width="14" ${INK}/>${band('M874 308Q796 300 716 332 624 372 530 390')}${feathers('M672 356Q596 366 530 322 552 320 562 314 476 290 430 222 458 228 474 222 402 164 388 70 542 112 626 208 682 272 694 326Z')}<path d="M562 314Q600 320 640 312M474 222Q548 262 626 264" fill="none" stroke-width="10" ${INK}/><circle cx="672" cy="342" r="30" fill="#ffd23f" stroke-width="13" ${INK}/>`;
+export const WINGED_HELMET = `<svg viewBox="160 0 774 480" aria-hidden="true">${OPEN_FRONT}</svg>`;
+export const WINGED_HELMET_WORN = {
+  neutral: worn(1100, 1430, OPEN_FRONT, 'translate(-9 2)'), success: worn(1100, 1430, OPEN_FRONT), try: worn(1100, 1430, OPEN_FRONT, 'translate(518 350) rotate(-14) scale(1.03) translate(-547 -342)'),
+  run: worn(1199, 1312, OPEN_PROFILE), tuck: worn(1312, 1199, OPEN_PROFILE, 'translate(627 383) rotate(39) scale(1.2) translate(-630 -408)'), fly: worn(1774, 887, OPEN_PROFILE, 'translate(1047 328) scale(1.32) translate(-630 -408)'),
+};
+/* `shelf` : étagère de l'armoire. */
+export const SYLLABLE_GADGETS = Object.freeze({
+  lasso: { name: 'Lasso', the: 'le lasso', shelf: 'body', art: LASSO },
+  hammer: { name: 'Marteau géant', the: 'le marteau géant', shelf: 'body', art: HAMMER },
+  wingedHelmet: { name: 'Casque ailé', the: 'le casque ailé', shelf: 'head', art: WINGED_HELMET },
+});

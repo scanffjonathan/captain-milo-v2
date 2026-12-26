@@ -6,7 +6,7 @@ Pour Claude Code, Codex et le créateur. État au 25 décembre 2026. Tout ce qui
 
 | | Captain Milo (lecture, 5 ans) | Wonder Mila (éveil, 3 ans et demi) |
 |---|---|---|
-| 1. Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.14) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.9) |
+| 1. Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.15) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.9) |
 | 2. Fiche de la mission | `Captain_Milo_Mission_….md` | `Wonder_Mila_Mission_….md` |
 | 3. Référentiel : notions, prérequis, seuils | `Captain_Milo_Referentiel_pedagogique_v2.md` (2.1) | `Wonder_Mila_Referentiel_pedagogique_v1.md` (1.3) |
 | 4. Cahier des charges : moteur, suivi | `Captain_Milo_Cahier_des_charges_pedagogique_v2.md` (2.1) | `Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` (1.1) |
@@ -34,9 +34,12 @@ Ne pas renommer ni déplacer les fiches : des tests les lisent et comparent leur
 | 7 | Le petit train | Le château endormi |
 | 8 | Le restaurant toqué | |
 | 9 | La fusée farceuse | |
+| 10 | La fête foraine | |
+| 11 | Le sous-marin zinzin | |
+| 12 | Le loup sans voix (son OU) | |
 | Révision | L'os enterré | La carotte enchantée |
 
-Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Captain_Milo_Missions_07_08_09_Consolidation_v1_0.md`. Les missions 1 à 4 de Milo utilisent aujourd'hui les 17 correspondances simples (R17) : le code et le cadrage de `AGENTS.md` priment sur les fiches 3 et 4.
+Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Captain_Milo_Missions_07_08_09_Consolidation_v1_0.md`. Les missions 10, 11 et 12 aussi, `Captain_Milo_Missions_10_11_12_v1_0.md`. Les missions 1 à 4 de Milo utilisent aujourd'hui les 17 correspondances simples (R17) : le code et le cadrage de `AGENTS.md` priment sur les fiches 3 et 4.
 
 ## Méthode pour une nouvelle mission
 
@@ -51,8 +54,8 @@ Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Ca
 
 **Captain Milo**
 
-- **Missions 7, 8 et 9 : consolider, sans aucun son nouveau** (décision du créateur, 25 décembre 2026) : lire davantage de syllabes et surtout les enchaîner. Le son OU vient après la mission 10. Même niveau pour les trois : mots de deux syllabes, cinq défis courts et variés, deux défis de lecture à voix haute, quelques prénoms inventés présentés comme tels. Pas de cache dans l'appli : l'adulte cache les syllabes à la main (refus du créateur). Pas de défi consacré à une paire de lettres : les baisses viennent de l'attention.
-- **Mission 10 : enchaîner les syllabes, avant le son OU** (décision du créateur, 25 décembre 2026). Principe : l'enfant compose un mot, le relit aussitôt, puis le lit un peu plus tard mêlé à un mot proche (PAPI, puis PAPA ou PIPI). Relire juste après avoir composé peut se faire de mémoire : seule la lecture différée, parmi des mots proches, renseigne sur la lecture. Pas encore conçue : contenu et niveau à régler avec l'export de Milo après la mission 9. Ne pas retoucher les missions 7 à 9 avant qu'il les ait essayées. Si cet export montre que la lecture n'est plus difficile, en reparler avec le créateur avant de la concevoir.
+- **Missions 7, 8 et 9 : consolider, sans aucun son nouveau** (décision du créateur, 25 décembre 2026) : lire davantage de syllabes et surtout les enchaîner. Le son OU arrive à la mission 12. Même niveau pour les trois : mots de deux syllabes, cinq défis courts et variés, deux défis de lecture à voix haute, quelques prénoms inventés présentés comme tels. Pas de cache dans l'appli : l'adulte cache les syllabes à la main (refus du créateur). Pas de défi consacré à une paire de lettres : les baisses viennent de l'attention.
+- **Missions 10 et 11 : enchaîner les syllabes ; mission 12 : le son OU** (décisions du créateur, 26 décembre 2026, qui remplacent l'attente d'un export après la mission 9). Même niveau que les missions 7 à 9. L'enfant compose un mot, le relit aussitôt, puis le lit plus tard à côté d'un mot proche : seule cette lecture différée renseigne sur la lecture. Fiche : `Captain_Milo_Missions_10_11_12_v1_0.md`.
 - Son complexe (OU, CH, C, G…) : mission dédiée, beaucoup de répétitions, défis faciles intercalés (règles permanentes, section 4).
 - Ordre décidé par le créateur : sons sans variante d'abord, comme OU et CH ; puis le E final muet ; puis la lettre C en trois missions : CA/CO/CU, puis CE/CI avec une opposition franche, puis les deux mélangés (même section).
 - Indiquer les syllabes à faire lire pour ouvrir chaque nouveau mot.
@@ -77,7 +80,8 @@ Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Ca
 - À relire par le créateur : les banques des missions 5, 6, 7 et 8 de Mila et de la mission 6 de Milo (sens de TIPI, TATAMI et RADAR, compréhension de IL pour désigner le chien).
 - À observer : dans la mission 6 de Mila, les consignes longues et « ne pas » ; dans la mission 7, les chiffres sans points et le découpage en syllabes des mots dits normalement.
 - Mission 8 de Mila : niveaux de départ à ajuster avec un export fait après la mission 7. À observer : le tableau couleur et costume, le reste au goûter, la montée après une seule réussite.
-- Milo, observation du parent (25 décembre 2026) : composer un mot en choisissant ses syllabes une par une (PA, puis PI) lui paraît plus facile que lire le mot entier (PAPI). Une réussite en construction ne prouve donc pas la lecture du mot. C'est l'objet de la mission 10 (voir plus haut).
+- Milo, observation du parent (25 décembre 2026) : composer un mot en choisissant ses syllabes une par une (PA, puis PI) lui paraît plus facile que lire le mot entier (PAPI). Une réussite en construction ne prouve donc pas la lecture du mot. C'est l'objet des missions 10 et 11 (voir plus haut).
+- Missions 10 à 12 de Milo : relire les banques ; comparer « lu seul » sur les paires de mots proches et sur les mots composés ; observer les confusions entre OU, O et U.
 - Missions 7 à 9 de Milo : relire les banques ; observer les prénoms inventés, PITA, SAMU et RAVI.
 - Répartition des révisions (3 difficultés, 2 exigeants, 3 acquis anciens) : estimation à ajuster avec un export.
 - Milo : les syllabes de structure VC, CVC et CCV demandent une fiche pour aller plus loin que la mission 6.

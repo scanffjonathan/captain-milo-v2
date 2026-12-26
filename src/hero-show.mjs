@@ -180,6 +180,16 @@ export function drawHero(ctx, hero, pose, { cx, gadgets = {}, clock = 0, k = 1 }
     put(app(Mb, [0, 0, 1])[2] > -.2 ? o[2] + 10 : -60, () => { for (const r of [58, 38]) solid(tube(loop(r), 9), '#e8b45a', '#5a3413', 7); solid([oriented(decal(Mb, o, [[-15, -24], [15, -24], [15, -66], [-15, -66]]))], '#e5383b', '#5a3413', 6); });
   }
 
+  if (has('hammer')) { // dans le dos, en travers : les deux mains restent libres
+    const Mb = mul(Mc, rz(32)), o = chest([-40, 215, -112]), box = (x0, x1, y0, y1, d) => [hullOf([-d, d].flatMap(z => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => scr(add(o, app(Mb, [x, y, z - d]))))))], navy = '#172945', seen = facing(Mc) < 0;
+    put(seen ? 130 + 120 * -facing(Mc) : -420, () => {
+      solid(box(-17, 17, -300, 150, 14), '#a8652b', navy, 11); solid(box(-26, 26, -322, -284, 20), '#ffd23f', navy, 9);
+      solid(box(-128, 128, 140, 330, 48), '#93a1b8', navy, 13);
+      for (const x of [-1, 1]) { solid(box(x * 118 - 14, x * 118 + 14, 128, 342, 54), '#ffd23f', navy, 9); solid(box(x * 156 - 26, x * 156 + 26, 128, 342, 54), '#d5dde9', navy, 11); }
+      if (seen && facing(Mc) < -.15) { const c = add(o, app(Mb, [0, 235, -100])); solid([oriented(decal(Mb, c, disc(58)))], '#ffd23f', navy, 9); solid([oriented(decal(Mb, c, BOLT, .75))], '#12b3ac', navy, 6); }
+    });
+  }
+
   /* Cape : un tissu en grille, qui se soulève avec `capeUp` et s'évase quand on tourne */
   if (has('cape') || has('starCape')) {
     const red = has('cape'), cols = 12, rows = 8, len = red ? 560 : 580, grid = [], facingUp = B[4], X = app(Mc, [1, 0, 0]), Z = app(Mc, [0, 0, 1]); let mid = chest([0, 362, -78]);
@@ -252,17 +262,22 @@ export function drawHero(ctx, hero, pose, { cx, gadgets = {}, clock = 0, k = 1 }
     const s = clamp(P.smile, 0, 1.15), curve = (y0, d, w) => Array.from({ length: 13 }, (_, i) => { const u = i / 6 - 1; return [u * w, y0 - d * (1 - u * u)]; });
     if (s < .12) stripe(curve(-92, 24, 57), C.ink, 14);
     else { const w = 57 + 8 * s, up = curve(-84, 9, w), low = curve(-84, 20 + 42 * s, w), mouth = [...up, ...low.reverse()]; patch(mouth, '#7d1d2d', 6); patch([...curve(-86, 9, w - 6), ...curve(-86, 9 + 15 * s, w - 6).reverse()], '#fff', 0); patch(disc(1, 16).map(([x, y]) => [x * 26, -84 - 18 - 36 * s + 10 + y * 9 * s]), '#ff8593', 0); }
-    if (has('snorkel')) { // la vitre laisse voir les yeux
-      const glass = [[-120, 40], [120, 40], [142, 8], [138, -44], [112, -66], [42, -66], [18, -88], [-18, -88], [-42, -66], [-112, -66], [-138, -44], [-142, 8]];
-      patch(glass, '#9fe6f755', 24, '#172945'); stripe([...glass, glass[0]], '#ffd23f', 12);
-    }
     ctx.restore();
     if (hero === 'milo') for (const side of [-1, 1]) { const e = app(Mh, [side * R, -18, -4]); if (e[2] > 45) { const g = seg(e[2], 45, 110); solid([ball(add(headC, e), 27 * g)], C.skin, C.ink, 11); } }
   };
   put(headC[2] + 45, drawHead);
-  if (has('snorkel')) { // tuba, du côté gauche de Milo
-    const at = p => add(headC, app(Mh, p)), pts = [[64, -100, 128], [132, -108, 104], [180, -70, 50], [186, 20, 16], [182, 214, 0]].map(at);
-    put(pts[2][2] > headC[2] - 20 ? headC[2] + 46 : headC[2] + 44, () => { solid(tube(pts, 12), '#ff8a1f', '#172945', 9); solid(tube([at([182, 214, 0]), at([181, 244, 0])], 12), '#ffd23f', '#172945', 9); });
+  if (has('wingedHelmet')) { // casque ouvert : calotte, joues, bandeau, puis une grande aile de chaque côté
+    const navy = '#172945', ringH = (y, r) => Array.from({ length: 32 }, (_, i) => scr(add(headC, app(Mh, [Math.cos(i / 32 * TAU) * r, y, Math.sin(i / 32 * TAU) * r]))));
+    put(headC[2] + 47, () => {
+      for (const side of [-1, 1]) if (app(Mh, [side, 0, .25])[2] > -.35) solid([oriented([[62, 60], [104, 60], [84, -92], [70, -100]].map(([a, y]) => { const g = a * RAD, c = Math.sqrt(Math.max(0, 1 - (y / 190) ** 2)); return scr(add(headC, app(Mh, [side * Math.sin(g) * 162 * c, y, Math.cos(g) * 162 * c]))); }))], '#c3cddc', navy, 9);
+      solid([hullOf([[178, 34], [170, 74], [154, 106], [128, 134], [96, 152]].flatMap(([y, r]) => ringH(y, r)))], '#c3cddc', navy);
+      solid([hullOf([...ringH(106, 148), ...ringH(88, 157)])], '#ffd23f', navy, 9);
+    });
+    for (const side of [-1, 1]) {
+      const Mw = mul(Mh, ry(side * 38)), o = add(headC, app(Mh, [side * 156, 62, -6])), out = app(Mh, [side, 0, 0])[2];
+      const wing = [[-26, -26], [40, -24], [98, 28], [76, 34], [146, 100], [120, 98], [168, 178], [176, 250], [60, 190], [-6, 96]].map(([x, y]) => [side * x, y]);
+      put(headC[2] + (out > .1 ? 49 : 46), () => { solid([oriented(decal(Mw, o, wing))], '#fff', navy, 12); if (out > -.5) solid([ball(o, 26)], '#ffd23f', navy, 9); });
+    }
   }
   if (hero === 'mila') for (const side of [-1, 1]) { // couettes : elles s'ouvrent quand elle tourne
     const sway = P.spin * 62 + (P.lift > 5 && P.lift < 480 && !P.spin ? 14 : 0) + 3 * Math.sin(clock * 3.2 + side), at = (x, y) => { const a = side * sway * RAD, c = Math.cos(a), s = Math.sin(a), X = side * x, Y = y; return add(headC, app(Mh, [side * 150 + X * c - Y * s, 44 + X * s + Y * c, -14])); };

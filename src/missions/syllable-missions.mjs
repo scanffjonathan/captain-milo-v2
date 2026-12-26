@@ -1,4 +1,4 @@
-// Missions 7, 8 et 9 : consolider la lecture des mots de deux syllabes, sans son nouveau.
+// missions 7 à 12 : consolider la lecture des mots de deux syllabes, sans son nouveau.
 // Banque exacte, une ligne par question, comparée à la fiche commune
 // docs/pedagogie/Captain_Milo_Missions_07_08_09_Consolidation_v1_0.md par tests/missions-07-09.test.mjs.
 // Missions 10, 11 et 12 : banques dans `syllable-banks-10-12.mjs`, même moteur.
@@ -181,19 +181,19 @@ export const MISSION_09 = define(9, {
   done: 'La fusée est réparée !', partial: 'La fusée est presque réparée !', ending: 'Milo et les extraterrestres dansent sur la lune. Le Docteur Panne danse aussi… la tête en bas !', progress: 'Tu as aidé Captain Milo à retrouver des pièces de la fusée.', memory: 'Milo a dansé sur la lune avec les extraterrestres.',
 }, M09);
 export const MISSION_10 = define(10, {
-  place: 'fair', companionGadget: 'goggles', title: 'La fête foraine', goal: '🎡', introductionAlt: 'Le manège du Docteur Panne tourne beaucoup trop vite.', puzzleTitle: 'Le puzzle de la fête foraine', puzzleAlt: 'Captain Milo et les fantômes jouent aux autos tamponneuses.',
+  place: 'fair', companionGadget: 'dogHelmet', title: 'La fête foraine', goal: '🎡', introductionAlt: 'Le manège du Docteur Panne tourne beaucoup trop vite.', puzzleTitle: 'Le puzzle de la fête foraine', puzzleAlt: 'Captain Milo et les fantômes jouent aux autos tamponneuses.',
   story: ['Le Docteur Panne rêve d’avoir le manège le plus rapide du monde.', 'Il a inventé un moteur qui accélère tout seul.', 'Mais il s’est emballé : le manège tourne, tourne, et toute la fête est sens dessus dessous !', 'Même les fantômes de la maison hantée ont la tête qui tourne.'],
   invitation: 'Aide Captain Milo à sauver la fête foraine !',
   done: 'La fête peut commencer !', partial: 'La fête est presque prête !', ending: 'Milo et les fantômes jouent aux autos tamponneuses. Le Docteur Panne, lui, est coincé dans une barbe à papa géante !', progress: 'Tu as aidé Captain Milo à remettre la fête en marche.', memory: 'Milo a sauvé la fête foraine.',
 }, M10);
 export const MISSION_11 = define(11, {
-  place: 'submarine', gadget: 'snorkel', title: 'Le sous-marin zinzin', goal: '🐙', introductionAlt: 'Le sous-marin du Docteur Panne aspire tout au fond de la mer.', puzzleTitle: 'Le puzzle du sous-marin', puzzleAlt: 'Captain Milo chevauche le sous-marin avec les poissons.',
+  place: 'submarine', gadget: 'hammer', title: 'Le sous-marin zinzin', goal: '🐙', introductionAlt: 'Le sous-marin du Docteur Panne aspire tout au fond de la mer.', puzzleTitle: 'Le puzzle du sous-marin', puzzleAlt: 'Captain Milo chevauche le sous-marin avec les poissons.',
   story: ['Le Docteur Panne rêve d’avoir la mer la plus propre du monde.', 'Il a inventé un sous-marin qui fait le ménage tout seul.', 'Mais il s’est emballé : il aspire les coquillages, les algues et même les vieilles bottes !', 'Les petits poissons s’accrochent à leur rocher.'],
   invitation: 'Aide Captain Milo à arrêter le sous-marin !',
   done: 'La mer est sauvée !', partial: 'Le sous-marin est presque arrêté !', ending: 'Milo se promène à cheval sur le sous-marin. Le Docteur Panne boude dans un coquillage, une étoile de mer sur la tête !', progress: 'Tu as aidé Captain Milo à calmer le sous-marin.', memory: 'Milo a sauvé les petits poissons.',
 }, M11);
 export const MISSION_12 = define(12, {
-  place: 'wolf', companionGadget: 'bandana', title: 'Le loup sans voix', goal: '🌕', introductionAlt: 'La machine du Docteur Panne a avalé le cri du loup.', puzzleTitle: 'Le puzzle du loup', puzzleAlt: 'Captain Milo et le loup hurlent à la lune.',
+  place: 'wolf', gadget: 'wingedHelmet', title: 'Le loup sans voix', goal: '🌕', introductionAlt: 'La machine du Docteur Panne a avalé le cri du loup.', puzzleTitle: 'Le puzzle du loup', puzzleAlt: 'Captain Milo et le loup hurlent à la lune.',
   story: ['La nuit, le petit loup chante « ouuuu » à la lune.', 'Le Docteur Panne, lui, voudrait dormir. Il a inventé une machine qui avale les bruits.', 'Mais elle s’est emballée : elle a avalé tous les « ou » !', 'Le petit loup ouvre la bouche… et plus rien ne sort.'],
   invitation: 'Aide Captain Milo à rendre sa voix au loup !',
   done: 'Le loup a retrouvé sa voix !', partial: 'Le loup a presque retrouvé sa voix !', ending: 'Milo et le loup chantent « ouuuu » à la lune. Le Docteur Panne se cache sous son oreiller !', progress: 'Tu as aidé Captain Milo à retrouver des « ou ».', memory: 'Milo a rendu sa voix au petit loup.',

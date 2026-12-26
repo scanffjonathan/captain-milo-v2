@@ -1,4 +1,4 @@
-/* Missions 7, 8 et 9 de Milo. Reprend `.park-scene` (cadre, consignes, corrections) et change
+/* missions 7 à 12 de Milo. Reprend `.park-scene` (cadre, consignes, corrections) et change
    seulement le décor et les supports des syllabes. Rien ne défile à 1024 × 768 et 1280 × 800. */
 .syl-scene{--block-w:clamp(150px,19vw,205px);--block-h:clamp(118px,18vh,150px)}
 /* Un fond par défi */

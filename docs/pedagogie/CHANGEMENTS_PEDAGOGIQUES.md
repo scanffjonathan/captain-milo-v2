@@ -2,6 +2,13 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
+## 26 décembre 2026 — Captain Milo : missions 10 et 11 sur l'enchaînement, mission 12 sur le son OU
+
+- Décision du créateur : deux missions au même niveau, sans OU, puis une mission OU, sans attendre l'export d'après la mission 9.
+- Nouveaux jeux : relire deux mots proches (dont un composé plus tôt dans la partie), choisir le mot d'une image, trouver une syllabe entendue avec OU.
+- OU est traité comme un seul son. Seuls sont lus les mots entièrement déchiffrables avec les sons connus et OU.
+- Au même niveau : pas d'adaptation, sauf moins de choix quand un défi manqué est repris.
+
 ## 26 décembre 2026 — Captain Milo : solution cachée au premier raté, « seul / avec aide » à chaque problème (règles v1.14)
 
 - Constat du créateur : la correction du premier raté donnait la réponse du second essai, qui reprend la même question.

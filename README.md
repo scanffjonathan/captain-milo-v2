@@ -73,7 +73,7 @@ Les données de jeu sont enregistrées dans le `localStorage` du navigateur : fe
 | `src/missions/island-ui.mjs` | Contrôleur commun des missions 1 à 4 de Milo. |
 | `src/missions/r17-content.mjs`, `r17-plan.mjs` | Banques et choix des exercices des missions 1 à 4. |
 | `src/missions/mission-05-*.mjs`, `stadium-game.mjs`, `stadium-shell.mjs` | Mission 5 : banques, plan, session, écrans, puzzle. |
-| `src/missions/syllable-*.mjs`, `syllable.css` | Missions 7, 8 et 9 : une description et une banque par mission, un seul moteur. Une mission du même type s'ajoute par une entrée de `SYLLABLE_MISSIONS`. |
+| `src/missions/syllable-*.mjs`, `syllable.css` | Missions 7 à 12 : une description et une banque par mission, un seul moteur. Une mission du même type s'ajoute par une entrée de `SYLLABLE_MISSIONS`. |
 | `src/missions/mission-06-*.mjs`, `park-*.mjs`, `park.css` | Mission 6 : banque, niveaux, déroulé, écrans, chien gagné. Puzzle : `stadium-shell.mjs` avec `config`. |
 | `src/missions/word-opening.mjs`, `error-help.mjs` | Ouverture des mots et traitement de l'erreur, missions de Milo. |
 | `src/mila/` | Univers Wonder Mila complet (voir plus bas). |

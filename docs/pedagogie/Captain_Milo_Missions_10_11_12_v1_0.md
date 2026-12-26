@@ -1,11 +1,12 @@
 # Captain Milo — Missions 10, 11 et 12 : enchaîner les syllabes, puis le son OU
-Version 1.0 — 26 décembre 2026 — conçue par Claude à la demande du créateur. Histoires, défis et récompenses proposés au créateur ; banques à relire. Une seule fiche : les trois missions partagent le moteur des missions 7 à 9 (`src/missions/syllable-*.mjs`).
+Version 1.0 — 26 décembre 2026 — conçue par Claude à la demande du créateur. Histoires et défis proposés au créateur ; banques à relire. Une seule fiche : les trois missions partagent le moteur des missions 7 à 9 (`src/missions/syllable-*.mjs`).
 
 ## 0. Décisions du créateur
 - Deux missions dans la continuité, même niveau, sans OU (10 et 11), puis une mission pour le son OU (12). Cette décision du 26 décembre remplace l'attente d'un export après la mission 9.
 - L'enfant compose un mot plus facilement qu'il ne le lit : il compose, relit aussitôt, puis relit plus tard à côté d'un mot proche.
 - Jamais la solution au premier essai raté : la partie fausse est barrée. La solution vient après le second raté.
 - « Seul » ou « avec aide » est demandé à chaque problème.
+- Récompenses, dans l'ordre : casque de cosmonaute transparent du chien (toute sa tête reste visible), marteau géant de Milo, casque ouvert à grandes ailes de Milo.
 - Un décor différent pour chaque défi. Pas de cache de syllabe dans l'application.
 
 ## 1. Histoires

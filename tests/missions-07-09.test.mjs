@@ -116,9 +116,9 @@ test('les gadgets du chien l’attendent s’il arrive après, et ne sont pas po
   assert.equal(profile.rewards.companion, undefined);
   profile.rewards.companion = { id: 'dog', unlockedAt: '2026-12-25T10:00:00Z', updatedAt: '2026-12-25T10:00:00Z', name: 'PIPO', equipment: {}, equipped: {}, treats: { available: 0, given: 0, lastEarnedOn: null } };
   unlockSyllableGadgets(profile);
-  assert.deepEqual(profile.rewards.companion.equipment, { rocketPack: true, dogBoots: true, goggles: true, bandana: true });
+  assert.deepEqual(profile.rewards.companion.equipment, { rocketPack: true, dogBoots: true, dogHelmet: true });
   assert.deepEqual(profile.rewards.companion.equipped, {});
-  for (const gadget of ['rocketPack', 'dogBoots', 'goggles', 'bandana']) for (let pose = 1; pose <= 6; pose++) assert.ok(COMPANION_GADGETS[gadget].drawn(`C${pose}`).every(group => group.parts.length && [group.x, group.y, group.angle, group.scale].every(Number.isFinite)));
+  for (const gadget of ['rocketPack', 'dogBoots', 'dogHelmet']) for (let pose = 1; pose <= 6; pose++) assert.ok(COMPANION_GADGETS[gadget].drawn(`C${pose}`).every(group => group.parts.length && [group.x, group.y, group.angle, group.scale].every(Number.isFinite)));
 });
 
 test('un défi manqué : pas de pièce, reprise seule, avec moins de choix', () => {
