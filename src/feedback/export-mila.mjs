@@ -59,7 +59,7 @@ export function milaItem(attempt, bank, interruptions = []) {
     resultat_final: !interpretable ? null : attempt.final_correct ? 'reussi' : 'echec',
     statut: statusOf({ demo, interrupted: attempt.outcome === 'abandoned', interpretable, finalCorrect: attempt.final_correct, firstCorrect: attempt.first_correct, helped, attempts: answers.length }),
     details_selection: attempt.first_relations?.some(r => 'error' in r) ? { parties_premier_essai: attempt.first_relations.map(({ object, ref, correct, error }) => ({ objet: pieceName(object), endroit: pieceName(ref), correcte: correct, erreur: error })) } : attempt.first_relations ? { relations_premier_essai: attempt.first_relations.map(({ object, relation, ref, correct }) => ({ objet: object, relation: WORDS[relation] || relation, repere: ref, correcte: correct })) } : null, sequence_assemblee: null,
-    aides: { aide_parent_signalee: parentHelp, aide_du_parcours: !!attempt.revealing_help_before_first, modele_recent: null, correction_montree_avant_reessai: answers.length > 1 ? !!attempt.revealing_help : false },
+    aides: { aide_parent_signalee: parentHelp, confirme_seul: attempt.alone ?? null, aide_du_parcours: !!attempt.revealing_help_before_first, modele_recent: null, correction_montree_avant_reessai: answers.length > 1 ? !!attempt.revealing_help : false },
     correction_montree: attempt.first_correct === false, validation: oral ? 'parentale' : 'automatique',
     // Essai fait pendant la mission de révision : la mission indiquée reste celle d'origine de l'exercice.
     ...(attempt.review ? { revision: true, motif_revision: REVIEW_ROLES[attempt.review_role] || null } : {}),

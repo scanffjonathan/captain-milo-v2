@@ -45,6 +45,10 @@ Changer la structure des fichiers exportés impose d'augmenter `EXPORT_VERSION`.
 - Tout reste dans `localStorage`, dont la capacité est limitée (environ 5 Mo selon le navigateur). Un item occupe environ 1 à 1,5 Ko.
 - `docs/exemples-export/` contient des exports fictifs, produits par un parcours automatisé.
 
+## « Toute seule » ou « avec aide » chez Wonder Mila
+
+Depuis le 1er janvier 2027, dès la mission 9 : après chaque réussite, deux boutons remplacent « Continuer ». « Avec aide » enregistre `parent_help`, donc une réussite avec aide. Le choix est conservé dans `alone` et sort dans l'export (`aides.confirme_seul`). Il vaut `null` pour les missions 1 à 8, où une aide non signalée reste invisible : leurs réussites « autonomes » sont à lire avec prudence.
+
 ## Mission de révision de Mila
 
 Un exercice fait pendant « La carotte enchantée » garde sa mission d'origine dans l'export. Il porte en plus `revision: true` et `motif_revision` (difficulté récente, réussi il y a longtemps, exigeant déjà réussi). Sa session a pour mission `mila-revision`. Le rapport Markdown en fait une section à part, déjà comptée dans le bilan des missions.

@@ -2,6 +2,8 @@
 
 Historique complet, de la plus récente à la plus ancienne. Les trois dernières interventions sont dans `AGENTS.md`. À lire seulement pour retrouver l'origine d'un choix : les règles en vigueur sont dans `AGENTS.md` et `docs/pedagogie/`. Les entrées décrivent l'état du projet à leur date ; les images citées en `.png` sont en `.webp` depuis le 23 décembre 2026.
 
+- 2027-01-01 — Claude : mission 9 de Mila « Le courrier des fées » conçue avec le créateur, davantage de chiffres écrits, 4 au plus, bottes de fée. Fiche v1.0 et ses 141 exercices dans `docs/pedagogie/`, prompt d'images remis. Documents seulement, rien de programmé ; images attendues. Départs de la mission 8 examinés et gardés. Missions 10 et 11 proposées dans `docs/pedagogie/README.md` (« Idées à reprendre »), à valider.
+
 - 2027-01-01 — Claude : puzzles de Milo et Mila en grand dès la pose des pièces (demande du créateur), dans toutes les missions : même largeur avant et après (`--puzzle-width`, `src/style.css`), pièces en une colonne de chaque côté, dessous en portrait. Marge en bas des accueils : le bouton plein écran couvrait le bouton puzzle de la mission 12 en 1024 × 768. Difficultés sur N et Z notées dans `docs/pedagogie/README.md`. Build et tests réussis ; les 20 puzzles terminés par glissé dans Chromium en 1280 × 800 et 1024 × 768, deux en portrait. Pas de tablette physique.
 
 - 2026-12-26 — Claude : mesure des sons qui ouvrent le plus de mots après OU, et ordre proposé, dans `docs/pedagogie/README.md` (« Idées à reprendre »). Documentation seulement ; décision du créateur attendue.

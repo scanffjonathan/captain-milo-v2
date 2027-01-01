@@ -11,5 +11,6 @@ export const MILA_M09 = {
   puzzleImage: M09_ASSET_FILES.puzzle,
   puzzleAlt: 'Wonder Mila et sa licorne distribuent le courrier dans le village des fées',
   gadget: 'fairyBoots',
+  asksAlone: true,
   view: M09_VIEW
 };

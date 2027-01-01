@@ -264,10 +264,20 @@ export function retryCurrent(state) {
   return true;
 }
 
+/* Ce que l'adulte dit d'une réussite. Une aide retire la preuve autonome : elle ne
+   fait monter aucun palier. La pièce et la réponse ne changent pas. */
+export function confirmAlone(state, alone) {
+  const cur = state.current;
+  if (!cur || cur.phase !== 'success' || cur.demo) return false;
+  cur.alone = alone;
+  if (!alone) cur.parentHelp = true;
+  return true;
+}
+
 export function attemptFor(state, mission, outcome, now) {
   const cur = state.current, item = findItem(mission, cur.itemId);
   const run = { item, context: { sessionId: state.sessionId, missionId: mission.id, challengeId: state.challenge.id, levelCode: item.level_code, profileId: null }, optionOrder: cur.optionOrder || cur.cardOrder || null, answers: cur.answers, revealingHelp: cur.revealingHelp, revealingHelpBeforeFirst: cur.revealingHelpBeforeFirst };
-  return { item, attempt: { ...finishItemRun(run, { outcome, now }), ...traceOf(cur, item) } };
+  return { item, attempt: { ...finishItemRun(run, { outcome, now }), ...traceOf(cur, item), ...(typeof cur.alone === 'boolean' ? { alone: cur.alone } : {}) } };
 }
 
 /* Détails conservés pour l'export pédagogique : consigne montrée, éléments

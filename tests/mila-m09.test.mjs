@@ -9,7 +9,7 @@ import { THING_FILES, spotsOf } from '../src/mila/missions/m09-art.mjs';
 import { M09_VIEW, m09Correction } from '../src/mila/missions/m09-view.mjs';
 import { MILA_M09 } from '../src/mila/missions/m09.mjs';
 import { walkGarden } from '../src/mila/mila-mechanics-m07.mjs';
-import { startMissionSession, ensureCurrent, answerCurrent, retryCurrent, completeCurrent, findItem, beginItem } from '../src/mila/mila-mission-session.mjs';
+import { startMissionSession, ensureCurrent, answerCurrent, retryCurrent, completeCurrent, findItem, beginItem, confirmAlone } from '../src/mila/mila-mission-session.mjs';
 import { awardMilaPiece, isMissionComplete, MILA_MISSIONS } from '../src/mila/mila-rewards.mjs';
 import { selectReview } from '../src/mila/mila-review.mjs';
 import { milaSource, MILA_NOTION_LABELS } from '../src/feedback/export-mila.mjs';
@@ -139,11 +139,11 @@ test('paliers, montée et démonstrations conformes à la fiche', () => {
   assert.deepEqual(M09_CHALLENGES.map(c => c.climbAfter || 2), [2, 1, 1, 2, 2, 1]);
   const starts = p => playMission(p).filter(s => !s.demo).filter((s, i) => i % 3 === 0).map(s => s.item.level_code);
   for (let k = 0; k < 20; k++) assert.deepEqual(starts(freshMilaProfile()), ['P1', 'C1', 'F1', 'E1', 'K1', 'O1']);
-  // Trajets déjà réussis au château, flaque comprise : la tournée commence aux maisons numérotées.
+  // Trajets réussis au château (avec beaucoup d'aide) : ils ne font sauter aucun palier.
   const p = freshMilaProfile();
   for (const target of ['une étape', 'une étape, avec flaque']) p.history.attempts.push({ mission_id: 'mila-m07', item_id: 'x', mode: 'independent_action', notion: 'esp.path', target, modality: 'manipulation', session_id: 's', at: '2026-12-30T10:00:00Z', outcome: 'completed', status: 'autonomous', first_correct: true });
   const tour = playMission(p).filter(s => s.challenge === 'D3');
-  assert.deepEqual([tour[0].demo, tour[1].item.level_code], [true, 'F3']);
+  assert.equal(tour[0].item.level_code, 'F1');
   // L'item dont la démonstration montre la réponse attend une autre partie.
   for (let k = 0; k < 20; k++) { const seen = playMission(freshMilaProfile()).map(s => s.item.item_id); if (seen.includes('M09-D4-DEMO')) assert.ok(!seen.includes('M09-D4-04')); assert.ok(!seen.includes('M09-D6-01')); }
 });
@@ -173,4 +173,30 @@ test('révision et export : exercices de M09 repris et lisibles', () => {
   const street = items.find(i => i.defi_id === 'D6' && i.reussite_premier_essai === false), door = items.find(i => i.defi_id === 'D1');
   assert.ok(street.details_selection.parties_premier_essai.some(x => x.erreur));
   assert.match(door.tentatives[0].reponse, /^porte \d/);
+});
+
+test('« avec aide » ne fait monter aucun palier, garde la pièce et passe dans l’export', () => {
+  const play = alone => {
+    const p = freshMilaProfile(), levels = [];
+    for (let k = 0; k < 4; k++) {
+      const state = startMissionSession(p, MILA_M09);
+      while (!state.finished) {
+        const cur = ensureCurrent(state, MILA_M09), item = findItem(MILA_M09, cur.itemId);
+        assert.equal(confirmAlone(state, alone), false);
+        answerCurrent(state, MILA_M09, right(item));
+        assert.equal(confirmAlone(state, alone), !cur.demo);
+        if (!cur.demo) levels.push(item.skill);
+        const done = completeCurrent(state, p, MILA_M09);
+        if (done.challengeDone) awardMilaPiece(p, MILA_M09, done.challengeId);
+      }
+    }
+    return { p, levels: new Set(levels) };
+  };
+  const helped = play(false), solo = play(true);
+  assert.equal([...helped.levels].filter(l => /[2-5]$/.test(l)).length, 0);
+  assert.ok(solo.levels.has('C5') && solo.levels.has('O5') && solo.levels.has('F4'));
+  assert.ok(isMissionComplete(helped.p, MILA_M09));
+  const items = p => milaSource(p, { missions: MILA_MISSIONS }).items.filter(i => !i.difficulte.guide_par_le_parcours);
+  assert.ok(items(helped.p).every(i => i.statut === 'reussite_avec_aide' && i.aides.confirme_seul === false));
+  assert.ok(items(solo.p).every(i => i.statut === 'reussite_autonome' && i.aides.confirme_seul === true));
 });

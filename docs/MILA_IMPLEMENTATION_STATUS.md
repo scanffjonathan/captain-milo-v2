@@ -95,7 +95,8 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_09_Le_courrier_des_fees_v1_0.m
 - Aucune mécanique entièrement nouvelle, seulement des variantes : portes numérotées (`select_one`, et `place_many` avec `scene: 'doors'` dans `mila-mechanics-m09.mjs`), colis étiquetés (`distribute` avec `parts`), tournée (`path` avec étapes dans l'ordre et flèches déjà posées, `given`), ruban (`fix_pattern`), rue (`fill_row` avec `scene: 'street'`, qui distingue un numéro en double d'un numéro mal placé).
 - `unsorted` (champ de l'item) : les portes ne sont jamais affichées dans l'ordre des nombres.
 - D1 et D4 : glisser la lettre ou toucher la porte. `climbAfter: 1` pour D2, D3 et D6.
-- D3 : `skipReview` s'appuie sur les trajets réussis au château ; s'ils sont acquis, la tournée commence aux maisons numérotées (F3).
+- D3 : commence en F1. Les trajets réussis au château ne sont plus une preuve (aide non notée).
+- `asksAlone` (champ de la mission) : « Toute seule / Avec aide » remplace « Continuer » (`confirmAlone`).
 - D4 et D6 : la démonstration montre une réponse ; `reveals` empêche de l'évaluer dans la même partie.
 - Suivi : avec des points, l'essai est noté en `num.count` ou `num.make`, jamais en `num.digit.*`. Nouvelle notion `num.digit.order`.
 - Récompense : gadget `fairyBoots`, emplacement et étagère des pieds (nouvelle étagère dans l'armoire de Mila).

@@ -2,10 +2,14 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
+## 1er janvier 2027 — Wonder Mila : « Toute seule / Avec aide » dès la mission 9 (règles v1.10)
+
+- Constat du créateur : il aide encore beaucoup Mila, et l'export comptait ces réussites comme autonomes.
+- Une réussite aidée ne fait plus monter de palier. « La tournée » commence à son premier palier : les trajets du château ne comptent plus.
+
 ## 1er janvier 2027 — Wonder Mila : mission 9 « Le courrier des fées » programmée (référentiel v1.4)
 
 - Contenu identique à la fiche v1.0. Notion `num.digit.order` ajoutée : ordre des chiffres écrits, de 1 à 4.
-- Si les trajets avec étape et flaque ont déjà été réussis au château, « La tournée » commence directement aux maisons numérotées.
 - Une réponse montrée par une démonstration n'est pas évaluée dans la même partie.
 
 ## 1er janvier 2027 — Wonder Mila : mission 9 « Le courrier des fées », fiche v1.0

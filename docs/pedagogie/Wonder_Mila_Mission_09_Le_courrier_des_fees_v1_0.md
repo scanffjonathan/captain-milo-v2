@@ -1,5 +1,5 @@
 # Wonder Mila — Mission 09 : Le courrier des fées
-Version 1.0 — 1er janvier 2027 — conçue par Claude avec le créateur. Histoire, six défis, limite à 4 et récompense validés ; banques à relire. Programmée le même jour.
+Version 1.1 — 1er janvier 2027 (« Toute seule / Avec aide » après chaque réussite ; D3 commence toujours en F1 ou R). Version 1.0 — 1er janvier 2027 — conçue par Claude avec le créateur. Histoire, six défis, limite à 4 et récompense validés ; banques à relire. Programmée le même jour.
 
 ## 0. Références et périmètre
 Wonder Mila uniquement. Règles permanentes v1.9, référentiel v1.3, cahier des charges v1.1, fiches M01 à M08. Esthétique sobre maintenue. Ne modifie ni Captain Milo, ni les missions, données ou récompenses antérieures.
@@ -37,6 +37,7 @@ Trois savoirs sont distingués et suivis à part : relier un chiffre à une quan
 - **Aucun indice de couleur.** Toutes les portes et toutes les étiquettes sont identiques, et les portes ne sont pas rangées dans l'ordre (sauf en D6, où l'ordre est la question) : seul le chiffre permet de choisir.
 - L'adulte ne lit jamais un chiffre à voix haute, sauf en D3, pour annoncer la tournée, et en D4, où c'est la question.
 - **Montée.** D2, D3, D6, où l'enfant construit sa réponse : une réussite autonome au premier essai suffit. D1, D4, D5, où elle choisit et peut tomber juste par hasard : deux de suite. Deux erreurs de suite mènent au repli, une réussite au repli rouvre le palier et une erreur isolée ne change rien. La progression continue d'une partie à l'autre. Palier ≠ maîtrise.
+- Après chaque réussite, l'adulte touche « Toute seule » ou « Avec aide ». Une réussite aidée donne la pièce, sans faire monter le palier.
 - Première erreur : la réponse de l'enfant reste visible, l'écart est dit, puis nouvel essai du même item, compté comme guidé. Seconde erreur : « Ta réponse », puis « La bonne réponse », et l'item est terminé.
 - Encadré « Pour l'adulte » : la phrase à dire, rien d'autre. Pas de pause, de bouton répéter ni de chronomètre.
 - Glisser, ou toucher l'objet puis sa destination. L'objet glissé garde sa taille. Tout reste modifiable jusqu'à la coche ; aucun retour avant elle.
@@ -157,7 +158,7 @@ Phrase de F1, F2 et R : « Mila doit d'abord prendre la lettre, puis aller à la
 
 F1 : une étape. F2 : une étape et une flaque. F3 : trois maisons dans l'ordre des numéros. F4 : trois maisons et une flaque. R : quadrillage 3 × 3, deux flèches.
 Tous les trajets justes sont acceptés, trois au plus. Les trajets plus courts n'existent pas et l'étape change toujours le chemin.
-Prérequis : F2 après F1 ; F3 après F2 ; F4 après F3. Repli : F4 → F3 ; F3 → F2 ; F2 → F1 ; F1 → R. Preuve acceptée pour F1 et F2 : mêmes trajets réussis en M07.
+Prérequis : F2 après F1 ; F3 après F2 ; F4 après F3. Repli : F4 → F3 ; F3 → F2 ; F2 → F1 ; F1 → R. Les trajets réussis en M07 ne comptent pas : ils ont été faits avec beaucoup d'aide.
 Coche active quand toutes les places sont remplies.
 Démonstration F3 : maisons 1, 2 et 3 sur une même ligne, avec une flèche de départ : « D'abord la 1, puis la 2, puis la 3. »
 Correction : Mila refait le trajet de l'enfant et s'arrête à l'écart : « Elle arrive à la 3 avant la 2. » Puis le bon trajet.

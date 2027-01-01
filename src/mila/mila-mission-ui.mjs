@@ -5,7 +5,7 @@
 // recommencée (règles Mila v1.3) ; les pièces déjà gagnées restent acquises.
 // Aucune lettre à lire pour l'enfant : pas de bouton A/a ni de police Lecture Milo.
 // Le rendu propre à chaque mission (cartes, scènes, zones) vient de `mission.view`.
-import { startMissionSession, ensureCurrent, answerCurrent, retryCurrent, completeCurrent, findItem, answerOf, itemsFor } from './mila-mission-session.mjs';
+import { startMissionSession, ensureCurrent, answerCurrent, retryCurrent, completeCurrent, findItem, answerOf, itemsFor, confirmAlone } from './mila-mission-session.mjs';
 import { createItemClock, milaInterruption } from '../feedback/item-trace.mjs';
 import { addInterruption, addObservation, newId, PARENT_HELP } from '../feedback/observations.mjs';
 import { mountObservationButton } from '../feedback/observation-ui.mjs';
@@ -151,6 +151,9 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
 
   function feedback(item, cur) {
     const said = mission.view.correctionText?.(item, cur) || item.correction;
+    /* « Toute seule » ou « avec aide » (demande du créateur, dès M09, `asksAlone`) :
+       les deux boutons remplacent « Continuer », sans geste de plus. */
+    if (cur.phase === 'success' && mission.asksAlone && !cur.demo && !cur.parentHelp) return `<div class="feedback-message success"><p>Bravo !</p></div><div class="mila-alone" role="group" aria-label="Pour l’adulte : comment a-t-elle réussi ?"><span>Pour l’adulte :<br>réussi…</span><button class="primary" data-mila-alone="true">Toute seule ➜</button><button class="primary" data-mila-alone="false">Avec aide ➜</button></div>`;
     if (cur.phase === 'success') return `<div class="feedback-message success"><p>Bravo !</p></div><button class="primary" data-m01-next>Continuer ➜</button>`;
     if (cur.phase === 'correction') return `<div class="feedback-message try"><p>Regardons ensemble.</p><p class="m01-parent-say">« ${esc(said)} »</p></div><button class="primary" data-m01-retry>On réessaie</button>`;
     if (cur.phase === 'final') return `<div class="feedback-message try"><p>Regardons ensemble.</p><p class="m01-parent-say">« ${esc(said)} »</p></div><button class="primary" data-m01-next>Continuer ➜</button>`;
@@ -570,6 +573,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     on('[data-m01-parent]', () => { drop(); show('mila-parent'); });
     on('[data-m01-retry]', () => retry());
     on('[data-m01-next]', () => next());
+    on('[data-mila-alone]', el => { confirmAlone(state, el.dataset.milaAlone === 'true'); next(); });
     on('[data-m01-option]', el => {
       if (!state.current || locked(state.current)) return;
       answer(el.dataset.m01Option);

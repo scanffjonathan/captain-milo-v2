@@ -136,8 +136,8 @@ const D3_BANK = [
 /* La première flèche est déjà posée (`given`). */
 const D3_DEMO = [demo('D3-DEMO', d3('F3', 0, 4, 'A2', 'B2 C2', 'D2', '', '→→→'), { given: ['→'], parent_instruction: 'D’abord la 1, puis la 2, puis la 3. Une flèche, c’est une case. Pose les deux autres, puis touche la coche.' })];
 const D3_SKILLS = {
-  F1: { fallback: ['R'], evidence: { notion: 'esp.path', target: 'une étape', modality: 'manipulation' } },
-  F2: { requires: ['F1'], fallback: ['F1'], evidence: { notion: 'esp.path', target: 'une étape, avec flaque', modality: 'manipulation' } },
+  F1: { fallback: ['R'] },
+  F2: { requires: ['F1'], fallback: ['F1'] },
   F3: { requires: ['F2'], fallback: ['F2'], demo: 'M09-D3-DEMO' }, F4: { requires: ['F3'], fallback: ['F3'] }, R: { reserve: true }
 };
 
@@ -234,7 +234,8 @@ const D6_SKILLS = {
 };
 
 const manipulation = notion => ({ notion, modality: 'manipulation' }), recognition = notion => ({ notion, modality: 'recognition' });
-/* `skipReview` : les trajets déjà réussis au château mènent tout de suite aux maisons numérotées. */
+/* `skipReview` : un palier réussi dans cette mission n'est pas repris au début du défi. Les trajets
+   du château ne comptent pas : ils ont été réussis avec beaucoup d'aide (créateur, 1er janvier 2027). */
 export const M09_CHALLENGES = [
   { id: 'D1', title: 'La bonne porte', mechanic: 'select_one', notions: ['num.digit.quantity', 'num.count'].map(recognition), bank: D1_BANK, demo: D1_DEMO, skills: D1_SKILLS },
   { id: 'D2', title: 'Les colis', mechanic: 'distribute', notions: ['num.digit.quantity', 'num.make'].map(manipulation), bank: D2_BANK, demo: D2_DEMO, skills: D2_SKILLS, climbAfter: 1 },

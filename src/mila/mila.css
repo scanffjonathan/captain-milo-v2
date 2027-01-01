@@ -48,6 +48,8 @@
 .m01-stage-wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .m01-feedback{min-height:64px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .m01-feedback .feedback-message{margin:0!important;max-width:460px}
+.mila-alone{display:flex;align-items:center;justify-content:center;gap:12px}
+.mila-alone span{white-space:nowrap;font-weight:700;line-height:1.2;text-align:right}
 .m01-parent-say{font-size:.92rem;background:#fff6fb;color:#4a1a4a;border-radius:12px;padding:6px 10px}
 
 /* Options (select_one) : grandes cartes blanches, aucune couleur d'interface
