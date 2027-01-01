@@ -21,17 +21,31 @@
 .companion-parent form div{max-width:460px;align-items:center}
 @media(max-width:700px){.companion-naming{grid-template-columns:minmax(0,1fr);align-content:start}.companion-picture{max-height:34vh}.companion-names{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* L'animal à côté de son héros. Les zones viennent de `companion-scene.mjs`. */
+/* L'animal à côté de son héros. Les zones viennent de `companion-scene.mjs`.
+   Les deux sont écartés pour que les gadgets de chacun restent visibles (demande du créateur) :
+   quand l'animal est là, le héros se décale ou rapetisse un peu. À vérifier avec les gadgets les plus larges. */
 .portal-hero .companion-beside,.home-split .home-milo-col .companion-beside,.exercise-milo .companion-beside,.victory-hero .companion-beside,.milo-display .companion-beside{position:absolute;z-index:4;width:auto;max-width:none;margin:0;object-fit:contain;filter:drop-shadow(0 8px 8px #0006);pointer-events:none;animation:none!important}
-.portal-hero .companion-beside{right:3%;bottom:15%;height:min(30vh,24vw)}
-.home-split .home-milo-col .companion-beside{right:2%;bottom:44px;height:min(27vh,calc(var(--milo-col)*.68))}
-.exercise-milo .companion-beside{left:46%;top:78%;height:min(25vh,17vw)}
+.portal-hero .companion-beside{right:3%;bottom:15%;height:min(28vh,21vw)}
+.portal-hero .companion-dog{right:-4%}
+@media(min-width:761px){.portal-hero:has(.companion-beside) :is(.milo-figure,.mila-figure){height:min(68vh,49vw);left:-5.5vw}}
+.home-split .home-milo-col{--pet:min(27vh,calc(var(--milo-col)*.68));--hero:min(66vh,calc(var(--milo-col) / .64))}
+.home-split .home-milo-col .companion-beside{right:2%;bottom:44px;height:var(--pet)}
+.home-split .home-milo-col:has(.companion-beside) .home-milo-figure{top:max(0px,calc((100vh - 44px - var(--pet) - var(--hero)) / 2));height:var(--hero);transform:translate(-50%,0)}
+.home-split .home-milo-col:has(.companion-beside):is(:hover,:focus-visible) .home-milo-figure{transform:translate(-50%,-1%) scale(1.02)}
+.exercise-milo .companion-beside{left:46%;top:94%;height:min(25vh,17vw)}
 .victory-hero:has(.companion-beside){position:relative;grid-template:minmax(0,100%)/minmax(0,100%)}
-.victory-hero .companion-beside{right:-6%;bottom:0;height:min(38%,17vw)}
+.victory-hero:has(.companion-beside)>:not(.companion-beside){place-self:start;width:88%;height:88%}
+.victory-mila .victory-hero:has(.companion-beside)>.mila-figure{width:auto;height:min(82%,106cqw)}
+.victory-hero .companion-beside{right:-8%;bottom:0;height:min(38%,17vw)}
 .milo-display{position:relative}
-.milo-display .companion-beside{left:60%;bottom:0;height:58%}
-.milo-display .companion-unicorn{left:54%;height:50%}
-.companion-label{position:absolute;z-index:5;left:60%;bottom:-30px;min-width:150px;text-align:center;font:700 1.3rem/1.2 'Baloo 2',sans-serif;color:#fff}
+.with-companion .milo-display{width:100%;max-width:490px;margin:auto}
+.with-companion .milo-display>.milo-figure{margin:0 0 0 -8%}
+.with-companion .milo-display>.mila-figure{margin:0}
+.milo-display .companion-beside{right:0;bottom:0;height:54%}
+.milo-display .companion-dog{right:-14%}
+.milo-display .companion-unicorn{height:50%}
+.companion-label{position:absolute;z-index:5;right:0;bottom:-30px;min-width:150px;text-align:center;font:700 1.3rem/1.2 'Baloo 2',sans-serif;color:#fff}
+.companion-dog+.companion-label{right:-5%}
 .companion-label.companion-read{font-family:'Lecture Milo','Baloo 2',sans-serif}
 .companion-give{display:flex;align-items:center;gap:14px;width:fit-content;min-height:64px;margin:34px auto 0;padding:8px 22px;border-radius:36px;background:#ffd84a;color:#14284d;font:700 1.25rem/1.15 'Baloo 2',sans-serif;box-shadow:0 5px 0 #b8860b}
 .companion-give svg{width:86px;height:50px}
@@ -41,7 +55,7 @@
 /* Armoire de l'animal, à droite de celle du héros. Le retour passe dans le coin pour tout garder à l'écran. */
 .equipment:has(.with-companion){position:relative}
 .equipment:has(.with-companion)>[data-mila-home],.equipment:has(.with-companion)>#back{position:absolute;left:20px;top:20px}
-.lair-layout.with-companion{max-width:1100px;grid-template-columns:minmax(0,1fr) 304px 170px;gap:20px;align-items:center}
+.lair-layout.with-companion{max-width:1160px;grid-template-columns:minmax(0,1fr) 304px 170px;gap:20px;align-items:center}
 .with-companion .secret-closet{padding:10px;min-height:0}
 .companion-closet h2{overflow-wrap:anywhere;font-size:1.25rem}
 .companion-closet .companion-read{font-family:'Lecture Milo','Baloo 2',sans-serif}
