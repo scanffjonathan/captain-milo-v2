@@ -294,6 +294,7 @@ Après le dernier item, la chorégraphie de fin commune est jouée, puis l'écra
 | D6 | L1 | M07, défi 6 |
 
 Changer un départ ne change pas les banques.
+Examiné le 1er janvier 2027 : départs gardés ; la difficulté continue de monter d'une partie à l'autre.
 
 ## 11. Images
 Quatre images à fournir (prompt séparé) : introduction, puzzle, planche des neuf costumes, planche des trois licornes. Réutilisés : animaux de M02, M04, M05 et M07, aliments de M03 et pomme de M04, licorne de M03 pour le défilé. Dessinés par le jeu : dalles, plateau, assiettes, portant, rideau, lampions, sifflet.

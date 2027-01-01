@@ -96,11 +96,9 @@ Les trois plus récentes ; les précédentes sont dans `docs/JOURNAL.md`.
 
 - 2027-01-01 — Claude : mission 13 de Milo, « La course des zébus » (demande du créateur) : son É, insistance sur N et Z, questions imposées en minuscules, bouclier étoilé. `syllable-*.mjs`, `syllable-banks-13.mjs`, `syllable.css`, `milo-pose.mjs`, `hero-show.mjs`, `gadget-slots.mjs`, `main.js`, révision ; images du créateur découpées dans `public/`. Contenu réglé avec l'export réel du 1er janvier (jamais dans le dépôt) ; la mission 12 n'y était pas encore jouée. Build et tests réussis ; mission jouée par un robot dans Chromium avec et sans erreurs en 1280 × 800 et 1024 × 768, repaire, puzzle et révision essayés en 1024 × 768. Pas de tablette physique, ni d'essai par l'enfant.
 
+- 2027-01-01 — Claude : mission 9 de Mila proposée au créateur (« Le courrier des fées », davantage de chiffres écrits), notée dans `docs/pedagogie/README.md`, « Idées à reprendre ». Départs de la mission 8 examinés et gardés. Documents seulement, rien de programmé ; validation attendue.
+
 - 2027-01-01 — Claude : puzzles de Milo et Mila en grand dès la pose des pièces (demande du créateur), dans toutes les missions : même largeur avant et après (`--puzzle-width`, `src/style.css`), pièces en une colonne de chaque côté, dessous en portrait. Marge en bas des accueils : le bouton plein écran couvrait le bouton puzzle de la mission 12 en 1024 × 768. Difficultés sur N et Z notées dans `docs/pedagogie/README.md`. Build et tests réussis ; les 20 puzzles terminés par glissé dans Chromium en 1280 × 800 et 1024 × 768, deux en portrait. Pas de tablette physique.
-
-- 2026-12-26 — Claude : mesure des sons qui ouvrent le plus de mots après OU, et ordre proposé, dans `docs/pedagogie/README.md` (« Idées à reprendre »). Documentation seulement ; décision du créateur attendue.
-
-- 2026-12-26 — Claude : missions 10, 11 et 12 de Milo (demande du créateur) : fête foraine, sous-marin, loup et son OU. `syllable-*.mjs`, `syllable.css`, `syllable-banks-10-12.mjs`, gadgets (`syllable-gadgets.mjs`, `companion-gadgets.mjs`, `hero-show.mjs`, `milo-pose.mjs`, `main.js`), bibliothèque, export et révision. Images du créateur découpées dans `public/`. Build et 368 tests réussis ; les trois missions jouées par un robot dans Chromium avec erreurs en 1024 × 768 et sans erreur en 1280 × 800, repaire et révision essayés en 1024 × 768. Pas de tablette physique, ni d'essai par l'enfant.
 
 ## Points fragiles
 

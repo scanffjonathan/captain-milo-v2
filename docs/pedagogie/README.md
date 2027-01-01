@@ -71,7 +71,7 @@ Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Ca
 
 - Le créateur observe que les exercices simples sont devenus trop faciles (23 décembre 2026).
 - Refusés par le créateur pour la mission 7 : formes à placer dans un trou (trop simple), silhouette à recomposer (trop dur).
-- **Prochaines missions : continuer l'apprentissage des chiffres écrits** (décision du créateur, 25 décembre 2026). Ils commencent en mission 7, de 1 à 5, seulement dans la recette de la cuisine ; la mission 8 n'en contient pas.
+- **Prochaines missions : continuer l'apprentissage des chiffres écrits** (décision du créateur, 25 décembre 2026). Ils commencent en mission 7, de 1 à 5, seulement dans la recette de la cuisine ; la mission 8 n'en contient pas. Demande confirmée le 1er janvier 2027 : « un peu plus » de chiffres écrits, donc pas une mission entière de chiffres.
 - Personnages à placer selon des indices : trois places au plus. À quatre lits et deux indices, trop dur (créateur, mission 7, 25 décembre 2026).
 - À partir de la mission 8 (demandes du créateur, 25 décembre 2026) : trois propositions au moins, davantage d'objets à distribuer avec un vrai reste, et une histoire différente de celles de Milo.
 - Garder l'esthétique sobre jusqu'à demande explicite du créateur.
@@ -82,7 +82,7 @@ Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Ca
 - Aucun résultat réel d'enfant n'a encore servi à régler la difficulté des missions. L'export pédagogique est la donnée la plus utile à fournir.
 - À relire par le créateur : les banques des missions 5, 6, 7 et 8 de Mila et de la mission 6 de Milo (sens de TIPI, TATAMI et RADAR, compréhension de IL pour désigner le chien).
 - À observer : dans la mission 6 de Mila, les consignes longues et « ne pas » ; dans la mission 7, les chiffres sans points et le découpage en syllabes des mots dits normalement.
-- Mission 8 de Mila : niveaux de départ à ajuster avec un export fait après la mission 7. À observer : le tableau couleur et costume, le reste au goûter, la montée après une seule réussite.
+- Mission 8 de Mila : départs examinés avec le créateur le 1er janvier 2027, gardés tels quels. À observer : le tableau couleur et costume, le reste au goûter, la montée après une seule réussite.
 - Milo, observation du parent (25 décembre 2026) : composer un mot en choisissant ses syllabes une par une (PA, puis PI) lui paraît plus facile que lire le mot entier (PAPI). Une réussite en construction ne prouve donc pas la lecture du mot. C'est l'objet des missions 10 et 11 (voir plus haut).
 - Missions 10 à 12 de Milo : relire les banques ; comparer « lu seul » sur les paires de mots proches et sur les mots composés ; observer les confusions entre OU, O et U.
 - Mission 13 de Milo : relire la banque ; comparer les réponses en minuscules et en majuscules ; observer N avec M et L, Z avec S et V. Si elle est trop dure, alléger d'abord les minuscules.
@@ -103,5 +103,12 @@ Rien n'est décidé ici. Ajouter une ligne par idée, avec sa date ; la retirer 
 
 - Milo, labyrinthe des sons (idée du créateur, 24 décembre 2026) : suivre le chemin des mots qui ont le même son, par exemple [k] : CAR, CARTON…
   - *À régler dans la fiche :* si seuls les mots du bon chemin ont un C, l'enfant suit la lettre sans lire. Le labyrinthe convient donc surtout quand CA/CO/CU et CE/CI s'opposent (missions 2 et 3 de la lettre C). Les mots doivent être déchiffrables : CAR convient, CARTON demande aussi ON.
+- **Mila, mission 9 « Le courrier des fées » (proposition de Claude, 1er janvier 2027, à valider par le créateur).** Le vent a mélangé le courrier ; Mila et la licorne le distribuent. Les numéros des portes donnent une raison de lire les chiffres. Quatre défis de chiffres, deux sans :
+  - la lettre montre des objets, trouver la porte au bon numéro (quantité → chiffre) ;
+  - l'étiquette du colis porte un chiffre, y mettre autant de cadeaux, avec un vrai reste (chiffre → quantité) ;
+  - l'adulte dit un numéro, trouver la porte (chiffre entendu → chiffre écrit) ;
+  - des numéros sont tombés, les remettre dans l'ordre de la rue (suite des chiffres) ;
+  - la tournée : flèches avec une étape, à consolider ; le ruban du paquet : trouver l'élément mal placé, à consolider.
+  - Départ : 1 à 3 sans points ; 4 et 5 d'abord avec points. Sans points seulement, la réponse prouve la lecture du chiffre. Récompense à choisir par le créateur.
 - Mila : retrouver les places en miroir, après la version à l'identique de la mission 7 (24 décembre 2026).
 - Mila : bonus de découverte des chiffres de la mission 3, reporté (21 décembre 2026).
