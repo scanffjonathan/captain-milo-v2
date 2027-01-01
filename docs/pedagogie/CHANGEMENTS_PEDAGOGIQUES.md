@@ -2,6 +2,12 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
+## 1er janvier 2027 — Wonder Mila : missions 10 et 11, fiches v1.0 (pas encore programmées)
+
+- Demande du créateur : chiffres, placement à l'identique et tableau couleur et objet, difficulté progressive, en tenant compte de son aide.
+- Les deux exercices compliqués repartent plus bas qu'en M06 et M07. Un repère visible (plante, tête de dragon) remplace une partie des indications données à voix haute.
+- Montée après deux réussites « toute seule » de suite. 153 et 157 exercices, chiffres de 1 à 4.
+
 ## 1er janvier 2027 — Wonder Mila : « Toute seule / Avec aide » dès la mission 9 (règles v1.10)
 
 - Constat du créateur : il aide encore beaucoup Mila, et l'export comptait ces réussites comme autonomes.
