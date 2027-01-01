@@ -2,7 +2,13 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
-## 1er janvier 2027 — Wonder Mila : mission 9 « Le courrier des fées », fiche v1.0 (pas encore programmée)
+## 1er janvier 2027 — Wonder Mila : mission 9 « Le courrier des fées » programmée (référentiel v1.4)
+
+- Contenu identique à la fiche v1.0. Notion `num.digit.order` ajoutée : ordre des chiffres écrits, de 1 à 4.
+- Si les trajets avec étape et flaque ont déjà été réussis au château, « La tournée » commence directement aux maisons numérotées.
+- Une réponse montrée par une démonstration n'est pas évaluée dans la même partie.
+
+## 1er janvier 2027 — Wonder Mila : mission 9 « Le courrier des fées », fiche v1.0
 
 - Demande du créateur : un peu plus de chiffres écrits, sans dépasser 4. Le 5 attend de voir si le 4 est facile.
 - Quatre défis sur six portent sur les chiffres : quantité vers chiffre, chiffre vers quantité, chiffre entendu, ordre des numéros. Flèches et élément mal placé sont consolidés. 141 exercices.

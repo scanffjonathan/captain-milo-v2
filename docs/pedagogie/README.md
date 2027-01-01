@@ -8,7 +8,7 @@ Pour Claude Code, Codex et le créateur. État au 1er janvier 2027. Tout ce qui 
 |---|---|---|
 | 1. Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.16) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.9) |
 | 2. Fiche de la mission | `Captain_Milo_Mission_….md` | `Wonder_Mila_Mission_….md` |
-| 3. Référentiel : notions, prérequis, seuils | `Captain_Milo_Referentiel_pedagogique_v2.md` (2.1) | `Wonder_Mila_Referentiel_pedagogique_v1.md` (1.3) |
+| 3. Référentiel : notions, prérequis, seuils | `Captain_Milo_Referentiel_pedagogique_v2.md` (2.1) | `Wonder_Mila_Referentiel_pedagogique_v1.md` (1.4) |
 | 4. Cahier des charges : moteur, suivi | `Captain_Milo_Cahier_des_charges_pedagogique_v2.md` (2.1) | `Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` (1.1) |
 
 - **Concevoir une mission :** les quatre documents du héros, plus la fiche de sa mission précédente comme modèle.
@@ -33,7 +33,7 @@ Ne pas renommer ni déplacer les fiches : des tests les lisent et comparent leur
 | 6 | Le toutou perdu | La licorne timide |
 | 7 | Le petit train | Le château endormi |
 | 8 | Le restaurant toqué | Le spectacle des étoiles |
-| 9 | La fusée farceuse | |
+| 9 | La fusée farceuse | Le courrier des fées |
 | 10 | La fête foraine | |
 | 11 | Le sous-marin zinzin | |
 | 12 | Le loup sans voix (son OU) | |
@@ -72,7 +72,7 @@ Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Ca
 - Le créateur observe que les exercices simples sont devenus trop faciles (23 décembre 2026).
 - Refusés par le créateur pour la mission 7 : formes à placer dans un trou (trop simple), silhouette à recomposer (trop dur).
 - **Prochaines missions : continuer l'apprentissage des chiffres écrits** (décision du créateur, 25 décembre 2026). Ils commencent en mission 7, de 1 à 5, seulement dans la recette de la cuisine ; la mission 8 n'en contient pas. Demande confirmée le 1er janvier 2027 : « un peu plus » de chiffres écrits, donc pas une mission entière de chiffres.
-- **Mission 9 « Le courrier des fées »** (histoire, défis et bottes de fée validés par le créateur, 1er janvier 2027) : fiche écrite, `Wonder_Mila_Mission_09_Le_courrier_des_fees_v1_0.md`, images attendues, pas encore programmée. **Les chiffres s'arrêtent à 4.** Le 5 viendra plus tard, si le 4 se révèle facile : ne pas l'ajouter sans l'accord du créateur.
+- **Mission 9 « Le courrier des fées »** (histoire, défis et bottes de fée validés par le créateur, 1er janvier 2027) : publiée le même jour, fiche `Wonder_Mila_Mission_09_Le_courrier_des_fees_v1_0.md`. **Les chiffres s'arrêtent à 4.** Le 5 viendra plus tard, si le 4 se révèle facile : ne pas l'ajouter sans l'accord du créateur.
 - Personnages à placer selon des indices : trois places au plus. À quatre lits et deux indices, trop dur (créateur, mission 7, 25 décembre 2026).
 - À partir de la mission 8 (demandes du créateur, 25 décembre 2026) : trois propositions au moins, davantage d'objets à distribuer avec un vrai reste, et une histoire différente de celles de Milo.
 - Garder l'esthétique sobre jusqu'à demande explicite du créateur.
@@ -81,9 +81,10 @@ Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Ca
 ## Points ouverts
 
 - Aucun résultat réel d'enfant n'a encore servi à régler la difficulté des missions. L'export pédagogique est la donnée la plus utile à fournir.
-- À relire par le créateur : les banques des missions 5, 6, 7 et 8 de Mila et de la mission 6 de Milo (sens de TIPI, TATAMI et RADAR, compréhension de IL pour désigner le chien).
+- À relire par le créateur : les banques des missions 5 à 9 de Mila et de la mission 6 de Milo (sens de TIPI, TATAMI et RADAR, compréhension de IL pour désigner le chien).
 - À observer : dans la mission 6 de Mila, les consignes longues et « ne pas » ; dans la mission 7, les chiffres sans points et le découpage en syllabes des mots dits normalement.
 - Mission 8 de Mila : départs examinés avec le créateur le 1er janvier 2027, gardés tels quels. À observer : le tableau couleur et costume, le reste au goûter, la montée après une seule réussite.
+- Mission 9 de Mila, à observer : 4 confondu avec un autre chiffre ; chiffre réussi dans « Les colis » mais pas dans « Le numéro entendu » ; durée de « La tournée ». Repère proposé pour ouvrir le 5 : section 10 de sa fiche, à confirmer.
 - Milo, observation du parent (25 décembre 2026) : composer un mot en choisissant ses syllabes une par une (PA, puis PI) lui paraît plus facile que lire le mot entier (PAPI). Une réussite en construction ne prouve donc pas la lecture du mot. C'est l'objet des missions 10 et 11 (voir plus haut).
 - Missions 10 à 12 de Milo : relire les banques ; comparer « lu seul » sur les paires de mots proches et sur les mots composés ; observer les confusions entre OU, O et U.
 - Mission 13 de Milo : relire la banque ; comparer les réponses en minuscules et en majuscules ; observer N avec M et L, Z avec S et V. Si elle est trop dure, alléger d'abord les minuscules.

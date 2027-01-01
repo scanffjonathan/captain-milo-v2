@@ -2,6 +2,8 @@
 
 Historique complet, de la plus récente à la plus ancienne. Les trois dernières interventions sont dans `AGENTS.md`. À lire seulement pour retrouver l'origine d'un choix : les règles en vigueur sont dans `AGENTS.md` et `docs/pedagogie/`. Les entrées décrivent l'état du projet à leur date ; les images citées en `.png` sont en `.webp` depuis le 23 décembre 2026.
 
+- 2027-01-01 — Claude : puzzles de Milo et Mila en grand dès la pose des pièces (demande du créateur), dans toutes les missions : même largeur avant et après (`--puzzle-width`, `src/style.css`), pièces en une colonne de chaque côté, dessous en portrait. Marge en bas des accueils : le bouton plein écran couvrait le bouton puzzle de la mission 12 en 1024 × 768. Difficultés sur N et Z notées dans `docs/pedagogie/README.md`. Build et tests réussis ; les 20 puzzles terminés par glissé dans Chromium en 1280 × 800 et 1024 × 768, deux en portrait. Pas de tablette physique.
+
 - 2026-12-26 — Claude : mesure des sons qui ouvrent le plus de mots après OU, et ordre proposé, dans `docs/pedagogie/README.md` (« Idées à reprendre »). Documentation seulement ; décision du créateur attendue.
 
 - 2026-12-26 — Claude : missions 10, 11 et 12 de Milo (demande du créateur) : fête foraine, sous-marin, loup et son OU. `syllable-*.mjs`, `syllable.css`, `syllable-banks-10-12.mjs`, gadgets (`syllable-gadgets.mjs`, `companion-gadgets.mjs`, `hero-show.mjs`, `milo-pose.mjs`, `main.js`), bibliothèque, export et révision. Images du créateur découpées dans `public/`. Build et 368 tests réussis ; les trois missions jouées par un robot dans Chromium avec erreurs en 1024 × 768 et sans erreur en 1280 × 800, repaire et révision essayés en 1024 × 768. Pas de tablette physique, ni d'essai par l'enfant.

@@ -12,6 +12,9 @@ const judged = relations => ({ evaluable: true, correct: relations.every(r => r.
 
 export const emptyPlaces = item => item.row.flatMap((id, i) => (id === null ? [i] : []));
 
+/* Ce que dit une mauvaise carte : dans une rue (M09), un numéro répété ou seulement déplacé. */
+const fillError = (item, answer, i) => (item.scene === 'street' ? ([...item.row, ...answer].filter(id => id === answer[i]).length > 1 ? 'numéro déjà dans la rue' : 'numéro à une autre place') : item.motif.includes(answer[i]) ? 'autre élément de la suite' : 'élément absent de la suite');
+
 const fillRow = {
   presented: item => item.cards,
   validate(item) {
@@ -26,7 +29,7 @@ const fillRow = {
     const places = emptyPlaces(item);
     return judged(item.expected.map((id, i) => ({
       object: id, relation: 'fill', ref: `élément ${places[i] + 1}`, correct: answer[i] === id,
-      error: answer[i] === id ? null : item.motif.includes(answer[i]) ? 'autre élément de la suite' : 'élément absent de la suite'
+      error: answer[i] === id ? null : fillError(item, answer, i)
     })));
   }
 };

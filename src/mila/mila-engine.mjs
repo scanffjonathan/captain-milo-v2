@@ -130,11 +130,13 @@ export function validateBank(items, { allowFixtures = false } = {}) {
   return errors;
 }
 
-/* Mélange uniforme : la position correcte peut rester identique. */
+/* Mélange uniforme : la position correcte peut rester identique. `unsorted` (portes
+   numérotées, M09) : jamais dans l'ordre de la banque, qui est celui des numéros. */
 export function arrangeOptions(item, { rng = Math.random } = {}) {
   const order = item.options.map(o => o.id);
   if (item.fixed_order) return order;
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  if (item.unsorted && order.every((id, i) => id === item.options[i].id)) order.push(order.shift());
   return order;
 }
 

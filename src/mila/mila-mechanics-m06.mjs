@@ -73,7 +73,7 @@ const xy = id => ['ABCDE'.indexOf(id[0]), +id[1] - 1];
 const inside = (item, id) => { if (typeof id !== 'string' || !/^[A-E][1-5]$/.test(id)) return false; const [x, y] = xy(id); return x < item.grid[0] && y < item.grid[1]; };
 const near = (a, b) => { const [x, y] = xy(a), [u, v] = xy(b); return Math.abs(x - u) + Math.abs(y - v) === 1; };
 const path = {
-  presented: item => (item.path_mode === 'follow' ? item.arrows : [`départ ${item.start}`, `${item.stops ? 'porte' : 'licorne'} ${item.goal}`, ...(item.stops || []).map((c, i) => `${item.stop_names[i]} ${c}`), ...item.mud.map(m => `flaque ${m}`)]).map((label, i) => ({ id: `p${i}`, label })),
+  presented: item => (item.path_mode === 'follow' ? item.arrows : [`départ ${item.start}`, `${item.goal_name || (item.stops ? 'porte' : 'licorne')} ${item.goal}`, ...(item.stops || []).map((c, i) => `${item.stop_names[i]} ${c}`), ...item.mud.map(m => `flaque ${m}`)]).map((label, i) => ({ id: `p${i}`, label })),
   validate(item) {
     const out = [];
     if (!['walk', 'follow', 'build'].includes(item.path_mode)) out.push('type de trajet inconnu');

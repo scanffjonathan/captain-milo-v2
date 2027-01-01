@@ -139,10 +139,19 @@ export function drawHero(ctx, hero, pose, { cx, gadgets = {}, clock = 0, k = 1 }
 
   /* Jambes, chaussures et crampons */
   for (const n of ['r', 'l']) {
-    const L = limbs[n], depth = (L.kn[2] + L.an[2]) / 2, boots = has('stadiumBoots');
+    const L = limbs[n], depth = (L.kn[2] + L.an[2]) / 2, boots = has('stadiumBoots'), fairy = has('fairyBoots');
     put(depth - 30, () => solid(tube([L.hip, L.kn, L.an], [47, 46, 43]), C.suit));
     put(depth - 29 + (L.foot[2][2] - L.an[2]) * .3, () => {
       const shoe = () => [hullOf(L.foot.flatMap(p => ball(p, 42)))];
+      if (fairy) { // bottes de fée : revers blanc, étoile devant, petite aile sur le côté
+        const ink = '#5c1f4a', top = lerp3(L.kn, L.an, .28), out = add(lerp3(L.kn, L.an, .5), app(L.Ms, [L.side * 48, 0, 0]));
+        const wing = [[0, -14], [34, -26], [70, -14], [62, 6], [92, 20], [78, 36], [100, 58], [60, 60], [0, 22]].map(([x, y]) => [x * L.side, y]);
+        if (Math.abs(facing(L.Ms)) > .2) solid([oriented(decal(L.Ms, out, wing))], '#fff', ink, 7);
+        solid([...shoe(), ...tube([top, L.an], 50)], '#c9a0f2', ink);
+        solid(tube([top, lerp3(L.kn, L.an, .4)], 53), '#fff', ink, 9);
+        if (facing(L.Ms) > .12) solid([oriented(decal(L.Ms, add(lerp3(L.kn, L.an, .8), app(L.Ms, [0, 0, 52])), starPoints(36)))], '#ffd23f', ink, 5);
+        return;
+      }
       if (!boots) return solid(shoe(), C.glove);
       const cuff = lerp3(L.kn, L.an, .52), ink = '#102e50', blue = '#1677bf';
       solid([...shoe(), ...tube([cuff, L.an], 50)], blue, ink);

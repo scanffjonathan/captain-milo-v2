@@ -139,7 +139,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     if (pair.itemId !== item.item_id) freshPlaces(item);
     return item.mechanic_id === 'sequence' ? mission.view.sequence(item, cur, ctx({ work: pair, row: rowOf(item), slotId })) : mission.view.placeMany(item, cur, ctx({ work: pair }));
   }
-  function freshTrip(item) { trip = { itemId: item.item_id, taps: 0, tapped: false, place: null, cells: [item.start], arrows: Array(item.slots || 0).fill(null), bowls: Object.fromEntries((item.destinations || []).map(d => [d.id, {}])), selected: null, fill: item.mechanic_id === 'fill_row' ? item.expected.map(() => null) : [], order: item.mechanic_id === 'insert' ? [...item.row] : [], hidden: false, opening: false, picked: [] }; }
+  function freshTrip(item) { trip = { itemId: item.item_id, taps: 0, tapped: false, place: null, cells: [item.start], arrows: Array.from({ length: item.slots || 0 }, (_, i) => item.given?.[i] ?? null), bowls: Object.fromEntries((item.destinations || []).map(d => [d.id, {}])), selected: item.held || null, fill: item.mechanic_id === 'fill_row' ? item.expected.map(() => null) : [], order: item.mechanic_id === 'insert' ? [...item.row] : [], hidden: false, opening: false, picked: [] }; }
   const TRIP_VIEWS = { path: 'path', distribute_kinds: 'distributeKinds', taps: 'taps', fix_pattern: 'fixPattern', fill_row: 'fillRow', insert: 'insert', vanish: 'vanish' };
   function tripView(item, cur) {
     if (trip.itemId !== item.item_id) freshTrip(item);

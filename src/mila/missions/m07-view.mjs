@@ -48,6 +48,30 @@ export function m07Correction(item, answered) {
   return item.correction;
 }
 
+/* Jardin (D1), repris par la tournée de M09 : `art` dessine les étapes et l'arrivée. */
+const GARDEN_ART = {
+  stop: (item, n, live) => `<span class="m07-stop ${live ? '' : 'is-taken'}" data-m07-stop="${n}">${stopSvg[item.stop_names[n]]}</span>`,
+  goal: (item, live) => `<span class="m07-door">${doorSvg(!live)}${live ? '' : `<i data-m07-door>${doorSvg(false)}</i>`}</span>`
+};
+export function gardenView(item, cur, { work, star }, art = GARDEN_ART) {
+  const live = interactive(cur), answered = last(cur)?.answer, [w, h] = item.grid, own = live ? [item.start] : walkGarden(item, answered).cells;
+  const trail = correcting(cur) ? item.shown_path : own, here = trail.at(-1), run = live ? [] : correcting(cur) ? [...own, null, ...item.shown_path] : own;
+  const thing = id => {
+    const n = item.stops.indexOf(id);
+    if (n >= 0) return art.stop(item, n, live);
+    if (id === item.goal) return art.goal(item, live);
+    return item.mud.includes(id) ? mudSvg : '';
+  };
+  const cells = Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => {
+    const id = cellId(x, y), step = trail.includes(id) && id !== here && !item.stops.includes(id);
+    return `<div class="m06-cell" data-m06-at="${id}">${thing(id)}${step ? '<i class="m06-step"></i>' : ''}${id === here ? `<img class="m06-walker" ${run.length > 1 ? `data-m06-run="${run.map(c => c || '-').join(' ')}"` : ''} src="${mila}" alt="" draggable="false"/>` : ''}</div>`;
+  }).join('')).join('');
+  const arrows = live ? work.arrows : correcting(cur) ? item.expected : answered;
+  const strip = `<div class="m06-strip">${arrows.map((a, i) => (live ? `<button class="m06-slot ${a ? 'full' : ''}" data-m06-slot="${i}" aria-label="Place de flèche">${a ? arrowSvg(a) : ''}</button>` : `<span class="m06-slot full">${arrowSvg(a)}</span>`)).join('')}</div>`;
+  const palette = live ? `<div class="m06-palette">${['↑', '←', '→', '↓'].map((a, i) => `<button class="m06-arrow at-${i}" data-m06-arrow="${a}" aria-label="Flèche">${arrowSvg(a)}</button>`).join('')}</div>` : '';
+  return `<div class="m06-path mode-build ${done(cur)}"><div>${strip}<div class="m06-board" style="--w:${w};--h:${h}">${cells}</div></div><div class="m06-path-side ${live ? '' : 'is-empty'}">${palette}${live ? check('data-m06-go', !arrows.every(Boolean)) : ''}</div>${cur.phase === 'success' ? star : ''}</div>`;
+}
+
 export const M07_VIEW = {
   goal: { emoji: '🏰', label: 'Le bal du château' },
   introArt: esc => `<img class="m01-intro-art" src="${esc(M07_ASSET_FILES.introduction)}" alt="Wonder Mila et la licorne entrent sur la pointe des pieds dans la cour du château, où tout le monde dort"/>`,
@@ -56,24 +80,7 @@ export const M07_VIEW = {
   instruction: (item, cur, work) => (item.mechanic_id !== 'fix_pattern' || item.automatic ? null : interactive(cur) && work.itemId === item.item_id && work.place ? item.swap_instruction : interactive(cur) ? item.find_instruction : null),
 
   /* D1 : poser les flèches ; Mila les suit après la coche. */
-  path(item, cur, { work, star }) {
-    const live = interactive(cur), answered = last(cur)?.answer, [w, h] = item.grid, own = live ? [item.start] : walkGarden(item, answered).cells;
-    const trail = correcting(cur) ? item.shown_path : own, here = trail.at(-1), run = live ? [] : correcting(cur) ? [...own, null, ...item.shown_path] : own;
-    const thing = id => {
-      const n = item.stops.indexOf(id);
-      if (n >= 0) return `<span class="m07-stop ${live ? '' : 'is-taken'}" data-m07-stop="${n}">${stopSvg[item.stop_names[n]]}</span>`;
-      if (id === item.goal) return `<span class="m07-door">${doorSvg(!live)}${live ? '' : `<i data-m07-door>${doorSvg(false)}</i>`}</span>`;
-      return item.mud.includes(id) ? mudSvg : '';
-    };
-    const cells = Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => {
-      const id = cellId(x, y), step = trail.includes(id) && id !== here && !item.stops.includes(id);
-      return `<div class="m06-cell" data-m06-at="${id}">${thing(id)}${step ? '<i class="m06-step"></i>' : ''}${id === here ? `<img class="m06-walker" ${run.length > 1 ? `data-m06-run="${run.map(c => c || '-').join(' ')}"` : ''} src="${mila}" alt="" draggable="false"/>` : ''}</div>`;
-    }).join('')).join('');
-    const arrows = live ? work.arrows : correcting(cur) ? item.expected : answered;
-    const strip = `<div class="m06-strip">${arrows.map((a, i) => (live ? `<button class="m06-slot ${a ? 'full' : ''}" data-m06-slot="${i}" aria-label="Place de flèche">${a ? arrowSvg(a) : ''}</button>` : `<span class="m06-slot full">${arrowSvg(a)}</span>`)).join('')}</div>`;
-    const palette = live ? `<div class="m06-palette">${['↑', '←', '→', '↓'].map((a, i) => `<button class="m06-arrow at-${i}" data-m06-arrow="${a}" aria-label="Flèche">${arrowSvg(a)}</button>`).join('')}</div>` : '';
-    return `<div class="m06-path mode-build ${done(cur)}"><div>${strip}<div class="m06-board" style="--w:${w};--h:${h}">${cells}</div></div><div class="m06-path-side ${live ? '' : 'is-empty'}">${palette}${live ? check('data-m06-go', !arrows.every(Boolean)) : ''}</div>${cur.phase === 'success' ? star : ''}</div>`;
-  },
+  path: (item, cur, ctx) => gardenView(item, cur, ctx),
 
   placeMany(item, cur, ctx) {
     const draw = item.scene === 'beds' ? this.beds : this.windows;
@@ -146,12 +153,12 @@ export const M07_VIEW = {
     return twoSteps(mine, garland(item.fixed, { mended: true }));
   },
   garland(item, cur, { work, star, esc }, seq, { mark = 0, mended = false } = {}) {
-    const live = interactive(cur), found = live && work.place === item.expected.place;
+    const live = interactive(cur), found = live && work.place === item.expected.place, draw = this.flagArt || flagSvg;
     const flags = seq.map((id, i) => {
       const at = i + 1, cls = found && at === item.expected.place ? 'is-found' : mark === at ? 'is-marked' : mended && at === item.expected.place ? 'is-mended' : '';
-      return live && !found ? `<button class="m07-flag" data-m07-flag="${at}" aria-label="Élément de la guirlande">${flagSvg(id)}</button>` : `<span class="m07-flag ${cls}">${flagSvg(id)}</span>`;
+      return live && !found ? `<button class="m07-flag" data-m07-flag="${at}" aria-label="Élément de la guirlande">${draw(id)}</button>` : `<span class="m07-flag ${cls}">${draw(id)}</span>`;
     }).join('');
-    const choices = found ? `<div class="m07-choices">${cur.cardOrder.map(id => `<button class="m01-option" data-m07-choice="${esc(id)}" aria-label="À mettre à la place">${flagSvg(id)}</button>`).join('')}</div>` : '<div class="m07-choices is-empty"></div>';
-    return `<div class="m07-garland ${done(cur)}" style="--n:${seq.length}"><div class="m07-string">${flags}</div>${choices}${cur.phase === 'success' ? star : ''}</div>`;
+    const choices = found ? `<div class="m07-choices">${cur.cardOrder.map(id => `<button class="m01-option" data-m07-choice="${esc(id)}" aria-label="À mettre à la place">${draw(id)}</button>`).join('')}</div>` : '<div class="m07-choices is-empty"></div>';
+    return `<div class="m07-garland ${item.scene === 'ribbon' ? 'is-ribbon' : ''} ${done(cur)}" style="--n:${seq.length}"><div class="m07-string">${flags}</div>${choices}${cur.phase === 'success' ? star : ''}</div>`;
   }
 };

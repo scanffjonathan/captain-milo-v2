@@ -2,9 +2,9 @@
 
 Référence : `docs/pedagogie/Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` §7.
 
-## En bref (24 décembre 2026)
+## En bref (1er janvier 2027)
 
-Sept missions publiées. M01 à M03 choisissent la difficulté dans la partie en cours ; M04 à M07 relisent la progression d'une partie à l'autre (`mila-ladder.mjs`, à utiliser pour la suite). Mécaniques disponibles : `select_one`, `place`, `distribute`, `place_two`, `order`, et depuis M06 `place_many`, `distribute_kinds`, `path`, `sequence`, et depuis M07 `taps`, `fix_pattern`. Les étapes ci-dessous décrivent l'état à leur date, avec les choix qui restent valables.
+Neuf missions publiées. M01 à M03 choisissent la difficulté dans la partie en cours ; M04 à M09 relisent la progression d'une partie à l'autre (`mila-ladder.mjs`, à utiliser pour la suite). Mécaniques disponibles : `select_one`, `place`, `distribute`, `place_two`, `order`, et depuis M06 `place_many`, `distribute_kinds`, `path`, `sequence`, depuis M07 `taps`, `fix_pattern`, et depuis M08 `fill_row`, `insert`, `vanish`. Les étapes ci-dessous décrivent l'état à leur date, avec les choix qui restent valables.
 
 ## Socle et missions 1 à 3 — à préserver
 
@@ -88,6 +88,19 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_08_Le_spectacle_des_etoiles_v1
 - Récompense : gadget `magicWhistle`, étagère du corps, emplacement du cou. Il remplace le collier de perles. Aucun son.
 - Illustrations du créateur : introduction, puzzle et planches découpées en 14 images (`public/mila/m08/`). Le reste est dessiné dans `m08-art.mjs`.
 - Vérifié : tests et build ; mission jouée en entier à 1024 × 768 et 1280 × 800, niveaux bas et hauts, avec de vrais glissés et des erreurs ; repaire, échange avec le collier, carotte, puzzle et ouverture d'une révision avec des exercices de M08 à 1024 × 768. Pas d'essai sur tablette réelle ni par l'enfant.
+
+## Étape 12 — Mission 09 « Le courrier des fées » (2027-01-01, Claude)
+Référence : `docs/pedagogie/Wonder_Mila_Mission_09_Le_courrier_des_fees_v1_0.md` (v1.0, banques à relire par le créateur).
+- Données : `m09-data.mjs`, 141 items (`M09-Dx-nn`) et leurs démonstrations, vérifiés par `tests/mila-m09.test.mjs`. Aucun 5.
+- Aucune mécanique entièrement nouvelle, seulement des variantes : portes numérotées (`select_one`, et `place_many` avec `scene: 'doors'` dans `mila-mechanics-m09.mjs`), colis étiquetés (`distribute` avec `parts`), tournée (`path` avec étapes dans l'ordre et flèches déjà posées, `given`), ruban (`fix_pattern`), rue (`fill_row` avec `scene: 'street'`, qui distingue un numéro en double d'un numéro mal placé).
+- `unsorted` (champ de l'item) : les portes ne sont jamais affichées dans l'ordre des nombres.
+- D1 et D4 : glisser la lettre ou toucher la porte. `climbAfter: 1` pour D2, D3 et D6.
+- D3 : `skipReview` s'appuie sur les trajets réussis au château ; s'ils sont acquis, la tournée commence aux maisons numérotées (F3).
+- D4 et D6 : la démonstration montre une réponse ; `reveals` empêche de l'évaluer dans la même partie.
+- Suivi : avec des points, l'essai est noté en `num.count` ou `num.make`, jamais en `num.digit.*`. Nouvelle notion `num.digit.order`.
+- Récompense : gadget `fairyBoots`, emplacement et étagère des pieds (nouvelle étagère dans l'armoire de Mila).
+- Illustrations du créateur : introduction, puzzle et planche découpée (`public/mila/m09/`) ; lettres rouge et bleue teintées à partir de la lettre blanche. Le reste est dessiné dans `m09-art.mjs`.
+- Vérifié : tests et build ; mission jouée en entier à 1024 × 768 (sans et avec erreurs, niveaux bas et hauts) et à 1280 × 800 (sans erreur, niveaux hauts), avec de vrais glissés ; bottes seules et avec les autres gadgets à l'accueil, au repaire et dans la chorégraphie à 1024 × 768. Carotte, ouverture du puzzle et d'une révision avec des exercices de M09 à 1024 × 768. Pas d'essai sur tablette réelle ni par l'enfant.
 
 ## Choix techniques à faire valider
 - Correspondance libellés déclarés → identifiants (ex. « Formes simples » → `for.recognize` seulement ; « Lettres » → `ecr.letter.recognize` et `ecr.letter.name`).

@@ -1,5 +1,5 @@
 # Wonder Mila — Mission 09 : Le courrier des fées
-Version 1.0 — 1er janvier 2027 — conçue par Claude avec le créateur. Histoire, six défis, limite à 4 et récompense validés ; banques à relire. Images attendues, pas encore programmée.
+Version 1.0 — 1er janvier 2027 — conçue par Claude avec le créateur. Histoire, six défis, limite à 4 et récompense validés ; banques à relire. Programmée le même jour.
 
 ## 0. Références et périmètre
 Wonder Mila uniquement. Règles permanentes v1.9, référentiel v1.3, cahier des charges v1.1, fiches M01 à M08. Esthétique sobre maintenue. Ne modifie ni Captain Milo, ni les missions, données ou récompenses antérieures.
@@ -269,7 +269,7 @@ Correction : les maisons s'éclairent de gauche à droite pendant que l'adulte c
 Le 5 sera proposé au créateur si l'export montre, sans points et au premier essai : le 4 réussi au moins deux fois en D1 ou D2, reconnu au moins une fois en D4, et une rue de quatre maisons réussie en D6. Ce repère est un choix de Claude, à confirmer. L'ouvrir demandera une nouvelle banque.
 
 ## 11. Images
-Trois images à fournir (prompt séparé) : introduction, puzzle, planche de six objets (maison de fée à plaque vide, colis ouvert à étiquette vide, lettre, ourson, livre, toupie). Réutilisés : biscuit et ballon de M03, licorne compagnon. Dessinés par le jeu : chiffres, points, dessins des lettres, quadrillage, flèches, flaque, ruban, bottes. Les lettres rouge et bleue de E3 sont teintées par le jeu.
+Trois images fournies par le créateur (prompt : `docs/archives/M09_MILA_PROMPTS_ILLUSTRATIONS.md`) : introduction, puzzle, planche de six objets (maison de fée à plaque vide, colis ouvert à étiquette vide, lettre, ourson, livre, toupie). Réutilisés : biscuit et ballon de M03, licorne compagnon. Dessinés par le jeu : chiffres, points, dessins des lettres, quadrillage, flèches, flaque, ruban, bottes. Les lettres rouge et bleue de E3 sont teintées par le jeu.
 
 ## 12. Critères d'acceptation
 - Six défis × 3 items, six pièces sans doublon, bottes gagnées une fois ; données de Milo et de M01 à M08 inchangées ; anciennes sauvegardes toujours valables.
