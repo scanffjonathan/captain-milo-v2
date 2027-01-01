@@ -1,4 +1,4 @@
-// Déroulé des missions 7 à 12. L'état d'une partie est dans `profile.m07Progress`, `m08Progress`, etc. Un seul niveau : un défi manqué revient avec moins de choix.
+// Déroulé des missions 7 à 13. L'état d'une partie est dans `profile.m07Progress`, `m08Progress`, etc. Un seul niveau : un défi manqué revient avec moins de choix.
 import { recordM05Result } from './mission-05-session.mjs';
 import { planR17Session } from './r17-plan.mjs';
 import { R17_CODES, R17_WORDS } from './r17-content.mjs';
@@ -31,6 +31,10 @@ export const targetsOf = item => item.words || [item.word || item.text];
 /* Écrits que l'enfant doit pouvoir déchiffrer. */
 export const writtenIn = item => [...targetsOf(item), ...(item.from ? [item.from] : []), ...(item.options || [])];
 
+/* É est présenté au début de la mission 13 ; il ne figure pas dans les 17 sons déclarés. */
+export const readableSounds = known => new Set([...known, 'é']);
+const has = letter => item => targetsOf(item).some(word => word.includes(letter));
+
 /* Même question, avec moins de choix. */
 export function easierItem(item) {
   if (item.kind === 'read' || item.kind === 'names') return item;
@@ -51,7 +55,7 @@ export function lastRunFailed(profile, mission, index) {
 /* Toujours trois questions : jamais vues d'abord, puis les mots les moins employés. Si un son
    n'est pas disponible, la question est guidée par l'adulte au lieu d'être retirée. */
 export function planChallenge(profile, mission, index, { previousTargets = [], sessionId = null } = {}) {
-  const { bank, kind, follows } = mission.challenges[index], sounds = new Set(planR17Session(profile, mission.number - 1).known);
+  const { bank, kind, follows, focus } = mission.challenges[index], sounds = readableSounds(planR17Session(profile, mission.number - 1).known);
   const readable = item => writtenIn(item).every(text => [...text.toLowerCase()].every(letter => sounds.has(letter)));
   const views = new Map(), uses = recentWordUse(profile, sessionId), previous = new Set(previousTargets);
   for (const entry of profile.history || []) if (entry.missionId === mission.id) views.set(entry.itemId, (views.get(entry.itemId) || 0) + 1);
@@ -73,10 +77,15 @@ export function planChallenge(profile, mission, index, { previousTargets = [], s
     const [code] = openingSyllables(profile, [...R17_WORDS, ...M05_OPENABLE_WORDS], { canUse: graph => sounds.has(graph), exclude: previousTargets });
     if (code && R17_CODES.some(item => item.code === code)) picked.push({ id: `M${String(mission.number).padStart(2, '0')}-SYL-${code}`, kind, text: code, syllable: true });
   }
-  if (kind === 'names') { take(bank.filter(item => !item.invented), 1 - picked.length); take(bank.filter(item => item.invented), PER_CHALLENGE - 1); }
+  // `focus` : une question sans ces lettres, puis une avec chacune d'elles, dans un ordre variable.
+  if (focus) {
+    const pool = kind === 'names' ? bank.filter(item => item.invented) : bank, letters = shuffled(focus).slice(0, PER_CHALLENGE - 1);
+    if (!picked.length) take(kind === 'names' ? bank.filter(item => !item.invented) : bank.filter(item => !focus.some(letter => has(letter)(item))), 1);
+    for (const letter of letters) take(pool.filter(has(letter)), 1);
+  } else if (kind === 'names') { take(bank.filter(item => !item.invented), 1 - picked.length); take(bank.filter(item => item.invented), PER_CHALLENGE - 1); }
   else take(bank, PER_CHALLENGE - picked.length);
   const easy = lastRunFailed(profile, mission, index);
-  return picked.map((item, i) => ({ ...(easy ? easierItem(item) : item), ...(kind === 'sound' && !i ? { model: true } : {}), ...(readable(item) ? {} : { guided: true }) }));
+  return picked.map((item, i) => ({ ...(easy ? easierItem(item) : item), ...(kind === 'sound' && !i ? { model: true } : {}), ...(mission.mixedCase && (i === 1 || i === 2 && index >= 2) ? { lower: true } : {}), ...(readable(item) ? {} : { guided: true }) }));
 }
 
 /* Récompense donnée dès que les cinq pièces sont gagnées, y compris pour un ancien profil :

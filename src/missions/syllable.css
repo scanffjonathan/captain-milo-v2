@@ -1,4 +1,4 @@
-/* missions 7 à 12 de Milo. Reprend `.park-scene` (cadre, consignes, corrections) et change
+/* missions 7 à 13 de Milo. Reprend `.park-scene` (cadre, consignes, corrections) et change
    seulement le décor et les supports des syllabes. Rien ne défile à 1024 × 768 et 1280 × 800. */
 .syl-scene{--block-w:clamp(150px,19vw,205px);--block-h:clamp(118px,18vh,150px)}
 /* Un fond par défi */
@@ -183,6 +183,31 @@
 :is(.syl-at-10-names,.syl-at-11-names) .syl-face{border-radius:50%}
 .syl-at-10-names .syl-sign{border-color:#8a7fc9;border-radius:22px}.syl-at-11-names .syl-sign{border-color:#e39a1c;border-radius:60px}
 
+/* Mission 13 : la course des zébus */
+.game-shell.island-shell .park-scene.syl-at-13-sound{background:linear-gradient(#0000 80%,#6f7886 80% 82%,#8b94a3 82%),radial-gradient(ellipse 60% 40% at 20% 84%,#a9d977 0 99%,#0000 100%),radial-gradient(ellipse 70% 46% at 84% 86%,#8fcb63 0 99%,#0000 100%),linear-gradient(#8fd3f7,#e6f7ff)}
+.game-shell.island-shell .park-scene.syl-at-13-build{background:repeating-linear-gradient(90deg,#fff 0 60px,#0000 60px 120px) 0 91%/100% 9px no-repeat,linear-gradient(#0000 78%,#6f7886 78%),linear-gradient(#ffe9b8,#ffd58a)}
+.game-shell.island-shell .park-scene.syl-at-13-image{background:repeating-linear-gradient(90deg,#3d8fd9 0 58px,#fff 58px 116px) 0 0/100% 26px no-repeat,linear-gradient(#0000 88%,#a5652f 88%),linear-gradient(#e4f6d4,#bfe5a0)}
+.game-shell.island-shell .park-scene.syl-at-13-names{background:radial-gradient(circle,#ffffff38 0 7px,#0000 8px) 0 0/52px 46px,linear-gradient(#0000 84%,#2c5a44 84%),linear-gradient(#57a886,#3b8468)}
+.game-shell.island-shell .park-scene.syl-at-13-duo{background:repeating-conic-gradient(#172945 0 25%,#fff 0 50%) 0 100%/44px 44px repeat-x,linear-gradient(#f4c6ee,#c9b6f5)}
+/* Sonnettes */
+.syl-at-13-sound .syl-face.now{width:clamp(104px,18vh,146px);border-radius:50%}
+.syl-at-13-sound .syl-model img{height:64px}
+.syl-at-13-sound .syl-orders{max-width:none}
+.syl-at-13-sound .syl-order{min-width:0;width:clamp(122px,17vh,146px);height:clamp(104px,14.5vh,124px);padding:0;border:7px solid #8a97ab;border-radius:90px 90px 16px 16px;background:#fffdf4;box-shadow:0 10px 0 #5b6b82}
+.syl-at-13-sound .syl-order.selected{background:#c9f7ec;box-shadow:0 10px 0 #5b6b82,0 0 0 8px #00a590}.syl-at-13-sound .syl-order.good{border-color:#038b4d;background:#d8f7e7}.syl-at-13-sound .syl-order.wrong{border-color:#c51f31;background:#ffe1e1}
+/* Roues du vélo */
+.syl-set-13-build{justify-content:space-between;align-items:flex-end;width:min(94%,calc(var(--block-h)*3.45));height:calc(var(--block-h)*1.9)}
+.syl-bike{position:absolute;left:0;bottom:calc(var(--block-h)*.1);width:100%;height:calc(var(--block-h)*1.78)}
+.syl-set-13-build .syl-block{width:calc(var(--block-h)*1.24);height:calc(var(--block-h)*1.24)}
+.syl-set-13-build .syl-block::before{border-radius:50%;border:13px solid #39414f;box-shadow:inset 0 0 0 5px #c4cedb}
+.syl-set-13-build .syl-block>*{font-size:clamp(2.5rem,5vw,3.6rem)}
+.syl-set-13-build .syl-block.good::before{border-color:#038b4d}.syl-set-13-build .syl-block.wrong::before{border-color:#c51f31}
+/* Dossards */
+.syl-at-13-names .syl-face{border-radius:22px}
+.syl-at-13-names .syl-sign{border:0;border-radius:8px;background:radial-gradient(circle at 18px 18px,#8a97ab 0 7px,#0000 8px),radial-gradient(circle at calc(100% - 18px) 18px,#8a97ab 0 7px,#0000 8px),#fffdf4;box-shadow:0 0 0 7px #f7b733;padding:10px 64px}
+/* Banderoles d'arrivée */
+.syl-at-13-duo .syl-duo{gap:44px}.syl-at-13-duo .syl-twin{flex-basis:260px;border:10px solid #e5383b;border-width:12px 0;border-radius:6px;box-shadow:-10px 0 0 #8a5a35,10px 0 0 #8a5a35}
+
 /* Après une réponse, l'explication prend de la place. */
 :is(.park-answered,.park-success).syl-scene{--block-h:clamp(92px,14vh,122px)}
 :is(.park-answered,.park-success).syl-scene .syl-face.now{width:clamp(104px,18vh,146px)}
@@ -196,6 +221,7 @@
 .syllable-puzzle-m10 .m2-puzzle-slot.filled{background:url('/mission-10-puzzle.webp') center/cover no-repeat!important}
 .syllable-puzzle-m11 .m2-puzzle-slot.filled{background:url('/mission-11-puzzle.webp') center/cover no-repeat!important}
 .syllable-puzzle-m12 .m2-puzzle-slot.filled{background:url('/mission-12-puzzle.webp') center/cover no-repeat!important}
+.syllable-puzzle-m13 .m2-puzzle-slot.filled{background:url('/mission-13-puzzle.webp') center/cover no-repeat!important}
 .complete [data-syl-replay-missed]{display:block;margin:0 auto 14px}
 
 @media(prefers-reduced-motion:reduce){.syl-scene *{animation:none!important}}

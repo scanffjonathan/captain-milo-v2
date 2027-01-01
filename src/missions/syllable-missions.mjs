@@ -1,16 +1,17 @@
 // missions 7 à 12 : consolider la lecture des mots de deux syllabes, sans son nouveau.
 // Banque exacte, une ligne par question, comparée à la fiche commune
 // docs/pedagogie/Captain_Milo_Missions_07_08_09_Consolidation_v1_0.md par tests/missions-07-09.test.mjs.
-// Missions 10, 11 et 12 : banques dans `syllable-banks-10-12.mjs`, même moteur.
+// Missions 10 à 13 : banques dans `syllable-banks-10-12.mjs` et `syllable-banks-13.mjs`, même moteur.
 // Un prénom inventé est marqué d'une étoile : il n'est jamais présenté comme un mot.
 
 import { M10, M11, M12 } from './syllable-banks-10-12.mjs';
+import { M13 } from './syllable-banks-13.mjs';
 
 const rows = text => text.trim().split('\n').map(line => line.split('|').map(cell => cell.trim()));
 const list = cell => cell.split(' ');
 
 /* Découpage en syllabes simples ; OU est un seul son. AMI : A + MI ; BOA : BO + A ; MINOU : MI + NOU. */
-export const splitWord = word => word.match(/[^AEIOU]?(?:OU|[AEIOU])/g);
+export const splitWord = word => word.match(/[^AEIOUÉ]?(?:OU|[AEIOUÉ])/g);
 
 const PARSERS = {
   // mot | place de la syllabe à trouver (1 ou 2) | syllabes proposées
@@ -159,7 +160,7 @@ SARA | SALI | LI RI LA NI` },
 
 const define = (number, definition, challenges) => Object.freeze({
   number, key: `m${pad(number)}`, id: `mission.${pad(number)}.${definition.place}`, introductionImage: `./mission-${pad(number)}-introduction.webp`, puzzleImage: `./mission-${pad(number)}-puzzle.webp`, ...definition,
-  challenges: Object.freeze(challenges.map(({ title, kind, follows, bank: text }, i) => Object.freeze({ id: `M${pad(number)}.D0${i + 1}`, title, kind, follows, bank: Object.freeze(bank(number, i + 1, kind, text)) }))),
+  challenges: Object.freeze(challenges.map(({ title, kind, follows, focus, bank: text }, i) => Object.freeze({ id: `M${pad(number)}.D0${i + 1}`, title, kind, follows, focus, bank: Object.freeze(bank(number, i + 1, kind, text)) }))),
 });
 
 export const MISSION_07 = define(7, {
@@ -198,10 +199,19 @@ export const MISSION_12 = define(12, {
   invitation: 'Aide Captain Milo à rendre sa voix au loup !',
   done: 'Le loup a retrouvé sa voix !', partial: 'Le loup a presque retrouvé sa voix !', ending: 'Milo et le loup chantent « ouuuu » à la lune. Le Docteur Panne se cache sous son oreiller !', progress: 'Tu as aidé Captain Milo à retrouver des « ou ».', memory: 'Milo a rendu sa voix au petit loup.',
 }, M12);
-export const SYLLABLE_MISSIONS = Object.freeze([MISSION_07, MISSION_08, MISSION_09, MISSION_10, MISSION_11, MISSION_12]);
+/* `mixedCase` : certaines questions sont imposées en minuscules (demande du créateur, 1er janvier 2027). */
+export const MISSION_13 = define(13, {
+  place: 'race', gadget: 'starShield', mixedCase: true, title: 'La course des zébus', goal: '🏁', introductionAlt: 'Le vélo du Docteur Panne roule tout seul devant trois zébus.', puzzleTitle: 'Le puzzle de la course', puzzleAlt: 'Captain Milo et les zébus passent la ligne d’arrivée à vélo.',
+  story: ['Aujourd’hui, c’est la grande course des zébus. Un zébu, c’est une vache avec une bosse.', 'Le Docteur Panne rêve de gagner. Il a inventé un vélo qui pédale tout seul.', 'Mais il s’est emballé : il fait des zigzags partout sur la route !', 'Les zébus n’osent plus partir.'],
+  invitation: 'Aide Captain Milo à sauver la course !',
+  done: 'La course est gagnée !', partial: 'L’arrivée est proche !', ending: 'Milo et les zébus passent la ligne d’arrivée. Le Docteur Panne finit la tête en bas dans le foin !', progress: 'Tu as aidé Captain Milo à avancer dans la course.', memory: 'Milo a gagné la course des zébus.',
+}, M13);
+export const SYLLABLE_MISSIONS = Object.freeze([MISSION_07, MISSION_08, MISSION_09, MISSION_10, MISSION_11, MISSION_12, MISSION_13]);
 
 /* Prénoms réels de la banque : une majuscule dans la bibliothèque. */
 export const FIRST_NAMES = Object.freeze(SYLLABLE_MISSIONS.flatMap(mission => mission.challenges.filter(challenge => challenge.kind === 'names').flatMap(challenge => challenge.bank.filter(item => !item.invented).map(item => item.text.toLowerCase()))));
-export const NEW_IMAGES = Object.freeze(['dino', 'sumo', 'pita', 'boa', 'dada', 'bobo', 'dodo', 'samu', 'midi', 'judo', 'sofa', 'soda', 'polo', 'papa', 'papi', 'doudou', 'toutou', 'minou', 'bijou', 'tatou', 'pou']);
+export const NEW_IMAGES = Object.freeze(['dino', 'sumo', 'pita', 'boa', 'dada', 'bobo', 'dodo', 'samu', 'midi', 'judo', 'sofa', 'soda', 'polo', 'papa', 'papi', 'doudou', 'toutou', 'minou', 'bijou', 'tatou', 'pou', 'vélo', 'télé', 'bébé', 'dé', 'épi', 'météo', 'zébu', 'zéro', 'domino', 'bonobo', 'numéro']);
+/* Fichier d'une image : le mot, sans accent. */
+export const imageFile = name => `${name.normalize('NFD').replace(/\p{M}/gu, '')}.webp`;
 /* Nom de chaque jeu dans l'historique, l'export et la révision. */
 export const SYLLABLE_MECHANICS = Object.freeze({ missing: 'missing_syllable', build: 'syllable_blocks', change: 'syllable_change', read: 'parent_read', names: 'parent_read', image: 'word_image_match', pick: 'written_word_recognition', match: 'word_image_links', label: 'image_word_choice', duo: 'parent_read', sound: 'syllable_choice' });

@@ -1,18 +1,18 @@
-// Dessin des questions des missions 7 à 12, et textes de l'adulte. Une même mécanique
+// Dessin des questions des missions 7 à 13, et textes de l'adulte. Une même mécanique
 // change de décor à chaque défi (`syllable-scenes.mjs`, `syllable.css`).
 import { stadiumImageArt } from './stadium-game.mjs';
 import { objectArt } from './park-view.mjs';
 import { esc, soundOf } from './park-help.mjs';
 import { compareHtml, isFirstMiss, struck, struckParts, struckChip, HINTS } from './error-help.mjs';
 import { oralJudgeHtml } from './autonomy.mjs';
-import { syllableSet, readingDecor, soundDecor } from './syllable-scenes.mjs';
-import { splitWord, NEW_IMAGES } from './syllable-missions.mjs';
+import { syllableSet, readingDecor, soundDecor, missionOf } from './syllable-scenes.mjs';
+import { splitWord, NEW_IMAGES, imageFile } from './syllable-missions.mjs';
 
 const lower = value => String(value).toLowerCase();
 const off = flag => flag ? 'disabled' : '';
 const text = value => `<span class="case-text">${esc(value)}</span>`;
 const PARK = ['tutu', 'tipi', 'tatami', 'radar', 'vis', 'radis'];
-export const wordArt = name => NEW_IMAGES.includes(name) ? `<img class="park-object" src="./consolidation/${name}.webp" alt=""/>` : PARK.includes(name) ? objectArt(name) : stadiumImageArt(name);
+export const wordArt = name => NEW_IMAGES.includes(name) ? `<img class="park-object" src="./consolidation/${imageFile(name)}" alt=""/>` : PARK.includes(name) ? objectArt(name) : stadiumImageArt(name);
 const slowly = word => word.length < 3 ? `${[...word].map(soundOf).join('… ')}… ${lower(word)}` : `${splitWord(word).map(lower).join('… ')}… ${lower(word)}`;
 
 /* Une syllabe sur son support : wagon, assiette ou planète. */
@@ -89,7 +89,7 @@ export function isRight(item, response) {
   return ['pick', 'label'].includes(item.kind) ? response === item.word : response.join() === item.path.join();
 }
 
-const MEANINGS = { PITA: 'un petit pain rond', SUMO: 'un lutteur japonais', SAMU: 'l’ambulance qui vient aider', RAVI: 'très content', BOA: 'un très gros serpent', DADA: 'un cheval, pour les petits', LUNA: 'un prénom', MIDI: 'l’heure du déjeuner', LOTO: 'le jeu avec des numéros', POLO: 'un tee-shirt avec un col', SODA: 'une boisson avec des bulles', DODU: 'bien rond', POLI: 'qui dit bonjour et merci', PUNI: 'qui a fait une bêtise', LUDO: 'un prénom', TATOU: 'un animal avec une carapace', MATOU: 'un gros chat', MINOU: 'un petit chat', FILOU: 'un petit coquin', LOULOU: 'un petit nom gentil', NOUNOU: 'la dame qui garde les enfants', JOUJOU: 'un jouet' };
+const MEANINGS = { PITA: 'un petit pain rond', SUMO: 'un lutteur japonais', SAMU: 'l’ambulance qui vient aider', RAVI: 'très content', BOA: 'un très gros serpent', DADA: 'un cheval, pour les petits', LUNA: 'un prénom', MIDI: 'l’heure du déjeuner', LOTO: 'le jeu avec des numéros', POLO: 'un tee-shirt avec un col', SODA: 'une boisson avec des bulles', DODU: 'bien rond', POLI: 'qui dit bonjour et merci', PUNI: 'qui a fait une bêtise', LUDO: 'un prénom', TATOU: 'un animal avec une carapace', MATOU: 'un gros chat', MINOU: 'un petit chat', FILOU: 'un petit coquin', LOULOU: 'un petit nom gentil', NOUNOU: 'la dame qui garde les enfants', JOUJOU: 'un jouet', ZÉBU: 'une vache avec une bosse', ZÉRO: 'le chiffre', ZOÉ: 'un prénom', NOÉ: 'un prénom', PANÉ: 'comme le poisson pané', FANÉ: 'comme une fleur qui a séché', DÉFI: 'un jeu difficile à réussir', SALÉ: 'avec du sel', RATÉ: 'pas réussi' };
 const meaning = word => MEANINGS[word] ? ` (${MEANINGS[word]})` : '';
 /* Consigne de l'adulte avant la réponse. */
 export function adultNote(item) {
@@ -101,11 +101,11 @@ export function adultNote(item) {
     build: () => `Dites : « Écris le mot ${said}. »${meaning(item.word)}`,
     pick: () => `Dites : « Trouve le mot ${said}. »${meaning(item.word)}`,
     change: () => `Dites : « Il est écrit ${lower(item.from)}. Change une syllabe pour écrire ${said}. »${meaning(item.word)}`,
-    image: () => 'Dites : « Lis le mot et choisis l’image. » Vous pouvez nommer toutes les images, sans désigner la réponse.',
+    image: () => `Dites : « Lis le mot et choisis l’image. » Vous pouvez nommer toutes les images${missionOf(item) >= 13 ? ` (${[...item.images].sort((a, b) => a.localeCompare(b, 'fr')).join(', ')})` : ''}, sans désigner la réponse.`,
     match: () => 'Dites : « Lis chaque mot et trouve son image. » Une image est en trop. Vous pouvez nommer les images, pas les mots.'.replace(' Une image est en trop.', item.images?.length > 3 ? ' Une image est en trop.' : ''),
     duo: () => `Dites : « Lis ${item.words.length > 1 ? 'les deux mots' : 'ce mot'}. » ${item.words.length > 1 ? 'Ils se ressemblent. Ne les prononcez pas.' : 'Ne le prononcez pas.'} Si vous cachez une syllabe avec le doigt, choisissez « Lu avec aide ».`,
     label: () => 'Dites : « Trouve le mot de l’image. » Vous pouvez nommer l’image, pas lire les mots.',
-    sound: () => `${item.model ? 'Montrez O et U : « Ensemble, ces deux lettres font <b>ou</b>, comme le cri du loup : ouuuu. » Puis dites' : 'Dites'} : « Trouve <b>${lower(item.text)}</b>, comme dans ${item.example}. »`,
+    sound: () => `${item.model && missionOf(item) === 13 ? 'Montrez la lettre et son petit accent : « Avec l’accent, on dit <b>é</b>, comme dans vélo. » En majuscule ou en minuscule, c’est le même son. Puis dites' : item.model ? 'Montrez O et U : « Ensemble, ces deux lettres font <b>ou</b>, comme le cri du loup : ouuuu. » Puis dites' : 'Dites'} : « Trouve <b>${lower(item.text)}</b>, comme dans ${item.example}. »`,
     names: () => item.syllable ? 'Dites : « Lis cette syllabe. » Ne la prononcez pas.' : `Dites : « Lis ce prénom. »${item.invented ? ' Il est inventé : l’enfant doit vraiment le déchiffrer.' : ''} Ne le prononcez pas. Si vous cachez une syllabe avec le doigt, choisissez « Lu avec aide ».`,
     read: () => `Dites : « Lis ${item.syllable ? 'cette syllabe' : 'ce mot'}. » Ne ${item.syllable ? 'la' : 'le'} prononcez pas.${item.syllable ? '' : ' Si vous cachez une syllabe avec le doigt, choisissez « Lu avec aide ».'}`,
   }[item.kind]();
@@ -121,10 +121,12 @@ export function firstMissNote(item, response) {
   if (item.kind === 'match' || item.kind === 'image') return { html: '', adult: HINTS.wrong };
   return { html: struckChip(item.kind === 'missing' ? struck(response, item.answer) : ['pick', 'label', 'sound'].includes(item.kind) ? struck(response, item.word || item.text) : struckParts(response, item.path)), adult: HINTS.wrong };
 }
+/* Lettre confondue : « N se dit nnnn ». */
+const letterHint = (given, wanted) => { const letter = [...wanted].find((value, i) => value !== given[i]); return `${letter} se dit « ${esc(soundOf(letter))} »`; };
 /* Second raté : l'écart pour l'enfant (`html`), la phrase pour l'adulte. */
 export function errorNote(item, response) {
   if (item.kind === 'duo') return { html: item.words.map(word => inPieces(word, 'wanted')).join(''), adult: `« Lis chaque mot morceau par morceau : ${item.words.map(slowly).join(', puis ')}. » Ensuite, laissez-le relire.` };
-  if (item.kind === 'sound') return { html: compareHtml(response, item.text), adult: `« Ici, c’est écrit ${lower(response)}. On cherche ${lower(item.text)}, comme dans ${item.example}. O et U ensemble font ou. »` };
+  if (item.kind === 'sound') return { html: compareHtml(response, item.text), adult: `« Ici, c’est écrit ${lower(response)}. On cherche ${lower(item.text)}, comme dans ${item.example}. ${missionOf(item) === 12 ? 'O et U ensemble font ou' : letterHint(response, item.text)}. »` };
   if (item.kind === 'read' || item.kind === 'names') return { html: inPieces(item.text, 'wanted'), adult: `« Lis chaque morceau, puis tout ensemble : ${slowly(item.text)}. » Ensuite, laissez-le relire.` };
   if (item.kind === 'missing') return { html: compareHtml(response, item.answer), adult: `« Avec ${lower(response)}, on lirait ${splitWord(item.word).map((code, i) => lower(i === item.hole ? response : code)).join('')}. On veut ${lower(item.word)} : ${slowly(item.word)}. Quelle lettre change ? »` };
   if (item.kind === 'match') {

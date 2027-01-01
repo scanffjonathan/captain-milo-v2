@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { installStorage } from './helpers/milo-simulation.mjs';
 import { freshProfile, record } from '../src/store.js';
 import { DEFAULT_SIMPLE_SOUNDS, setParentSoundDeclaration } from '../src/default-sounds.mjs';
-import { SYLLABLE_MISSIONS, SYLLABLE_MECHANICS, FIRST_NAMES, NEW_IMAGES, splitWord } from '../src/missions/syllable-missions.mjs';
+import { SYLLABLE_MISSIONS, SYLLABLE_MECHANICS, FIRST_NAMES, NEW_IMAGES, imageFile, splitWord } from '../src/missions/syllable-missions.mjs';
 import { createSyllableEngine, easierItem, planChallenge, unlockSyllableGadgets, emptyInput, writtenIn } from '../src/missions/syllable-engine.mjs';
 import { itemTarget, itemObjective, answerDetails } from '../src/missions/syllable-game.mjs';
 import { readyResponse, isRight, adultNote, errorNote, firstMissNote, questionHtml } from '../src/missions/syllable-view.mjs';
@@ -16,7 +16,8 @@ import { getSucceededSyllables } from '../src/syllable-observations.mjs';
 installStorage();
 const sheet = readFileSync(new URL('../docs/pedagogie/Captain_Milo_Missions_07_08_09_Consolidation_v1_0.md', import.meta.url), 'utf8');
 const laterSheet = readFileSync(new URL('../docs/pedagogie/Captain_Milo_Missions_10_11_12_v1_0.md', import.meta.url), 'utf8');
-const table = new Map(`${sheet}\n${laterSheet}`.split('\n').filter(line => /^\| M\d\d-D\d-\d\d \|/.test(line)).map(line => line.split('|').slice(1, -1).map(cell => cell.trim())).map(([id, ...cells]) => [id, cells]));
+const raceSheet = readFileSync(new URL('../docs/pedagogie/Captain_Milo_Mission_13_La_course_des_zebus_v1_0.md', import.meta.url), 'utf8');
+const table = new Map(`${sheet}\n${laterSheet}\n${raceSheet}`.split('\n').filter(line => /^\| M\d\d-D\d-\d\d \|/.test(line)).map(line => line.split('|').slice(1, -1).map(cell => cell.trim())).map(([id, ...cells]) => [id, cells]));
 const items = SYLLABLE_MISSIONS.flatMap(mission => mission.challenges.flatMap(challenge => challenge.bank));
 let counter = 0;
 const id = () => `partie-${++counter}`;
@@ -52,14 +53,14 @@ test('les banques sont identiques aux tableaux de la fiche', () => {
     label: i => [i.word, i.options.join(' ')], duo: i => i.words, sound: i => [i.text, i.options.join(' '), i.example],
   };
   assert.equal(table.size, items.length);
-  assert.equal(items.length, 343);
+  assert.equal(items.length, 410);
   for (const item of items) assert.deepEqual(cells[item.kind](item), table.get(item.id), item.id);
 });
 
 test('chaque question a une seule bonne réponse, sans son nouveau, et ses images existent', () => {
   const sounds = new Set(DEFAULT_SIMPLE_SOUNDS);
   for (const item of items) {
-    for (const text of writtenIn(item)) for (const letter of text.toLowerCase()) assert.ok(sounds.has(letter), `${item.id} : ${letter}`);
+    for (const text of writtenIn(item)) for (const letter of text.toLowerCase()) assert.ok(sounds.has(letter) || letter === 'é' && item.id.startsWith('M13'), `${item.id} : ${letter}`);
     for (const list of [item.options, item.images]) if (list && item.path?.[0] !== item.path?.[1]) assert.equal(new Set(list).size, list.length, item.id);
     if (item.kind === 'change') assert.equal(item.path.filter((code, i) => code !== splitWord(item.from)[i]).length, 1, item.id);
 
@@ -69,7 +70,7 @@ test('chaque question a une seule bonne réponse, sans son nouveau, et ses image
     const error = errorNote(item, respond(item, false));
     assert.ok(!/undefined|null/.test(error.html + error.adult), item.id);
   }
-  for (const name of NEW_IMAGES) assert.ok(existsSync(new URL(`../public/consolidation/${name}.webp`, import.meta.url)), name);
+  for (const name of NEW_IMAGES) assert.ok(existsSync(new URL(`../public/consolidation/${imageFile(name)}`, import.meta.url)), name);
   for (const mission of SYLLABLE_MISSIONS) assert.equal(new Set(mission.challenges.map(challenge => challenge.kind)).size, 5, 'un jeu différent à chaque défi');
 });
 
@@ -200,9 +201,9 @@ test('chaque défi a son propre fond', () => {
   }
 });
 
-test('missions 10 à 12 : les mots composés sont relus plus tard, à côté d’un mot proche', () => {
+test('missions 10 à 13 : les mots composés sont relus plus tard, à côté d’un mot proche', () => {
   const later = SYLLABLE_MISSIONS.filter(mission => mission.number >= 10);
-  assert.deepEqual(later.map(mission => mission.key), ['m10', 'm11', 'm12']);
+  assert.deepEqual(later.map(mission => mission.key), ['m10', 'm11', 'm12', 'm13']);
   for (const mission of later) {
     const at = mission.challenges.findIndex(challenge => challenge.kind === 'duo'), { follows, bank } = mission.challenges[at];
     assert.deepEqual(bank.map(item => item.words[0]).sort(), mission.challenges[follows].bank.map(item => item.word).sort());
@@ -214,13 +215,32 @@ test('missions 10 à 12 : les mots composés sont relus plus tard, à côté d�
   }
 });
 
+const WOLF = SYLLABLE_MISSIONS.find(mission => mission.number === 12), RACE = SYLLABLE_MISSIONS.find(mission => mission.number === 13);
 test('OU est un seul son, réservé à la mission 12 et opposé à O et à U', () => {
   assert.deepEqual(['MINOU', 'TOUTOU', 'POU', 'BOA', 'AMI'].map(splitWord), [['MI', 'NOU'], ['TOU', 'TOU'], ['POU'], ['BO', 'A'], ['A', 'MI']]);
-  for (const mission of SYLLABLE_MISSIONS) if (mission.number < 12) for (const item of mission.challenges.flatMap(challenge => challenge.bank)) assert.ok(!writtenIn(item).some(text => text.includes('OU')), item.id);
-  const [sounds] = SYLLABLE_MISSIONS.at(-1).challenges;
+  for (const mission of SYLLABLE_MISSIONS) if (mission.number !== 12) for (const item of mission.challenges.flatMap(challenge => challenge.bank)) assert.ok(!writtenIn(item).some(text => text.includes('OU')), item.id);
+  const [sounds] = WOLF.challenges;
   for (const { answer, options } of sounds.bank) assert.ok(options.includes(answer.replace('OU', 'O')) && options.includes(answer.replace('OU', 'U')));
-  const plan = planChallenge(freshProfile(), SYLLABLE_MISSIONS.at(-1), 0);
+  const plan = planChallenge(freshProfile(), WOLF, 0);
   assert.deepEqual(plan.map(item => !!item.model), [true, false, false]);
   assert.match(adultNote(plan[0]), /cri du loup/);
   assert.doesNotMatch(adultNote(plan[1]), /cri du loup/);
+});
+
+test('mission 13 : É présenté une fois, N et Z dans les défis 1 à 4, minuscules imposées', () => {
+  assert.deepEqual(['VÉLO', 'ZOÉ', 'NUMÉRO', 'ÉPI'].map(splitWord), [['VÉ', 'LO'], ['ZO', 'É'], ['NU', 'MÉ', 'RO'], ['É', 'PI']]);
+  for (let round = 0; round < 10; round++) RACE.challenges.forEach((challenge, index) => {
+    const plan = planChallenge(freshProfile(), RACE, index), texts = plan.map(item => writtenIn({ ...item, options: [] }).join());
+    assert.equal(plan.length, 3);
+    assert.ok(plan.every(item => !item.guided));
+    assert.deepEqual(plan.map(item => !!item.lower), [false, true, index >= 2]);
+    if (challenge.focus) for (const letter of ['N', 'Z']) assert.ok(texts.some(text => text.includes(letter)), `${challenge.title} ${letter} ${texts}`);
+    if (!index) { assert.deepEqual(plan.map(item => !!item.model), [true, false, false]); assert.match(plan[0].text, /É/); }
+  });
+  for (const mission of SYLLABLE_MISSIONS) if (mission !== RACE) assert.ok(planChallenge(freshProfile(), mission, 2).every(item => !item.lower));
+  const item = RACE.challenges[0].bank.find(({ text }) => text === 'NÉ');
+  assert.match(errorNote(item, 'MÉ').adult, /N se dit « nnnn »/);
+  const profile = played(RACE);
+  assert.ok(profile.rewards.equipment.starShield);
+  assert.ok(getReadWords(profile.history).some(({ word }) => /é/i.test(word)));
 });

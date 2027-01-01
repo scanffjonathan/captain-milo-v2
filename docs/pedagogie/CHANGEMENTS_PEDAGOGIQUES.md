@@ -2,6 +2,13 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
+## 1er janvier 2027 — Captain Milo : mission 13 sur le son É, N et Z renforcés, minuscules imposées (règles v1.16)
+
+- Décisions du créateur : É après OU ; insister sur N et Z ; mélanger majuscules et minuscules.
+- É est présenté une fois, puis travaillé en syllabes, en mots composés, en mots à illustrer et en paires de mots proches.
+- Une question avec N et une avec Z dans les défis 1 à 4. N est opposé à M et L, Z à S et V.
+- Huit questions sur quinze sont imposées en minuscules ; l'enfant n'en avait encore lu aucune dans le jeu. Missions 1 à 12 inchangées.
+
 ## 26 décembre 2026 — Captain Milo : missions 10 et 11 sur l'enchaînement, mission 12 sur le son OU
 
 - Décision du créateur : deux missions au même niveau, sans OU, puis une mission OU, sans attendre l'export d'après la mission 9.

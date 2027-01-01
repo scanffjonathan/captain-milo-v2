@@ -1,6 +1,6 @@
 # Captain Milo — Règles permanentes de conception pédagogique
 
-Version 1.15 — 26 décembre 2026  
+Version 1.16 — 1er janvier 2027  
 Document de référence commun à Claude Code et à Codex, qui conçoivent et programment les missions avec le créateur. Point d'entrée de la pédagogie : `docs/pedagogie/README.md`.
 
 ## 0. Statut et priorité des documents
@@ -92,6 +92,7 @@ Ne pas imposer toutes les étapes à chaque notion. Dès que la syllabe est disp
 
 - Introduire une correspondance nouvelle comme objectif principal par mission, avec un maximum d’une par session ; zéro lors d’une séance de révision si nécessaire. Les combinaisons nouvelles de sons fonctionnels (y compris connus avant le jeu) sont encouragées.
 - **Sons complexes : une mission dédiée (v1.9, demande du créateur).** Quand un graphème complexe ou une lettre à plusieurs sons est introduit (C, CH, G, etc.), la mission lui est consacrée. Le son nouveau y est très répété, dans des mots et des jeux variés. Des défis faciles, sur des sons déjà connus, sont intercalés pour alléger l'effort. Chaque valeur d'une lettre est une correspondance à part : avec une seule nouveauté par mission, C=/k/ et C=/s/ ne sont pas introduits dans la même mission.
+- **Mission 13 : É (v1.16, décision du créateur).** É vient après OU ; la suite de l'ordre reste à décider. À partir de la mission 13, chaque mission reprend N et Z, et mélange questions en majuscules et questions imposées en minuscules ; un son nouveau est d'abord montré en majuscules.
 - **Consolider d'abord (v1.12, décision du créateur).** Les missions 7 à 11 n'introduisent aucun son : elles consolident la lecture des syllabes et leur enchaînement. L'ordre ci-dessous commence à la mission 12, consacrée à OU (v1.15).
 - **Ordre après les sons simples (v1.11, décisions du créateur).** Les lettres à plusieurs sons viennent en dernier :
   1. les sons sans variante, ou presque, comme OU et CH ;
@@ -101,6 +102,7 @@ Ne pas imposer toutes les étapes à chaque notion. Dès que la syllabe est disp
 - Introduire progressivement CV, VC, CVC, structures complexes, graphèmes de plusieurs lettres et règles orthographiques, uniquement avec les prérequis de la fiche.
 - Prononcer les sons, pas les noms des lettres : /m/ et /l/ sans voyelle ajoutée. MA = deux phonèmes /m/ + /a/ et une syllabe, pas un phonème unique.
 - **Bouton A/a : priorité au choix manuel.** Le bouton est une aide de confort permettant de présenter les lettres, graphèmes, syllabes et mots de l'exercice en majuscules ou minuscules script. Il ne modifie ni les menus, ni les consignes, ni l'histoire, ni la police hors exercice ; il ne change ni l'objectif, ni la réponse attendue, ni la difficulté enregistrée, ni le score, ni l'état de maîtrise.
+- **Exception à partir de la mission 13 (v1.16, demande du créateur) :** une question imposée en minuscules reste en minuscules ; le bouton A/a y est masqué et la casse est notée dans l'historique. Sur les autres questions, le bouton garde la priorité.
 - Les fiches peuvent néanmoins proposer des présentations en majuscules, en minuscules ou une alternance intentionnelle entre items, voire dans un item lorsqu'elle a un intérêt pédagogique explicite (p. ex. lire ma puis LA ; combiner M et a). Ce sont des suggestions de présentation et non une obligation de neutraliser le choix manuel. Quand l'utilisateur impose une casse avec A/a, ce choix prime sur la présentation proposée, même en cas d'alternance ; respecter le fonctionnement existant du bouton. Ne pas imposer un nouveau mode ni une interface supplémentaire.
 - Ne pas réserver une casse aux bonnes réponses, ne pas utiliser la casse comme indice, ne pas opposer deux écritures d'une même réponse comme si elles étaient deux réponses distinctes et ne pas pénaliser une réponse à cause de sa casse, sauf objectif orthographique explicitement enseigné dans une future fiche. Préserver les accents, et éviter les caractères indiscernables dans la police. Une variation de casse n'est pas une nouvelle connaissance ni, à elle seule, une preuve de généralisation suffisante.
 - Tous les mots que l'enfant doit lire entièrement (et tous les mots d'une phrase à lire seul) doivent être déchiffrables avec les correspondances fonctionnelles (enseignées ou connues auparavant) et les règles nécessaires déjà enseignées ou confirmées, sauf exception explicitement apprise et enregistrée par une fiche. Ne pas fabriquer de faux mots en les présentant comme réels.
