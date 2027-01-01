@@ -223,6 +223,14 @@ export function drawHero(ctx, hero, pose, { cx, gadgets = {}, clock = 0, k = 1 }
       const f = pts => oriented(pts.map(([x, y]) => scr(add(c, [(x * 2.333 * w) * Math.cos(P.roll * RAD) - y * 2.333 * Math.sin(P.roll * RAD), (x * 2.333 * w) * Math.sin(P.roll * RAD) + y * 2.333 * Math.cos(P.roll * RAD), 0]))));
       solid([f([[0, 42], [33, 29], [33, 1], [27, -20], [0, -41], [-27, -20], [-33, 1], [-33, 29]])], '#41c8e5', '#12346d', 11); solid([f([[0, 40], [31, 28], [31, 1], [25, -19], [0, -38]])], '#3189da', '#12346d', 0);
       if (front) solid([f([[4, 24], [-14, -3], [-1, -3], [-6, -22], [15, 5], [3, 5]])], '#ffdc4c', '#12346d', 3); }); }
+    if (n === 'l' && has('starShield')) { const X = app(Mc, [1, 0, 0]), w = Math.max(.38, Math.abs(X[0])), front = facing(Mc) > -.1, c = add(lerp3(A.el, A.ha, .75), [40, -30, front ? 46 : -46]), r0 = P.roll * RAD; put(front ? Math.max(key, A.ha[2]) + 30 : -90, () => {
+      // Bouclier étoilé : rond, deux fois plus gros que le premier (190 : même rapport que dans les poses).
+      const K = 190 / 45.5, f = pts => oriented(pts.map(([x, y]) => scr(add(c, [x * K * w * Math.cos(r0) - y * K * Math.sin(r0), x * K * w * Math.sin(r0) + y * K * Math.cos(r0), 0]))));
+      const arc = (r, a = 0, b = 2 * Math.PI, m = 28) => Array.from({ length: m }, (_, i) => { const t = a + (b - a) * i / m; return [r * Math.cos(t), r * Math.sin(t)]; });
+      solid([f(arc(43))], '#f5b52a', '#15151b', 11); solid([f(arc(34))], '#fff3d6', '#15151b', 7); if (!front) return;
+      for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; solid([f([[0, 0], ...arc(33, a - Math.PI / 8, a + Math.PI / 8 + .1, 8)])], '#e5403f', '#e5403f', 0); }
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; solid([f(arc(2.6, 0, 2 * Math.PI, 8).map(([x, y]) => [x + 38.5 * Math.cos(a), y + 38.5 * Math.sin(a)]))], '#fff3b0', '#15151b', 3); }
+      solid([f(Array.from({ length: 10 }, (_, i) => { const a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 10.5 : 23; return [r * Math.cos(a), r * Math.sin(a)]; }))], '#ffd83d', '#15151b', 7); }); }
     if (n === 'l' && has('wand')) { const lean = mul(Mc, rz(-12 - 34 * clamp(P.lFwd / 86) * (P.yaw < 0 ? 1 - 3.2 * clamp(-P.yaw / 24) : 1) - 14 * clamp((P.lAb - 100) / 60))), a = add(A.ha, app(lean, [0, -70, 10])), b = add(A.ha, app(lean, [0, 170, 10])); put(A.ha[2] + 12 + (A.ha[2] > A.el[2] ? 14 : 0), () => { solid(tube([a, b], 7), '#c9a7ff', '#5c1f4a', 8); const Mr = rz(P.roll - 12); solid([oriented(starPoints(62).map(p => scr(add(b, app(Mr, [p[0], p[1] + 20, 0])))))], '#ffd23f', '#5c1f4a', 9); }); }
   }
 

@@ -1,4 +1,4 @@
-// Récompenses de Milo : lasso (mission 8), marteau géant (mission 11), casque ailé (mission 12).
+// Récompenses de Milo : lasso (mission 8), marteau géant (mission 11), casque ailé (mission 12), bouclier étoilé (mission 13).
 // Les missions 7, 9 et 10 récompensent son chien
 // (`src/companions/companion-gadgets.mjs`). Le lasso se tient dans la même main que les jumelles.
 export const LASSO = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 50 Q30 92 74 94" stroke="#5a3413" stroke-width="13"/><path d="M50 50 Q30 92 74 94" stroke="#e8b45a" stroke-width="6"/><g stroke="#5a3413" stroke-width="13"><ellipse cx="50" cy="44" rx="37" ry="34"/><ellipse cx="50" cy="46" rx="25" ry="22"/></g><g stroke="#e8b45a" stroke-width="6"><ellipse cx="50" cy="44" rx="37" ry="34"/><ellipse cx="50" cy="46" rx="25" ry="22"/></g><path d="M50 8v22M20 24l14 12M80 24 66 36" stroke="#a86f24" stroke-width="4"/></g><rect x="40" y="62" width="20" height="22" rx="5" fill="#e5383b" stroke="#5a3413" stroke-width="5"/></svg>';
@@ -29,9 +29,19 @@ export const WINGED_HELMET_WORN = {
   neutral: worn(1100, 1430, openHelmet(true), 'translate(-9 2)'), success: worn(1100, 1430, OPEN_FRONT), try: worn(1100, 1430, OPEN_FRONT, 'translate(518 350) rotate(-14) scale(1.03) translate(-547 -342)'),
   run: worn(1199, 1312, OPEN_PROFILE), tuck: worn(1312, 1199, OPEN_PROFILE, 'translate(627 383) rotate(39) scale(1.2) translate(-630 -408)'), fly: worn(1774, 887, OPEN_PROFILE, 'translate(1047 328) scale(1.32) translate(-630 -408)'),
 };
+/* Bouclier étoilé (mission 13), rond et deux fois plus gros que le premier (demande du créateur). Tracé dans le
+   repère de l'image de chaque pose, décalé vers l'extérieur pour laisser le visage visible. */
+const STAR_SHIELD_ART = '<circle cx="50" cy="50" r="43" fill="#f5b52a" stroke="#15151b" stroke-width="5"/><path d="M50 50L81.4 37.0A34 34 0 0 1 81.4 63.0Z" fill="#e5403f"/><path d="M50 50L81.4 63.0A34 34 0 0 1 63.0 81.4Z" fill="#fff3d6"/><path d="M50 50L63.0 81.4A34 34 0 0 1 37.0 81.4Z" fill="#e5403f"/><path d="M50 50L37.0 81.4A34 34 0 0 1 18.6 63.0Z" fill="#fff3d6"/><path d="M50 50L18.6 63.0A34 34 0 0 1 18.6 37.0Z" fill="#e5403f"/><path d="M50 50L18.6 37.0A34 34 0 0 1 37.0 18.6Z" fill="#fff3d6"/><path d="M50 50L37.0 18.6A34 34 0 0 1 63.0 18.6Z" fill="#e5403f"/><path d="M50 50L63.0 18.6A34 34 0 0 1 81.4 37.0Z" fill="#fff3d6"/><circle cx="50" cy="50" r="34" fill="none" stroke="#15151b" stroke-width="3"/><circle cx="88.5" cy="50.0" r="2.6" fill="#fff3b0" stroke="#15151b" stroke-width="1.4"/><circle cx="77.2" cy="77.2" r="2.6" fill="#fff3b0" stroke="#15151b" stroke-width="1.4"/><circle cx="50.0" cy="88.5" r="2.6" fill="#fff3b0" stroke="#15151b" stroke-width="1.4"/><circle cx="22.8" cy="77.2" r="2.6" fill="#fff3b0" stroke="#15151b" stroke-width="1.4"/><circle cx="11.5" cy="50.0" r="2.6" fill="#fff3b0" stroke="#15151b" stroke-width="1.4"/><circle cx="22.8" cy="22.8" r="2.6" fill="#fff3b0" stroke="#15151b" stroke-width="1.4"/><circle cx="50.0" cy="11.5" r="2.6" fill="#fff3b0" stroke="#15151b" stroke-width="1.4"/><circle cx="77.2" cy="22.8" r="2.6" fill="#fff3b0" stroke="#15151b" stroke-width="1.4"/><polygon points="50.0,27.0 56.2,41.5 71.9,42.9 60.0,53.2 63.5,68.6 50.0,60.5 36.5,68.6 40.0,53.2 28.1,42.9 43.8,41.5" fill="#ffd83d" stroke="#15151b" stroke-width="3.5" stroke-linejoin="round"/>';
+export const STAR_SHIELD = `<svg viewBox="0 0 100 100" aria-hidden="true">${STAR_SHIELD_ART}</svg>`;
+const onArm = (x, y, radius) => `translate(${x} ${y}) scale(${radius / 45.5}) translate(-50 -50)`;
+export const STAR_SHIELD_WORN = {
+  neutral: worn(1100, 1430, STAR_SHIELD_ART, onArm(840, 910, 294)), success: worn(1100, 1430, STAR_SHIELD_ART, onArm(980, 470, 267)), try: worn(1100, 1430, STAR_SHIELD_ART, onArm(860, 970, 294)),
+  run: worn(1199, 1312, STAR_SHIELD_ART, onArm(1000, 720, 276)), tuck: worn(1312, 1199, STAR_SHIELD_ART, onArm(980, 850, 286)), fly: worn(1774, 887, STAR_SHIELD_ART, onArm(1600, 610, 290)),
+};
 /* `shelf` : étagère de l'armoire. */
 export const SYLLABLE_GADGETS = Object.freeze({
   lasso: { name: 'Lasso', the: 'le lasso', shelf: 'body', art: LASSO },
   hammer: { name: 'Marteau géant', the: 'le marteau géant', shelf: 'body', art: HAMMER },
   wingedHelmet: { name: 'Casque ailé', the: 'le casque ailé', shelf: 'head', art: WINGED_HELMET },
+  starShield: { name: 'Bouclier étoilé', the: 'le bouclier étoilé', shelf: 'body', art: STAR_SHIELD },
 });
