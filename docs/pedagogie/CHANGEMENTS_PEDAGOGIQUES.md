@@ -2,6 +2,13 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
+## 1er janvier 2027 — Wonder Mila : mission 9 « Le courrier des fées », fiche v1.0 (pas encore programmée)
+
+- Demande du créateur : un peu plus de chiffres écrits, sans dépasser 4. Le 5 attend de voir si le 4 est facile.
+- Quatre défis sur six portent sur les chiffres : quantité vers chiffre, chiffre vers quantité, chiffre entendu, ordre des numéros. Flèches et élément mal placé sont consolidés. 141 exercices.
+- Une réussite avec des points sous le chiffre ne prouve jamais sa lecture.
+- Récompense validée : bottes de fée. Notion à ajouter lors de la programmation : `num.digit.order`.
+
 ## 1er janvier 2027 — Captain Milo : mission 13 sur le son É, N et Z renforcés, minuscules imposées (règles v1.16)
 
 - Décisions du créateur : É après OU ; insister sur N et Z ; mélanger majuscules et minuscules.
