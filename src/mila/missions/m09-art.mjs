@@ -11,7 +11,7 @@ export const M09_ASSET_FILES = {
 const image = (src, cls = '') => `<img class="${cls}" src="${src}" alt="" draggable="false"/>`;
 const LINE = 'stroke="#15151b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
 
-export const THING_FILES = { biscuit: 'm03/biscuit', ballon: 'm03/ballon', 'étoile': 'm03/etoile', ourson: 'm09/ourson', livre: 'm09/livre', toupie: 'm09/toupie' };
+export const THING_FILES = { biscuit: 'm03/biscuit', ballon: 'm03/ballon', 'étoile': 'm03/etoile', ourson: 'm09/ourson', livre: 'm09/livre', toupie: 'm09/toupie', tasse: 'm04/tasse', assiette: 'm03/assiette' };
 export const thingTag = thing => image(`./mila/${THING_FILES[thing]}.webp`);
 export const parcelTag = image('./mila/m09/colis.webp', 'm09-box');
 export const mailTag = (color = '') => image(`./mila/m09/lettre${color ? `-${color}` : ''}.webp`);

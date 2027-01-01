@@ -98,7 +98,11 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
   const star = '<span class="m01-star" aria-hidden="true">★</span>';
 
   const ctx = extra => ({ challengeId: state.challenge.id, esc, phaseClass, locked, star, ...extra });
-  function selectOneView(item, cur) { return mission.view.selectOne(item, cur, ctx()); }
+  /* `change` (M10) : un objet arrive ou s'en va avant la question ; `trip.changed` le retient. */
+  function selectOneView(item, cur) {
+    if (item.change && trip.itemId !== item.item_id) freshTrip(item);
+    return mission.view.selectOne(item, cur, ctx({ work: trip }));
+  }
 
   /* Réserve commune : l'objet à placer, présélectionné, disparaît une fois posé. */
   function placeView(item, cur) {
@@ -126,7 +130,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
      `fixed` occupe la première place et ne bouge pas. */
   const slotId = i => `s${i}`;
   function freshOrder(item) { pair = { itemId: item.item_id, placements: Object.fromEntries(item.cards.map(c => [c.id, c.id === item.fixed ? slotId(0) : null])), selected: null }; }
-  const orderAnswer = item => item.cards.map((_, i) => item.cards.find(c => pair.placements[c.id] === slotId(i))?.id ?? null);
+  const orderAnswer = item => item.expected.map((_, i) => item.cards.find(c => pair.placements[c.id] === slotId(i))?.id ?? null);
   function orderView(item, cur) {
     if (pair.itemId !== item.item_id) freshOrder(item);
     return mission.view.order(item, cur, ctx({ work: pair, row: orderAnswer(item), slotId }));
@@ -139,7 +143,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     if (pair.itemId !== item.item_id) freshPlaces(item);
     return item.mechanic_id === 'sequence' ? mission.view.sequence(item, cur, ctx({ work: pair, row: rowOf(item), slotId })) : mission.view.placeMany(item, cur, ctx({ work: pair }));
   }
-  function freshTrip(item) { trip = { itemId: item.item_id, taps: 0, tapped: false, place: null, cells: [item.start], arrows: Array.from({ length: item.slots || 0 }, (_, i) => item.given?.[i] ?? null), bowls: Object.fromEntries((item.destinations || []).map(d => [d.id, {}])), selected: item.held || null, fill: item.mechanic_id === 'fill_row' ? item.expected.map(() => null) : [], order: item.mechanic_id === 'insert' ? [...item.row] : [], hidden: false, opening: false, picked: [] }; }
+  function freshTrip(item) { trip = { itemId: item.item_id, taps: 0, tapped: false, place: null, cells: [item.start], arrows: Array.from({ length: item.slots || 0 }, (_, i) => item.given?.[i] ?? null), bowls: Object.fromEntries((item.destinations || []).map(d => [d.id, {}])), selected: item.held || null, fill: item.mechanic_id === 'fill_row' ? item.expected.map(() => null) : [], order: item.mechanic_id === 'insert' ? [...item.row] : [], hidden: false, opening: false, picked: [], changed: false }; }
   const TRIP_VIEWS = { path: 'path', distribute_kinds: 'distributeKinds', taps: 'taps', fix_pattern: 'fixPattern', fill_row: 'fillRow', insert: 'insert', vanish: 'vanish' };
   function tripView(item, cur) {
     if (trip.itemId !== item.item_id) freshTrip(item);
@@ -202,7 +206,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     // Mission 6 : l'animal remplace le gadget ; son nom est choisi au retour aux missions.
     const collar = COMPANION_GADGETS[mission.companionGadget], pet = collar && getCompanion(profile, collar.hero);
     // Mission 7 : un gadget pour l'animal ; il l'attend si l'animal n'est pas encore gagné.
-    const reward = collar ? { reward: esc(collar.name), rewardArt: collar.closetArt, rewardText: { place: pet ? `Pour ${esc(pet.name || COMPANIONS[collar.hero].the)} : attache-le dans le repaire.` : 'Il attend la licorne, à gagner dans la mission 6.' } } : animal ? { reward: esc(name || animal.the), rewardArt: `<img src="${animal.image}" alt=""/>`, rewardText: { won: 'Nouveau compagnon !', had: 'Compagnon déjà gagné', place: name ? 'Elle accompagne Mila partout.' : 'Tu choisiras son nom en revenant aux missions.' } } : { reward: esc(gadget.name), rewardArt: gadget.closetArt || gadget.art };
+    const reward = collar ? { reward: esc(collar.name), rewardArt: collar.closetArt, rewardText: { place: pet ? `Pour ${esc(pet.name || COMPANIONS[collar.hero].the)} : attache-${collar.feminine ? 'la' : 'le'} dans le repaire.` : `${collar.feminine ? 'Elle' : 'Il'} attend la licorne, à gagner dans la mission 6.` } } : animal ? { reward: esc(name || animal.the), rewardArt: `<img src="${animal.image}" alt=""/>`, rewardText: { won: 'Nouveau compagnon !', had: 'Compagnon déjà gagné', place: name ? 'Elle accompagne Mila partout.' : 'Tu choisiras son nom en revenant aux missions.' } } : { reward: esc(gadget.name), rewardArt: gadget.closetArt || gadget.art };
     return victoryHtml({
       hero: 'mila', figure: milaFigure('', 'success'), title: 'Mission terminée !',
       text: `<p class="mila-adult-text"><b>À lire à l’enfant :</b> ${esc(mission.text.end)}</p>`,
@@ -249,7 +253,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     if (item.mechanic_id === 'place_two') freshPair(item);
     if (item.mechanic_id === 'order') freshOrder(item);
     if (['place_many', 'sequence'].includes(item.mechanic_id)) freshPlaces(item);
-    if (TRIP_VIEWS[item.mechanic_id]) freshTrip(item);
+    if (TRIP_VIEWS[item.mechanic_id] || item.change) freshTrip(item);
     save(); rerender();
   }
 
@@ -396,8 +400,10 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     pair.placements[object] = zone;
   }
   function bindPlaceTwo() {
-    if (!document.querySelector('[data-m04-check]')) return;
-    const item = () => findItem(mission, state.current.itemId);
+    const item = () => findItem(mission, state.current.itemId), instant = item().instant && !locked(state.current);
+    if (!document.querySelector('[data-m04-check]') && !instant) return;
+    // `instant` (M10) : une seule pièce, jugée dès qu'elle est posée.
+    const moved = () => { if (instant && Object.values(pair.placements).every(Boolean)) answer({ ...pair.placements }); else rerender(); };
     let suppressUntil = 0;
     const blocked = () => Date.now() < suppressUntil;
     document.querySelectorAll('[data-m04-obj]').forEach(obj => {
@@ -423,7 +429,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
           // Dépôt hors zone : le geste est annulé, sans erreur.
           if (zone) moveAnimal(id, zone.dataset.m04Zone);
           else if (under.some(el => el.closest('[data-m04-reserve]'))) moveAnimal(id, null);
-          rerender();
+          moved();
         };
         window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
       });
@@ -433,11 +439,11 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
       // Arc-en-ciel : toucher une bande déjà remplie rend sa couleur à la réserve.
       if (!pair.selected && zone && item().mechanic_id === 'sequence') { pair.selected = Object.keys(pair.placements).find(id => pair.placements[id] === zone) || null; zone = null; }
       if (!pair.selected) return;
-      moveAnimal(pair.selected, zone); rerender();
+      moveAnimal(pair.selected, zone); moved();
     };
     document.querySelectorAll('[data-m04-zone]').forEach(el => el.addEventListener('click', () => drop(el.dataset.m04Zone)));
     document.querySelector('[data-m04-reserve]').addEventListener('click', () => drop(null));
-    document.querySelector('[data-m04-check]').addEventListener('click', () => { if (blocked()) return; const { mechanic_id } = item(); answer(mechanic_id === 'order' ? orderAnswer(item()) : mechanic_id === 'sequence' ? rowOf(item()) : { ...pair.placements }); });
+    document.querySelector('[data-m04-check]')?.addEventListener('click', () => { if (blocked()) return; const { mechanic_id } = item(); answer(mechanic_id === 'order' ? orderAnswer(item()) : mechanic_id === 'sequence' ? rowOf(item()) : { ...pair.placements }); });
   }
 
   /* ---------- M06 : bols, trajets, arc-en-ciel ---------- */
@@ -533,6 +539,7 @@ export function createMissionScreens({ getProfile, save, show, rerender, milaFig
     const on = (sel, fn) => document.querySelectorAll(sel).forEach(el => el.addEventListener('click', () => fn(el)));
     // Au toucher, pas au relâcher : deux coups rapprochés comptent bien deux fois.
     document.querySelector('[data-m07-tap]')?.addEventListener('pointerdown', e => { e.preventDefault(); if (trip.taps >= TAPS_MAX) return; trip.taps++; trip.tapped = true; rerender(); trip.tapped = false; });
+    on('[data-m10-hand]', () => { if (trip.changed) return; trip.changed = true; rerender(); });
     on('[data-m07-clear]', () => { trip.taps = 0; rerender(); });
     on('[data-m07-check]', () => answer(trip.taps));
     on('[data-m07-flag]', el => {

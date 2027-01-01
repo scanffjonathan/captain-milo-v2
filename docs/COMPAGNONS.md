@@ -49,5 +49,6 @@ Dans `rewards.companion` du profil de son héros ; absent tant que l'animal n'es
 | 6 | Révision de Mila : faite (`mila-review.mjs`, étape 9 de `MILA_IMPLEMENTATION_STATUS.md`). Révision de Milo : faite (`src/missions/milo-review.mjs`, `milo-review-ui.mjs`). Choix par mot dans les banques des missions 5 et 6 ; les écrans `park-game` et `stadium-game` sont ouverts avec `review` : en-tête, suite et sortie fournis par la révision, aucune pièce. Partie affichée dans `reviewProgress`, effacée à la fin ou en quittant |
 | 8 | Gadgets du chien : fusée dorsale (mission 7 de Milo) bottes (mission 9) et casque de chevalier (mission 10). Faits les 25 et 26 décembre 2026, gagnés par `unlockSyllableGadgets` |
 | 7 | Premier gadget d'animal : collier à grelot de la licorne (mission 7 de Mila). Fait le 24 décembre 2026 |
+| 9 | Selle étoilée de la licorne, sur le dos (mission 10 de Mila). Faite le 1er janvier 2027. Gadget dessiné (`drawn`), placé pose par pose dans `SADDLE_AT` : toute nouvelle pose de la licorne doit y être ajoutée |
 
 Chez Milo, le chien est gagné par `unlockDog` (`mission-06-engine.mjs`), avec la même règle de cumul.

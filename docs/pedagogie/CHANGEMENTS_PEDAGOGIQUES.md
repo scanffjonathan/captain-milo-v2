@@ -2,6 +2,11 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
+## 1er janvier 2027 — Wonder Mila : mission 10 « La maison de poupées » programmée
+
+- Contenu identique à la fiche, 153 exercices. Tous les défis commencent à leur premier palier ; seuls les colis de la mission 9 réussis « toute seule » peuvent faire avancer « Les petites chambres ».
+- L'export distingue gauche et droite inversées, place voisine, haut et bas inversés ; et, au tableau, erreur de couleur et erreur de meuble.
+
 ## 1er janvier 2027 — Wonder Mila : missions 10 et 11, fiches v1.0 (pas encore programmées)
 
 - Demande du créateur : chiffres, placement à l'identique et tableau couleur et objet, difficulté progressive, en tenant compte de son aide.

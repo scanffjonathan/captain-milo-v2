@@ -4,7 +4,7 @@ Référence : `docs/pedagogie/Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` 
 
 ## En bref (1er janvier 2027)
 
-Neuf missions publiées. M01 à M03 choisissent la difficulté dans la partie en cours ; M04 à M09 relisent la progression d'une partie à l'autre (`mila-ladder.mjs`, à utiliser pour la suite). Mécaniques disponibles : `select_one`, `place`, `distribute`, `place_two`, `order`, et depuis M06 `place_many`, `distribute_kinds`, `path`, `sequence`, depuis M07 `taps`, `fix_pattern`, et depuis M08 `fill_row`, `insert`, `vanish`. Les étapes ci-dessous décrivent l'état à leur date, avec les choix qui restent valables.
+Dix missions publiées. M01 à M03 choisissent la difficulté dans la partie en cours ; M04 à M10 relisent la progression d'une partie à l'autre (`mila-ladder.mjs`, à utiliser pour la suite). Mécaniques disponibles : `select_one`, `place`, `distribute`, `place_two`, `order`, et depuis M06 `place_many`, `distribute_kinds`, `path`, `sequence`, depuis M07 `taps`, `fix_pattern`, et depuis M08 `fill_row`, `insert`, `vanish`. Les étapes ci-dessous décrivent l'état à leur date, avec les choix qui restent valables.
 
 ## Socle et missions 1 à 3 — à préserver
 
@@ -102,6 +102,16 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_09_Le_courrier_des_fees_v1_0.m
 - Récompense : gadget `fairyBoots`, emplacement et étagère des pieds (nouvelle étagère dans l'armoire de Mila).
 - Illustrations du créateur : introduction, puzzle et planche découpée (`public/mila/m09/`) ; lettres rouge et bleue teintées à partir de la lettre blanche. Le reste est dessiné dans `m09-art.mjs`.
 - Vérifié : tests et build ; mission jouée en entier à 1024 × 768 (sans et avec erreurs, niveaux bas et hauts) et à 1280 × 800 (sans erreur, niveaux hauts), avec de vrais glissés ; bottes seules et avec les autres gadgets à l'accueil, au repaire et dans la chorégraphie à 1024 × 768. Carotte, ouverture du puzzle et d'une révision avec des exercices de M09 à 1024 × 768. Pas d'essai sur tablette réelle ni par l'enfant.
+
+## Étape 13 — Mission 10 « La maison de poupées » (2027-01-01, Claude)
+Référence : `docs/pedagogie/Wonder_Mila_Mission_10_La_maison_de_poupees_v1_0.md` (v1.1, banques à relire par le créateur).
+- Données : `m10-data.mjs`, 153 items (`M10-Dx-nn`) et leurs démonstrations, comparés à la fiche ligne par ligne par `tests/mila-m10.test.mjs`. Aucun chiffre ni résultat au-delà de 4.
+- Variantes de mécaniques existantes. D2 : `place_many` avec la scène de `mila-mechanics-m10.mjs`, qui note à part « gauche et droite inversées », « place voisine » et « haut et bas inversés ». D5 : `order` accepte une image en trop (`extra`) et note chaque place (`parts`). D6 : `select_one` avec `change` ; l'enfant touche d'abord la main de la poupée, les chiffres sont inactifs avant.
+- D4 : `tableView` de `m08-view.mjs`, partagé avec la mission 8. Avec un seul meuble (`instant`), la réponse est jugée dès qu'il est posé, sans coche.
+- Départs : tout en bas. Seuls les colis de M09 réussis « toute seule » comptent pour D1 (`when` dans `mila-ladder.mjs`).
+- Récompense : `companionGadget: 'starSaddle'`, selle tracée pour les six poses de la licorne (`companion-gadgets.mjs`), emplacement `back`.
+- Illustrations du créateur : introduction, puzzle, poupées et histoires (`public/mila/m10/`). **Les neuf meubles sont dessinés par le jeu** (`furnitureTag` de `m10-art.mjs`), car leur planche n'a pas été reçue : elle pourra les remplacer sans toucher aux exercices.
+- Vérifié : tests et build ; mission jouée en entier par un robot dans Chromium, niveaux bas et hauts, avec et sans erreurs, à 1024 × 768 ; avec erreurs, niveaux bas et hauts, à 1280 × 800. Repaire, selle, puzzle et ouverture d'une révision aux deux tailles. Pas d'essai sur tablette réelle ni par l'enfant.
 
 ## Choix techniques à faire valider
 - Correspondance libellés déclarés → identifiants (ex. « Formes simples » → `for.recognize` seulement ; « Lettres » → `ecr.letter.recognize` et `ecr.letter.name`).

@@ -7,6 +7,7 @@
 //  - place_many `scene: 'beds'` : ordre déduit d'indices, son inverse aussi est juste.
 import { wardrobe } from './mila-mechanics-m08.mjs';
 import { mailDoors } from './mila-mechanics-m09.mjs';
+import { dollhouse } from './mila-mechanics-m10.mjs';
 const no = { evaluable: false, correct: null };
 const isObject = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const unique = list => new Set(list).size === list.length;
@@ -104,8 +105,8 @@ const beds = {
   }
 };
 
-/* Variante d'une mécanique de M06, ou undefined (`wardrobe` : M08, `doors` : M09). */
-export const variantOf = item => (item.mechanic_id === 'path' ? (item.stops ? garden : undefined) : item.mechanic_id === 'place_many' ? { windows, beds, wardrobe, doors: mailDoors }[item.scene] : undefined);
+/* Variante d'une mécanique de M06, ou undefined (`wardrobe` : M08, `doors` : M09, `dollhouse` : M10). */
+export const variantOf = item => (item.mechanic_id === 'path' ? (item.stops ? garden : undefined) : item.mechanic_id === 'place_many' ? { windows, beds, wardrobe, doors: mailDoors, dollhouse }[item.scene] : undefined);
 
 /* ---------- Mécaniques nouvelles ---------- */
 export const TAPS_MAX = 8;

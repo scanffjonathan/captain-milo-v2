@@ -59,10 +59,11 @@ export const M05_VIEW = {
     return `<div class="m01-place m04-place m04-two m05-place"><div class="m04-side"><div class="m04-reserve" data-m04-reserve aria-label="La réserve">${item.objects.map(o => `<div class="m04-slot">${shown[o] ? '' : tag(o, '')}</div>`).join('')}</div>${live ? '<button class="m03-check m04-check" data-m04-check aria-label="J’ai terminé">✔</button>' : ''}</div><div class="m01-stage m05-stage ${live ? '' : cur.phase === 'success' ? 'is-success' : 'is-correct-shown'}">${reefSvg(item)}${item.zones.map(z => `<button class="m01-zone" data-m04-zone="${esc(z.id)}" style="${zoneStyle(item, z.id)}" aria-label="Zone"></button>`).join('')}${item.objects.filter(o => shown[o]).map(o => tag(o, 'on-stage', ` style="${animalStyle(item, shown[o], o)}"`)).join('')}${cur.phase === 'success' ? star : ''}</div></div>`;
   },
 
-  /* D3 et D6 : objets à ranger, trois places égales, flèche de lecture, coche. */
-  order(item, cur, { work, row, slotId, esc, star }) {
-    const live = interactive(cur), answer = live ? row : last(cur).answer, shown = correcting(cur) ? item.expected : answer;
-    const art = id => { const c = item.cards.find(x => x.id === id); return c.picture ? imgTag(c.picture) : sizeSvg(item.object, c.size); };
+  /* `art` et `mine` : images de M10 et réponse de l'enfant, montrée avant la bonne.
+     D3 et D6 : objets à ranger, trois places égales, flèche de lecture, coche. */
+  order(item, cur, { work, row, slotId, esc, star, art: own }, mine = false) {
+    const live = interactive(cur), answer = live ? row : last(cur).answer, shown = correcting(cur) && !mine ? item.expected : answer;
+    const art = id => { const c = item.cards.find(x => x.id === id); return own ? own(c) : c.picture ? imgTag(c.picture) : sizeSvg(item.object, c.size); };
     const card = (id, i = -1) => (live && id !== item.fixed ? `<button class="m05-card ${work.selected === id ? 'selected' : ''}" data-m04-obj="${esc(id)}" aria-label="À ranger">${art(id)}</button>` : `<span class="m05-card ${id === item.fixed ? 'fixed' : ''} ${i >= 0 && !live && answer[i] !== id ? 'm04-moved' : ''}">${art(id)}</span>`);
     const reserve = `<div class="m05-shelf ${live ? '' : 'is-empty'}" data-m04-reserve aria-label="La réserve">${live ? cur.cardOrder.map(id => `<div class="m05-seat">${row.includes(id) ? '' : card(id)}</div>`).join('') : ''}</div>`;
     const slots = shown.map((id, i) => `<div class="m05-slot" data-m04-zone="${slotId(i)}">${id ? card(id, i) : ''}</div>`).join('');

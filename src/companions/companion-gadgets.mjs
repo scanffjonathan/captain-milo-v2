@@ -40,6 +40,14 @@ const KNIGHT = [
   ['M-72 -46 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0Z', '#ffd23f', 7],
 ];
 const KNIGHT_AT = { C1: [340, 266, 0, 1], C2: [354, 248, 2, 1.06], C3: [422, 340, -8, .76], C4: [256, 226, -70, .72], C5: [328, 264, -2, 1.12], C6: [400, 329, -8, .86] };
+/* Selle étoilée de la licorne : tapis sur le flanc, siège relevé à l'arrière, sangle sous le ventre. */
+const SADDLE = [
+  ['M-4 36 Q-4 52 -2 64', 'none', 22], ['M-4 36 Q-4 52 -2 61', 'none', 10, '#ffc928'],
+  ['M-52 -30 Q2 -16 54 -32 L62 22 Q60 42 38 44 Q0 52 -38 44 Q-58 42 -60 22Z', '#ff8fd0', 8], ['M-46 20 Q-46 31 -34 32 Q0 39 34 32 Q48 31 48 20', 'none', 7, '#ffc928'],
+  ['M-70 -44 Q-64 -72 -44 -60 Q-30 -38 0 -37 Q32 -36 48 -50 Q64 -46 60 -26 Q0 -6 -62 -22 Q-72 -30 -70 -44Z', '#e0218a', 8],
+  ['M0 -18 L6 -5 L20 -4 L9 6 L12 20 L0 12 L-12 20 L-9 6 L-20 -4 L-6 -5Z', '#ffe36b', 5]
+];
+const SADDLE_AT = { L1: [276, 436, 2, .95], L2: [284, 442, 2, .92], L3: [320, 446, -30, .84], L4: [288, 440, 2, .95], L5: [284, 450, 0, .95], L6: [286, 470, -6, .95] };
 const place = ([x, y, angle, scale = 1], parts, behind = false) => ({ x, y, angle, scale, parts, behind });
 /* `slot` : endroit du corps (`gadget-slots.mjs`), un seul gadget porté par endroit ; il
    décide aussi de l'étagère. `poses` : le collier tracé dans le repère 640 × 640 de chaque pose : bande, puis
@@ -58,6 +66,10 @@ export const COMPANION_GADGETS = {
     hero: 'captain-milo', slot: 'head', name: 'Casque de chevalier', the: 'le casque de chevalier du chien',
     drawn: pose => [place(KNIGHT_AT[pose], KNIGHT)],
   },
+  starSaddle: {
+    hero: 'wonder-mila', slot: 'back', name: 'Selle étoilée', the: 'la selle étoilée', feminine: true,
+    drawn: pose => [place(SADDLE_AT[pose], SADDLE)],
+  },
   bell: {
     hero: 'wonder-mila', name: 'Collier à grelot doré', slot: 'neck',
     poses: {
@@ -72,6 +84,7 @@ const groupSvg = ({ x, y, angle, scale, parts }) => `<g transform="translate(${x
 COMPANION_GADGETS.rocketPack.closetArt = `<svg viewBox="-75 -96 150 244" aria-hidden="true">${ROCKET.map(partSvg).join('')}</svg>`;
 COMPANION_GADGETS.dogBoots.closetArt = `<svg viewBox="-60 -56 230 104" aria-hidden="true">${groupSvg(place([0, 0, 0], BOOT))}${groupSvg(place([112, 0, 0], BOOT))}</svg>`;
 COMPANION_GADGETS.knightHelmet.closetArt = `<svg viewBox="-124 -228 248 344" aria-hidden="true">${partSvg(['M-56 -50 Q40 -80 98 -44 Q96 50 -26 92Z', '#3b4660', 8])}${KNIGHT.map(partSvg).join('')}</svg>`;
+COMPANION_GADGETS.starSaddle.closetArt = `<svg viewBox="-82 -78 164 158" aria-hidden="true">${SADDLE.map(partSvg).join('')}</svg>`;
 const LAYERS = [['#15151b', 23], ['#e0218a', 12]];
 const BELL_R = 19;
 

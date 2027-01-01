@@ -10,6 +10,7 @@
 //  - reserve : palier de repli seulement, jamais proposé d'emblée ;
 //  - last : extension facultative, au plus une, en dernier, sans erreur avant ;
 //  - evidence : essais d'autres missions qui prouvent la même chose (un ou plusieurs) ;
+//    `when(essai)` ajoute une condition (M10 : mission 9 et réussite « toute seule ») ;
 //  - item `guided` : l'écran donne la réponse (M07 S1) ; sa réussite fait avancer le
 //    palier, sans jamais être une preuve autonome pour la maîtrise ;
 //  - demo : démonstration avant la première réussite (redemo : aussi après blocage ;
@@ -23,7 +24,7 @@ import { normalizeMilaProfile } from './mila-profile.mjs';
 export const CLIMB_AFTER = 2;
 export const FALL_AFTER = 2;
 
-const proves = (a, evidence) => [].concat(evidence || []).some(e => canonicalNotion(a.notion) === canonicalNotion(e.notion) && a.modality === e.modality && (!e.target || a.target === e.target));
+const proves = (a, evidence) => [].concat(evidence || []).some(e => canonicalNotion(a.notion) === canonicalNotion(e.notion) && a.modality === e.modality && (!e.target || a.target === e.target) && (!e.when || e.when(a)));
 const fresh = () => ({ ok: 0, errors: 0, successes: 0, own: 0, seen: 0, functional: false, blocked: false, open: false });
 
 /* État de chaque palier d'un défi, rejoué depuis l'historique (sérialisable). */

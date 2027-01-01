@@ -1,5 +1,5 @@
 # Wonder Mila — Mission 10 : La maison de poupées
-Version 1.0 — 1er janvier 2027 — conçue par Claude avec le créateur. Histoire, six défis et récompense validés ; banques à relire. Images attendues, pas encore programmée.
+Version 1.1 — 1er janvier 2027 — conçue par Claude avec le créateur. Histoire, six défis et récompense validés ; banques à relire. Programmée le 1er janvier 2027, exercices inchangés depuis la v1.0. Les meubles sont dessinés par le jeu en attendant leur planche.
 
 ## 0. Références et périmètre
 Wonder Mila uniquement. Règles permanentes v1.10, référentiel v1.4, cahier des charges v1.1, fiches M01 à M09. Esthétique sobre maintenue. Ne modifie ni Captain Milo, ni les missions, données ou récompenses antérieures.

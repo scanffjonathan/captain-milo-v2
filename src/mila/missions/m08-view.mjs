@@ -23,6 +23,21 @@ export function m08Correction(item, answered) {
   return item.correction;
 }
 
+/* Tableau couleur × sorte, repris par l'armoire de M10 : `art` dessine les objets et les en-têtes de colonne.
+   `instant` : un seul objet, jugé dès qu'il est posé, donc sans coche. */
+export function tableView(item, cur, { work, esc, star }, mine = false, art = { piece: costumeTag, head: sortTag }) {
+  const live = interactive(cur), right = correcting(cur) && !mine, answer = live ? work.placements : last(cur).answer;
+  const at = right ? item.expected : Object.fromEntries(Object.entries(answer).filter(([, zone]) => zone).map(([id, zone]) => [zone, id])), placed = Object.values(at);
+  // Au nouvel essai seulement : le costume touché éclaire sa ligne, puis sa colonne.
+  const lit = right ? last(cur).relations.find(r => !r.correct)?.object : cur.phase === 'retry' ? work.selected : null;
+  const piece = (id, zone) => (live ? `<button class="m06-piece ${work.selected === id ? 'selected' : ''}" data-m04-obj="${esc(id)}" aria-label="À ranger">${art.piece(id)}</button>` : `<span class="m06-piece ${right && answer[id] !== zone ? 'm04-moved' : ''}">${art.piece(id)}</span>`);
+  const line = r => (lit && item.rows[r] === lit[1] ? 'lit-line' : ''), column = c => (lit && item.columns[c] === lit[0] ? 'lit-column' : '');
+  const heads = `<span></span>${item.columns.map((thing, c) => `<span class="m06-head ${column(c)}">${art.head(thing)}</span>`).join('')}`;
+  const rows = item.rows.map((color, r) => `<span class="m06-head ${line(r)}"><i style="background:${TINTS[color]}"></i></span>${item.columns.map((_, c) => { const zone = `case-${r + 1}-${c + 1}`; return `<div class="m06-case ${line(r)} ${column(c)}" data-m04-zone="${zone}">${at[zone] ? piece(at[zone], zone) : ''}</div>`; }).join('')}`).join('');
+  const waiting = cur.cardOrder.map(id => `<div class="m06-seat">${live && !placed.includes(id) ? piece(id) : ''}</div>`).join('');
+  return `<div class="m06-shelf-play m08-rail ${art.cls || ''} ${done(cur)}"><div class="m06-side"><div class="m06-reserve ${live ? '' : 'is-empty'}" data-m04-reserve aria-label="La réserve">${waiting}</div>${live && !item.instant ? check('data-m04-check', placed.length < item.pieces.length) : ''}</div><div class="m06-shelf" style="--cols:${item.columns.length};--rows:${item.rows.length}">${heads}${rows}</div>${cur.phase === 'success' ? star : ''}</div>`;
+}
+
 export const M08_VIEW = {
   goal: { emoji: '🎪', label: 'Le spectacle des étoiles' },
   introArt: esc => `<img class="m01-intro-art" src="${esc(M08_ASSET_FILES.introduction)}" alt="Le vent a mélangé les costumes devant la scène ; Wonder Mila accourt pour aider les licornes"/>`,
@@ -64,18 +79,7 @@ export const M08_VIEW = {
 
   /* D3 : le portant. Une tache de couleur par ligne, un costume gris par colonne. */
   placeMany(item, cur, ctx) { return inTwoSteps(this.wardrobe, item, cur, ctx); },
-  wardrobe(item, cur, { work, esc, star }, mine = false) {
-    const live = interactive(cur), right = correcting(cur) && !mine, answer = live ? work.placements : last(cur).answer;
-    const at = right ? item.expected : Object.fromEntries(Object.entries(answer).filter(([, zone]) => zone).map(([id, zone]) => [zone, id])), placed = Object.values(at);
-    // Au nouvel essai seulement : le costume touché éclaire sa ligne, puis sa colonne.
-    const lit = right ? last(cur).relations.find(r => !r.correct)?.object : cur.phase === 'retry' ? work.selected : null;
-    const piece = (id, zone) => (live ? `<button class="m06-piece ${work.selected === id ? 'selected' : ''}" data-m04-obj="${esc(id)}" aria-label="Costume">${costumeTag(id)}</button>` : `<span class="m06-piece ${right && answer[id] !== zone ? 'm04-moved' : ''}">${costumeTag(id)}</span>`);
-    const line = r => (lit && item.rows[r] === lit[1] ? 'lit-line' : ''), column = c => (lit && item.columns[c] === lit[0] ? 'lit-column' : '');
-    const heads = `<span></span>${item.columns.map((thing, c) => `<span class="m06-head ${column(c)}">${sortTag(thing)}</span>`).join('')}`;
-    const rows = item.rows.map((color, r) => `<span class="m06-head ${line(r)}"><i style="background:${TINTS[color]}"></i></span>${item.columns.map((_, c) => { const zone = `case-${r + 1}-${c + 1}`; return `<div class="m06-case ${line(r)} ${column(c)}" data-m04-zone="${zone}">${at[zone] ? piece(at[zone], zone) : ''}</div>`; }).join('')}`).join('');
-    const waiting = cur.cardOrder.map(id => `<div class="m06-seat">${live && !placed.includes(id) ? piece(id) : ''}</div>`).join('');
-    return `<div class="m06-shelf-play m08-rail ${done(cur)}"><div class="m06-side"><div class="m06-reserve ${live ? '' : 'is-empty'}" data-m04-reserve aria-label="La réserve">${waiting}</div>${live ? check('data-m04-check', placed.length < item.pieces.length) : ''}</div><div class="m06-shelf" style="--cols:${item.columns.length};--rows:${item.rows.length}">${heads}${rows}</div>${cur.phase === 'success' ? star : ''}</div>`;
-  },
+  wardrobe: (item, cur, ctx, mine) => tableView(item, cur, ctx, mine),
   /* T4 : portant rempli, sans repère, une case vide. */
   selectOne(item, cur, { esc, phaseClass, locked, star }) {
     const shown = cur.phase === 'success' || correcting(cur), [thing, color] = item.hole, wrong = correcting(cur);

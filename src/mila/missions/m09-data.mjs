@@ -67,7 +67,8 @@ export function doorCorrection(item, answer) {
 }
 
 /* ---------- D2 — Les colis ---------- */
-const THINGS = { biscuit: ['biscuits', false], ballon: ['ballons', false], ourson: ['oursons', false], livre: ['livres', false], toupie: ['toupies', true], 'étoile': ['étoiles', true] };
+/* Tasse et assiette : réservées à M10, qui reprend ces phrases. */
+const THINGS = { biscuit: ['biscuits', false], ballon: ['ballons', false], ourson: ['oursons', false], livre: ['livres', false], toupie: ['toupies', true], tasse: ['tasses', true], assiette: ['assiettes', true], 'étoile': ['étoiles', true] };
 export const things = (thing, n) => `${numberWord(n, THINGS[thing][1])} ${n > 1 ? THINGS[thing][0] : thing}`;
 function d2(levelCode, n, thing, labels, reserve) {
   const dots = ['C3', 'R'].includes(levelCode), ids = labels.map((_, i) => `colis-${i + 1}`), many = labels.length > 1;

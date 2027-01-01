@@ -1,5 +1,5 @@
 // Espace Wonder Mila : données séparées du profil de Captain Milo.
-// Missions déclarées dans MILA_MISSIONS (M01 depuis le 2026-12-20, M02 et M03 le 2026-12-21, M04 et M05 le 2026-12-22, M06 le 2026-12-23, M07 le 2026-12-24, M08 le 2026-12-25, M09 le 2027-01-01). Une pièce
+// Missions déclarées dans MILA_MISSIONS (M01 depuis le 2026-12-20, M02 et M03 le 2026-12-21, M04 et M05 le 2026-12-22, M06 le 2026-12-23, M07 le 2026-12-24, M08 le 2026-12-25, M09 et M10 le 2027-01-01). Une pièce
 // par défi terminé (choix créateur fiche M01 §9.2), sans doublon ; gadget par cumul.
 
 import { MILA_M01 } from './missions/m01.mjs';
@@ -11,6 +11,7 @@ import { MILA_M06 } from './missions/m06.mjs';
 import { MILA_M07 } from './missions/m07.mjs';
 import { MILA_M08 } from './missions/m08.mjs';
 import { MILA_M09 } from './missions/m09.mjs';
+import { MILA_M10 } from './missions/m10.mjs';
 import { unlockCompanionIfComplete } from '../companions/companion.mjs';
 import { COMPANION_GADGETS, unlockCompanionGadgets } from '../companions/companion-gadgets.mjs';
 import { toggleGadget, keepOnePerSlot } from '../gadget-slots.mjs';
@@ -41,9 +42,9 @@ export const MILA_GADGETS = {
    { id, number, title, summary, challenges: [{ id, title }], puzzleImage,
      puzzleAlt, gadget: 'tiara' | 'wand' | 'starCape' | … }
    La mission 6 n'a pas de gadget : elle fait gagner l'animal (`companion`) ;
-   la mission 7 fait gagner un gadget pour lui (`companionGadget`).
+   les missions 7 et 10 font gagner un gadget pour lui (`companionGadget`).
    Le nombre de pièces du puzzle est toujours égal au nombre de défis. */
-export const MILA_MISSIONS = [MILA_M01, MILA_M02, MILA_M03, MILA_M04, MILA_M05, MILA_M06, MILA_M07, MILA_M08, MILA_M09];
+export const MILA_MISSIONS = [MILA_M01, MILA_M02, MILA_M03, MILA_M04, MILA_M05, MILA_M06, MILA_M07, MILA_M08, MILA_M09, MILA_M10];
 
 export function missionRewards(profile, missionId) {
   const missions = normalizeMilaProfile(profile).rewards.missions;

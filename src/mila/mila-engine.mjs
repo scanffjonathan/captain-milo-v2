@@ -104,12 +104,14 @@ export function validateItem(item) {
   }
   if (item.mechanic_id === 'order') {
     /* Trois objets à ranger sur autant de places (fiche M05 §6 et §9) ; le
-       premier peut être déjà posé (`fixed`), pour donner le sens. */
+       premier peut être déjà posé (`fixed`), pour donner le sens. `extra` (M10) :
+       un objet d'une autre histoire, qui doit rester dans la réserve. */
     if (item.mode === 'parent_oral') err('order est validé automatiquement, pas par le parent');
     const cards = Array.isArray(item.cards) ? item.cards.map(c => c?.id) : [];
     const expected = Array.isArray(item.expected) ? item.expected : [];
     if (cards.length < 3 || cards.some(id => !nonEmpty(id)) || new Set(cards).size !== cards.length) err('au moins trois objets distincts à ranger');
-    if (expected.length !== cards.length || cards.some(id => !expected.includes(id))) err('ordre attendu incomplet');
+    if (expected.length !== cards.filter(id => id !== item.extra).length || cards.some(id => id !== item.extra && !expected.includes(id))) err('ordre attendu incomplet');
+    if (item.extra !== undefined && (!cards.includes(item.extra) || expected.includes(item.extra))) err('objet en trop absent des cartes ou attendu');
     if (item.fixed !== undefined && item.fixed !== expected[0]) err('seul le premier objet de l’ordre attendu peut être déjà posé');
   }
   MODULES[item.mechanic_id]?.validate(item).forEach(err);
@@ -178,12 +180,16 @@ export function evaluateDistribute(item, answer) {
    objet déplacé : pas une réponse. */
 export function evaluateOrder(item, answer) {
   const ids = item.cards.map(c => c.id);
-  if (!Array.isArray(answer) || answer.length !== ids.length || ids.some(id => !answer.includes(id)) || (item.fixed && answer[0] !== item.fixed)) return { evaluable: false, correct: null };
-  return { evaluable: true, correct: item.expected.every((id, i) => answer[i] === id) };
+  if (!Array.isArray(answer) || answer.length !== item.expected.length || new Set(answer).size !== answer.length || answer.some(id => !ids.includes(id)) || (item.fixed && answer[0] !== item.fixed)) return { evaluable: false, correct: null };
+  const correct = item.expected.every((id, i) => answer[i] === id);
+  if (!item.parts) return { evaluable: true, correct };
+  // `parts` (M10) : chaque place à remplir est jugée à part.
+  const relations = item.expected.flatMap((id, i) => (id === item.fixed ? [] : [{ object: id, relation: 'at', ref: `place ${i + 1}`, correct: answer[i] === id, error: answer[i] === id ? null : answer[i] === item.extra ? 'image d’une autre histoire' : 'autre place' }]));
+  return { evaluable: true, correct, relations };
 }
 /* Ordre de présentation dans la réserve : jamais la solution quand tout est à placer. */
 export function arrangeCards(item, { rng = Math.random } = {}) {
-  const free = item.expected.filter(id => id !== item.fixed);
+  const free = [...item.expected.filter(id => id !== item.fixed), ...(item.extra ? [item.extra] : [])];
   for (;;) {
     const order = arrangeOptions({ options: free.map(id => ({ id })) }, { rng });
     if (item.fixed || order.some((id, i) => id !== free[i])) return order;
