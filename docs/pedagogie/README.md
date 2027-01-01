@@ -32,7 +32,7 @@ Ne pas renommer ni déplacer les fiches : des tests les lisent et comparent leur
 | 5 | Le stade en folie | Le collier de la sirène |
 | 6 | Le toutou perdu | La licorne timide |
 | 7 | Le petit train | Le château endormi |
-| 8 | Le restaurant toqué | |
+| 8 | Le restaurant toqué | Le spectacle des étoiles |
 | 9 | La fusée farceuse | |
 | 10 | La fête foraine | |
 | 11 | Le sous-marin zinzin | |
@@ -104,5 +104,9 @@ Rien n'est décidé ici. Ajouter une ligne par idée, avec sa date ; la retirer 
 
 - Milo, labyrinthe des sons (idée du créateur, 24 décembre 2026) : suivre le chemin des mots qui ont le même son, par exemple [k] : CAR, CARTON…
   - *À régler dans la fiche :* si seuls les mots du bon chemin ont un C, l'enfant suit la lettre sans lire. Le labyrinthe convient donc surtout quand CA/CO/CU et CE/CI s'opposent (missions 2 et 3 de la lettre C). Les mots doivent être déchiffrables : CAR convient, CARTON demande aussi ON.
+- **Mila, missions 10 et 11 (demande du créateur, 1er janvier 2027 ; contenu proposé par Claude, à valider).** Demande : continuer de renforcer les chiffres, les personnages à placer à l'identique (M07) et le tableau couleur et forme (M06) ; garder les mêmes exercices, difficulté progressive.
+  - *M10 « La maison de poupées » :* chiffre et objets par pièce ; poupées à l'identique (trois places en ligne, puis 2 × 2, puis 3 × 2) ; « un de plus, un de moins » (1 à 4) ; armoire couleur et forme, neuf cases, trois objets ; histoire en quatre images ; plus et moins.
+  - *M11 « Le trésor du petit dragon » :* chiffre et quantité à associer ; mosaïque à l'identique (3 × 2, puis 3 × 3, puis de mémoire) ; pierres couleur et forme, une case vide puis une pierre mal rangée ; ajouter ou enlever ; chemin des numéros de 1 à 4 ; mémoire.
+  - Le placement à l'identique commence par une seule ligne, pour travailler gauche et droite avant d'ajouter haut et bas. Départs de M11 à fixer après un export fait après M09 ou M10. Récompenses à choisir.
 - Mila : retrouver les places en miroir, après la version à l'identique de la mission 7 (24 décembre 2026).
 - Mila : bonus de découverte des chiffres de la mission 3, reporté (21 décembre 2026).
