@@ -58,7 +58,7 @@ export const M10_VIEW = {
   placeMany(item, cur, ctx) {
     return item.scene === 'dollhouse' ? inTwoSteps(this.dollhouse, item, cur, ctx) : inTwoSteps((i, c, x, mine) => tableView(i, c, x, mine, TABLE_ART), item, cur, ctx);
   },
-  /* D2 : le modèle au-dessus (P1, R) ou à gauche, la maison à remplir en dessous ou à droite. */
+  /* D2 : le modèle à gauche, la maison à remplir à droite. */
   dollhouse(item, cur, { work, esc, star }, mine = false) {
     const live = interactive(cur), right = correcting(cur) && !mine, answer = live ? work.placements : last(cur).answer;
     const given = Object.fromEntries(Object.entries(answer).filter(([, zone]) => zone).map(([who, zone]) => [zone, who])), placed = Object.values(given);
@@ -71,7 +71,7 @@ export const M10_VIEW = {
     const model = house(item.expected, 'is-model', dollTag);
     const own = house(right ? item.expected : given, 'is-mine', live ? piece : (who, zone) => `<span class="m06-piece ${right && given[zone] !== who ? 'm04-moved' : ''}">${dollTag(who)}</span>`);
     const waiting = cur.cardOrder.map(who => `<div class="m06-seat">${live && !placed.includes(who) ? piece(who) : ''}</div>`).join('');
-    return `<div class="m10-dolls ${item.above ? 'is-above' : 'is-beside'} ${done(cur)}" style="--cols:${item.cols};--rows:${item.rows}"><div class="m10-waiting ${live ? '' : 'is-empty'}"><div class="m06-reserve" data-m04-reserve aria-label="La réserve">${waiting}</div>${live ? check('data-m04-check', placed.length < item.pieces.length) : ''}</div><div class="m10-pair">${model}${own}</div>${cur.phase === 'success' ? star : ''}</div>`;
+    return `<div class="m10-dolls ${done(cur)}" style="--cols:${item.cols};--rows:${item.rows}"><div class="m10-waiting ${live ? '' : 'is-empty'}"><div class="m06-reserve" data-m04-reserve aria-label="La réserve">${waiting}</div>${live ? check('data-m04-check', placed.length < item.pieces.length) : ''}</div><div class="m10-pair">${model}${own}</div>${cur.phase === 'success' ? star : ''}</div>`;
   },
   /* D4, repli : trois lignes de couleur, un seul meuble, validé au dépôt. */
   place(item, cur, { reserve, star }) {

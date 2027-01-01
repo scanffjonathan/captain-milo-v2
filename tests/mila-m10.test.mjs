@@ -54,7 +54,7 @@ test('banques M10 valides et identiques aux lignes de la fiche', () => {
     const id = i.item_id.slice(4), r = rows[id], d = id.slice(0, 2);
     assert.equal(r[0], i.level_code, id);
     if (d === 'D1') assert.deepEqual([Object.values(i.expected).join(' ; '), yes(i), `${i.reserve} ${plural(i.object)}`, String(i.reserve - sum(i.expected))], r.slice(1), id);
-    if (d === 'D2') assert.deepEqual([`${i.cols} × ${i.rows}`, i.above ? 'au-dessus' : 'à gauche', i.object, '—'], r.slice(1), id);
+    if (d === 'D2') assert.deepEqual([`${i.cols} × ${i.rows}`, 'à gauche', i.object, '—'], r.slice(1), id);
     if (d === 'D3') assert.deepEqual([i.parent_instruction, i.model ? String(i.model) : '—', i.options.map(o => o.count).join(', '), i.tricky ? 'oui' : 'non', String(shelfCount(i.accepted_answers[0]))], r.slice(1), id);
     if (d === 'D4') {
       const where = i.furniture ? `${furnitureName(i.furniture)} : ligne ${i.accepted_answers[0].at(-1)}` : Object.entries(right(i)).map(([x, z]) => `${furnitureName(x)} : ligne ${z.at(-3)}, colonne ${z.at(-1)}`).join(' ; ');
@@ -73,7 +73,7 @@ test('règles de construction : 4 au plus, vrai reste, modèles différents, une
   }
   for (const i of bank) { assert.equal(!!i.dots, ['N2', 'R'].includes(i.level_code) && ['D1', 'D6'].includes(i.item_id.slice(4, 6)), i.item_id); if (i.dots) assert.ok(!/digit/.test(i.primary_objective), i.item_id); }
   for (const i of bankOf('D1')) assert.ok(i.reserve - sum(i.expected) >= 3, i.item_id);
-  for (const code of ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'R']) { const list = bankOf('D2').filter(i => i.level_code === code).map(i => `${i.cols}${i.rows}${i.object.split(', ').sort()}`); assert.equal(new Set(list).size, list.length, code); }
+  for (const code of ['P2', 'P3', 'P4', 'P5', 'P6', 'R']) { const list = bankOf('D2').filter(i => i.level_code === code).map(i => `${i.cols}${i.rows}${i.object.split(', ').sort()}`); assert.equal(new Set(list).size, list.length, code); }
   for (const i of bankOf('D4').filter(x => x.pieces)) for (const p of i.pieces) assert.equal(i.zones.filter(z => z.kind === p.id).length, 1, i.item_id);
   for (const i of bankOf('D6')) assert.equal(digitOf(i.accepted_answers[0]), i.from + i.change, i.item_id);
   for (const f of [...['danseuse', 'pirate', 'astronaute', 'jardinier', 'princesse', 'plante', 'introduction', 'puzzle'].map(x => `m10/${x}`), ...bankOf('D5').flatMap(i => i.cards.map(c => `m10/${c.picture}`)), THING_FILES.tasse, THING_FILES.assiette]) assert.ok(existsSync(new URL(`../public/mila/${f}.webp`, import.meta.url)), f);
@@ -89,13 +89,13 @@ test('réponses jugées partie par partie, écart expliqué', () => {
   assert.equal(say('D1-02', { 'chambre-1': 2 }), 'C’est un 3. Tu as mis deux livres, il en manque un.');
   assert.deepEqual(evaluateAnswer(byId('D1-14'), { 'chambre-1': 1 }).relations.map(r => r.correct), [true, null]);
   // Gauche et droite inversées, à part d'une place voisine et d'une erreur d'étage.
-  assert.deepEqual(errors('D2-01', { danseuse: 'place-C1', pirate: 'place-A1' }), ['gauche et droite inversées', 'gauche et droite inversées']);
-  assert.deepEqual(errors('D2-01', { danseuse: 'place-A1', pirate: 'place-B1' }), [null, 'place voisine']);
+  assert.deepEqual(errors('D2-34', { danseuse: 'place-C1', pirate: 'place-A1' }), ['gauche et droite inversées', 'gauche et droite inversées']);
+  assert.deepEqual(errors('D2-34', { danseuse: 'place-A1', pirate: 'place-B1' }), [null, 'place voisine']);
   assert.deepEqual(errors('D2-16', { danseuse: 'place-B1', pirate: 'place-B2' }), ['gauche et droite inversées', null]);
   assert.deepEqual(errors('D2-16', { danseuse: 'place-A2', pirate: 'place-A1' }), ['haut et bas inversés', 'autre étage et autre côté']);
-  assert.equal(say('D2-02', { astronaute: 'place-A1', princesse: 'place-C1' }), 'La princesse est au milieu. Ici aussi.');
+  assert.equal(say('D2-35', { astronaute: 'place-A1', princesse: 'place-C1' }), 'La princesse est au milieu. Ici aussi.');
   assert.equal(say('D2-16', { danseuse: 'place-B1', pirate: 'place-B2' }), 'La danseuse est en haut, à côté de la plante. Ici aussi.');
-  assert.equal(evaluateAnswer(byId('D2-01'), { danseuse: 'place-A1' }).evaluable, false);
+  assert.equal(evaluateAnswer(byId('D2-34'), { danseuse: 'place-A1' }).evaluable, false);
   assert.equal(say('D3-05', 'etagere-4'), 'Regarde ce qui dépasse. Là, il y a quatre livres. Ici, il y a un livre : c’est là qu’il y en a le moins.');
   assert.equal(say('D3-16', 'etagere-1'), 'Là, il y a une tasse. Deux tasses en haut, deux ici : il y en a autant.');
   assert.deepEqual([errors('D4-01', { Lj: 'case-2-2' }), errors('D4-01', { Lj: 'case-1-1' }), errors('D4-01', { Lj: 'case-2-1' })], [['couleur'], ['sorte'], ['couleur et sorte']]);
@@ -137,7 +137,7 @@ test('paliers : deux réussites « toute seule », rien de gagné par les missio
   const p = freshMilaProfile();
   for (const m of MILA_MISSIONS.slice(0, 9)) for (const i of bank) for (let k = 0; k < 2; k++) p.history.attempts.push({ mission_id: m.id, challenge_id: 'D2', item_id: 'x', mode: 'independent_action', notion: i.primary_objective, target: i.target, modality: i.mechanic_id === 'select_one' ? 'recognition' : 'manipulation', session_id: 's', at: '2026-12-30T10:00:00Z', outcome: 'completed', status: 'autonomous', first_correct: true, first_relations: [{ ref: 'quantité 4', correct: true }] });
   const first = {}; for (const s of playMission(p)) if (!s.demo) first[s.challenge] ||= s.item.level_code;
-  assert.deepEqual(first, { D1: 'N1', D2: 'P1', D3: 'C1', D4: 'A1', D5: 'S1', D6: 'U1' });
+  assert.deepEqual(first, { D1: 'N1', D2: 'P2', D3: 'C1', D4: 'A1', D5: 'S1', D6: 'U1' });
 });
 
 test('colis de M09 réussis « toute seule » : ils comptent pour N1 et N3, jamais avec aide', () => {
@@ -155,7 +155,7 @@ test('colis de M09 réussis « toute seule » : ils comptent pour N1 et N3, jama
 test('« avec aide » ne fait monter aucun palier ; seule, tous les paliers s’ouvrent', () => {
   const helped = freshMilaProfile(), low = new Set();
   for (let k = 0; k < 5; k++) playMission(helped, () => true, false).filter(s => !s.demo).forEach(s => low.add(s.item.level_code));
-  assert.deepEqual([...low].sort(), ['A1', 'C1', 'N1', 'P1', 'S1', 'U1']);
+  assert.deepEqual([...low].sort(), ['A1', 'C1', 'N1', 'P2', 'S1', 'U1']);
   const p = freshMilaProfile(), reached = new Set();
   for (let k = 0; k < 40; k++) playMission(p, () => true, true).filter(x => !x.demo).forEach(x => reached.add(`${x.challenge} ${x.item.skill}`));
   for (const c of M10_CHALLENGES) for (const [id, def] of Object.entries(c.skills)) assert.equal(reached.has(`${c.id} ${id}`), !def.reserve, `${c.id} ${id}`);
@@ -187,4 +187,16 @@ test('révision et export : exercices de M10 repris et lisibles', () => {
   const failed = d => items.find(i => i.defi_id === d && i.reussite_premier_essai === false && i.details_selection);
   for (const d of ['D1', 'D2', 'D4', 'D5']) assert.ok(failed(d).details_selection.parties_premier_essai.some(x => x.erreur), d);
   assert.ok(items.some(i => i.aides.confirme_seul === true));
+});
+
+test('« Les poupées » : les anciens essais avec le modèle au-dessus restent lisibles, sans ouvrir de palier', () => {
+  const d2 = M10_CHALLENGES.find(c => c.id === 'D2'), p = freshMilaProfile();
+  assert.deepEqual(d2.retired.map(i => i.item_id), ['M10-D2-01', 'M10-D2-02', 'M10-D2-03', 'M10-D2-04', 'M10-D2-05']);
+  assert.ok(!d2.bank.some(i => d2.retired.some(r => r.item_id === i.item_id) || /haut|bas/.test(i.parent_instruction)));
+  for (const i of d2.retired) p.history.attempts.push({ mission_id: 'mila-m10', challenge_id: 'D2', item_id: i.item_id, mode: i.mode, notion: i.primary_objective, target: i.target, modality: 'manipulation', session_id: 's', at: '2027-01-01T18:00:00Z', outcome: 'completed', status: 'autonomous', first_correct: true, first_answer: i.expected, alone: true });
+  const { P2 } = computeSkills(p, MILA_M10, d2).skills;
+  assert.deepEqual([P2.open, P2.functional, P2.seen], [true, false, 0]);
+  assert.equal(playMission(p).find(s => s.challenge === 'D2' && !s.demo).item.level_code, 'P2');
+  const old = milaSource(p, { missions: MILA_MISSIONS }).items.filter(i => i.item_id === 'M10-D2-01');
+  assert.equal(old.length, 1); assert.ok(!/undefined/.test(JSON.stringify(old)));
 });

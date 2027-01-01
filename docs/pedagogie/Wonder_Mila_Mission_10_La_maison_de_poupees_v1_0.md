@@ -1,5 +1,5 @@
 # Wonder Mila — Mission 10 : La maison de poupées
-Version 1.1 — 1er janvier 2027 — conçue par Claude avec le créateur. Histoire, six défis et récompense validés ; banques à relire. Programmée le 1er janvier 2027, exercices inchangés depuis la v1.0.
+Version 1.2 — 1er janvier 2027 — conçue par Claude avec le créateur. Histoire, six défis et récompense validés ; banques à relire. Programmée le 1er janvier 2027, exercices inchangés depuis la v1.0, sauf « Les poupées » : modèle toujours à gauche (v1.2, demande du créateur).
 
 ## 0. Références et périmètre
 Wonder Mila uniquement. Règles permanentes v1.10, référentiel v1.4, cahier des charges v1.1, fiches M01 à M09. Esthétique sobre maintenue. Ne modifie ni Captain Milo, ni les missions, données ou récompenses antérieures.
@@ -22,7 +22,7 @@ Récompense validée : la **selle étoilée de la licorne**, rose et dorée, sur
 | Défi | Déjà rencontré | Ce qui change en M10 | Mécanique | Notions |
 |---|---|---|---|---|
 | D1 Les petites chambres | les colis (M09) | le 4 seul avant les deux chambres | `distribute` | num.digit.quantity ; num.make (avec points) |
-| D2 Les poupées | les fenêtres (M07) | une seule rangée d'abord, modèle au-dessus, repère visible | `place_many` | esp.grid |
+| D2 Les poupées | les fenêtres (M07) | une seule rangée d'abord, modèle toujours à gauche, repère visible | `place_many` | esp.grid |
 | D3 Les étagères | plus et moins à deux groupes (M03) | trois groupes, surtout « le moins » | `select_one` | num.compare.more, num.compare.less, num.compare.equal |
 | D4 Le grand rangement | le tableau (M06, M08) | un seul meuble d'abord | `place_many`, `place` (R) | tri.two_criteria ; tri.color (R) |
 | D5 L'album photo | histoires en trois images (M05) | quatre images | `order` | tem.order |
@@ -84,15 +84,11 @@ Correction : des points apparaissent sous le chiffre, à côté du contenu : « 
 
 ## 5. D2 — Les poupées
 Deux maisons identiques : le modèle et la maison vide. L'enfant met les mêmes poupées **aux mêmes places, à l'identique, sans inverser gauche et droite**. Colonnes A à C de gauche à droite, lignes de haut en bas, jamais affichées.
-Phrase de P1 et R : « Regarde la maison du haut. Mets chaque poupée à la même place dans la maison du bas. » Phrase de P2 à P6 : « Regarde la première maison. Mets chaque poupée à la même place dans l'autre maison. »
+**Le modèle est toujours à gauche et la maison à remplir à droite** (demande du créateur, 1er janvier 2027) : l'un au-dessus de l'autre, il suffisait de copier tout droit. Le palier P1, qui ne servait qu'à cela, est supprimé ; ses cinq modèles passent en P2 sous de nouveaux numéros (D2-34 à D2-38), et D2-01 à D2-05 ne sont pas réutilisés.
+Phrase : « Regarde la première maison. Mets chaque poupée à la même place dans l'autre maison. » En R : « Mets la poupée… »
 **Repère visible :** une grande plante en pot est dessinée contre le mur de gauche des deux maisons, à tous les paliers. Mila peut s'en servir seule : « le pirate est à côté de la plante ».
 | ID | Niveau | Pièces | Place du modèle | Modèle | En trop |
 |---|---|---|---|---|---|
-| D2-01 | P1 | 3 × 1 | au-dessus | danseuse A1, pirate C1 | — |
-| D2-02 | P1 | 3 × 1 | au-dessus | astronaute A1, princesse B1 | — |
-| D2-03 | P1 | 3 × 1 | au-dessus | danseuse B1, astronaute C1 | — |
-| D2-04 | P1 | 3 × 1 | au-dessus | astronaute B1, princesse C1 | — |
-| D2-05 | P1 | 3 × 1 | au-dessus | princesse A1, danseuse B1 | — |
 | D2-06 | P2 | 3 × 1 | à gauche | danseuse A1, jardinier B1 | — |
 | D2-07 | P2 | 3 × 1 | à gauche | jardinier A1, princesse C1 | — |
 | D2-08 | P2 | 3 × 1 | à gauche | pirate B1, princesse C1 | — |
@@ -118,16 +114,21 @@ Phrase de P1 et R : « Regarde la maison du haut. Mets chaque poupée à la mêm
 | D2-28 | P6 | 3 × 2 | à gauche | astronaute B1, princesse C1, jardinier C2 | — |
 | D2-29 | P6 | 3 × 2 | à gauche | danseuse A1, princesse B1, jardinier B2 | — |
 | D2-30 | P6 | 3 × 2 | à gauche | danseuse B1, princesse A2, pirate B2 | — |
-| D2-31 | R | 3 × 1 | au-dessus | pirate C1 | — |
-| D2-32 | R | 3 × 1 | au-dessus | astronaute B1 | — |
-| D2-33 | R | 3 × 1 | au-dessus | princesse A1 | — |
+| D2-31 | R | 3 × 1 | à gauche | pirate C1 | — |
+| D2-32 | R | 3 × 1 | à gauche | astronaute B1 | — |
+| D2-33 | R | 3 × 1 | à gauche | princesse A1 | — |
+| D2-34 | P2 | 3 × 1 | à gauche | danseuse A1, pirate C1 | — |
+| D2-35 | P2 | 3 × 1 | à gauche | astronaute A1, princesse B1 | — |
+| D2-36 | P2 | 3 × 1 | à gauche | danseuse B1, astronaute C1 | — |
+| D2-37 | P2 | 3 × 1 | à gauche | astronaute B1, princesse C1 | — |
+| D2-38 | P2 | 3 × 1 | à gauche | princesse A1, danseuse B1 | — |
 
-P1 : une rangée de trois, modèle juste au-dessus, deux poupées. P2 : la même rangée, modèle à côté. P3 : trois poupées en rangée. P4 : deux étages de deux, deux poupées. P5 : deux étages de deux, trois poupées. P6 : deux étages de trois, trois poupées. R : une rangée, une poupée.
-En P1, le modèle est aligné : il suffit de descendre tout droit. En P2, il faut vraiment repérer gauche et droite. Haut et bas n'arrivent qu'en P4.
-Prérequis : chaque palier après le précédent. Repli : P6 → P5 ; P5 → P4 ; P4 → P3 ; P3 → P2 ; P2 → P1 ; P1 → R. Les façades de M07 ne dispensent d'aucun palier.
+P2, premier palier : une rangée de trois, deux poupées. P3 : trois poupées en rangée. P4 : deux étages de deux, deux poupées. P5 : deux étages de deux, trois poupées. P6 : deux étages de trois, trois poupées. R : une rangée, une poupée.
+Dès le départ, il faut vraiment repérer gauche et droite. Haut et bas n'arrivent qu'en P4.
+Prérequis : chaque palier après le précédent. Repli : P6 → P5 ; P5 → P4 ; P4 → P3 ; P3 → P2 ; P2 → R. Les réussites obtenues avec l'ancien P1 ne comptent pour aucun palier. Les façades de M07 ne dispensent d'aucun palier.
 Coche active quand toutes les poupées sont placées.
 Une inversion de gauche et droite est enregistrée à part, distincte d'une erreur de haut et bas.
-Démonstration P1 : « La danseuse est à côté de la plante. Je la mets à côté de la plante. » Démonstration P2 : même phrase, modèle à côté.
+Démonstration P2 : « La danseuse est à côté de la plante. Je la mets à côté de la plante. »
 Correction : les deux plantes s'éclairent, puis la place juste dans les deux maisons : « Il est à côté de la plante. Ici aussi. » ou « Il est au milieu. Ici aussi. »
 Au nouvel essai, toucher une poupée éclaire sa place dans le modèle. Cette aide n'existe pas au premier essai.
 
@@ -292,5 +293,5 @@ Cinq images à fournir (prompt séparé) : introduction, puzzle, planche des pou
 - Inversion gauche-droite enregistrée à part en D2, erreur de couleur et erreur de sorte distinguées en D4.
 - Selle visible sur la licorne dans ses six poses, avec le collier à grelot ; armoire de la licorne à jour.
 - La mission de révision reprend les items de M10. Mission fermée tant que la mission 9 n'est pas terminée.
-- Glisser et toucher-toucher équivalents ; écrans sans défilement à 1024 × 768 et 1280 × 800, en particulier N5, P1, P6, A5, S4 ; captures pendant le glissé.
+- Glisser et toucher-toucher équivalents ; écrans sans défilement à 1024 × 768 et 1280 × 800, en particulier N5, P2, P6, A5, S4 ; captures pendant le glissé.
 - À observer : part de « toute seule » en D2 et D4, usage spontané de la plante, « le moins » compris ou non.

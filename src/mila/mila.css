@@ -715,14 +715,11 @@ button.m09-lot .m09-house .m09-plate{filter:drop-shadow(0 0 5px #ffe066) drop-sh
 .m10-room .m08-served.n-many{--food:min(calc(var(--room) * .18),44px)}.m10-room .m08-served.n-lots{--food:min(calc(var(--room) * .14),34px)}
 .m10-room.is-named{box-shadow:inset 0 0 0 6px #ff6ec7}
 /* D2 : deux maisons identiques, la plante contre le mur de gauche. */
-.m10-dolls{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.8vh,18px)}
-.m10-dolls.is-beside{flex-direction:column;--high:min(18vw,180px,calc((100vh - 560px) / var(--rows)));--wide:min(calc((66vw - 190px) / 2 / var(--cols)),150px);--piece:min(9vw,92px,calc((100vh - 400px) * .23))}
-.m10-dolls.is-above{flex-direction:row-reverse;gap:clamp(18px,3vw,44px);--high:min(15vw,160px,calc((100vh - 534px) / 2));--wide:min(13vw,170px);--piece:min(10vw,110px)}
+.m10-dolls{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.8vh,18px)}
+.m10-dolls{--high:min(18vw,180px,calc((100vh - 560px) / var(--rows)));--wide:min(calc((66vw - 190px) / 2 / var(--cols)),150px);--piece:min(9vw,92px,calc((100vh - 400px) * .23))}
 .m10-waiting{display:flex;align-items:center;gap:16px}
-.is-above .m10-waiting,.is-above .m06-reserve{flex-direction:column}
 .m10-waiting.is-empty{visibility:hidden}.m06-two .m10-waiting{display:none}
 .m10-pair{display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,2.6vw,38px)}
-.is-above .m10-pair{flex-direction:column;align-items:center;gap:10px}
 .m10-floors{display:flex;align-items:flex-end;border:4px solid #15151b;background:#f6e3c4}
 .is-model .m10-floors{background:#d9c8ee}
 .m10-plant{display:block;flex:none;height:calc(var(--high) * var(--rows));width:min(5.4vw,62px);padding:4px 2px 0;box-sizing:border-box;border-bottom:8px solid #b98a5c}

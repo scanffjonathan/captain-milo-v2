@@ -7,6 +7,12 @@ Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque 
 - Demande du créateur : garder ce qui convient en missions 12 et 13, consolider, sans difficulté en plus.
 - Aucun son présenté comme nouveau. OU, É, N et Z dans chacun des défis 1 à 4 ; huit questions sur quinze en minuscules imposées.
 
+## 1er janvier 2027 — Wonder Mila : « Les poupées » de la mission 10, modèle toujours à gauche (fiche v1.2)
+
+- Retour du créateur : trop facile quand les deux maisons sont l'une au-dessus de l'autre.
+- Palier P1 supprimé, repli R passé lui aussi côte à côte. Les réussites de l'ancienne disposition restent dans l'historique, sans ouvrir de palier.
+- À reprendre : dans un placement à l'identique, modèle à gauche, jamais au-dessus. La mosaïque de la mission 11 est déjà prévue ainsi.
+
 ## 1er janvier 2027 — Wonder Mila : mission 10 « La maison de poupées » programmée
 
 - Contenu identique à la fiche, 153 exercices. Tous les défis commencent à leur premier palier ; seuls les colis de la mission 9 réussis « toute seule » peuvent faire avancer « Les petites chambres ».

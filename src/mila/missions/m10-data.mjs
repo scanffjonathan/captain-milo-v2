@@ -51,38 +51,43 @@ const D1_SKILLS = {
 };
 
 /* ---------- D2 — Les poupées ----------
-   « danseuse A1 » : première colonne à gauche, étage du haut. La plante est toujours contre le mur de gauche. */
+   « danseuse A1 » : première colonne à gauche, étage du haut. La plante est toujours contre le mur de gauche.
+   Le modèle est toujours à gauche, la maison à remplir à droite. Le palier P1 et ses items D2-01 à D2-05 (modèle au-dessus,
+   trop facile : il suffisait de copier tout droit) sont retirés. Ne pas réutiliser ces numéros : d'anciens essais les portent. */
 const DOLLS = { danseuse: 'la danseuse', pirate: 'le pirate', astronaute: 'l’astronaute', princesse: 'la princesse', jardinier: 'le jardinier' };
 export const DOLL_NAMES = Object.keys(DOLLS);
 const D2_TARGET = { R: 'une rangée, une poupée', P1: 'une rangée, modèle au-dessus', P2: 'une rangée, modèle à côté', P3: 'une rangée, trois poupées', P4: 'deux étages de deux, deux poupées', P5: 'deux étages de deux, trois poupées', P6: 'deux étages de trois' };
 export const roomId = at => `place-${at}`;
 function d2(levelCode, n, cols, rows, model) {
-  const above = ['P1', 'R'].includes(levelCode), put = model.split(', ').map(x => x.split(' ')), all = put.length > 1;
+  const put = model.split(', ').map(x => x.split(' ')), all = put.length > 1;
   return base('D2', levelCode, n, {
-    mechanic_id: 'place_many', scene: 'dollhouse', complete: true, primary_objective: 'esp.grid', target: D2_TARGET[levelCode], object: model, cols, rows, above,
+    mechanic_id: 'place_many', scene: 'dollhouse', complete: true, primary_objective: 'esp.grid', target: D2_TARGET[levelCode], object: model, cols, rows,
     pieces: put.map(([who]) => ({ id: who, kind: who, label: who })), zones: Array.from({ length: cols * rows }, (_, i) => `${'ABC'[i % cols]}${Math.floor(i / cols) + 1}`).map(at => ({ id: roomId(at), label: `place ${at}` })),
     expected: Object.fromEntries(put.map(([who, at]) => [roomId(at), who])),
-    parent_instruction: above ? 'Regarde la maison du haut. Mets chaque poupée à la même place dans la maison du bas.' : 'Regarde la première maison. Mets chaque poupée à la même place dans l’autre maison.',
+    parent_instruction: `Regarde la première maison. Mets ${all ? 'chaque poupée' : 'la poupée'} à la même place dans l’autre maison.`,
     correction: all ? 'Regarde où est la plante dans les deux maisons.' : 'Regarde où est la plante.'
   });
 }
 const row3 = (code, n, model) => d2(code, n, 3, 1, model), two2 = (code, n, model) => d2(code, n, 2, 2, model), two3 = (n, model) => d2('P6', n, 3, 2, model);
 const D2_BANK = [
-  row3('P1', 1, 'danseuse A1, pirate C1'), row3('P1', 2, 'astronaute A1, princesse B1'), row3('P1', 3, 'danseuse B1, astronaute C1'), row3('P1', 4, 'astronaute B1, princesse C1'), row3('P1', 5, 'princesse A1, danseuse B1'),
   row3('P2', 6, 'danseuse A1, jardinier B1'), row3('P2', 7, 'jardinier A1, princesse C1'), row3('P2', 8, 'pirate B1, princesse C1'), row3('P2', 9, 'jardinier A1, astronaute C1'), row3('P2', 10, 'princesse B1, pirate C1'),
   row3('P3', 11, 'pirate A1, princesse B1, danseuse C1'), row3('P3', 12, 'danseuse A1, jardinier B1, astronaute C1'), row3('P3', 13, 'pirate A1, jardinier B1, princesse C1'), row3('P3', 14, 'astronaute A1, pirate B1, princesse C1'), row3('P3', 15, 'astronaute A1, jardinier B1, danseuse C1'),
   two2('P4', 16, 'danseuse A1, pirate B2'), two2('P4', 17, 'astronaute A2, pirate B2'), two2('P4', 18, 'jardinier A1, princesse B1'), two2('P4', 19, 'danseuse B1, princesse A2'), two2('P4', 20, 'danseuse A1, astronaute B2'),
   two2('P5', 21, 'jardinier A1, astronaute B1, pirate A2'), two2('P5', 22, 'pirate A1, jardinier A2, astronaute B2'), two2('P5', 23, 'princesse B1, jardinier A2, danseuse B2'), two2('P5', 24, 'astronaute A1, jardinier B1, pirate B2'),
   two3(25, 'astronaute B1, princesse C1, danseuse B2'), two3(26, 'princesse A2, danseuse B2, jardinier C2'), two3(27, 'pirate B1, danseuse B2, jardinier C2'), two3(28, 'astronaute B1, princesse C1, jardinier C2'), two3(29, 'danseuse A1, princesse B1, jardinier B2'), two3(30, 'danseuse B1, princesse A2, pirate B2'),
-  row3('R', 31, 'pirate C1'), row3('R', 32, 'astronaute B1'), row3('R', 33, 'princesse A1')
+  row3('R', 31, 'pirate C1'), row3('R', 32, 'astronaute B1'), row3('R', 33, 'princesse A1'),
+  row3('P2', 34, 'danseuse A1, pirate C1'), row3('P2', 35, 'astronaute A1, princesse B1'), row3('P2', 36, 'danseuse B1, astronaute C1'), row3('P2', 37, 'astronaute B1, princesse C1'), row3('P2', 38, 'princesse A1, danseuse B1')
+];
+/* Gardés pour décrire les anciens essais dans l'export ; jamais proposés, et sans effet sur les paliers. */
+const D2_RETIRED = [
+  row3('P1', 1, 'danseuse A1, pirate C1'), row3('P1', 2, 'astronaute A1, princesse B1'), row3('P1', 3, 'danseuse B1, astronaute C1'), row3('P1', 4, 'astronaute B1, princesse C1'), row3('P1', 5, 'princesse A1, danseuse B1')
 ];
 const BESIDE = 'La danseuse est à côté de la plante. Je la mets à côté de la plante.';
 const D2_DEMO = [
-  demo('D2-DEMO-P1', row3('P1', 0, 'danseuse A1'), { parent_instruction: `${BESIDE} Touche la coche.` }),
   demo('D2-DEMO-P2', row3('P2', 0, 'danseuse A1'), { parent_instruction: `${BESIDE} Touche la coche.` })
 ];
 const D2_SKILLS = {
-  P1: { fallback: ['R'], demo: 'M10-D2-DEMO-P1' }, P2: { requires: ['P1'], fallback: ['P1'], demo: 'M10-D2-DEMO-P2' }, P3: { requires: ['P2'], fallback: ['P2'] },
+  P2: { fallback: ['R'], demo: 'M10-D2-DEMO-P2' }, P3: { requires: ['P2'], fallback: ['P2'] },
   P4: { requires: ['P3'], fallback: ['P3'] }, P5: { requires: ['P4'], fallback: ['P4'] }, P6: { requires: ['P5'], fallback: ['P5'] }, R: { reserve: true }
 };
 /* « Le pirate est en bas, à côté de la plante. Ici aussi. » */
@@ -221,7 +226,7 @@ const D6_SKILLS = {
 const manipulation = notion => ({ notion, modality: 'manipulation' }), recognition = notion => ({ notion, modality: 'recognition' });
 export const M10_CHALLENGES = [
   { id: 'D1', title: 'Les petites chambres', mechanic: 'distribute', notions: ['num.digit.quantity', 'num.make'].map(manipulation), bank: D1_BANK, demo: D1_DEMO, skills: D1_SKILLS },
-  { id: 'D2', title: 'Les poupées', mechanic: 'place_many', notions: [manipulation('esp.grid')], bank: D2_BANK, demo: D2_DEMO, skills: D2_SKILLS },
+  { id: 'D2', title: 'Les poupées', mechanic: 'place_many', notions: [manipulation('esp.grid')], bank: D2_BANK, retired: D2_RETIRED, demo: D2_DEMO, skills: D2_SKILLS },
   { id: 'D3', title: 'Les étagères', mechanic: 'select_one', notions: Object.values(COMPARE).map(recognition), bank: D3_BANK, demo: D3_DEMO, skills: D3_SKILLS },
   { id: 'D4', title: 'Le grand rangement', mechanic: 'place_many', notions: ['tri.two_criteria', 'tri.color'].map(manipulation), bank: D4_BANK, demo: D4_DEMO, skills: D4_SKILLS },
   { id: 'D5', title: 'L’album photo', mechanic: 'order', notions: [manipulation('tem.order')], bank: D5_BANK, demo: D5_DEMO, skills: D5_SKILLS },
