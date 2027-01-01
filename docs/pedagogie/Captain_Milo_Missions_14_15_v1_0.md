@@ -5,7 +5,7 @@ Version 1.0 — 1er janvier 2027 — conçues par Claude à la demande du créat
 - Garder tout ce qui convient dans les missions 12 et 13 : OU, É, majuscules et minuscules mélangées. Consolider, sans aucune difficulté en plus.
 - Continuer d'insister sur N et Z.
 - Récompense de la mission 14 : un foulard de pirate pour le chien.
-- Récompense de la mission 15 : pas de médaille, quelque chose de plus héroïque (ailes de dragon proposées, choix attendu).
+- Récompense de la mission 15 : pas de médaille, quelque chose de plus héroïque : des ailes de dragon, portées à la place de la cape.
 
 ## 1. Histoires
 - **Mission 14, La jungle des bonobos :** la machine à cueillir les bananes du Docteur Panne s'emballe. À la fin, Milo se balance sur une liane avec les bonobos ; le Docteur Panne est coincé sous les bananes.
