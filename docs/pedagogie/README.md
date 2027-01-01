@@ -97,6 +97,7 @@ Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Ca
 
 Rien n'est décidé ici. Ajouter une ligne par idée, avec sa date ; la retirer quand elle est faite ou refusée.
 
+- **Milo, insister sur N et Z (demande du créateur, 1er janvier 2027), dans les prochaines missions, à partir de la 13.** N : le reconnaître et savoir son son. Z : le lire. Attendre le prochain export du créateur avant de régler le contenu ; ne pas modifier les missions publiées.
 - Milo, labyrinthe des sons (idée du créateur, 24 décembre 2026) : suivre le chemin des mots qui ont le même son, par exemple [k] : CAR, CARTON…
   - *À régler dans la fiche :* si seuls les mots du bon chemin ont un C, l'enfant suit la lettre sans lire. Le labyrinthe convient donc surtout quand CA/CO/CU et CE/CI s'opposent (missions 2 et 3 de la lettre C). Les mots doivent être déchiffrables : CAR convient, CARTON demande aussi ON.
 - Mila : retrouver les places en miroir, après la version à l'identique de la mission 7 (24 décembre 2026).
