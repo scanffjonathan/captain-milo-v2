@@ -6,7 +6,7 @@ Pour Claude Code, Codex et le créateur. État au 1er janvier 2027. Tout ce qui 
 
 | | Captain Milo (lecture, 5 ans) | Wonder Mila (éveil, 3 ans et demi) |
 |---|---|---|
-| 1. Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.16) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.10) |
+| 1. Règles permanentes | `Captain_Milo_Regles_permanentes_v1.md` (version interne 1.17) | `Wonder_Mila_Regles_permanentes_v1.md` (version interne 1.10) |
 | 2. Fiche de la mission | `Captain_Milo_Mission_….md` | `Wonder_Mila_Mission_….md` |
 | 3. Référentiel : notions, prérequis, seuils | `Captain_Milo_Referentiel_pedagogique_v2.md` (2.1) | `Wonder_Mila_Referentiel_pedagogique_v1.md` (1.4) |
 | 4. Cahier des charges : moteur, suivi | `Captain_Milo_Cahier_des_charges_pedagogique_v2.md` (2.1) | `Wonder_Mila_Cahier_des_charges_pedagogique_v1.md` (1.1) |
@@ -34,13 +34,15 @@ Ne pas renommer ni déplacer les fiches : des tests les lisent et comparent leur
 | 7 | Le petit train | Le château endormi |
 | 8 | Le restaurant toqué | Le spectacle des étoiles |
 | 9 | La fusée farceuse | Le courrier des fées |
-| 10 | La fête foraine | |
+| 10 | La fête foraine | La maison de poupées |
 | 11 | Le sous-marin zinzin | |
 | 12 | Le loup sans voix (son OU) | |
 | 13 | La course des zébus (son É) | |
+| 14 | La jungle des bonobos (OU et É) | |
+| 15 | Le château gelé (OU et É) | |
 | Révision | L'os enterré | La carotte enchantée |
 
-Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Captain_Milo_Missions_07_08_09_Consolidation_v1_0.md`. Les missions 10, 11 et 12 aussi, `Captain_Milo_Missions_10_11_12_v1_0.md`. Mission 13 : `Captain_Milo_Mission_13_La_course_des_zebus_v1_0.md`. Les missions 1 à 4 de Milo utilisent aujourd'hui les 17 correspondances simples (R17) : le code et le cadrage de `AGENTS.md` priment sur les fiches 3 et 4.
+Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Captain_Milo_Missions_07_08_09_Consolidation_v1_0.md`. Les missions 10, 11 et 12 aussi, `Captain_Milo_Missions_10_11_12_v1_0.md`. Mission 13 : `Captain_Milo_Mission_13_La_course_des_zebus_v1_0.md`. Missions 14 et 15 : `Captain_Milo_Missions_14_15_v1_0.md`. Les missions 1 à 4 de Milo utilisent aujourd'hui les 17 correspondances simples (R17) : le code et le cadrage de `AGENTS.md` priment sur les fiches 3 et 4.
 
 ## Méthode pour une nouvelle mission
 
@@ -58,6 +60,7 @@ Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Ca
 - **Missions 7, 8 et 9 : consolider, sans aucun son nouveau** (décision du créateur, 25 décembre 2026) : lire davantage de syllabes et surtout les enchaîner. Le son OU arrive à la mission 12. Même niveau pour les trois : mots de deux syllabes, cinq défis courts et variés, deux défis de lecture à voix haute, quelques prénoms inventés présentés comme tels. Pas de cache dans l'appli : l'adulte cache les syllabes à la main (refus du créateur). Pas de défi consacré à une paire de lettres : les baisses viennent de l'attention.
 - **Missions 10 et 11 : enchaîner les syllabes ; mission 12 : le son OU** (décisions du créateur, 26 décembre 2026, qui remplacent l'attente d'un export après la mission 9). Même niveau que les missions 7 à 9. L'enfant compose un mot, le relit aussitôt, puis le lit plus tard à côté d'un mot proche : seule cette lecture différée renseigne sur la lecture. Fiche : `Captain_Milo_Missions_10_11_12_v1_0.md`.
 - **Mission 13 : le son É** (décision du créateur, 1er janvier 2027), avec N et Z dans chaque défi et des questions imposées en minuscules.
+- **Missions 14 et 15 : consolidation de OU et É** (décision du créateur, 1er janvier 2027) : même niveau que 12 et 13, majuscules et minuscules mélangées, aucune difficulté en plus pour l'instant.
 - **À partir de la mission 13 (demandes du créateur, 1er janvier 2027) :** insister sur N (le reconnaître, savoir son son) et sur Z (le lire) ; mélanger majuscules et minuscules imposées. Ne pas modifier les missions publiées.
 - Son complexe (OU, CH, C, G…) : mission dédiée, beaucoup de répétitions, défis faciles intercalés (règles permanentes, section 4).
 - Ordre décidé par le créateur : sons sans variante d'abord, comme OU et CH ; puis le E final muet ; puis la lettre C en trois missions : CA/CO/CU, puis CE/CI avec une opposition franche, puis les deux mélangés (même section).
@@ -90,6 +93,7 @@ Toutes sont publiées. Les missions 7, 8 et 9 de Milo ont une fiche commune, `Ca
 - Mission 10 de Mila, à observer : part de « toute seule » dans « Les poupées » et « Le grand rangement » ; gauche et droite inversées ; « le moins » compris ou non. À lire avant de régler les départs de la mission 11.
 - Milo, observation du parent (25 décembre 2026) : composer un mot en choisissant ses syllabes une par une (PA, puis PI) lui paraît plus facile que lire le mot entier (PAPI). Une réussite en construction ne prouve donc pas la lecture du mot. C'est l'objet des missions 10 et 11 (voir plus haut).
 - Missions 10 à 12 de Milo : relire les banques ; comparer « lu seul » sur les paires de mots proches et sur les mots composés ; observer les confusions entre OU, O et U.
+- Missions 14 et 15 de Milo : relire les banques ; observer OU avec O et U, É avec A et I, et la réussite en minuscules, avant de choisir le son suivant.
 - Mission 13 de Milo : relire la banque ; comparer les réponses en minuscules et en majuscules ; observer N avec M et L, Z avec S et V. Si elle est trop dure, alléger d'abord les minuscules.
 - Missions 7 à 9 de Milo : relire les banques ; observer les prénoms inventés, PITA, SAMU et RAVI.
 - Répartition des révisions (3 difficultés, 2 exigeants, 3 acquis anciens) : estimation à ajuster avec un export.

@@ -1,6 +1,6 @@
 # Captain Milo — Règles permanentes de conception pédagogique
 
-Version 1.16 — 1er janvier 2027  
+Version 1.17 — 1er janvier 2027  
 Document de référence commun à Claude Code et à Codex, qui conçoivent et programment les missions avec le créateur. Point d'entrée de la pédagogie : `docs/pedagogie/README.md`.
 
 ## 0. Statut et priorité des documents
@@ -93,6 +93,7 @@ Ne pas imposer toutes les étapes à chaque notion. Dès que la syllabe est disp
 - Introduire une correspondance nouvelle comme objectif principal par mission, avec un maximum d’une par session ; zéro lors d’une séance de révision si nécessaire. Les combinaisons nouvelles de sons fonctionnels (y compris connus avant le jeu) sont encouragées.
 - **Sons complexes : une mission dédiée (v1.9, demande du créateur).** Quand un graphème complexe ou une lettre à plusieurs sons est introduit (C, CH, G, etc.), la mission lui est consacrée. Le son nouveau y est très répété, dans des mots et des jeux variés. Des défis faciles, sur des sons déjà connus, sont intercalés pour alléger l'effort. Chaque valeur d'une lettre est une correspondance à part : avec une seule nouveauté par mission, C=/k/ et C=/s/ ne sont pas introduits dans la même mission.
 - **Mission 13 : É (v1.16, décision du créateur).** É vient après OU ; la suite de l'ordre reste à décider. À partir de la mission 13, chaque mission reprend N et Z, et mélange questions en majuscules et questions imposées en minuscules ; un son nouveau est d'abord montré en majuscules.
+- **Missions 14 et 15 : consolidation (v1.17, décision du créateur).** OU et É sont mélangés dans les défis 1 à 4, sans son nouveau ni difficulté en plus.
 - **Consolider d'abord (v1.12, décision du créateur).** Les missions 7 à 11 n'introduisent aucun son : elles consolident la lecture des syllabes et leur enchaînement. L'ordre ci-dessous commence à la mission 12, consacrée à OU (v1.15).
 - **Ordre après les sons simples (v1.11, décisions du créateur).** Les lettres à plusieurs sons viennent en dernier :
   1. les sons sans variante, ou presque, comme OU et CH ;

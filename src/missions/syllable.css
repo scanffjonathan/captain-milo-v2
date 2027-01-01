@@ -212,7 +212,7 @@
 .game-shell.island-shell .park-scene.syl-at-14-sound{background:linear-gradient(#0000 82%,#8a5a35 82% 84%,#a9713f 84%),radial-gradient(ellipse 30% 26% at 6% 0,#3f9a4a 0 99%,#0000 100%),radial-gradient(ellipse 34% 30% at 96% 0,#2f8440 0 99%,#0000 100%),linear-gradient(#d8f5b0,#9ad86f)}
 .game-shell.island-shell .park-scene.syl-at-14-build{background:linear-gradient(#0000 80%,#2f9fd0 80% 83%,#55bce6 83%),linear-gradient(#b9ecf7,#e9f9d2)}
 .game-shell.island-shell .park-scene.syl-at-14-label{background:repeating-linear-gradient(45deg,#ffd84a 0 46px,#ffe27a 46px 92px)}
-.game-shell.island-shell .park-scene.syl-at-14-names{background:radial-gradient(circle at 84% 12%,#fff6cf 0 40px,#0000 41px),linear-gradient(#0000 84%,#16351f 84%),linear-gradient(#1f4a5c,#2f7a5a)}
+.game-shell.island-shell .park-scene.syl-at-14-names{background:radial-gradient(circle at 84% 36%,#fff6cf 0 40px,#0000 41px),linear-gradient(#0000 84%,#16351f 84%),linear-gradient(#1f4a5c,#2f7a5a)}
 .game-shell.island-shell .park-scene.syl-at-14-duo{background:repeating-linear-gradient(90deg,#1f6a3c 0 50px,#257845 50px 100px)}
 /* Mission 15 : le château gelé */
 .game-shell.island-shell .park-scene.syl-at-15-pick{background:linear-gradient(#0000 84%,#9fd8ee 84%),radial-gradient(#fff 0 3px,#0000 4px) 0 0/70px 62px,linear-gradient(#4f9fd4,#a7dcf2)}
@@ -235,7 +235,7 @@
 /* Bananes */
 .syl-at-14-label .syl-order{border-color:#172945;border-width:5px;border-radius:60px 60px 60px 12px;box-shadow:0 6px 0 #b97a10}
 .syl-at-14-label .syl-order:nth-child(even){border-radius:60px 60px 12px 60px}
-.syl-at-14-label .syl-order{font-size:clamp(1.9rem,3.5vw,2.6rem)}.syl-at-14-duo .syl-twin{font-size:clamp(2.3rem,4.7vw,3.5rem)}.syl-at-15-match .syl-words .syl-order{font-size:clamp(1.9rem,3.6vw,2.6rem);padding-right:8px}
+.syl-at-14-label .syl-order{font-size:clamp(1.9rem,3.5vw,2.6rem)}.syl-at-14-duo .syl-twin{font-size:clamp(2.3rem,4.7vw,3.5rem)}.syl-at-15-match .syl-words .syl-order{font-size:clamp(1.9rem,3.6vw,2.3rem);padding-right:8px}
 .syl-at-14-label .syl-order.good{border-color:#038b4d}.syl-at-14-label .syl-order.wrong{border-color:#c51f31}
 .syl-at-14-names .syl-face{border-radius:50% 50% 46% 46%}.syl-at-14-names .syl-sign{border-color:#9a6433;border-radius:14px}
 .syl-at-14-duo .syl-twin{border:8px solid #7cc04f;border-radius:10% 70% 10% 70%;box-shadow:0 8px 0 #16351f;background:#fbfff0}

@@ -2,6 +2,11 @@
 
 Historique, du plus récent au plus ancien, depuis le 22 décembre 2026. Chaque entrée décrit l'état à sa date. Les règles en vigueur sont dans les règles permanentes de chaque héros, qui priment ; les points ouverts et les idées sont dans `README.md`, même dossier.
 
+## 1er janvier 2027 — Captain Milo : missions 14 et 15, consolidation de OU et É (règles v1.17)
+
+- Demande du créateur : garder ce qui convient en missions 12 et 13, consolider, sans difficulté en plus.
+- Aucun son présenté comme nouveau. OU, É, N et Z dans chacun des défis 1 à 4 ; huit questions sur quinze en minuscules imposées.
+
 ## 1er janvier 2027 — Wonder Mila : mission 10 « La maison de poupées » programmée
 
 - Contenu identique à la fiche, 153 exercices. Tous les défis commencent à leur premier palier ; seuls les colis de la mission 9 réussis « toute seule » peuvent faire avancer « Les petites chambres ».
