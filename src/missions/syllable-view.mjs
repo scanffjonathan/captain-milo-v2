@@ -1,4 +1,4 @@
-// Dessin des questions des missions 7 à 13, et textes de l'adulte. Une même mécanique
+// Dessin des questions des missions 7 à 15, et textes de l'adulte. Une même mécanique
 // change de décor à chaque défi (`syllable-scenes.mjs`, `syllable.css`).
 import { stadiumImageArt } from './stadium-game.mjs';
 import { objectArt } from './park-view.mjs';
@@ -89,7 +89,7 @@ export function isRight(item, response) {
   return ['pick', 'label'].includes(item.kind) ? response === item.word : response.join() === item.path.join();
 }
 
-const MEANINGS = { PITA: 'un petit pain rond', SUMO: 'un lutteur japonais', SAMU: 'l’ambulance qui vient aider', RAVI: 'très content', BOA: 'un très gros serpent', DADA: 'un cheval, pour les petits', LUNA: 'un prénom', MIDI: 'l’heure du déjeuner', LOTO: 'le jeu avec des numéros', POLO: 'un tee-shirt avec un col', SODA: 'une boisson avec des bulles', DODU: 'bien rond', POLI: 'qui dit bonjour et merci', PUNI: 'qui a fait une bêtise', LUDO: 'un prénom', TATOU: 'un animal avec une carapace', MATOU: 'un gros chat', MINOU: 'un petit chat', FILOU: 'un petit coquin', LOULOU: 'un petit nom gentil', NOUNOU: 'la dame qui garde les enfants', JOUJOU: 'un jouet', ZÉBU: 'une vache avec une bosse', ZÉRO: 'le chiffre', ZOÉ: 'un prénom', NOÉ: 'un prénom', PANÉ: 'comme le poisson pané', FANÉ: 'comme une fleur qui a séché', DÉFI: 'un jeu difficile à réussir', SALÉ: 'avec du sel', RATÉ: 'pas réussi' };
+const MEANINGS = { PITA: 'un petit pain rond', SUMO: 'un lutteur japonais', SAMU: 'l’ambulance qui vient aider', RAVI: 'très content', BOA: 'un très gros serpent', DADA: 'un cheval, pour les petits', LUNA: 'un prénom', MIDI: 'l’heure du déjeuner', LOTO: 'le jeu avec des numéros', POLO: 'un tee-shirt avec un col', SODA: 'une boisson avec des bulles', DODU: 'bien rond', POLI: 'qui dit bonjour et merci', PUNI: 'qui a fait une bêtise', LUDO: 'un prénom', TATOU: 'un animal avec une carapace', MATOU: 'un gros chat', MINOU: 'un petit chat', FILOU: 'un petit coquin', LOULOU: 'un petit nom gentil', NOUNOU: 'la dame qui garde les enfants', JOUJOU: 'un jouet', ZÉBU: 'une vache avec une bosse', ZÉRO: 'le chiffre', ZOÉ: 'un prénom', NOÉ: 'un prénom', PANÉ: 'comme le poisson pané', FANÉ: 'comme une fleur qui a séché', DÉFI: 'un jeu difficile à réussir', SALÉ: 'avec du sel', RATÉ: 'pas réussi', JOUÉ: 'comme « j’ai joué »', ROULÉ: 'comme « le ballon a roulé »', LOUPÉ: 'raté', BOUDÉ: 'comme « il a boudé »', NOUÉ: 'comme un lacet noué', VOULU: 'comme « j’ai voulu »', MÉROU: 'un gros poisson', ZOULOU: 'un peuple d’Afrique', VOLÉ: 'comme « l’oiseau a volé »' };
 const meaning = word => MEANINGS[word] ? ` (${MEANINGS[word]})` : '';
 /* Consigne de l'adulte avant la réponse. */
 export function adultNote(item) {
@@ -126,7 +126,7 @@ const letterHint = (given, wanted) => { const letter = [...wanted].find((value, 
 /* Second raté : l'écart pour l'enfant (`html`), la phrase pour l'adulte. */
 export function errorNote(item, response) {
   if (item.kind === 'duo') return { html: item.words.map(word => inPieces(word, 'wanted')).join(''), adult: `« Lis chaque mot morceau par morceau : ${item.words.map(slowly).join(', puis ')}. » Ensuite, laissez-le relire.` };
-  if (item.kind === 'sound') return { html: compareHtml(response, item.text), adult: `« Ici, c’est écrit ${lower(response)}. On cherche ${lower(item.text)}, comme dans ${item.example}. ${missionOf(item) === 12 ? 'O et U ensemble font ou' : letterHint(response, item.text)}. »` };
+  if (item.kind === 'sound') return { html: compareHtml(response, item.text), adult: `« Ici, c’est écrit ${lower(response)}. On cherche ${lower(item.text)}, comme dans ${item.example}. ${missionOf(item) === 12 || item.text.includes('OU') !== response.includes('OU') ? 'O et U ensemble font ou' : letterHint(response, item.text)}. »` };
   if (item.kind === 'read' || item.kind === 'names') return { html: inPieces(item.text, 'wanted'), adult: `« Lis chaque morceau, puis tout ensemble : ${slowly(item.text)}. » Ensuite, laissez-le relire.` };
   if (item.kind === 'missing') return { html: compareHtml(response, item.answer), adult: `« Avec ${lower(response)}, on lirait ${splitWord(item.word).map((code, i) => lower(i === item.hole ? response : code)).join('')}. On veut ${lower(item.word)} : ${slowly(item.word)}. Quelle lettre change ? »` };
   if (item.kind === 'match') {

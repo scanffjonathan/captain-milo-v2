@@ -1,4 +1,4 @@
-// Écran de jeu, suivi et fin des missions 7 à 13.
+// Écran de jeu, suivi et fin des missions 7 à 15.
 import { createSyllableEngine, shuffleItem, emptyInput, targetsOf } from './syllable-engine.mjs';
 import { questionHtml, readyResponse, isRight, adultNote, rereadNote, errorNote, firstMissNote, showsWord } from './syllable-view.mjs';
 import { splitWord, SYLLABLE_MECHANICS } from './syllable-missions.mjs';

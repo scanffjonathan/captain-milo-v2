@@ -1,4 +1,4 @@
-// Mission de révision de Captain Milo, « L'os enterré » : 8 exercices des missions 5 à 13.
+// Mission de révision de Captain Milo, « L'os enterré » : 8 exercices des missions 5 à 15.
 // On révise des mots, pas des exercices : un mot réussi revient dans un autre jeu.
 // Choix : 3 difficultés au plus, 2 exigeants réussis, le reste en acquis anciens.
 // Fiche : docs/pedagogie/Captain_Milo_Mission_revision_L_os_enterre_v1_0.md.
@@ -54,7 +54,7 @@ export function reviewOutcomes(entry) {
     const touched = index === 1 && ok ? (entry.secondaryNotions || []).map(id => id.split('.')[1]?.toUpperCase()).filter(code => code?.length === 2 && code !== target).map(code => [syllable(code), true]) : [];
     return [[(isSyllable ? syllable : word)(target), ok], ...touched];
   }
-  // Missions 7 à 13 : un prénom inventé n'est pas un mot à revoir.
+  // Missions 7 à 15 : un prénom inventé n'est pas un mot à revoir.
   if (SYLLABLE_MISSIONS.some(mission => mission.id === entry.missionId)) {
     if (objective === 'WORD_READ.invented') return [];
     if (entry.wordResults) return Object.entries(entry.wordResults).map(([w, right]) => [word(w), right]);
@@ -96,7 +96,7 @@ const park = (item, index) => ({
 });
 const stadium = (item, index) => item && { source: 'stadium', index, item, game: item.mechanic, rank: 1, words: item.isWord ? [item.target] : [], onWord: !!item.isWord || item.type === 'prefix' };
 
-/* Missions 7 à 13 : `source` est la clé de la mission, qui prête son écran. */
+/* Missions 7 à 15 : `source` est la clé de la mission, qui prête son écran. */
 const syllableGame = (item, index, source) => ({ source, index, item, game: SYLLABLE_MECHANICS[item.kind], rank: 1, words: [item.word || item.text], onWord: true });
 
 /* Moins de propositions, sans rien inventer : la réponse et un ou deux pièges de la fiche. */

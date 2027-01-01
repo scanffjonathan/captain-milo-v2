@@ -340,6 +340,8 @@ body:has(.game-shell .game-top) .compact #fullscreen-toggle svg{padding:4px;widt
 /* Armoire Milo : tête, corps et pieds, avec une place pour chaque gadget. */
 .milo-closet .closet-shelf,.milo-closet .closet-shelf:last-child{min-height:100px;height:auto;gap:8px;padding:8px 0;flex-wrap:wrap}
 .milo-closet .closet-gadget{flex:0 0 108px;margin:0}
+/* Plus de six gadgets sur une étagère : trois par rangée, pour garder l’armoire entière à l’écran. */
+.milo-closet.milo-closet .closet-shelf:has(.closet-gadget:nth-child(7)){gap:8px 9px}.milo-closet .closet-shelf:has(.closet-gadget:nth-child(7)) .closet-gadget{flex-basis:79px;width:79px;min-width:0;padding:4px 2px}
 
 /* Le casque porté est dessiné dans le repère de l'image de chaque pose : il la recouvre exactement. */
 .milo-pose .accessory-helmet{inset:0;width:auto}

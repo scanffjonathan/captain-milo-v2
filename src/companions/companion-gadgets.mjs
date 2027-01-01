@@ -48,6 +48,16 @@ const SADDLE = [
   ['M0 -18 L6 -5 L20 -4 L9 6 L12 20 L0 12 L-12 20 L-9 6 L-20 -4 L-6 -5Z', '#ffe36b', 5]
 ];
 const SADDLE_AT = { L1: [276, 436, 2, .95], L2: [284, 442, 2, .92], L3: [320, 446, -30, .84], L4: [288, 440, 2, .95], L5: [284, 450, 0, .95], L6: [286, 470, -6, .95] };
+/* Foulard de pirate (demande du créateur) : noué derrière le cou, pointe devant avec une tête de mort souriante. */
+const SCARF = [
+  ['M-54 0 Q-84 -14 -100 8 Q-84 12 -82 22 Q-66 24 -52 10Z', '#c9212f', 7], ['M-54 4 Q-78 22 -80 48 Q-66 42 -58 46 Q-48 28 -48 8Z', '#e5383b', 7],
+  ['M-54 -2 Q0 30 54 -2 Q42 62 8 104 Q-36 64 -54 -2Z', '#e5383b', 8],
+  ['M-38 24 h.1 M42 24 h.1 M7 86 h.1', 'none', 9, '#fff'],
+  ['M-14 66 L28 36 M-14 36 L28 66', 'none', 8, '#fff'], ['M-11 46 Q-11 28 7 28 Q25 28 25 46 Q25 56 18 59 V67 H-4 V59 Q-11 56 -11 46Z', '#fff', 5], ['M0 46 h.1 M14 46 h.1', 'none', 9],
+  ['M-58 -16 Q0 18 58 -16 L60 4 Q0 40 -60 4Z', '#f2545b', 8], ['M-36 2 h.1 M-10 11 h.1 M16 11 h.1 M40 2 h.1', 'none', 8, '#fff'],
+  ['M-70 -6 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0Z', '#e5383b', 7],
+];
+const SCARF_AT = { C1: [346, 384, 2, .95], C2: [346, 430, 19, .98], C3: [384, 454, 18, 1.1], C4: [336, 378, -2, 1.16], C5: [339, 393, 0, 1.12], C6: [388, 473, 12, 1.12] };
 const place = ([x, y, angle, scale = 1], parts, behind = false) => ({ x, y, angle, scale, parts, behind });
 /* `slot` : endroit du corps (`gadget-slots.mjs`), un seul gadget porté par endroit ; il
    décide aussi de l'étagère. `poses` : le collier tracé dans le repère 640 × 640 de chaque pose : bande, puis
@@ -65,6 +75,10 @@ export const COMPANION_GADGETS = {
   knightHelmet: {
     hero: 'captain-milo', slot: 'head', name: 'Casque de chevalier', the: 'le casque de chevalier du chien',
     drawn: pose => [place(KNIGHT_AT[pose], KNIGHT)],
+  },
+  pirateScarf: {
+    hero: 'captain-milo', slot: 'neck', name: 'Foulard de pirate', the: 'le foulard de pirate',
+    drawn: pose => [place(SCARF_AT[pose], SCARF)],
   },
   starSaddle: {
     hero: 'wonder-mila', slot: 'back', name: 'Selle étoilée', the: 'la selle étoilée', feminine: true,
@@ -84,6 +98,7 @@ const groupSvg = ({ x, y, angle, scale, parts }) => `<g transform="translate(${x
 COMPANION_GADGETS.rocketPack.closetArt = `<svg viewBox="-75 -96 150 244" aria-hidden="true">${ROCKET.map(partSvg).join('')}</svg>`;
 COMPANION_GADGETS.dogBoots.closetArt = `<svg viewBox="-60 -56 230 104" aria-hidden="true">${groupSvg(place([0, 0, 0], BOOT))}${groupSvg(place([112, 0, 0], BOOT))}</svg>`;
 COMPANION_GADGETS.knightHelmet.closetArt = `<svg viewBox="-124 -228 248 344" aria-hidden="true">${partSvg(['M-56 -50 Q40 -80 98 -44 Q96 50 -26 92Z', '#3b4660', 8])}${KNIGHT.map(partSvg).join('')}</svg>`;
+COMPANION_GADGETS.pirateScarf.closetArt = `<svg viewBox="-110 -36 180 152" aria-hidden="true">${SCARF.map(partSvg).join('')}</svg>`;
 COMPANION_GADGETS.starSaddle.closetArt = `<svg viewBox="-82 -78 164 158" aria-hidden="true">${SADDLE.map(partSvg).join('')}</svg>`;
 const LAYERS = [['#15151b', 23], ['#e0218a', 12]];
 const BELL_R = 19;

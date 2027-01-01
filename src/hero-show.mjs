@@ -3,6 +3,8 @@
 // aucun état. Chaque gadget est attaché à une articulation, il suit donc toutes les poses.
 // Repère de la scène : hauteur 800, largeur W variable, sol à GROUND.
 // Repère du corps : unités de l'image d'origine (1100 × 1430), x à droite, y en haut, z vers nous.
+import { DRAGON_WING } from './missions/syllable-gadgets.mjs';
+
 const GROUND = 672, K = .4, LW = 15, DIST = 1900, TAU = Math.PI * 2, RAD = Math.PI / 180, R = 151;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const seg = (t, a, b) => clamp((t - a) / (b - a));
@@ -197,6 +199,17 @@ export function drawHero(ctx, hero, pose, { cx, gadgets = {}, clock = 0, k = 1 }
       for (const x of [-1, 1]) { solid(box(x * 118 - 14, x * 118 + 14, 128, 342, 54), '#ffd23f', navy, 9); solid(box(x * 156 - 26, x * 156 + 26, 128, 342, 54), '#d5dde9', navy, 11); }
       if (seen && facing(Mc) < -.15) { const c = add(o, app(Mb, [0, 235, -100])); solid([oriented(decal(Mb, c, disc(58)))], '#ffd23f', navy, 9); solid([oriented(decal(Mb, c, BOLT, .75))], '#12b3ac', navy, 6); }
     });
+  }
+
+  /* Ailes de dragon : deux ailes plates qui battent, plus fort quand Milo quitte le sol */
+  if (has('dragonWings')) {
+    const flap = .35 + .3 * Math.sin(clock * (P.lift > 30 ? 14 : 4)), behind = facing(Mc) > 0;
+    const bend = ([a, ...rest]) => { const out = [a]; for (let i = 0; i < rest.length; i += 2) { const s = out.at(-1), [c, e] = [rest[i], rest[i + 1]]; for (let k = 1; k <= 6; k++) { const t = k / 6, r = 1 - t; out.push([0, 1].map(j => r * r * s[j] + 2 * r * t * c[j] + t * t * e[j])); } } return out; };
+    put(behind ? -390 : 100 + 120 * -facing(Mc), () => { for (const side of [-1, 1]) {
+      const at = pts => bend(pts).map(([x, y]) => scr(chest([side * (26 + x * .95 * Math.cos(flap)), 250 - y * .95, -84 - x * .95 * Math.sin(flap)])));
+      solid([oriented(at(DRAGON_WING.skin))], '#ffb52e', '#172945', 13); for (const rib of DRAGON_WING.ribs) line(at(rib), '#e5383b', 12);
+      line(at(DRAGON_WING.arm), '#172945', 40); line(at(DRAGON_WING.arm), '#e5383b', 21); solid([oriented(at(DRAGON_WING.claw))], '#fff3d6', '#172945', 10);
+    } });
   }
 
   /* Cape : un tissu en grille, qui se soulève avec `capeUp` et s'évase quand on tourne */

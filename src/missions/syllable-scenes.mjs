@@ -1,4 +1,4 @@
-// Un décor par défi dans les missions 7 à 13 : deux défis d'une même mission ne se
+// Un décor par défi dans les missions 7 à 15 : deux défis d'une même mission ne se
 // ressemblent jamais, même quand leur jeu est proche (demande du créateur).
 
 const K = 'stroke="#172945" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
@@ -14,6 +14,10 @@ const SUB = svg('syl-sub', '0 0 620 250', `<path d="M270 62V22h96v40" fill="#ffd
 /* Vélo de la mission 13 : les deux syllabes sont les roues. */
 const BIKE = svg('syl-bike', '0 0 620 300', `<path d="M150 190 250 84H410L480 190M250 84 310 196 410 84M310 196H150M232 52 250 84 310 196" fill="none" stroke="#172945" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 190 250 84H410L480 190M250 84 310 196 410 84M310 196H150M232 52 250 84" fill="none" stroke="#e5383b" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M198 48h72" stroke="#172945" stroke-width="22" stroke-linecap="round"/><path d="M410 84 392 30h46" fill="none" stroke="#172945" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="310" cy="196" r="22" fill="#ffd23f" ${K}/>`);
 
+/* Pont de lianes (mission 14) et porte du château (mission 15). */
+const VINES = svg('syl-vines', '0 0 620 260', `<path d="M10 20Q310 120 610 20M10 206Q310 250 610 206" fill="none" stroke="#2c5a20" stroke-width="18" stroke-linecap="round"/><path d="M10 20Q310 120 610 20M10 206Q310 250 610 206" fill="none" stroke="#7cb342" stroke-width="8" stroke-linecap="round"/><path d="M84 42V212M536 42V212M310 72V226" stroke="#5a8a2e" stroke-width="9"/><g fill="#55b04a" stroke="#172945" stroke-width="4"><path d="M84 40q-34-30-46 0 24 22 46 0ZM536 40q34-30 46 0-24 22-46 0ZM310 70q-20-36 0-46 20 10 0 46Z"/></g>`);
+const TOWER = svg('syl-tower', '0 0 120 220', `<path d="M8 216V44H2V4h24v20h20V4h28v20h20V4h24v40h-6v172Z" fill="#b9c8dc" ${K}/><path d="M44 120V96q16-26 32 0v24Z" fill="#26364f" ${K}/><path d="M20 66h26M70 148h28M18 172h28" stroke="#8c9db6" stroke-width="7" stroke-linecap="round"/><path d="M4 44h112l-10 26-12-20-14 32-14-30-16 24-14-26-16 30Z" fill="#dff5ff" stroke="#7fc4e6" stroke-width="4" stroke-linejoin="round"/>`);
+
 /* Lecture à voix haute : trois objets, un par mot, qui réagissent quand il est lu. */
 const signal = lit => svg(`syl-signal ${lit ? 'lit' : ''}`, '0 0 90 130', `<path d="M45 0v20" ${K}/><rect x="17" y="18" width="56" height="106" rx="18" fill="#2f3b52" ${K}/><circle cx="45" cy="48" r="18" fill="${lit ? '#6b2a31' : '#ff5a55'}" ${K}/><circle cx="45" cy="94" r="18" fill="${lit ? '#4ee07f' : '#24563a'}" ${K}/>`);
 const DISHES = [
@@ -28,12 +32,12 @@ const READ = { 7: lit => `<div class="syl-row">${lit.map(signal).join('')}</div>
 export const missionOf = item => Number(item.id.slice(1, 3));
 /* Les deux syllabes dans leur décor : billet, train, fusée, marmite ou tableau de bord. */
 export function syllableSet(item, blocks) {
-  const key = `${missionOf(item)}-${item.kind}`, [before, after] = { '7-build': ['', LOCO], '9-build': [TAIL, NOSE], '8-change': [POT, ''], '9-change': ['', KNOBS], '11-build': [SUB, ''], '13-build': [BIKE, ''] }[key] || ['', ''];
+  const key = `${missionOf(item)}-${item.kind}`, [before, after] = { '7-build': ['', LOCO], '9-build': [TAIL, NOSE], '8-change': [POT, ''], '9-change': ['', KNOBS], '11-build': [SUB, ''], '13-build': [BIKE, ''], '14-build': [VINES, ''], '15-missing': [TOWER, TOWER] }[key] || ['', ''];
   return `<div class="syl-set syl-set-${key}">${before}${blocks}${after}</div>`;
 }
 /* Prénoms : le personnage du moment est au premier plan. Images du créateur. */
 const portraits = (item, session) => `<div class="syl-faces">${session.questions.map((_, i) => `<span class="syl-face ${i === session.itemIndex || session.questions.length === 1 ? 'now' : ''} ${session.lit[i] ? 'lit' : ''}"><img src="./consolidation/perso-${missionOf(item)}-${i + 1}.webp" alt=""/></span>`).join('')}</div>`;
-export const readingDecor = (item, session) => item.kind === 'names' ? portraits(item, session) : READ[missionOf(item)](session.questions.map((_, i) => !!session.lit[i]));
+export const readingDecor = (item, session) => item.kind === 'names' || missionOf(item) > 9 ? portraits(item, session) : READ[missionOf(item)](session.questions.map((_, i) => !!session.lit[i]));
 /* Le loup et son cri, ou le zébu et la sonnette. Le modèle (OU, É) n'est montré qu'à la première question. */
 const ACCENT = '<span class="syl-model"><b>É</b><b>é</b><i>➜</i><img src="./consolidation/velo.webp" alt=""/></span>';
-export const soundDecor = (item, session) => missionOf(item) === 13 ? `<div class="syl-howl"><span class="syl-face now ${session.lit[session.itemIndex] ? 'lit' : ''}"><img src="./consolidation/perso-13-1.webp" alt=""/></span>${item.model && !session.feedback ? ACCENT : ''}</div>` : `<div class="syl-howl"><span class="syl-face now ${session.lit[session.itemIndex] ? 'lit' : ''}"><img src="./consolidation/perso-12-1.webp" alt=""/></span>${item.model && !session.feedback ? '<span class="syl-model"><b class="case-text">O</b><i>+</i><b class="case-text">U</b><i>➜</i><b class="case-text">OU</b></span>' : ''}</div>`;
+export const soundDecor = (item, session) => missionOf(item) >= 13 ? `<div class="syl-howl"><span class="syl-face now ${session.lit[session.itemIndex] ? 'lit' : ''}"><img src="./consolidation/perso-${missionOf(item)}-${missionOf(item) === 13 ? 1 : session.itemIndex % 3 + 1}.webp" alt=""/></span>${item.model && !session.feedback ? ACCENT : ''}</div>` : `<div class="syl-howl"><span class="syl-face now ${session.lit[session.itemIndex] ? 'lit' : ''}"><img src="./consolidation/perso-12-1.webp" alt=""/></span>${item.model && !session.feedback ? '<span class="syl-model"><b class="case-text">O</b><i>+</i><b class="case-text">U</b><i>➜</i><b class="case-text">OU</b></span>' : ''}</div>`;

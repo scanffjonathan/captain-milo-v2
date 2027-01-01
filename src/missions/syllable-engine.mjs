@@ -1,4 +1,4 @@
-// Déroulé des missions 7 à 13. L'état d'une partie est dans `profile.m07Progress`, `m08Progress`, etc. Un seul niveau : un défi manqué revient avec moins de choix.
+// Déroulé des missions 7 à 15. L'état d'une partie est dans `profile.m07Progress`, `m08Progress`, etc. Un seul niveau : un défi manqué revient avec moins de choix.
 import { recordM05Result } from './mission-05-session.mjs';
 import { planR17Session } from './r17-plan.mjs';
 import { R17_CODES, R17_WORDS } from './r17-content.mjs';
@@ -65,7 +65,9 @@ export function planChallenge(profile, mission, index, { previousTargets = [], s
   const take = (items, count) => {
     for (let n = 0; n < count; n++) {
       const inGame = new Set(picked.flatMap(targetsOf));
-      const score = item => [readable(item) ? 0 : 1, composed.size && !composed.has(item.words[0]) ? 1 : 0, targetsOf(item).some(word => wordInDifficulty(profile, word)) ? 1 : 0, targetsOf(item).filter(word => inGame.has(word)).length, item.from && picked.some(other => other.word === item.from || other.from === item.word) ? 1 : 0, views.get(item.id) || 0, targetsOf(item).filter(word => previous.has(word)).length, Math.max(...targetsOf(item).map(uses))];
+      // `blend` : les sons à mélanger qui manquent encore dans ce défi.
+      const lacking = (mission.blend || []).filter(code => ![...inGame].some(word => word.includes(code)));
+      const score = item => [readable(item) ? 0 : 1, composed.size && !composed.has(item.words[0]) ? 1 : 0, targetsOf(item).some(word => wordInDifficulty(profile, word)) ? 1 : 0, targetsOf(item).filter(word => inGame.has(word)).length, lacking.filter(code => !has(code)(item)).length, item.from && picked.some(other => other.word === item.from || other.from === item.word) ? 1 : 0, views.get(item.id) || 0, targetsOf(item).filter(word => previous.has(word)).length, Math.max(...targetsOf(item).map(uses))];
       const [best] = items.filter(item => !picked.includes(item)).map(item => ({ item, key: [...score(item), Math.random()] })).sort((a, b) => { const i = a.key.findIndex((value, at) => value !== b.key[at]); return a.key[i] - b.key[i]; });
       if (best) picked.push(best.item);
     }
@@ -85,7 +87,7 @@ export function planChallenge(profile, mission, index, { previousTargets = [], s
   } else if (kind === 'names') { take(bank.filter(item => !item.invented), 1 - picked.length); take(bank.filter(item => item.invented), PER_CHALLENGE - 1); }
   else take(bank, PER_CHALLENGE - picked.length);
   const easy = lastRunFailed(profile, mission, index);
-  return picked.map((item, i) => ({ ...(easy ? easierItem(item) : item), ...(kind === 'sound' && !i ? { model: true } : {}), ...(mission.mixedCase && (i === 1 || i === 2 && index >= 2) ? { lower: true } : {}), ...(readable(item) ? {} : { guided: true }) }));
+  return picked.map((item, i) => ({ ...(easy ? easierItem(item) : item), ...(kind === 'sound' && !i && !mission.blend ? { model: true } : {}), ...(mission.mixedCase && (i === 1 || i === 2 && index >= 2) ? { lower: true } : {}), ...(readable(item) ? {} : { guided: true }) }));
 }
 
 /* Récompense donnée dès que les cinq pièces sont gagnées, y compris pour un ancien profil :

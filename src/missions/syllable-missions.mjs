@@ -1,11 +1,12 @@
 // missions 7 à 12 : consolider la lecture des mots de deux syllabes, sans son nouveau.
 // Banque exacte, une ligne par question, comparée à la fiche commune
 // docs/pedagogie/Captain_Milo_Missions_07_08_09_Consolidation_v1_0.md par tests/missions-07-09.test.mjs.
-// Missions 10 à 13 : banques dans `syllable-banks-10-12.mjs` et `syllable-banks-13.mjs`, même moteur.
+// Missions 10 à 15 : banques dans les fichiers `syllable-banks-*.mjs`, même moteur.
 // Un prénom inventé est marqué d'une étoile : il n'est jamais présenté comme un mot.
 
 import { M10, M11, M12 } from './syllable-banks-10-12.mjs';
 import { M13 } from './syllable-banks-13.mjs';
+import { M14, M15 } from './syllable-banks-14-15.mjs';
 
 const rows = text => text.trim().split('\n').map(line => line.split('|').map(cell => cell.trim()));
 const list = cell => cell.split(' ');
@@ -206,11 +207,24 @@ export const MISSION_13 = define(13, {
   invitation: 'Aide Captain Milo à sauver la course !',
   done: 'La course est gagnée !', partial: 'L’arrivée est proche !', ending: 'Milo et les zébus passent la ligne d’arrivée. Le Docteur Panne finit la tête en bas dans le foin !', progress: 'Tu as aidé Captain Milo à avancer dans la course.', memory: 'Milo a gagné la course des zébus.',
 }, M13);
-export const SYLLABLE_MISSIONS = Object.freeze([MISSION_07, MISSION_08, MISSION_09, MISSION_10, MISSION_11, MISSION_12, MISSION_13]);
+/* `blend` : chaque défi mélange autant que possible OU et É. */
+export const MISSION_14 = define(14, {
+  place: 'jungle', companionGadget: 'pirateScarf', mixedCase: true, blend: ['OU', 'É'], title: 'La jungle des bonobos', goal: '🍌', introductionAlt: 'La machine du Docteur Panne lance des bananes partout dans la jungle.', puzzleTitle: 'Le puzzle de la jungle', puzzleAlt: 'Captain Milo se balance sur une liane avec les bonobos.',
+  story: ['Le Docteur Panne adore les bananes. Il en voudrait une montagne.', 'Il a inventé une machine qui les cueille toute seule.', 'Mais elle s’est emballée : elle lance des bananes dans toute la jungle !', 'Les bonobos, de petits singes rigolos, n’osent plus descendre de leur arbre.'],
+  invitation: 'Aide Captain Milo à arrêter la machine !',
+  done: 'La jungle est sauvée !', partial: 'La machine est presque arrêtée !', ending: 'Milo et les bonobos se balancent sur les lianes. Le Docteur Panne, lui, est coincé sous une montagne de bananes !', progress: 'Tu as aidé Captain Milo à traverser la jungle.', memory: 'Milo s’est balancé avec les bonobos.',
+}, M14);
+export const MISSION_15 = define(15, {
+  place: 'castle', gadget: 'dragonWings', mixedCase: true, blend: ['OU', 'É'], title: 'Le château gelé', goal: '🏰', introductionAlt: 'Le ventilateur du Docteur Panne a gelé la cour du château.', puzzleTitle: 'Le puzzle du château', puzzleAlt: 'Captain Milo et les petits dragons font griller des guimauves.',
+  story: ['Le Docteur Panne avait un peu chaud.', 'Il a inventé un ventilateur qui souffle du froid tout seul.', 'Mais il s’est emballé : tout le château est gelé !', 'Les petits dragons ont le nez bleu. Ils n’arrivent plus à cracher du feu.'],
+  invitation: 'Aide Captain Milo à réchauffer le château !',
+  done: 'Le château est réchauffé !', partial: 'La glace a presque fondu !', ending: 'Milo et les petits dragons font griller des guimauves. Le Docteur Panne, lui, a attrapé un gros rhume !', progress: 'Tu as aidé Captain Milo à faire fondre la glace.', memory: 'Milo a réchauffé les petits dragons.',
+}, M15);
+export const SYLLABLE_MISSIONS = Object.freeze([MISSION_07, MISSION_08, MISSION_09, MISSION_10, MISSION_11, MISSION_12, MISSION_13, MISSION_14, MISSION_15]);
 
 /* Prénoms réels de la banque : une majuscule dans la bibliothèque. */
 export const FIRST_NAMES = Object.freeze(SYLLABLE_MISSIONS.flatMap(mission => mission.challenges.filter(challenge => challenge.kind === 'names').flatMap(challenge => challenge.bank.filter(item => !item.invented).map(item => item.text.toLowerCase()))));
-export const NEW_IMAGES = Object.freeze(['dino', 'sumo', 'pita', 'boa', 'dada', 'bobo', 'dodo', 'samu', 'midi', 'judo', 'sofa', 'soda', 'polo', 'papa', 'papi', 'doudou', 'toutou', 'minou', 'bijou', 'tatou', 'pou', 'vélo', 'télé', 'bébé', 'dé', 'épi', 'météo', 'zébu', 'zéro', 'domino', 'bonobo', 'numéro']);
+export const NEW_IMAGES = Object.freeze(['dino', 'sumo', 'pita', 'boa', 'dada', 'bobo', 'dodo', 'samu', 'midi', 'judo', 'sofa', 'soda', 'polo', 'papa', 'papi', 'doudou', 'toutou', 'minou', 'bijou', 'tatou', 'pou', 'vélo', 'télé', 'bébé', 'dé', 'épi', 'météo', 'zébu', 'zéro', 'domino', 'bonobo', 'numéro', 'mérou', 'nounou', 'joujou', 'boubou', 'mémé', 'pépé']);
 /* Fichier d'une image : le mot, sans accent. */
 export const imageFile = name => `${name.normalize('NFD').replace(/\p{M}/gu, '')}.webp`;
 /* Nom de chaque jeu dans l'historique, l'export et la révision. */

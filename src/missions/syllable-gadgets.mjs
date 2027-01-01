@@ -1,5 +1,5 @@
-// Récompenses de Milo : lasso (mission 8), marteau géant (mission 11), casque ailé (mission 12), bouclier étoilé (mission 13).
-// Les missions 7, 9 et 10 récompensent son chien
+// Récompenses de Milo : lasso (mission 8), marteau géant (mission 11), casque ailé (mission 12), bouclier étoilé (mission 13), ailes de dragon (mission 15).
+// Les missions 7, 9, 10 et 14 récompensent son chien
 // (`src/companions/companion-gadgets.mjs`). Le lasso se tient dans la même main que les jumelles.
 export const LASSO = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 50 Q30 92 74 94" stroke="#5a3413" stroke-width="13"/><path d="M50 50 Q30 92 74 94" stroke="#e8b45a" stroke-width="6"/><g stroke="#5a3413" stroke-width="13"><ellipse cx="50" cy="44" rx="37" ry="34"/><ellipse cx="50" cy="46" rx="25" ry="22"/></g><g stroke="#e8b45a" stroke-width="6"><ellipse cx="50" cy="44" rx="37" ry="34"/><ellipse cx="50" cy="46" rx="25" ry="22"/></g><path d="M50 8v22M20 24l14 12M80 24 66 36" stroke="#a86f24" stroke-width="4"/></g><rect x="40" y="62" width="20" height="22" rx="5" fill="#e5383b" stroke="#5a3413" stroke-width="5"/></svg>';
 /* Marteau géant (mission 11) et casque ailé (mission 12), tracés dans le repère de l'image de
@@ -38,10 +38,26 @@ export const STAR_SHIELD_WORN = {
   neutral: worn(1100, 1430, STAR_SHIELD_ART, onArm(840, 910, 294)), success: worn(1100, 1430, STAR_SHIELD_ART, onArm(980, 470, 267)), try: worn(1100, 1430, STAR_SHIELD_ART, onArm(860, 970, 294)),
   run: worn(1199, 1312, STAR_SHIELD_ART, onArm(1000, 720, 276)), tuck: worn(1312, 1199, STAR_SHIELD_ART, onArm(980, 850, 286)), fly: worn(1774, 887, STAR_SHIELD_ART, onArm(1600, 610, 290)),
 };
+/* Ailes de dragon (mission 15), derrière Milo, à la place de la cape. Aile droite, attachée au dos en 0, 0.
+   Les points servent aussi au pantin des chorégraphies (`hero-show.mjs`) : départ, puis courbes [contrôle, arrivée]. */
+export const DRAGON_WING = {
+  skin: [[0, 40], [40, -150], [165, -270], [330, -262], [455, -120], [372, -70], [380, 50], [292, 42], [244, 150], [170, 92], [92, 168], [40, 120], [0, 40]],
+  ribs: [[[165, -262], [330, -140], [374, 40]], [[165, -262], [240, -60], [240, 138]], [[165, -262], [120, -60], [94, 156]]],
+  arm: [[0, 40], [40, -150], [165, -270]], claw: [[142, -262], [150, -330], [204, -338], [184, -300], [190, -258]],
+};
+const curve = ([start, ...rest], closed = '') => `M${start.join(' ')}${rest.map((point, i) => `${i % 2 ? '' : 'Q'}${point.join(' ')}`).join(' ')}${closed}`;
+const WING_ART = `<path d="${curve(DRAGON_WING.skin, 'Z')}" fill="#ffb52e" stroke-width="17" ${INK}/>${DRAGON_WING.ribs.map(rib => `<path d="${curve(rib)}" fill="none" stroke="#e5383b" stroke-width="15" stroke-linecap="round"/>`).join('')}<path d="${curve(DRAGON_WING.arm)}" fill="none" stroke-width="50" ${INK}/><path d="${curve(DRAGON_WING.arm)}" fill="none" stroke="#e5383b" stroke-width="27" stroke-linecap="round"/><path d="${curve(DRAGON_WING.claw)}" fill="#fff3d6" stroke-width="13" ${INK}/>`;
+const wing = (x, y, angle, scale, flip = 1) => `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${flip * scale} ${scale})">${WING_ART}</g>`;
+export const DRAGON_WINGS = `<svg viewBox="-490 -350 980 540" aria-hidden="true">${wing(18, 0, 0, 1)}${wing(-18, 0, 0, 1, -1)}</svg>`;
+export const DRAGON_WINGS_WORN = {
+  neutral: worn(1100, 1430, wing(600, 690, 0, .9) + wing(520, 690, 0, .9, -1)), success: worn(1100, 1430, wing(600, 740, 6, .98) + wing(500, 740, -6, .98, -1)), try: worn(1100, 1430, wing(600, 700, 26, .84) + wing(490, 700, -26, .84, -1)),
+  run: worn(1199, 1312, wing(640, 620, 22, .8, -1) + wing(600, 640, -8, .95, -1)), tuck: worn(1312, 1199, wing(520, 560, 30, .8, -1) + wing(470, 620, 2, .95, -1)), fly: worn(1774, 887, wing(900, 520, 44, .78, -1) + wing(850, 540, 16, .95, -1)),
+};
 /* `shelf` : étagère de l'armoire. */
 export const SYLLABLE_GADGETS = Object.freeze({
   lasso: { name: 'Lasso', the: 'le lasso', shelf: 'body', art: LASSO },
   hammer: { name: 'Marteau géant', the: 'le marteau géant', shelf: 'body', art: HAMMER },
   wingedHelmet: { name: 'Casque ailé', the: 'le casque ailé', shelf: 'head', art: WINGED_HELMET },
   starShield: { name: 'Bouclier étoilé', the: 'le bouclier étoilé', shelf: 'body', art: STAR_SHIELD },
+  dragonWings: { name: 'Ailes de dragon', the: 'les ailes de dragon', shelf: 'body', art: DRAGON_WINGS },
 });

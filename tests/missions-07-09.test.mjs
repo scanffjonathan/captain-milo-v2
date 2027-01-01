@@ -17,7 +17,8 @@ installStorage();
 const sheet = readFileSync(new URL('../docs/pedagogie/Captain_Milo_Missions_07_08_09_Consolidation_v1_0.md', import.meta.url), 'utf8');
 const laterSheet = readFileSync(new URL('../docs/pedagogie/Captain_Milo_Missions_10_11_12_v1_0.md', import.meta.url), 'utf8');
 const raceSheet = readFileSync(new URL('../docs/pedagogie/Captain_Milo_Mission_13_La_course_des_zebus_v1_0.md', import.meta.url), 'utf8');
-const table = new Map(`${sheet}\n${laterSheet}\n${raceSheet}`.split('\n').filter(line => /^\| M\d\d-D\d-\d\d \|/.test(line)).map(line => line.split('|').slice(1, -1).map(cell => cell.trim())).map(([id, ...cells]) => [id, cells]));
+const blendSheet = readFileSync(new URL('../docs/pedagogie/Captain_Milo_Missions_14_15_v1_0.md', import.meta.url), 'utf8');
+const table = new Map(`${sheet}\n${laterSheet}\n${raceSheet}\n${blendSheet}`.split('\n').filter(line => /^\| M\d\d-D\d-\d\d \|/.test(line)).map(line => line.split('|').slice(1, -1).map(cell => cell.trim())).map(([id, ...cells]) => [id, cells]));
 const items = SYLLABLE_MISSIONS.flatMap(mission => mission.challenges.flatMap(challenge => challenge.bank));
 let counter = 0;
 const id = () => `partie-${++counter}`;
@@ -53,14 +54,14 @@ test('les banques sont identiques aux tableaux de la fiche', () => {
     label: i => [i.word, i.options.join(' ')], duo: i => i.words, sound: i => [i.text, i.options.join(' '), i.example],
   };
   assert.equal(table.size, items.length);
-  assert.equal(items.length, 410);
+  assert.equal(items.length, 544);
   for (const item of items) assert.deepEqual(cells[item.kind](item), table.get(item.id), item.id);
 });
 
 test('chaque question a une seule bonne réponse, sans son nouveau, et ses images existent', () => {
   const sounds = new Set(DEFAULT_SIMPLE_SOUNDS);
   for (const item of items) {
-    for (const text of writtenIn(item)) for (const letter of text.toLowerCase()) assert.ok(sounds.has(letter) || letter === 'é' && item.id.startsWith('M13'), `${item.id} : ${letter}`);
+    for (const text of writtenIn(item)) for (const letter of text.toLowerCase()) assert.ok(sounds.has(letter) || letter === 'é' && /^M1[345]/.test(item.id), `${item.id} : ${letter}`);
     for (const list of [item.options, item.images]) if (list && item.path?.[0] !== item.path?.[1]) assert.equal(new Set(list).size, list.length, item.id);
     if (item.kind === 'change') assert.equal(item.path.filter((code, i) => code !== splitWord(item.from)[i]).length, 1, item.id);
 
@@ -80,7 +81,7 @@ test('premier raté : la partie fausse est barrée, la solution n’apparaît qu
     const session = { input: emptyInput(), questions: [item], lit: [], feedback: { correct: false, interpretable: true, response } };
     const html = questionHtml(item, session, true);
     assert.doesNotMatch(html + help.html, /\bgood\b|wanted|park-found|undefined|null/, item.id);
-    assert.ok(oral || !help.adult.toUpperCase().includes(item.word || item.words?.[0] || item.text), item.id);
+    assert.ok(oral || !help.adult.toUpperCase().split(/[^A-ZÉ]+/).includes(item.word || item.words?.[0] || item.text), item.id);
     if (oral) continue;
     assert.match(html, /wrong/, item.id);
     if (!['image', 'match'].includes(item.kind)) assert.match(html, /<s>/, item.id);
@@ -117,9 +118,9 @@ test('les gadgets du chien l’attendent s’il arrive après, et ne sont pas po
   assert.equal(profile.rewards.companion, undefined);
   profile.rewards.companion = { id: 'dog', unlockedAt: '2026-12-25T10:00:00Z', updatedAt: '2026-12-25T10:00:00Z', name: 'PIPO', equipment: {}, equipped: {}, treats: { available: 0, given: 0, lastEarnedOn: null } };
   unlockSyllableGadgets(profile);
-  assert.deepEqual(profile.rewards.companion.equipment, { rocketPack: true, dogBoots: true, knightHelmet: true });
+  assert.deepEqual(profile.rewards.companion.equipment, { rocketPack: true, dogBoots: true, knightHelmet: true, pirateScarf: true });
   assert.deepEqual(profile.rewards.companion.equipped, {});
-  for (const gadget of ['rocketPack', 'dogBoots', 'knightHelmet']) for (let pose = 1; pose <= 6; pose++) assert.ok(COMPANION_GADGETS[gadget].drawn(`C${pose}`).every(group => group.parts.length && [group.x, group.y, group.angle, group.scale].every(Number.isFinite)));
+  for (const gadget of ['rocketPack', 'dogBoots', 'knightHelmet', 'pirateScarf']) for (let pose = 1; pose <= 6; pose++) assert.ok(COMPANION_GADGETS[gadget].drawn(`C${pose}`).every(group => group.parts.length && [group.x, group.y, group.angle, group.scale].every(Number.isFinite)));
 });
 
 test('un défi manqué : pas de pièce, reprise seule, avec moins de choix', () => {
@@ -201,9 +202,9 @@ test('chaque défi a son propre fond', () => {
   }
 });
 
-test('missions 10 à 13 : les mots composés sont relus plus tard, à côté d’un mot proche', () => {
+test('missions 10 à 15 : les mots composés sont relus plus tard, à côté d’un mot proche', () => {
   const later = SYLLABLE_MISSIONS.filter(mission => mission.number >= 10);
-  assert.deepEqual(later.map(mission => mission.key), ['m10', 'm11', 'm12', 'm13']);
+  assert.deepEqual(later.map(mission => mission.key), ['m10', 'm11', 'm12', 'm13', 'm14', 'm15']);
   for (const mission of later) {
     const at = mission.challenges.findIndex(challenge => challenge.kind === 'duo'), { follows, bank } = mission.challenges[at];
     assert.deepEqual(bank.map(item => item.words[0]).sort(), mission.challenges[follows].bank.map(item => item.word).sort());
@@ -216,9 +217,9 @@ test('missions 10 à 13 : les mots composés sont relus plus tard, à côté d�
 });
 
 const WOLF = SYLLABLE_MISSIONS.find(mission => mission.number === 12), RACE = SYLLABLE_MISSIONS.find(mission => mission.number === 13);
-test('OU est un seul son, réservé à la mission 12 et opposé à O et à U', () => {
+test('OU est un seul son, réservé aux missions 12, 14 et 15 et opposé à O et à U', () => {
   assert.deepEqual(['MINOU', 'TOUTOU', 'POU', 'BOA', 'AMI'].map(splitWord), [['MI', 'NOU'], ['TOU', 'TOU'], ['POU'], ['BO', 'A'], ['A', 'MI']]);
-  for (const mission of SYLLABLE_MISSIONS) if (mission.number !== 12) for (const item of mission.challenges.flatMap(challenge => challenge.bank)) assert.ok(!writtenIn(item).some(text => text.includes('OU')), item.id);
+  for (const mission of SYLLABLE_MISSIONS) if (![12, 14, 15].includes(mission.number)) for (const item of mission.challenges.flatMap(challenge => challenge.bank)) assert.ok(!writtenIn(item).some(text => text.includes('OU')), item.id);
   const [sounds] = WOLF.challenges;
   for (const { answer, options } of sounds.bank) assert.ok(options.includes(answer.replace('OU', 'O')) && options.includes(answer.replace('OU', 'U')));
   const plan = planChallenge(freshProfile(), WOLF, 0);
@@ -237,10 +238,23 @@ test('mission 13 : É présenté une fois, N et Z dans les défis 1 à 4, minusc
     if (challenge.focus) for (const letter of ['N', 'Z']) assert.ok(texts.some(text => text.includes(letter)), `${challenge.title} ${letter} ${texts}`);
     if (!index) { assert.deepEqual(plan.map(item => !!item.model), [true, false, false]); assert.match(plan[0].text, /É/); }
   });
-  for (const mission of SYLLABLE_MISSIONS) if (mission !== RACE) assert.ok(planChallenge(freshProfile(), mission, 2).every(item => !item.lower));
+  for (const mission of SYLLABLE_MISSIONS) if (mission.number < 13) assert.ok(planChallenge(freshProfile(), mission, 2).every(item => !item.lower));
   const item = RACE.challenges[0].bank.find(({ text }) => text === 'NÉ');
   assert.match(errorNote(item, 'MÉ').adult, /N se dit « nnnn »/);
   const profile = played(RACE);
   assert.ok(profile.rewards.equipment.starShield);
   assert.ok(getReadWords(profile.history).some(({ word }) => /é/i.test(word)));
+});
+
+test('missions 14 et 15 : OU et É mélangés, N et Z, minuscules, aucun son présenté comme nouveau', () => {
+  for (const mission of SYLLABLE_MISSIONS.filter(({ number }) => number >= 14)) for (let round = 0; round < 10; round++) mission.challenges.forEach((challenge, index) => {
+    const plan = planChallenge(freshProfile(), mission, index), texts = plan.map(item => item.text || item.word || item.words.join(' '));
+    assert.equal(plan.length, 3);
+    assert.ok(plan.every(item => !item.guided && !item.model));
+    assert.deepEqual(plan.map(item => !!item.lower), [false, true, index >= 2]);
+    if (challenge.focus) for (const part of ['N', 'Z', 'OU', 'É']) assert.ok(texts.some(text => text.includes(part)), `${challenge.title} ${part} ${texts}`);
+  });
+  const bank = SYLLABLE_MISSIONS.find(({ number }) => number === 14).challenges[0].bank, find = text => bank.find(item => item.text === text);
+  assert.match(errorNote(find('NOU'), 'MOU').adult, /N se dit/);
+  assert.match(errorNote(find('LOU'), 'LO').adult, /O et U ensemble font ou/);
 });

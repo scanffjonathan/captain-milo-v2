@@ -1,4 +1,4 @@
-/* missions 7 à 13 de Milo. Reprend `.park-scene` (cadre, consignes, corrections) et change
+/* missions 7 à 15 de Milo. Reprend `.park-scene` (cadre, consignes, corrections) et change
    seulement le décor et les supports des syllabes. Rien ne défile à 1024 × 768 et 1280 × 800. */
 .syl-scene{--block-w:clamp(150px,19vw,205px);--block-h:clamp(118px,18vh,150px)}
 /* Un fond par défi */
@@ -208,6 +208,50 @@
 /* Banderoles d'arrivée */
 .syl-at-13-duo .syl-duo{gap:44px}.syl-at-13-duo .syl-twin{flex-basis:260px;border:10px solid #e5383b;border-width:12px 0;border-radius:6px;box-shadow:-10px 0 0 #8a5a35,10px 0 0 #8a5a35}
 
+/* Mission 14 : la jungle */
+.game-shell.island-shell .park-scene.syl-at-14-sound{background:linear-gradient(#0000 82%,#8a5a35 82% 84%,#a9713f 84%),radial-gradient(ellipse 30% 26% at 6% 0,#3f9a4a 0 99%,#0000 100%),radial-gradient(ellipse 34% 30% at 96% 0,#2f8440 0 99%,#0000 100%),linear-gradient(#d8f5b0,#9ad86f)}
+.game-shell.island-shell .park-scene.syl-at-14-build{background:linear-gradient(#0000 80%,#2f9fd0 80% 83%,#55bce6 83%),linear-gradient(#b9ecf7,#e9f9d2)}
+.game-shell.island-shell .park-scene.syl-at-14-label{background:repeating-linear-gradient(45deg,#ffd84a 0 46px,#ffe27a 46px 92px)}
+.game-shell.island-shell .park-scene.syl-at-14-names{background:radial-gradient(circle at 84% 12%,#fff6cf 0 40px,#0000 41px),linear-gradient(#0000 84%,#16351f 84%),linear-gradient(#1f4a5c,#2f7a5a)}
+.game-shell.island-shell .park-scene.syl-at-14-duo{background:repeating-linear-gradient(90deg,#1f6a3c 0 50px,#257845 50px 100px)}
+/* Mission 15 : le château gelé */
+.game-shell.island-shell .park-scene.syl-at-15-pick{background:linear-gradient(#0000 84%,#9fd8ee 84%),radial-gradient(#fff 0 3px,#0000 4px) 0 0/70px 62px,linear-gradient(#4f9fd4,#a7dcf2)}
+.game-shell.island-shell .park-scene.syl-at-15-missing{background:linear-gradient(#0000 82%,#4b7fae 82%),linear-gradient(#f5d9ea,#dfeefb)}
+.game-shell.island-shell .park-scene.syl-at-15-match{background:radial-gradient(circle,#ffd84a 0 7px,#0000 8px) 0 100%/38px 30px repeat-x,repeating-linear-gradient(0deg,#0000 0 56px,#5b466e 56px 60px),#7a6190}
+.game-shell.island-shell .park-scene.syl-at-15-read{background:linear-gradient(#0000 82%,#7a3b22 82%),radial-gradient(ellipse 70% 60% at 50% 70%,#ffd98a 0,#0000 100%),linear-gradient(#e86a3c,#f7a64f)}
+.game-shell.island-shell .park-scene.syl-at-15-duo{background:linear-gradient(#0000 86%,#77b255 86%),repeating-linear-gradient(0deg,#0000 0 54px,#a9b4c4 54px 58px),repeating-linear-gradient(90deg,#c9d2de 0 92px,#a9b4c4 92px 96px)}
+/* Tam-tams */
+.syl-at-14-sound .syl-face.now{width:clamp(110px,19vh,150px);border-radius:50%}
+.syl-at-14-sound .syl-orders{max-width:none}
+.syl-at-14-sound .syl-order{min-width:0;width:clamp(122px,17vh,146px);height:clamp(112px,15.5vh,132px);padding:0 0 10px;border:0;border-radius:50%/26%;background:radial-gradient(ellipse 50% 40% at 50% 38%,#fff6de 0 97%,#5a3413 99%,#0000 101%),linear-gradient(#0000 38%,#c4502e 38%);box-shadow:0 5px 0 #5a3413}
+.syl-at-14-sound .syl-order>*{transform:translateY(-10%)}
+.syl-at-14-sound .syl-order.selected{box-shadow:0 0 0 4px #fff,0 0 0 9px #00a590}.syl-at-14-sound .syl-order.good{box-shadow:0 0 0 8px #038b4d}.syl-at-14-sound .syl-order.wrong{box-shadow:0 0 0 8px #c51f31}
+/* Pont de lianes */
+.syl-set-14-build{gap:16px;width:min(96%,600px);height:calc(var(--block-h)*1.75);align-items:center;padding-top:calc(var(--block-h)*.2)}
+.syl-vines{position:absolute;inset:0;width:100%;height:100%}
+.syl-set-14-build .syl-block{width:calc(var(--block-w)*1.02)}
+.syl-set-14-build .syl-block::before{border:10px solid #9a6433;border-radius:14px;box-shadow:0 7px 0 #5a3413}
+.syl-set-14-build .syl-block.good::before{border-color:#038b4d}.syl-set-14-build .syl-block.wrong::before{border-color:#c51f31}
+/* Bananes */
+.syl-at-14-label .syl-order{border-color:#172945;border-width:5px;border-radius:60px 60px 60px 12px;box-shadow:0 6px 0 #b97a10}
+.syl-at-14-label .syl-order:nth-child(even){border-radius:60px 60px 12px 60px}
+.syl-at-14-label .syl-order{font-size:clamp(1.9rem,3.5vw,2.6rem)}.syl-at-14-duo .syl-twin{font-size:clamp(2.3rem,4.7vw,3.5rem)}.syl-at-15-match .syl-words .syl-order{font-size:clamp(1.9rem,3.6vw,2.6rem);padding-right:8px}
+.syl-at-14-label .syl-order.good{border-color:#038b4d}.syl-at-14-label .syl-order.wrong{border-color:#c51f31}
+.syl-at-14-names .syl-face{border-radius:50% 50% 46% 46%}.syl-at-14-names .syl-sign{border-color:#9a6433;border-radius:14px}
+.syl-at-14-duo .syl-twin{border:8px solid #7cc04f;border-radius:10% 70% 10% 70%;box-shadow:0 8px 0 #16351f;background:#fbfff0}
+/* Glaçons */
+.syl-at-15-pick .syl-order{border:6px solid #fff;border-radius:16px;background:linear-gradient(135deg,#fff 0 12%,#eaf8ff 12% 88%,#c4e9f8 88%);box-shadow:0 0 0 4px #4aa3cf,0 9px 0 2px #2f7ea8}
+.syl-at-15-pick .syl-order.selected{background:#c9f7ec;box-shadow:0 0 0 9px #00a590}.syl-at-15-pick .syl-order.good{background:#d8f7e7;border-color:#038b4d}.syl-at-15-pick .syl-order.wrong{background:#ffe1e1;border-color:#c51f31}
+/* Pont-levis : les deux syllabes ferment la porte entre les tours. */
+.syl-set-15-missing{gap:0;align-items:flex-end}
+.syl-tower{height:calc(var(--block-h)*1.6)}
+.syl-set-15-missing .syl-block{width:calc(var(--block-w)*.92)}
+.syl-set-15-missing .syl-block::before{border:8px solid #8a5a35;border-width:12px 5px;border-radius:0;box-shadow:none}
+.syl-set-15-missing .syl-block.good::before{border-color:#038b4d}.syl-set-15-missing .syl-block.wrong::before{border-color:#c51f31}
+.syl-at-15-read .syl-face{border-radius:28px 28px 50% 50%}.syl-at-15-read .syl-sign{border:10px solid #5a3413;border-radius:10px;padding:6px 60px}
+.syl-at-15-duo .syl-twin{border:10px solid #c9402f;border-radius:14px 14px 50% 50%/14px 14px 56% 56%;padding-bottom:22px;box-shadow:0 7px 0 #7a1f16}.syl-at-15-duo .syl-twin:last-child{border-color:#2f6fc4;box-shadow:0 7px 0 #173f78}
+.syl-at-15-duo .syl-duo.lit .syl-twin{border-color:#25b96c}
+
 /* Après une réponse, l'explication prend de la place. */
 :is(.park-answered,.park-success).syl-scene{--block-h:clamp(92px,14vh,122px)}
 :is(.park-answered,.park-success).syl-scene .syl-face.now{width:clamp(104px,18vh,146px)}
@@ -222,6 +266,8 @@
 .syllable-puzzle-m11 .m2-puzzle-slot.filled{background:url('/mission-11-puzzle.webp') center/cover no-repeat!important}
 .syllable-puzzle-m12 .m2-puzzle-slot.filled{background:url('/mission-12-puzzle.webp') center/cover no-repeat!important}
 .syllable-puzzle-m13 .m2-puzzle-slot.filled{background:url('/mission-13-puzzle.webp') center/cover no-repeat!important}
+.syllable-puzzle-m14 .m2-puzzle-slot.filled{background:url('/mission-14-puzzle.webp') center/cover no-repeat!important}
+.syllable-puzzle-m15 .m2-puzzle-slot.filled{background:url('/mission-15-puzzle.webp') center/cover no-repeat!important}
 .complete [data-syl-replay-missed]{display:block;margin:0 auto 14px}
 
 @media(prefers-reduced-motion:reduce){.syl-scene *{animation:none!important}}
