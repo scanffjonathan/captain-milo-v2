@@ -758,8 +758,8 @@ button.m09-lot .m09-house .m09-plate{filter:drop-shadow(0 0 5px #ffe066) drop-sh
 .m10-cupboard .m06-shelf{background:#8a5a2a;box-shadow:inset 0 0 0 5px #4f3115}
 .m10-cupboard .m06-case{background:#fffaf0}
 .m10-cupboard .m06-head .m06-grey{height:calc(var(--case) * .62);width:calc(var(--case) * .72)}
-.m10-cupboard .m06-head svg{display:block;width:100%;height:100%}
-.m10-cupboard .m06-case svg,.m10-cupboard .m06-piece svg{display:block;width:100%;height:100%;pointer-events:none}
+.m10-cupboard .m06-head :is(svg,img){display:block;width:100%;height:100%;object-fit:contain}
+.m10-cupboard :is(.m06-case,.m06-piece) :is(svg,img){display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .m08-rail .m06-shelf.m10-lines{grid-template-columns:calc(var(--case) * .9) calc(var(--case) * 2)}
 .m10-lines .m06-case{cursor:pointer}.m10-lines .m06-case>span{display:block;width:100%;height:100%;pointer-events:none}
 /* D5 : quatre photos, cinq avec l'image en trop. */

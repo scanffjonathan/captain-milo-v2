@@ -3,9 +3,8 @@
 // maisons, est un repère que l'enfant peut utiliser seule. Au nouvel essai seulement, toucher une poupée
 // éclaire sa place dans le modèle, et toucher un meuble éclaire sa ligne puis sa colonne.
 // Après une erreur : la réponse de l'enfant, puis la bonne.
-import { M10_ASSET_FILES, dollTag, plantTag, roofSvg, furnitureTag, columnTag, photoTag, handSvg } from './m10-art.mjs';
+import { M10_ASSET_FILES, TINTS, dollTag, plantTag, roofSvg, furnitureTag, columnTag, photoTag, handSvg } from './m10-art.mjs';
 import { thingTag, labelSvg, plateSvg, dotsSvg } from './m09-art.mjs';
-import { TINTS } from './m06-art.mjs';
 import { twoSteps } from './m06-view.mjs';
 import { tableView } from './m08-view.mjs';
 import { M05_VIEW } from './m05-view.mjs';
@@ -18,7 +17,7 @@ const last = cur => cur.answers[cur.answers.length - 1];
 const done = cur => (cur.phase === 'success' ? 'is-done' : '');
 const check = (attr, disabled) => `<button class="m03-check m04-check" ${attr} aria-label="J’ai terminé" ${disabled ? 'disabled' : ''}>✔</button>`;
 const inTwoSteps = (draw, item, cur, ctx) => (correcting(cur) ? twoSteps(draw(item, cur, ctx, true), draw(item, cur, ctx)) : draw(item, cur, ctx));
-const TABLE_ART = { piece: furnitureTag, head: columnTag, cls: 'm10-cupboard' };
+const TABLE_ART = { piece: furnitureTag, head: columnTag, tints: TINTS, cls: 'm10-cupboard' };
 
 export function m10Correction(item, answered) {
   if (!answered) return item.correction;

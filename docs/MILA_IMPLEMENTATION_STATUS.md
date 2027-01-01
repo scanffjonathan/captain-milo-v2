@@ -110,7 +110,7 @@ Référence : `docs/pedagogie/Wonder_Mila_Mission_10_La_maison_de_poupees_v1_0.m
 - D4 : `tableView` de `m08-view.mjs`, partagé avec la mission 8. Avec un seul meuble (`instant`), la réponse est jugée dès qu'il est posé, sans coche.
 - Départs : tout en bas. Seuls les colis de M09 réussis « toute seule » comptent pour D1 (`when` dans `mila-ladder.mjs`).
 - Récompense : `companionGadget: 'starSaddle'`, selle tracée pour les six poses de la licorne (`companion-gadgets.mjs`), emplacement `back`.
-- Illustrations du créateur : introduction, puzzle, poupées et histoires (`public/mila/m10/`). **Les neuf meubles sont dessinés par le jeu** (`furnitureTag` de `m10-art.mjs`), car leur planche n'a pas été reçue : elle pourra les remplacer sans toucher aux exercices.
+- Illustrations du créateur : introduction, puzzle, poupées, meubles et histoires (`public/mila/m10/`). Les taches de couleur de l'armoire reprennent le rouge, le bleu et le jaune exacts des meubles (`TINTS` de `m10-art.mjs`).
 - Vérifié : tests et build ; mission jouée en entier par un robot dans Chromium, niveaux bas et hauts, avec et sans erreurs, à 1024 × 768 ; avec erreurs, niveaux bas et hauts, à 1280 × 800. Repaire, selle, puzzle et ouverture d'une révision aux deux tailles. Pas d'essai sur tablette réelle ni par l'enfant.
 
 ## Choix techniques à faire valider
